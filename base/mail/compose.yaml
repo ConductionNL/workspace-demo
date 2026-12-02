@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# GreenMail, a small mail server for demos and tests: IMAP on 3143 and SMTP on
+# 3025, plain text, any login with any password. It delivers only to its own
+# mailboxes, so no mail leaves it. Mail lives in memory; every start loads
+# ./mailboxes/<address>/<folder>/*.eml again (see README.md).
+#
+# Use it next to any Nextcloud by adding this file to your project:
+#
+#   include:
+#     - path: path/to/base/mail/compose.yaml
+#
+# and set MAILBOXES to your folder of .eml files. Nextcloud reaches it as
+# `mail` on the project's network. Nothing is published to the host unless
+# you add ports yourself.
+
+services:
+  mail:
+    image: greenmail/standalone:${GREENMAIL_TAG:-2.1.15}
+    restart: unless-stopped
+    entrypoint: ["bash", "/demo-mail/greenmail.sh"]
+    environment:
+      TZ: ${MAIL_TZ:-Europe/Amsterdam}
+      JAVA_OPTS: -Djava.net.preferIPv4Stack=true -Xms16m -Xmx128m
+    volumes:
+      - ./greenmail.sh:/demo-mail/greenmail.sh:ro
+      - ${MAILBOXES:-./mailboxes}:/demo-mail/mailboxes:ro
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/mail-ready"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s

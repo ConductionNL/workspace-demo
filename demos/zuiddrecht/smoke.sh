@@ -9,9 +9,9 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Zuiddrecht-demo-2026!'
 
-enabled thematiq launchpad integration_openproject openregister opencatalogi dossiq pipelinq calendar mail user_oidc
+enabled thematiq launchpad integration_openproject openregister opencatalogi dossiq pipelinq calendar mail dashboard user_oidc
 occ config:app:get thematiq token_set | grep -qx zuiddrecht || fail "token set zuiddrecht"; ok "token set zuiddrecht"
-if occ app:list --enabled | grep -qE '^\s+- dashboard:'; then echo "FAIL Dashboard is enabled" >&2; exit 1; fi
+occ config:app:get thematiq menu.hidden | grep -q '"dashboard"' || fail "Dashboard hidden from the menu"; ok "Dashboard hidden from the menu"
 occ config:app:get thematiq menu.pinned | grep -qx '\["mail","calendar","dossiq","pipelinq"\]' || fail "pinned apps"; ok "pinned apps"
 occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
 get "" "$base/login" | grep -qi zuiddrecht || fail "login page"; ok "login page"
@@ -38,3 +38,4 @@ op=$(dc exec -T nextcloud printenv OPENPROJECT_URL)
 dc exec -T nextcloud curl -fs "$op/health_checks/default" >/dev/null || fail "OpenProject at $op"; ok "OpenProject at $op"
 get "pieter:$pw" "$base/index.php/apps/launchpad/api/work-packages?scope=mine&limit=4" | grep -q '"state":"ok"' \
     || fail "pieter reads his work packages from OpenProject"; ok "pieter reads his work packages from OpenProject"
+workday "pieter:$pw"

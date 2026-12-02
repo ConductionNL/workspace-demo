@@ -69,7 +69,16 @@ if [ ! -f data/.first-start-done ]; then
         setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo/first-start.php \
             || echo "The demo's first start did not finish; is the database up?" >&2
     fi
+    # The calendar events move to today, and every person gets a Mail account
+    # on the demo's mail server (MAIL_HOST). Mail encrypts the password with
+    # the instance secret, so this cannot be in the snapshot.
+    setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php first-start \
+        || echo "The calendar and mail of the day were not set up." >&2
     touch data/.first-start-done
+    # Fetch the mail while Apache starts, so the widgets show it at once.
+    if [ -n "${MAIL_HOST:-}" ]; then
+        setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php mail-sync &
+    fi
 fi
 
 busybox crond -L /dev/stderr

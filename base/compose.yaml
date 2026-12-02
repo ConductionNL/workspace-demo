@@ -26,6 +26,8 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-}
       OIDC_CLIENT_ID: nextcloud
+      # GreenMail (base/mail), the demo's own mail server.
+      MAIL_HOST: mail
     healthcheck:
       test: ["CMD-SHELL", "curl -fs http://localhost/status.php | grep -q '\"installed\":true'"]
       interval: 30s

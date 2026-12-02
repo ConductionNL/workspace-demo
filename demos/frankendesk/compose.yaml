@@ -44,6 +44,16 @@ services:
       ELEMENT_URL: ${ELEMENT_URL:-http://localhost:8705}
       DOCS_URL: ${DOCS_URL:-http://localhost:8707}
 
+  # GreenMail, the demo's mail server (base/mail). Every person has a mailbox
+  # at their own address; the ones in demos/frankendesk/mail start with mail in
+  # them. Internal only: nothing is published, and no mail goes out.
+  mail:
+    extends: {file: ../../base/mail/compose.yaml, service: mail}
+    environment:
+      TZ: Europe/Brussels
+    volumes:
+      - ./mail:/demo-mail/mailboxes:ro
+
   keycloak:
     extends: {file: ../../base/compose.yaml, service: keycloak}
     ports:

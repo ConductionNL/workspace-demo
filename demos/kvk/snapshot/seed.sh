@@ -38,8 +38,9 @@ occ app:disable firstrunwizard
 occ app:enable dashboard
 # Mail (the Mail tab and the Postbus widget), Talk and Contacts: three of the
 # eleven apps of board kvk/AppMenu. The image fetched them from the app store
-# (image/appstore-apps.sh); an app it could not fetch is left out. The stack has
-# no mail server, so there are no mailboxes: a colleague adds their own account.
+# (image/appstore-apps.sh); an app it could not fetch is left out. Each
+# colleague's mailbox is on the demo's mail server (base/mail); the account is
+# made on the first start.
 for app in mail spreed contacts; do
     occ app:enable "$app" || echo "$app is not in the image; the demo goes on without it." >&2
 done
@@ -328,3 +329,8 @@ kill "$server"
 # Keycloak runs on plain http on localhost. The provider itself is registered
 # on the first start: user_oidc encrypts its client secret with the instance secret.
 occ config:app:set user_oidc allow_insecure_http --value=1 --type=boolean --lazy
+
+# The calendar of the day for Sanne, Ruud and Esmée (base/workday.php). The
+# first start moves the events to the day the demo starts and gives every
+# colleague a Mail account on the demo's mail server.
+setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json

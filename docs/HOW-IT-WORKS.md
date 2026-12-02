@@ -47,12 +47,30 @@ The images are the same for everyone, so the [entrypoint](../base/entrypoint.sh)
 3. The language: when `DEMO_LANGUAGE` differs from the language the snapshot was seeded in, it becomes the default, and accounts that carry the snapshot's language follow it.
 4. Keycloak as the OpenID Connect provider (`user_oidc`). This happens here and not in the snapshot, because user_oidc encrypts the client secret with the instance secret, which is new in every container.
 5. The demo's own first start, when it has one. Zuiddrecht's [`first-start.php`](../demos/zuiddrecht/image/first-start.php) points Nextcloud and OpenProject at each other's address when you changed a port or a domain, moves the work package dates to today, and sets the OpenProject passwords.
+6. The day's calendar and mail ([`workday.php`](../base/workday.php)). The calendar events move to the day the container starts, and every user gets a Mail account on the demo's mail server. Mail encrypts the password with the instance secret, so the accounts cannot be in the snapshot. Then, while Apache starts, the mail is fetched in the background, which takes up to half a minute.
 
 Values encrypted with the instance secret would be unreadable in a new container, so the snapshot drops them: the Web Push keys, OpenRegister's tenant keys and audit chain boundary, and dossiq's two development API consumers. The snapshot script stops when the dump still holds an encrypted value.
 
 Keycloak imports the demo's `keycloak/realm.json` at every start. The realm holds the same users as the demo, with the demo password, and a client for Nextcloud whose address and secret come from the environment.
 
 Some values are the same in every copy of an image: Nextcloud's `instanceid`, the database passwords, Zuiddrecht's OAuth keys between Nextcloud and OpenProject, and the tokens that connect its demo users to OpenProject. The databases are only reachable inside the demo's Docker network. Use the demos for demonstrations, not for real data.
+
+## The day of the demo
+
+A snapshot is built once and started days later. A start page with yesterday's meetings would look stale, so the parts that follow the day are made to follow it:
+
+- **Calendar.** The seed gives the main characters a calendar with meetings today, tomorrow and later in the week, from `demos/<demo>/snapshot/workday.json`. Each event remembers the day it was made for; the first start moves it by the days since then.
+- **Mail.** The mails carry a date such as `35 minutes ago`, which becomes a real date each time GreenMail loads them.
+- **Cases and work packages.** dossiq's example sets install with `--daily`, and Zuiddrecht's first start moves the OpenProject dates.
+- **Weather.** The seed sets a location for every user: Zuiddrecht (at the coordinates of Dordrecht) and Brussels for La Frankendesk. The KVK start page has no weather. The weather itself comes from met.no, over the internet.
+
+## Mail
+
+Every demo runs GreenMail next to Nextcloud, from [`base/mail`](../base/mail/README.md). It holds a mailbox for every address and delivers only to those. Nothing leaves the demo.
+
+The mailboxes of the main characters are in `demos/<demo>/mail/<address>/INBOX/`, one `.eml` file per mail. GreenMail keeps mail in memory and loads these files at every start of its container. A header `X-Demo-Read: yes` loads a mail as read.
+
+On the first start of Nextcloud, every user with an email address gets a Mail account at that address, with password `demo`. That is how the "Unread mail" card fills: it reads Mail's own copy, which the first start fetches. The card is a Nextcloud widget, read through the Dashboard app's API, so the Dashboard app stays enabled and is only hidden from the menu.
 
 ## Several demos side by side
 
@@ -78,7 +96,8 @@ The demos ship English and Dutch. Each user reads the language set under **Perso
 ## Known limits
 
 - **OpenProject Community has no single sign-on.** OpenID Connect in OpenProject needs the `sso_auth_providers` feature of an Enterprise token. The demos give OpenProject the same users and password as Keycloak instead.
-- **No mail server.** Zuiddrecht and KVK have the Nextcloud Mail app, but no mailboxes: a user adds their own account.
+- **Mail stays inside.** GreenMail delivers to its own mailboxes only, and it forgets new mail when its container restarts.
+- **The weather needs internet.** Without a connection, the weather card says the weather is unavailable.
 - **Fixed ports in La Frankendesk's optional parts.** OpenProject, XWiki, Element, Synapse and Docs run on 8703 to 8707, because the Keycloak clients and the Matrix configuration name those addresses.
 - **XWiki needs internet on its first start.** It downloads its standard flavor and the OpenID Connect extension, then restarts once.
 - **Docs keeps its signing keys in a volume**, `docs-keys`. `./demo down frankendesk` keeps it; `./demo down frankendesk -v` removes it.

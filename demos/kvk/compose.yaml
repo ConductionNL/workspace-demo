@@ -40,6 +40,14 @@ services:
       OFFICE_URL: ${OFFICE_URL:-http://localhost:8751/}
       OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:-kvk-demo-office-secret-change-me}
 
+  # GreenMail, the demo's mail server (base/mail). Every person has a mailbox
+  # at their own address; the ones in demos/kvk/mail start with mail in
+  # them. Internal only: nothing is published, and no mail goes out.
+  mail:
+    extends: {file: ../../base/mail/compose.yaml, service: mail}
+    volumes:
+      - ./mail:/demo-mail/mailboxes:ro
+
   keycloak:
     extends: {file: ../../base/compose.yaml, service: keycloak}
     ports:
