@@ -6,9 +6,9 @@ Every way to run the demos, what each one costs and how to change it.
 
 | Command | What runs | Open |
 |---|---|---|
-| `./demo up zuiddrecht` | Nextcloud, PostgreSQL, Redis, OpenProject, Keycloak, GreenMail | <http://localhost:8080> |
+| `./demo up municipality` | Nextcloud, PostgreSQL, Redis, OpenProject, Keycloak, GreenMail | <http://localhost:8080> |
 | `./demo up frankendesk` | Nextcloud, PostgreSQL, Redis, Keycloak, GreenMail | <http://localhost:8700> |
-| `./demo up kvk` | Nextcloud, PostgreSQL, Redis, Keycloak, GreenMail | <http://localhost:8750> |
+| `./demo up public-body` | Nextcloud, PostgreSQL, Redis, Keycloak, GreenMail | <http://localhost:8750> |
 
 Without the script: `DEMO=zuiddrecht docker compose up -d`. Put `DEMO=zuiddrecht` in `./.env` and a plain `docker compose up -d` starts it.
 
@@ -19,9 +19,9 @@ Add `--wait` to return only when every container reports healthy.
 Every demo has its own Compose project, network and ports, so they run together:
 
 ```bash
-./demo up zuiddrecht
+./demo up municipality
 ./demo up frankendesk
-./demo up kvk
+./demo up public-body
 ./demo status
 ```
 
@@ -92,7 +92,7 @@ Building a demo yourself needs more: the build stage, the `apps` image and the s
 | La Frankendesk | English | Dutch |
 | KVK | English | Dutch |
 
-Each user switches under **Settings**, **Personal info**, **Language**. Every demo starts in English. To start a whole demo in Dutch, give `--lang nl`: `./demo reset kvk --lang nl`. The language applies on the first start of the containers, so use it with `reset` or on a demo that is not running. `DEMO_LANGUAGE=nl` in `demos/<demo>/.env` does the same for every start. An administrator sets it for one person:
+Each user switches under **Settings**, **Personal info**, **Language**. Every demo starts in English. To start a whole demo in Dutch, give `--lang nl`: `./demo reset public-body --lang nl`. The language applies on the first start of the containers, so use it with `reset` or on a demo that is not running. `DEMO_LANGUAGE=nl` in `demos/<demo>/.env` does the same for every start. An administrator sets it for one person:
 
 ```bash
 DEMO=zuiddrecht docker compose exec -u www-data nextcloud php occ user:setting pieter core lang nl
@@ -132,7 +132,7 @@ The images are published to ghcr.io by the `Image` workflow, which runs only whe
 
 ```bash
 ./demo build zuiddrecht
-./demo up zuiddrecht
+./demo up municipality
 ```
 
 `./demo build` runs [`base/snapshot.sh`](../base/snapshot.sh) and builds `ghcr.io/conductionnl/workspace-demo-<demo>` and `-<demo>-db` with the tag `latest`. `up` then uses those local images. A build needs internet and, for apps built from source, a GitHub token: the script takes `GITHUB_TOKEN` or the token of `gh auth`, so composer is not rate limited.
@@ -154,7 +154,7 @@ The `Image` workflow takes the same pins as inputs, resolves a branch to its com
 ## Checking a running demo
 
 ```bash
-./demo check zuiddrecht
+./demo check municipality
 ```
 
 runs `demos/<demo>/smoke.sh`: the apps, the token set, the logins, Keycloak, the example data and, for La Frankendesk, each optional part that runs.
@@ -167,7 +167,7 @@ Run it locally against a running demo, with Node and a design-system checkout:
 
 ```bash
 git clone --depth 1 https://github.com/ConductionNL/design-system ../design-system
-./demo up zuiddrecht --wait
+./demo up municipality --wait
 ./demo measure zuiddrecht ../design-system out/compdiff-zuiddrecht
 ```
 
@@ -210,10 +210,10 @@ The demos live in their containers, not in volumes. The one exception is La Fran
 Every demo can wear another house style: one of the token sets in thematiq. You pick the style. The demo's own people, cases and boards stay, so Baarn shows Zuiddrecht's cases in Baarn's colours, logo and layout.
 
 ```bash
-./demo styles zuiddrecht                       # every set, with its id
-./demo up zuiddrecht --style wilgenboom        # start in another style
-./demo style zuiddrecht vaartveld              # switch a running demo
-./demo reset zuiddrecht                        # back to the demo's own style
+./demo styles municipality                       # every set, with its id
+./demo up municipality --style wilgenboom        # start in another style
+./demo style municipality vaartveld              # switch a running demo
+./demo reset municipality                        # back to the demo's own style
 ```
 
 A set that is another organisation's house style is refused until you add `--confirm`. Add it only when that organisation allows it. The confirmation goes in the demo's database and is gone after `./demo reset`.
@@ -222,18 +222,18 @@ Some sets leave the logo to the administrator, Baarn among them. The demo ships 
 
 | Organisation | Set | How to bring it up | Own data |
 |---|---|---|---|
-| Gemeente Zuiddrecht | `zuiddrecht` | `./demo up zuiddrecht` | yes |
+| Gemeente Zuiddrecht | `zuiddrecht` | `./demo up municipality` | yes |
 | La Frankendesk | `frankendesk` | `./demo up frankendesk` | yes |
-| KVK | `kvk` | `./demo up kvk` | yes |
-| Rijksoverheid | `rijkshuisstijl` | `./demo up zuiddrecht --style rijkshuisstijl --confirm` | no, Zuiddrecht's |
-| Gemeente Baarn | `baarn` | `./demo up zuiddrecht --style baarn --confirm` | no, Zuiddrecht's |
-| Basisschool De Wilgenboom | `wilgenboom` | `./demo up zuiddrecht --style wilgenboom` | no, Zuiddrecht's |
-| Zuiddrecht College | `vaartveld` | `./demo up zuiddrecht --style vaartveld` | no, Zuiddrecht's |
-| Esdoornveen, mbo college | `esdoornveen` | `./demo up zuiddrecht --style esdoornveen` | no, Zuiddrecht's |
-| Warmtepompacademie | `warmtepompacademie` | `./demo up zuiddrecht --style warmtepompacademie` | no, Zuiddrecht's |
+| KVK | `kvk` | `./demo up public-body` | yes |
+| Rijksoverheid | `rijkshuisstijl` | `./demo up municipality --style rijkshuisstijl --confirm` | no, Zuiddrecht's |
+| Gemeente Baarn | `baarn` | `./demo up municipality --style baarn --confirm` | no, Zuiddrecht's |
+| Basisschool De Wilgenboom | `wilgenboom` | `./demo up municipality --style wilgenboom` | no, Zuiddrecht's |
+| Zuiddrecht College | `vaartveld` | `./demo up municipality --style vaartveld` | no, Zuiddrecht's |
+| Esdoornveen, mbo college | `esdoornveen` | `./demo up municipality --style esdoornveen` | no, Zuiddrecht's |
+| Warmtepompacademie | `warmtepompacademie` | `./demo up municipality --style warmtepompacademie` | no, Zuiddrecht's |
 | La Suite numérique | `lasuite` | `./demo up frankendesk --style lasuite` | no, La Frankendesk's |
-| Gemeente Den Haag | `denhaag` | `./demo up zuiddrecht --style denhaag` | no, Zuiddrecht's |
-| Any other municipality or organisation in thematiq | see `./demo styles` | `./demo up zuiddrecht --style <set>`, with `--confirm` when it is that organisation's house style | no, Zuiddrecht's |
+| Gemeente Den Haag | `denhaag` | `./demo up municipality --style denhaag` | no, Zuiddrecht's |
+| Any other municipality or organisation in thematiq | see `./demo styles` | `./demo up municipality --style <set>`, with `--confirm` when it is that organisation's house style | no, Zuiddrecht's |
 
 The sets of Baarn and the four schools have their own screen designs too, on [identity.conduction.nl/screens](https://identity.conduction.nl/screens). Those set the target for a full demo of their own: own people, cases and boards, and their own pair of images. That waits for one shared apps image. With it, a new demo adds only its data, a few hundred MB, instead of 5 to 6 GB.
 

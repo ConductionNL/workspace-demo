@@ -40,7 +40,8 @@ cases=$(get admin:admin "$api/dossiq/case?_limit=1" | total)
 [ "$(get "sanne.verhoeven:$pw" "$api/dossiq/case?_limit=1" | total)" -ge 1 ] || fail "sanne reads cases"; ok "sanne reads cases"
 [ "$(get admin:admin "$api/kvk/maatschappelijke-activiteit?kvkNummer=90733105" | total)" = 1 ] || fail "KVK 90733105 Groenwerk"; ok "KVK 90733105 Groenwerk"
 [ "$(get admin:admin "$api/brp/ingeschreven-persoon?burgerservicenummer=999997002" | total)" = 1 ] || fail "BRP 999997002 Fenna"; ok "BRP 999997002 Fenna"
-get "sanne.verhoeven:$pw" "$base/index.php/apps/launchpad/api/announcements" | grep -q 'Storing Mijn KVK verholpen' || fail "KVK news"; ok "KVK news"
+# The announcement in the demo's language: Dutch or English.
+get "sanne.verhoeven:$pw" "$base/index.php/apps/launchpad/api/announcements" | grep -qE 'Storing Mijn KVK verholpen|Mijn KVK outage resolved' || fail "KVK news"; ok "KVK news"
 get "sanne.verhoeven:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/sanne.verhoeven/Werkinstructies/" | grep -q 'UBO-opgave%202.3.pdf' \
     || fail "work instructions in Werkinstructies"; ok "work instructions in Werkinstructies"
 workday "sanne.verhoeven:$pw"

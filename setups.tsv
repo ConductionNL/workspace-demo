@@ -1,0 +1,9 @@
+# The setups. ./demo up <setup> starts the one in <folder> (demos/<folder>),
+# in <style> and <language> unless --style or --lang says otherwise. The folder
+# name works as a setup name too. A style of - keeps the one in the images.
+# setup	folder	organisation	style	language
+municipality	zuiddrecht	Gemeente Zuiddrecht	zuiddrecht	en
+ministry	frankendesk	Ministerie van Voorbeeldzaken	rijkshuisstijl	en
+education	education	Zuiddrecht College	vaartveld	en
+public-body	kvk	KVK	kvk	en
+business	business	Zuidwaard Installatietechniek	-	en
