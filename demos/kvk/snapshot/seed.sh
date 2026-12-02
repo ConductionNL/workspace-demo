@@ -155,9 +155,9 @@ OC_PASS="$password" occ openregister:example-set:install kvk --password-from-env
 # registration team may do that: portaliq lets only admins provision accounts
 # until its action matrix (app config `actions`) names a group.
 occ config:app:set portaliq object_account_portal --value=mijn-kvk
-occ config:app:get portaliq actions 2>/dev/null \
-    | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; $a["portal.provision"] = ["kvk-registratie"]; echo json_encode($a);' \
-    | { read -r actions; occ config:app:set portaliq actions --value="$actions"; }
+actions=$(occ config:app:get portaliq actions 2>/dev/null \
+    | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; $a["portal.provision"] = ["kvk-registratie"]; echo json_encode($a);')
+occ config:app:set portaliq actions --value="$actions"
 
 # The apps menu's first-run tour is marked seen for every account the set made,
 # at the installed thematiq version, so it never covers the menu in the demo.
