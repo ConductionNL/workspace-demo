@@ -35,7 +35,7 @@ Every member of staff has the password `Zuiddrecht-demo-2026!`.
 | `beheer` | Application manager | The admin pages |
 | `nieuw` | Noor Nieuw, just started | The first visit, without a dashboard yet |
 
-Log in two ways: type the user name and password on the login page, or click **Log in with Keycloak** and sign in there. Both land you in the same account.
+Log in two ways: type the user name and password on the login page, or click **Sign in with your municipal account** (Dutch: **Inloggen met uw gemeenteaccount**) and sign in at Keycloak. Both land you in the same account.
 
 The same users exist in OpenProject, with the same password. Pieter, Marieke, Sanne and Hanneke have work packages there. OpenProject does not log in through Keycloak: its Community edition offers OpenID Connect only with an Enterprise token.
 
