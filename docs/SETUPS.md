@@ -188,16 +188,42 @@ The demos live in their containers, not in volumes. The one exception is La Fran
 | Work packages stay empty in Zuiddrecht | OpenProject is still starting. It needs about 1 GB of memory. |
 | A La Frankendesk tile leads nowhere | The part behind it is a profile you did not start. |
 
-## Another house style
+## House styles
 
-Every demo can wear another thematiq token set. Switch it on a running demo, for example Zuiddrecht:
+Every demo can wear another house style: one of the token sets in thematiq. You pick the style. The demo's own people, cases and boards stay, so Baarn shows Zuiddrecht's cases in Baarn's colours, logo and layout.
+
+```bash
+./demo styles zuiddrecht                       # every set, with its id
+./demo up zuiddrecht --style wilgenboom        # start in another style
+./demo style zuiddrecht vaartveld              # switch a running demo
+./demo reset zuiddrecht                        # back to the demo's own style
+```
+
+A set that is another organisation's house style is refused until you add `--confirm`. Add it only when that organisation allows it. The confirmation goes in the demo's database and is gone after `./demo reset`.
+
+| Organisation | Set | How to bring it up | Own data |
+|---|---|---|---|
+| Gemeente Zuiddrecht | `zuiddrecht` | `./demo up zuiddrecht` | yes |
+| La Frankendesk | `frankendesk` | `./demo up frankendesk` | yes |
+| KVK | `kvk` | `./demo up kvk` | yes |
+| Rijksoverheid | `rijkshuisstijl` | `./demo up zuiddrecht --style rijkshuisstijl --confirm` | no, Zuiddrecht's |
+| Gemeente Baarn | `baarn` | `./demo up zuiddrecht --style baarn --confirm` | no, Zuiddrecht's |
+| Basisschool De Wilgenboom | `wilgenboom` | `./demo up zuiddrecht --style wilgenboom` | no, Zuiddrecht's |
+| Vaartveld College | `vaartveld` | `./demo up zuiddrecht --style vaartveld` | no, Zuiddrecht's |
+| Esdoornveen, mbo college | `esdoornveen` | `./demo up zuiddrecht --style esdoornveen` | no, Zuiddrecht's |
+| Warmtepompacademie | `warmtepompacademie` | `./demo up zuiddrecht --style warmtepompacademie` | no, Zuiddrecht's |
+| La Suite numérique | `lasuite` | `./demo up frankendesk --style lasuite` | no, La Frankendesk's |
+| Gemeente Den Haag | `denhaag` | `./demo up zuiddrecht --style denhaag` | no, Zuiddrecht's |
+| Any other municipality or organisation in thematiq | see `./demo styles` | `./demo up zuiddrecht --style <set>`, with `--confirm` when it is that organisation's house style | no, Zuiddrecht's |
+
+The sets of Baarn and the four schools have their own screen designs too, on [identity.conduction.nl/screens](https://identity.conduction.nl/screens). Those set the target for a full demo of their own: own people, cases and boards, and their own pair of images. That waits for one shared apps image. With it, a new demo adds only its data, a few hundred MB, instead of 5 to 6 GB.
+
+The Rijksoverheid allows its house style only for work it commissions. The house styles of KVK, Baarn and every other real organisation belong to that organisation. They are not covered by this repository's licence.
+
+Without the `demo` script, the same commands run through `occ`:
 
 ```bash
 docker compose -p workspace-demo-zuiddrecht exec -u www-data nextcloud php occ thematiq:theme:list
 docker compose -p workspace-demo-zuiddrecht exec -u www-data nextcloud php occ thematiq:theme:set <set> --sync-core
 ```
-
-Reload the page after a few seconds. `./demo reset zuiddrecht` brings the demo's own style back.
-
-A set that is another organisation's house style, such as `kvk` or `rijkshuisstijl`, is refused until an administrator confirms the organisation may use it, on thematiq's admin page. Only confirm that when it is true. The Rijksoverheid allows its house style only for work it commissions.
 
