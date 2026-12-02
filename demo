@@ -49,14 +49,17 @@ usage() {
 }
 
 # Sets demo (the folder), setup_style and setup_language from a setup name or
-# a folder name.
+# a folder name. A folder name starts the demo in the style its images carry
+# (frankendesk is the ministry in La Frankendesk's style).
 need_demo() {
     [ -n "${1:-}" ] || usage
     local name folder style language
     demo='' setup_style=- setup_language=''
     while IFS=$'\t' read -r name folder _ style language; do
-        if [ "$1" = "$name" ] || [ "$1" = "$folder" ]; then
+        if [ "$1" = "$name" ]; then
             demo=$folder setup_style=$style setup_language=$language
+        elif [ "$1" = "$folder" ]; then
+            demo=$folder setup_language=$language
         fi
     done < <(grep -v '^#' setups.tsv)
     demo=${demo:-$1}

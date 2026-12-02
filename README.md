@@ -14,31 +14,35 @@ This demo is here to show what you gain when the apps are integrated instead:
 - **Work that moves between apps.** The aim is that a mail becomes a case or a work item without retyping it. Dossiq's case email integration, which turns an incoming mail into a case, is specified and not built yet. This demo is where it will show first.
 - **One place to start.** One login, one search and one start page for every app, in your own language and your own house style.
 
-Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your own machine and its Nextcloud answers within seconds of the start, with users, dashboards, cases and customer contacts already filled in.
+Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, a school, a public body and a business. Each one runs on your own machine and its Nextcloud answers within seconds of the start, with users, start pages, cases and customer contacts already filled in.
 
-| Demo | What it shows | Start |
-|---|---|---|
-| [Gemeente Zuiddrecht](demos/zuiddrecht/README.md) | The workplace of a municipality that does not exist, linked to OpenProject. English by default. | `./demo up zuiddrecht` |
-| [La Frankendesk](demos/frankendesk/README.md) | Nextcloud in the design language of La Suite numérique, with the parts of openDesk as options: office, chat, wiki, projects and docs. | `./demo up frankendesk` |
-| [KVK](demos/kvk/README.md) | A mock-up workplace for the Business Register, in the KVK house style. English by default, `--lang nl` for Dutch. | `./demo up kvk` |
-| [Rijksoverheid](docs/SETUPS.md#house-styles), an example | The Zuiddrecht demo in the house style of the Dutch central government. Not switched on by default: see the note under the screenshots. | `./demo up zuiddrecht --style rijkshuisstijl --confirm` |
-| [Baarn, four schools and every other house style](docs/SETUPS.md#house-styles) | One of the demos in another organisation's house style, from thematiq. The people, cases and boards stay the demo's own. | `./demo up zuiddrecht --style baarn --confirm` |
+| Setup | Organisation | Its own house style | Start |
+|---|---|---|---|
+| Municipality | [Gemeente Zuiddrecht](demos/zuiddrecht/README.md), a municipality that does not exist, linked to OpenProject | `zuiddrecht` | `./demo up municipality` |
+| Ministry | Ministerie van Voorbeeldzaken, a ministry that does not exist, with the parts of openDesk as options: office, chat, wiki, projects and docs. Its own people and cases are on their way; until then it carries La Frankendesk's. | `rijkshuisstijl` | `./demo up ministry` |
+| Education | Zuiddrecht College, a secondary school. Coming soon. | `vaartveld` | `./demo up education` |
+| Public body | [KVK](demos/kvk/README.md), a mock-up workplace for the Business Register | `kvk` | `./demo up public-body` |
+| Business | Zuidwaard Installatietechniek, an installer of heat pumps and solar panels. Coming soon. | its own, coming | `./demo up business` |
+| Example: [La Frankendesk](demos/frankendesk/README.md) | The ministry in the design language of La Suite numérique | `frankendesk` | `./demo up frankendesk` |
+| Example: [Gemeente Baarn and every other house style](#house-style) | Any setup in another organisation's house style. The people, cases and start pages stay the setup's own. | `baarn` | `./demo up municipality --style baarn --confirm` |
+
+Every setup starts in English. The old names `zuiddrecht` and `kvk` start the same setups.
 
 > **About the KVK demo.** The KVK house style and logo belong to KVK, the Netherlands Chamber of Commerce. They are used with KVK's permission, for a hackathon. All names, numbers and data in the demo are made up.
 
 | | Login | Start page |
 |---|---|---|
-| **Zuiddrecht** | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) |
-| **La Frankendesk**, in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) |
-| **KVK** | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) |
-| **Rijksoverheid**, an example on the Zuiddrecht demo | ![Login page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-login.png) | ![Pieter's Today page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-start.png) |
-| **Gemeente Baarn**, on the Zuiddrecht demo | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) |
+| **Municipality**: Zuiddrecht | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) |
+| **Example: La Frankendesk**, the ministry in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) |
+| **Public body**: KVK | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) |
+| **Ministry**: Rijkshuisstijl (shown here on the Zuiddrecht data) | ![Login page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-login.png) | ![Pieter's Today page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-start.png) |
+| **Example: Gemeente Baarn**, on the municipality | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) |
 
 thematiq carries about seventy token sets: municipalities such as Baarn, schools, La Suite and the Dutch central government's `rijkshuisstijl`. `--style` puts a demo in any of them; [House styles](docs/SETUPS.md#house-styles) shows how each one comes up. A set that is another organisation's house style needs `--confirm`, and only with that organisation's permission.
 
-> **About the Rijksoverheid example.** The screenshots show thematiq's `rijkshuisstijl` set applied to the Zuiddrecht demo, to show what a central government workplace can look like. The Rijksoverheid house style and logo belong to the Dutch central government, which allows their use only for work it commissions. No demo ships with this style switched on. See [House styles](docs/SETUPS.md#house-styles).
+> **About the Rijksoverheid house style.** The ministry wears thematiq's `rijkshuisstijl` set, to show what a central government workplace can look like. The Rijksoverheid house style and logo belong to the Dutch central government, which allows their use only for work it commissions. Start the ministry in another style with `--style`, for example `./demo up ministry --style frankendesk`.
 
-> **About the Baarn example.** The screenshots show thematiq's `baarn` set and the Baarn logo on the Zuiddrecht demo: `./demo up zuiddrecht --style baarn --confirm`. The house style and logo of Gemeente Baarn belong to Gemeente Baarn. The people, cases and data are Zuiddrecht's and made up. See [House styles](docs/SETUPS.md#house-styles).
+> **About the Baarn example.** The screenshots show thematiq's `baarn` set and the Baarn logo on the Zuiddrecht demo: `./demo up municipality --style baarn --confirm`. The house style and logo of Gemeente Baarn belong to Gemeente Baarn. The people, cases and data are Zuiddrecht's and made up. See [House styles](docs/SETUPS.md#house-styles).
 
 ## Quick start
 
@@ -47,7 +51,7 @@ You need [Docker](https://docs.docker.com/get-docker/) with Compose 2.20 or late
 ```bash
 git clone https://github.com/ConductionNL/workspace-demo.git
 cd workspace-demo
-./demo up zuiddrecht
+./demo up municipality
 ```
 
 Open <http://localhost:8080> and log in as `pieter` with password `Zuiddrecht-demo-2026!`.
@@ -57,7 +61,7 @@ The other demos start the same way:
 ```bash
 ./demo up frankendesk                                         # http://localhost:8700, ines
 ./demo up frankendesk --with office,chat,wiki,projects,docs   # La Frankendesk with every part
-./demo up kvk                                                 # http://localhost:8750, sanne.verhoeven
+./demo up public-body                                                 # http://localhost:8750, sanne.verhoeven
 ```
 
 Each demo starts in English and in its own house style. [Language and house style](#language-and-house-style) shows how to change both.
@@ -66,9 +70,9 @@ Stop and start over:
 
 ```bash
 ./demo status                 # every demo and its containers
-./demo logs zuiddrecht        # follow the logs
-./demo down zuiddrecht        # stop and throw the demo away
-./demo reset kvk              # a clean demo again
+./demo logs municipality        # follow the logs
+./demo down municipality        # stop and throw the demo away
+./demo reset public-body              # a clean demo again
 ```
 
 Without the script, `DEMO` picks the demo and Compose profiles pick the parts:
@@ -96,8 +100,8 @@ You choose two things when you start a demo: its language and its house style. B
 Every demo starts in English. Give `--lang nl` to start it in Dutch:
 
 ```bash
-./demo up kvk                      # English
-./demo reset kvk --lang nl         # the whole demo again, in Dutch
+./demo up public-body                      # English
+./demo reset public-body --lang nl         # the whole demo again, in Dutch
 ```
 
 The language is set when the demo's containers are made. A running demo keeps its language, so switch with `reset`. That starts the demo clean.
@@ -108,19 +112,23 @@ Each person can still switch on their own, under **Settings**, **Personal info**
 
 A house style is a token set in [thematiq](https://github.com/ConductionNL/thematiq): the colours, typeface, logo, login page and layout. Each demo starts in its own:
 
-| Demo | Its own house style |
+| Setup | Its own house style |
 |---|---|
-| Zuiddrecht | `zuiddrecht` |
-| La Frankendesk | `frankendesk` |
-| KVK | `kvk` |
+| Municipality | `zuiddrecht` |
+| Ministry | `rijkshuisstijl` |
+| Education | `vaartveld` (Zuiddrecht College) |
+| Public body | `kvk` |
+| Business | its own, coming |
+
+The setups and their styles are listed in [setups.tsv](setups.tsv). A setup's own style needs no `--confirm`, also when it is another organisation's house style, such as the ministry's Rijkshuisstijl.
 
 thematiq carries about seventy sets, among them municipalities such as Baarn, schools, La Suite and the Dutch central government. Any demo can wear any of them:
 
 ```bash
-./demo styles zuiddrecht                         # every set, with its id
-./demo up zuiddrecht --style wilgenboom          # start in a school's house style
-./demo style zuiddrecht vaartveld                # switch a running demo, in seconds
-./demo style zuiddrecht zuiddrecht               # back to the demo's own
+./demo styles municipality                         # every set, with its id
+./demo up municipality --style wilgenboom          # start in a school's house style
+./demo style municipality vaartveld                # switch a running demo, in seconds
+./demo style municipality zuiddrecht               # back to the demo's own
 ```
 
 The style changes how the demo looks, not what is in it. The people, cases and start pages stay the demo's own.
@@ -132,7 +140,7 @@ A few sets leave the logo to the organisation. For those the demo carries the lo
 ### Both together
 
 ```bash
-./demo reset zuiddrecht --style baarn --confirm --lang nl
+./demo reset municipality --style baarn --confirm --lang nl
 ```
 
 This starts Zuiddrecht clean, in Dutch, in the Baarn house style. Every set and how it comes up is in [docs/SETUPS.md](docs/SETUPS.md#house-styles).
