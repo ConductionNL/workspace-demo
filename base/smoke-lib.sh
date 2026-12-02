@@ -25,3 +25,4 @@ enabled() {
 }
 # The number in "total" of an OpenRegister listing.
 total() { grep -o '"total":[0-9]*' | head -n 1 | cut -d: -f2; }
+fail() { echo "FAIL $*" >&2; exit 1; }

@@ -76,6 +76,9 @@ after_seed
 occ config:app:delete notifications webpush_vapid_pubkey
 occ config:app:delete notifications webpush_vapid_privkey
 occ config:app:delete openregister audit_chain_keyed_from
+# Decidiq (in the KVK demo) writes this key on install, encrypted the same way,
+# and makes a new one on first use. Without Decidiq the delete changes nothing.
+occ config:app:delete decidiq voter_token_secret
 psql_nc -c 'DELETE FROM oc_openregister_tenant_keys'
 # Dossiq registers two API consumers for its development and test clients,
 # with credentials encrypted the same way. The demos do not use them.
