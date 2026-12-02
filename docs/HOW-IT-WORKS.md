@@ -14,7 +14,7 @@
 
 ## Why a demo starts in seconds
 
-Installing Nextcloud, enabling a dozen apps and loading a demo story takes 10 to 30 minutes. The demos do that once, when the images are built, not when you start them.
+Installing Nextcloud, enabling a dozen apps and loading a demo story takes many minutes; with the apps built from source, a whole demo build took 28 to 88 minutes here. The demos do that once, when the images are built, not when you start them.
 
 [`base/snapshot.sh`](../base/snapshot.sh) builds the `apps` stage of the Dockerfile: Nextcloud with every app of the demo in place, nothing installed. It starts that image next to an empty PostgreSQL, sharing its network namespace, installs Nextcloud and runs the demo's `snapshot/seed.sh` inside it. The seed enables the apps, sets the thematiq token set, loads the example set and the Launchpad boards. Hooks in `snapshot/hooks.sh` run on the host before and after the seed; Zuiddrecht's start OpenProject next to Nextcloud, fill it and link the two.
 
@@ -66,7 +66,7 @@ La Frankendesk's optional parts are Compose profiles: `office`, `projects`, `wik
 
 ## What stays in one language
 
-The demos ship English and Dutch. Each user reads the language set under **Personal info**. Not everything follows it:
+The demos ship English and Dutch. Each user reads the language set under **Personal info**. Zuiddrecht's accounts carry English from the snapshot. KVK's and La Frankendesk's accounts carry none until they first log in: Nextcloud then stores the browser's language for the account, so an English browser makes that account English, and the demo's default language applies only to a browser that asks for neither. Not everything follows the language:
 
 - The demo data of dossiq and pipelinq is Dutch and English mixed, as the apps ship it. In Zuiddrecht's **My cases**, statuses such as **In behandeling** sit next to **In progress**.
 - The category of a news item, such as **Information**, stays English.

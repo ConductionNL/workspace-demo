@@ -8,11 +8,11 @@ A demo workplace for the Business Register (Handelsregister) in the house style 
 ./demo up kvk
 ```
 
-Open <http://localhost:8750>. Keycloak runs next to it on <http://localhost:8752>. The demo starts in Dutch.
+Open <http://localhost:8750>. Keycloak runs next to it on <http://localhost:8752>. The demo is Dutch by default. An account takes the browser's language at its first login, so with an English browser Sanne reads English; switch under **Settings**, **Personal info**, **Language**.
 
 ## Log in
 
-Every member of staff has the password `KVK-demo-2026!`. The administrator is `admin` with password `admin`. Log in with user name and password, or click **Inloggen met KVK-account**: that button goes through Keycloak, which stands in for the KVK account in this demo.
+Every member of staff has the password `KVK-demo-2026!`. The administrator is `admin` with password `admin`. Log in with user name and password, or click **Inloggen met je KVK-account**: that button goes through Keycloak, which stands in for the KVK account in this demo.
 
 | User | Name | Role |
 | --- | --- | --- |

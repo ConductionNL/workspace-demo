@@ -10,7 +10,13 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one starts in seco
 
 > **About the KVK demo.** The KVK house style and logo belong to KVK, the Netherlands Chamber of Commerce. They are used with KVK's permission, for a hackathon. All names, numbers and data in the demo are made up.
 
-<!-- screenshots -->
+| | Login | Start page |
+|---|---|---|
+| **Zuiddrecht** | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) |
+| **La Frankendesk**, in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) |
+| **KVK** | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) |
+
+thematiq carries more token sets than these three, among them `lasuite`, `cunningham` and the Dutch central government's `rijkshuisstijl`. A set that is another organisation's house style, such as `kvk` or `rijkshuisstijl`, is applied only after an administrator confirms the organisation may use it. The KVK house style and logo are used with KVK's permission, for a hackathon.
 
 ## Quick start
 
@@ -166,4 +172,4 @@ We chose a dashboard inside Nextcloud itself. Three reasons:
 
 ## Licence
 
-[EUPL-1.2](LICENSE). Made by [Conduction](https://conduction.nl). The KVK house style and logo, and the design languages of La Suite and the Rijksoverheid shown in the screenshots, are not covered by this licence.
+[EUPL-1.2](LICENSE). Made by [Conduction](https://conduction.nl). The KVK house style and logo, and La Suite's design language, are not covered by this licence.
