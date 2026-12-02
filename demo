@@ -5,15 +5,24 @@
 # Starts, stops and builds the workspace demos. Every command is a thin layer
 # over `docker compose`: DEMO picks the demo, --with picks its profiles.
 #
-#   ./demo up <demo> [--with a,b] [--wait]   start a demo, with optional parts
+#   ./demo up <demo> [options]               start a demo
 #   ./demo down <demo>                       stop it and throw its data away
-#   ./demo reset <demo> [--with a,b]         down, then up: a clean demo
+#   ./demo reset <demo> [options]            down, then up: a clean demo
+#   ./demo style <demo> <set> [--confirm]    another house style, on a running demo
+#   ./demo styles <demo>                     the house styles a demo can wear
 #   ./demo status [<demo>]                   containers and their health
 #   ./demo logs <demo> [service]             follow the logs
 #   ./demo profiles <demo>                   the optional parts a demo has
 #   ./demo build <demo>                      snapshot and both images, locally
 #   ./demo check <demo>                      smoke test of a running demo
 #   ./demo measure <demo> <design-system>    compdiff against the boards
+#
+#   Options of up and reset:
+#     --with a,b              optional parts, see ./demo profiles <demo>
+#     --style <set>           another house style, see ./demo styles <demo>
+#     --confirm               with --style: confirm a set that is another
+#                             organisation's house style; only with its permission
+#     --wait                  return when every service is healthy
 #
 # Demos: zuiddrecht, frankendesk (La Frankendesk), kvk.
 set -euo pipefail
@@ -22,7 +31,7 @@ cd "$(dirname "$0")"
 demos=$(ls demos)
 
 usage() {
-    sed -n '/^#   \.\/demo/p' "$0" | sed 's/^#   /  /'
+    sed -n '/^#   \.\/demo/p; /^#   Options/,/^#     .*permission$/p; /^#     --wait/p' "$0" | sed 's/^#   /  /'
     echo "Demos: $(echo $demos)"
     exit "${1:-2}"
 }
@@ -33,6 +42,32 @@ need_demo() {
 }
 
 dc() { DEMO=$demo docker compose "$@"; }
+occ() { dc exec -T -u www-data nextcloud php occ "$@"; }
+
+# Puts the running demo in thematiq's token set $1. A set that is another
+# organisation's house style is refused, unless $2 is yes: then it is first
+# confirmed for the demo, as an administrator does on thematiq's admin page.
+apply_style() {
+    local set=$1 confirm=$2 _
+    # Apache answers once the first start of the container is done.
+    for _ in $(seq 150); do
+        dc exec -T nextcloud curl -fs -o /dev/null http://localhost/status.php 2>/dev/null && break
+        sleep 2
+    done
+    if [ "$confirm" = yes ]; then
+        occ config:app:set thematiq restricted_set_confirmations --value="$(
+            occ config:app:get thematiq restricted_set_confirmations 2>/dev/null \
+                | dc exec -T nextcloud php -r '$c = json_decode(stream_get_contents(STDIN), true) ?: [];
+                    $c[$argv[1]] ??= ["uid" => "admin", "at" => gmdate("c")];
+                    echo json_encode($c);' "$set"
+        )" > /dev/null
+    fi
+    if ! occ thematiq:theme:set "$set" --sync-core; then
+        echo "The house style was not applied. './demo styles $demo' lists the sets. A set that is" >&2
+        echo "another organisation's house style needs --confirm, and only with that organisation's permission." >&2
+        return 1
+    fi
+}
 
 cmd=${1:-}
 [ -n "$cmd" ] || usage
@@ -59,10 +94,15 @@ case "$cmd" in
 up|reset)
     with=
     wait=()
+    style=
+    confirm=no
     while [ $# -gt 0 ]; do
         case "$1" in
         --with) with=${2:?--with needs a list, e.g. --with chat,wiki}; shift 2 ;;
         --with=*) with=${1#--with=}; shift ;;
+        --style) style=${2:?--style needs a set, e.g. --style baarn}; shift 2 ;;
+        --style=*) style=${1#--style=}; shift ;;
+        --confirm) confirm=yes; shift ;;
         --wait) wait=(--wait --wait-timeout 1200); shift ;;
         *) echo "Unknown option $1" >&2; usage ;;
         esac
@@ -86,8 +126,18 @@ up|reset)
         echo "The demo did not start. When its images are not on this machine or on ghcr.io yet, build them first: ./demo build $demo" >&2
         exit 1
     fi
+    if [ -n "$style" ]; then
+        apply_style "$style" "$confirm"
+    fi
     dc "${profiles[@]}" ps --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}'
     ;;
+style)
+    set=${1:?usage: ./demo style <demo> <set> [--confirm]}
+    confirm=no
+    [ "${2:-}" = --confirm ] && confirm=yes
+    apply_style "$set" "$confirm"
+    ;;
+styles) occ thematiq:theme:list ;;
 down) dc --profile '*' down "$@" ;;
 logs) dc --profile '*' logs -f "$@" ;;
 profiles) dc config --profiles ;;
