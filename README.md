@@ -106,6 +106,7 @@ Each demo has its own ports, so they run side by side. Change them in `demos/<de
 | | <http://localhost:8707> | Docs (`docs`) | through Keycloak | |
 | KVK | <http://localhost:8750> | Nextcloud | `sanne.verhoeven` | `KVK-demo-2026!` |
 | | <http://localhost:8752> | Keycloak | `admin` | `admin` |
+| | <http://localhost:8751> | Euro-Office (`office`) | opened from Nextcloud | |
 
 In every demo the Nextcloud administrator is `admin` with password `admin`. Each demo README lists its other users. The passwords are public: use the demos only as demos.
 
