@@ -1,0 +1,105 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Installs a demo once and writes the result to out/<demo>: the database as
+# SQL and the Nextcloud config, data directory and .htaccess. None of it
+# depends on the CPU architecture, so one snapshot feeds amd64 and arm64.
+#
+#   base/snapshot.sh <demo>
+#
+# It builds the image's `apps` stage, starts PostgreSQL and a Nextcloud
+# container that shares its network namespace (so the database is on
+# localhost), installs Nextcloud and runs demos/<demo>/snapshot/seed.sh inside
+# it. demos/<demo>/snapshot/hooks.sh sets the demo password and may define
+# before_seed and after_seed, which run here on the host.
+#
+# BUILD_FLAGS: extra flags for docker build, such as --build-arg THEMATIQ_REF=...
+# and --secret id=github_token,env=GITHUB_TOKEN. KEEP=1 leaves the containers
+# running after a failure, to look inside.
+set -eu
+
+demo=${1:?usage: base/snapshot.sh <demo>}
+cd "$(dirname "$0")/.."
+dir=demos/$demo
+out=out/$demo
+[ -f "$dir/apps.env" ] || { echo "No demo $demo in demos/" >&2; exit 2; }
+
+PASSWORD=
+DATABASES=nextcloud
+before_seed() { :; }
+after_seed() { :; }
+# shellcheck disable=SC1090
+. "$dir/snapshot/hooks.sh"
+
+pg=
+nc=
+cleanup() {
+    status=$?
+    if [ $status -ne 0 ] && [ "${KEEP:-}" = 1 ]; then
+        echo "Kept: pg=$pg nc=$nc ${EXTRA_CONTAINERS:-}" >&2
+        return
+    fi
+    # shellcheck disable=SC2086
+    docker rm -f $pg $nc ${EXTRA_CONTAINERS:-} >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+# shellcheck disable=SC2086
+docker build -f base/Dockerfile --build-arg DEMO="$demo" --target apps ${BUILD_FLAGS:-} \
+    -t "workspace-demo-$demo-apps" .
+
+occ() { docker exec -u www-data "$nc" php occ "$@"; }
+psql_nc() { docker exec -i "$pg" psql -q -v ON_ERROR_STOP=1 -U nextcloud -d nextcloud "$@"; }
+
+pg=$(docker run -d -e POSTGRES_DB=nextcloud -e POSTGRES_USER=nextcloud \
+    -e POSTGRES_PASSWORD="$demo" postgres:17-alpine)
+until docker exec "$pg" pg_isready -q -h localhost -U nextcloud -d nextcloud; do sleep 1; done
+
+before_seed
+
+nc=$(docker create --network "container:$pg" --entrypoint sleep "workspace-demo-$demo-apps" infinity)
+docker cp "$dir/snapshot/." "$nc":/snapshot/
+docker start "$nc" >/dev/null
+docker exec -u www-data "$nc" php occ maintenance:install -n \
+    --database=pgsql --database-host=localhost --database-name=nextcloud \
+    --database-user=nextcloud --database-pass="$demo" \
+    --admin-user=admin --admin-pass=admin \
+    --data-dir=/usr/src/nextcloud/data
+docker exec "$nc" sh /snapshot/seed.sh "$PASSWORD"
+
+after_seed
+
+# Values encrypted with the instance secret would be unreadable once a
+# container picks its own secret. The notifications app makes new Web Push
+# keys, and OpenRegister starts a new audit chain without its tenant keys.
+occ config:app:delete notifications webpush_vapid_pubkey
+occ config:app:delete notifications webpush_vapid_privkey
+occ config:app:delete openregister audit_chain_keyed_from
+psql_nc -c 'DELETE FROM oc_openregister_tenant_keys'
+# Dossiq registers two API consumers for its development and test clients,
+# with credentials encrypted the same way. The demos do not use them.
+psql_nc -c "DELETE FROM oc_openregister_consumers WHERE name IN ('procest-admin', 'procest-limited')"
+occ maintenance:update:htaccess
+# The running stack reaches the database by its service name.
+occ config:system:set dbhost --value=db
+
+rm -rf "$out"
+mkdir -p "$out"
+docker cp "$nc":/usr/src/nextcloud/config/config.php "$out/config.php"
+docker cp "$nc":/usr/src/nextcloud/data "$out/data"
+rm -f "$out/data/nextcloud.log"
+docker cp "$nc":/usr/src/nextcloud/.htaccess "$out/.htaccess"
+{
+    docker exec "$pg" pg_dumpall -U nextcloud --roles-only | grep -vx 'CREATE ROLE nextcloud;'
+    for database in $DATABASES; do
+        docker exec "$pg" pg_dump -U nextcloud --create "$database"
+    done
+} > "$out/db.sql"
+
+if grep -q -E 'Encryption\$|\|[0-9a-f]{32}\|[0-9a-f]{128}\|[0-9]' "$out/db.sql"; then
+    echo "The snapshot holds values encrypted with the instance secret:" >&2
+    grep -n -E 'Encryption\$|\|[0-9a-f]{32}\|[0-9a-f]{128}\|[0-9]' "$out/db.sql" | cut -c1-200 | head >&2
+    exit 1
+fi
+echo "Snapshot written to $out."

@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# One entry point for every demo. DEMO picks the demo; each demo is its own
+# Compose project (workspace-demo-<demo>), so several run side by side.
+#
+#   ./demo up zuiddrecht
+#   DEMO=zuiddrecht docker compose up -d
+#   DEMO=frankendesk docker compose --profile chat --profile wiki up -d
+#
+# The demo's services and its optional profiles are in demos/<demo>/compose.yaml.
+# Its settings go in demos/<demo>/.env; settings for every demo in ./.env.
+
+name: workspace-demo-${DEMO:?Set DEMO to zuiddrecht, frankendesk or kvk, or use ./demo}
+
+include:
+  - path: demos/${DEMO}/compose.yaml

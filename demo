@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Starts, stops and builds the workspace demos. Every command is a thin layer
+# over `docker compose`: DEMO picks the demo, --with picks its profiles.
+#
+#   ./demo up <demo> [--with a,b] [--wait]   start a demo, with optional parts
+#   ./demo down <demo>                       stop it and throw its data away
+#   ./demo reset <demo> [--with a,b]         down, then up: a clean demo
+#   ./demo status [<demo>]                   containers and their health
+#   ./demo logs <demo> [service]             follow the logs
+#   ./demo profiles <demo>                   the optional parts a demo has
+#   ./demo build <demo>                      snapshot and both images, locally
+#   ./demo check <demo>                      smoke test of a running demo
+#   ./demo measure <demo> <design-system>    compdiff against the boards
+#
+# Demos: zuiddrecht, frankendesk (La Frankendesk), kvk.
+set -euo pipefail
+
+cd "$(dirname "$0")"
+demos=$(ls demos)
+
+usage() {
+    sed -n '/^#   \.\/demo/p' "$0" | sed 's/^#   /  /'
+    echo "Demos: $(echo $demos)"
+    exit "${1:-2}"
+}
+
+need_demo() {
+    [ -n "${1:-}" ] || usage
+    [ -f "demos/$1/compose.yaml" ] || { echo "No demo '$1'. Demos: $(echo $demos)" >&2; exit 2; }
+}
+
+dc() { DEMO=$demo docker compose "$@"; }
+
+cmd=${1:-}
+[ -n "$cmd" ] || usage
+shift
+case "$cmd" in
+help|-h|--help) usage 0 ;;
+status)
+    if [ -n "${1:-}" ]; then
+        demo=$1; need_demo "$demo"; dc --profile '*' ps
+    else
+        for demo in $demos; do
+            echo "== $demo"
+            dc --profile '*' ps --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}'
+        done
+    fi
+    exit 0 ;;
+esac
+
+demo=${1:-}
+need_demo "$demo"
+shift
+
+case "$cmd" in
+up|reset)
+    with=
+    wait=()
+    while [ $# -gt 0 ]; do
+        case "$1" in
+        --with) with=${2:?--with needs a list, e.g. --with chat,wiki}; shift 2 ;;
+        --with=*) with=${1#--with=}; shift ;;
+        --wait) wait=(--wait --wait-timeout 1200); shift ;;
+        *) echo "Unknown option $1" >&2; usage ;;
+        esac
+    done
+    available=$(dc config --profiles | tr '\n' ' ')
+    profiles=()
+    for profile in ${with//,/ }; do
+        if [ "$profile" = all ]; then
+            for p in $available; do profiles+=(--profile "$p"); done
+        elif [[ " $available " == *" $profile "* ]]; then
+            profiles+=(--profile "$profile")
+        else
+            echo "$demo has no part '$profile'. It has: ${available:-none}" >&2
+            exit 2
+        fi
+    done
+    if [ "$cmd" = reset ]; then
+        dc --profile '*' down
+    fi
+    dc "${profiles[@]}" up -d "${wait[@]}"
+    dc "${profiles[@]}" ps --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}'
+    ;;
+down) dc --profile '*' down "$@" ;;
+logs) dc --profile '*' logs -f "$@" ;;
+profiles) dc config --profiles ;;
+build)
+    # Pins given in the environment (THEMATIQ_REF=... ./demo build kvk) win
+    # over apps.env. A GitHub token, when there is one, lifts composer's API limit.
+    flags=()
+    for var in $(env | grep -oE '^[A-Z]+_REF=.' | cut -d= -f1); do
+        flags+=(--build-arg "$var=${!var}")
+    done
+    token=${GITHUB_TOKEN:-$(gh auth token 2>/dev/null || true)}
+    if [ -n "$token" ]; then
+        export GITHUB_TOKEN=$token
+        flags+=(--secret id=github_token,env=GITHUB_TOKEN)
+    fi
+    start=$(date +%s)
+    BUILD_FLAGS="${flags[*]}" base/snapshot.sh "$demo"
+    image=ghcr.io/conductionnl/workspace-demo-$demo
+    docker build -f base/Dockerfile --build-arg DEMO="$demo" --target db -t "$image-db:latest" .
+    docker build -f base/Dockerfile --build-arg DEMO="$demo" "${flags[@]}" -t "$image:latest" .
+    echo "Built $image and $image-db in $(( $(date +%s) - start )) s."
+    ;;
+check) DEMO=$demo "demos/$demo/smoke.sh" ;;
+measure)
+    ds=${1:?usage: ./demo measure <demo> <design-system checkout> [outdir]}
+    DEMO=$demo .github/compdiff/measure.sh "$demo" "$ds" "${2:-out/compdiff-$demo}"
+    ;;
+*) usage ;;
+esac

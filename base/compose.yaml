@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# The services every demo shares. Each demo's compose.yaml extends these and
+# adds its image, ports and settings. Not meant to be started on its own.
+
+services:
+  db:
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "localhost", "-U", "nextcloud", "-d", "nextcloud"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  nextcloud:
+    restart: unless-stopped
+    environment:
+      REDIS_HOST: redis
+      OVERWRITEPROTOCOL: ${OVERWRITE_PROTOCOL:-}
+      OVERWRITECLIURL: ${OVERWRITE_CLI_URL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      OIDC_CLIENT_ID: nextcloud
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost/status.php | grep -q '\"installed\":true'"]
+      interval: 30s
+      start_period: 180s
+      start_interval: 1s
+
+  # Keycloak holds the demo users, and Nextcloud logs in through it with OpenID
+  # Connect. Browsers reach it on localhost, Nextcloud on the Docker network:
+  # the backchannel follows the address a request came in on. The realm is
+  # imported at start, from the demo's keycloak/realm.json.
+  keycloak:
+    image: quay.io/keycloak/keycloak:${KEYCLOAK_TAG:-26.8.2}
+    restart: unless-stopped
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      JAVA_OPTS_KC_HEAP: -Xms64m -Xmx256m
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/localhost/9000 && printf 'GET /health/ready HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 30s
+      start_period: 300s
+      start_interval: 2s

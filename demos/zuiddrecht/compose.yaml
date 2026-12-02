@@ -1,0 +1,91 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Gemeente Zuiddrecht: ./demo up zuiddrecht, then open http://localhost:8080.
+# OpenProject runs next to it on :8081, Keycloak on :8082. Settings go in
+# demos/zuiddrecht/.env (see .env.example there).
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down zuiddrecht` throws it away and the
+# next `up` starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-zuiddrecht-db:${TAG:-latest}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-zuiddrecht:${TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    # OpenProject shares this network namespace, so the ports of both are here.
+    ports:
+      - "${PORT:-8080}:80"
+      - "${OPENPROJECT_PORT:-8081}:${OPENPROJECT_PORT:-8081}"
+    environment:
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1}
+      NEXTCLOUD_PORT: ${PORT:-8080}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8080}}
+      OPENPROJECT_URL: ${OPENPROJECT_URL:-http://localhost:${OPENPROJECT_PORT:-8081}}
+      SNAPSHOT_LANGUAGE: en
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
+      OIDC_DISCOVERY_URI: http://keycloak:8080/realms/zuiddrecht/.well-known/openid-configuration
+      OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-zuiddrecht-nextcloud-secret}
+
+  # The official OpenProject image on the database baked into the -db image.
+  # It reaches Nextcloud, and Nextcloud reaches it, on the addresses a browser
+  # uses, because the two share one network namespace.
+  openproject:
+    image: openproject/openproject:17.9.8-slim
+    restart: unless-stopped
+    network_mode: service:nextcloud
+    depends_on:
+      db:
+        condition: service_healthy
+      nextcloud:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgres://openproject:zuiddrecht@db/openproject
+      PORT: ${OPENPROJECT_PORT:-8081}
+      OPENPROJECT_HOST__NAME: ${OPENPROJECT_HOST:-localhost:${OPENPROJECT_PORT:-8081}}
+      OPENPROJECT_HTTPS: ${OPENPROJECT_HTTPS:-false}
+      OPENPROJECT_DEFAULT__LANGUAGE: en
+      OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST: 127.0.0.1/32,::1/128
+      OPENPROJECT_WEB__WORKERS: "0"
+      OPENPROJECT_SECRET: ${OPENPROJECT_SECRET:-}
+    # A secret of its own per container, unless OPENPROJECT_SECRET pins one.
+    command:
+      - bash
+      - -c
+      - export SECRET_KEY_BASE="$${OPENPROJECT_SECRET:-$$(head -c 48 /dev/urandom | od -An -tx1 | tr -d ' \n')}"; exec ./docker/prod/web
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:$${PORT}/health_checks/default"]
+      interval: 30s
+      start_period: 300s
+      start_interval: 2s
+
+  keycloak:
+    extends: {file: ../../base/compose.yaml, service: keycloak}
+    ports:
+      - "${KEYCLOAK_PORT:-8082}:8080"
+    environment:
+      KC_HOSTNAME: ${KEYCLOAK_URL:-http://localhost:${KEYCLOAK_PORT:-8082}}
+      KEYCLOAK_DEMO_PASSWORD: ${DEMO_PASSWORD:-Zuiddrecht-demo-2026!}
+      KEYCLOAK_NEXTCLOUD_SECRET: ${KEYCLOAK_CLIENT_SECRET:-zuiddrecht-nextcloud-secret}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8080}}
+    volumes:
+      - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}

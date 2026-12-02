@@ -1,0 +1,40 @@
+{
+ "boards": {
+  "frankendesk-AppMenu": {
+   "high": 35,
+   "medium": 0
+  },
+  "frankendesk-DqCase": {
+   "high": 13,
+   "medium": 7
+  },
+  "frankendesk-DqCases": {
+   "high": 7,
+   "medium": 13
+  },
+  "frankendesk-Header": {
+   "high": 12,
+   "medium": 0
+  },
+  "frankendesk-LpTeamLead": {
+   "high": 14,
+   "medium": 1
+  },
+  "frankendesk-LpToday": {
+   "high": 12,
+   "medium": 4
+  },
+  "frankendesk-PqOrganisation": {
+   "high": 15,
+   "medium": 6
+  },
+  "frankendesk-Sidebar": {
+   "high": 16,
+   "medium": 0
+  },
+  "frankendesk-SignIn": {
+   "high": 2,
+   "medium": 2
+  }
+ }
+}

@@ -1,0 +1,236 @@
+{
+  "realm": "frankendesk",
+  "displayName": "La Frankendesk",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "resetPasswordAllowed": false,
+  "users": [
+    {
+      "username": "ines",
+      "firstName": "Inês",
+      "lastName": "Carvalho",
+      "email": "ines@joint-office.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "lukas",
+      "firstName": "Lukas",
+      "lastName": "Novák",
+      "email": "lukas@joint-office.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "aoife",
+      "firstName": "Aoife",
+      "lastName": "Byrne",
+      "email": "aoife@joint-office.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "matteo",
+      "firstName": "Matteo",
+      "lastName": "Ferrante",
+      "email": "matteo@joint-office.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "zofia",
+      "firstName": "Zofia",
+      "lastName": "Kowalczyk",
+      "email": "zofia@joint-office.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "anneli",
+      "firstName": "Anneli",
+      "lastName": "Koskinen",
+      "email": "anneli@joint-office.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "sanna",
+      "firstName": "Sanna",
+      "lastName": "Virtanen",
+      "email": "sanna@joint-office.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "operator",
+      "firstName": "Workplace",
+      "lastName": "administrator",
+      "email": "operator@joint-office.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "newcomer",
+      "firstName": "Elif",
+      "lastName": "Aydın",
+      "email": "newcomer@joint-office.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "nextcloud",
+      "name": "Nextcloud",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_NEXTCLOUD_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${NEXTCLOUD_URL}",
+      "baseUrl": "${NEXTCLOUD_URL}",
+      "redirectUris": [
+        "${NEXTCLOUD_URL}/*"
+      ],
+      "webOrigins": [
+        "${NEXTCLOUD_URL}"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "${NEXTCLOUD_URL}/*"
+      }
+    },
+    {
+      "clientId": "synapse",
+      "name": "Matrix",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "frankendesk-synapse-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "http://localhost:8706",
+      "baseUrl": "http://localhost:8706",
+      "redirectUris": [
+        "http://localhost:8706/_synapse/client/oidc/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:8706"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:8706/*"
+      }
+    },
+    {
+      "clientId": "xwiki",
+      "name": "XWiki",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "frankendesk-xwiki-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "http://localhost:8704",
+      "baseUrl": "http://localhost:8704",
+      "redirectUris": [
+        "http://localhost:8704/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8704"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:8704/*"
+      }
+    },
+    {
+      "clientId": "docs",
+      "name": "Docs",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "frankendesk-docs-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "http://localhost:8707",
+      "baseUrl": "http://localhost:8707",
+      "redirectUris": [
+        "http://localhost:8707/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8707"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:8707/*"
+      }
+    }
+  ]
+}

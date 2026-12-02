@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# KVK demo: ./demo up kvk, then open http://localhost:8750. Keycloak runs next
+# to it on :8752. Settings go in demos/kvk/.env (see .env.example there).
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down kvk` throws it away and the next `up`
+# starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-kvk-db:${TAG:-latest}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-kvk:${TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8750}:80"
+    environment:
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1}
+      SNAPSHOT_LANGUAGE: nl
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-nl}
+      # The login button reads "Inloggen met KVK-account": the demo's Keycloak
+      # stands in for the KVK-account staff sign in with.
+      OIDC_PROVIDER: KVK-account
+      OIDC_LOGIN_LABEL: Inloggen met {name}
+      OIDC_DISCOVERY_URI: http://keycloak:8080/realms/kvk/.well-known/openid-configuration
+      OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-kvk-demo-nextcloud-secret}
+
+  keycloak:
+    extends: {file: ../../base/compose.yaml, service: keycloak}
+    ports:
+      - "${KEYCLOAK_PORT:-8752}:8080"
+    environment:
+      KC_HOSTNAME: ${KEYCLOAK_URL:-http://localhost:${KEYCLOAK_PORT:-8752}}
+      KEYCLOAK_DEMO_PASSWORD: ${DEMO_PASSWORD:-KVK-demo-2026!}
+      KEYCLOAK_NEXTCLOUD_SECRET: ${KEYCLOAK_CLIENT_SECRET:-kvk-demo-nextcloud-secret}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8750}}
+    volumes:
+      - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}

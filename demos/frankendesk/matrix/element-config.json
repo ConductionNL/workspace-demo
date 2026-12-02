@@ -1,0 +1,15 @@
+{
+  "default_server_config": {
+    "m.homeserver": {
+      "base_url": "http://localhost:8706",
+      "server_name": "frankendesk.example"
+    }
+  },
+  "brand": "La Frankendesk chat",
+  "disable_custom_urls": true,
+  "disable_guests": true,
+  "disable_3pid_login": true,
+  "sso_redirect_options": { "immediate": true },
+  "default_theme": "light",
+  "setting_defaults": { "UIFeature.registration": false, "UIFeature.passwordReset": false }
+}

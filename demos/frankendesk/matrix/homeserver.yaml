@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Synapse for the demo: one homeserver, SQLite, logins only through Keycloak.
+server_name: frankendesk.example
+public_baseurl: http://localhost:8706/
+pid_file: /data/homeserver.pid
+signing_key_path: /data/signing.key
+media_store_path: /data/media_store
+report_stats: false
+suppress_key_server_warning: true
+trusted_key_servers: []
+federation_domain_whitelist: []
+enable_registration: false
+password_config:
+  enabled: false
+macaroon_secret_key: frankendesk-demo-macaroon
+form_secret: frankendesk-demo-form
+listeners:
+  - port: 8008
+    type: http
+    tls: false
+    x_forwarded: false
+    bind_addresses: ['0.0.0.0']
+    resources:
+      - names: [client]
+        compress: false
+database:
+  name: sqlite3
+  args:
+    database: /data/homeserver.db
+log_config: /config/log.config
+sso:
+  client_whitelist:
+    - http://localhost:8705/
+oidc_providers:
+  - idp_id: keycloak
+    idp_name: La Frankendesk
+    discover: false
+    skip_verification: true
+    issuer: http://localhost:8702/realms/frankendesk
+    client_id: synapse
+    client_secret: frankendesk-synapse-secret
+    scopes: [openid, profile, email]
+    authorization_endpoint: http://localhost:8702/realms/frankendesk/protocol/openid-connect/auth
+    token_endpoint: http://keycloak:8080/realms/frankendesk/protocol/openid-connect/token
+    userinfo_endpoint: http://keycloak:8080/realms/frankendesk/protocol/openid-connect/userinfo
+    jwks_uri: http://keycloak:8080/realms/frankendesk/protocol/openid-connect/certs
+    user_mapping_provider:
+      config:
+        localpart_template: "{{ user.preferred_username }}"
+        display_name_template: "{{ user.name }}"
+        email_template: "{{ user.email }}"

@@ -1,0 +1,94 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Loads the Zuiddrecht demo into a freshly installed Nextcloud, once, for the
+# snapshot. base/snapshot.sh runs it as root in a container of the image's
+# `apps` stage, with the demo password as its argument.
+#
+#   seed.sh <demo password>
+set -eu
+
+password=$1
+
+cd /usr/src/nextcloud
+occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
+
+occ app:enable thematiq
+occ app:enable launchpad
+occ app:enable integration_openproject
+occ app:enable user_oidc
+# Case management and customer contact, both on OpenRegister. Enabled before
+# the demo boards load, so their widgets and tiles are placed.
+occ app:enable openregister
+# OpenCatalogi publishes the Woo decisions of the story's cases.
+occ app:enable opencatalogi
+occ app:enable dossiq
+occ app:enable pipelinq
+occ app:enable calendar
+occ app:enable mail
+occ app:disable firstrunwizard
+# Launchpad is the start page; Nextcloud's own Dashboard would be a second one.
+occ app:disable dashboard
+occ background:cron
+
+# English by default; every user can switch to Dutch in their personal settings.
+occ config:system:set default_language --value=en
+occ config:system:set default_locale --value=en_GB
+occ config:system:set default_phone_region --value=NL
+occ config:system:set defaultapp --value=launchpad
+
+occ thematiq:theme:set zuiddrecht --sync-core
+# The apps pinned to the top bar for everyone who has not chosen their own.
+occ config:app:set thematiq menu.pinned --value='["mail","calendar","dossiq","pipelinq"]'
+
+# The Zuiddrecht example set is the story: its cast (employees, residents and
+# businesses, with accounts and groups), the cases, customer contacts and Woo
+# publications of every enabled app, and OpenRegister's mock BRP and KVK
+# registers with a row for every cast person and business. The set changes
+# the enforcement matrix dossiq installs with its lhs-matrix package, so that
+# package is installed first. The check writes nothing; the install exits 2
+# when something did not arrive and names each, which leaves the rest of the
+# demo usable, so only a refusal (1) stops the build. --daily keeps the dates
+# of the cases following the day the demo is viewed.
+occ dossiq:package:install lhs-matrix
+occ openregister:example-set:install zuiddrecht --check
+status=0
+setpriv --reuid=www-data --regid=www-data --init-groups env OC_PASS="$password" \
+    php occ openregister:example-set:install zuiddrecht --password-from-env --daily || status=$?
+if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then
+    exit "$status"
+fi
+
+# Demo users, groups and the boards of identity.conduction.nl/screens, in
+# every language the seed ships: each user reads them in their own language.
+# After the example set, so the boards see its users and groups; pieter is
+# the set's account and keeps it.
+occ launchpad:demo:load --retire-showcases
+
+# Every account reads the demo in its language (English; DEMO_LANGUAGE switches it
+# at the first start). An account without one would follow the visitor's browser,
+# so a Dutch browser saw the team lead's page in Dutch and pieter's in English.
+for user in $(occ user:list --output=json | php -r 'foreach (json_decode(stream_get_contents(STDIN), true) as $id => $name) { if ($id !== "admin") { echo $id, "\n"; } }'); do
+    [ -n "$(occ user:setting --default-value= "$user" core lang)" ] || occ user:setting "$user" core lang en
+done
+# pieter knows his workplace: the launchpad seed marks its walkthrough seen for
+# him (walkthroughSeenVersion), and so is the apps menu's tour.
+occ user:setting pieter thematiq apps_menu_walkthrough_seen_version "$(occ config:app:get thematiq installed_version)"
+# Hanneke closed the case system's maintenance notice (board LpManagement draws
+# her page without it; the team lead's and the intranet's still show it).
+occ user:setting hanneke launchpad pref_dismissed-notices '["5d0c3a91-7e2b-4f60-9a1d-2b8e6c4f0a12"]'
+
+# The permits team works the cases and the customer side too.
+for group in dossiq-medewerkers behandelaars sales klantcontact; do
+    for user in pieter marieke sanne; do
+        occ group:adduser "$group" "$user"
+    done
+done
+
+
+# OpenProject runs next to Nextcloud on localhost, which Nextcloud otherwise refuses to call.
+occ config:system:set allow_local_remote_servers --value=true --type=boolean
+# Keycloak runs on plain http on localhost. The provider itself is registered
+# on the first start: user_oidc encrypts its client secret with the instance secret.
+occ config:app:set user_oidc allow_insecure_http --value=1 --type=boolean --lazy

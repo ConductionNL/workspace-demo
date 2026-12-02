@@ -1,0 +1,410 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# La Frankendesk: ./demo up frankendesk, then open http://localhost:8700.
+# Keycloak runs on :8702. The other parts are profiles you add with --with:
+# office (Euro-Office, :8701), projects (OpenProject, :8703), wiki (XWiki,
+# :8704), chat (Element :8705 and Synapse :8706) and docs (La Suite Docs,
+# :8707). Settings go in demos/frankendesk/.env (see .env.example there).
+#
+# The Nextcloud images carry the installed demo, so nothing installs at start.
+# The demo lives in the containers: `./demo down frankendesk` throws it away
+# and the next `up` starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-frankendesk-db:${TAG:-latest}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-frankendesk:${TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8700}:80"
+    environment:
+      # Euro-Office reaches Nextcloud by its service name.
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud}
+      SNAPSHOT_LANGUAGE: en
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
+      OFFICE_URL: ${OFFICE_URL:-http://localhost:8701/}
+      OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:-frankendesk-office-demo-secret-change-me}
+      OIDC_DISCOVERY_URI: http://keycloak:8080/realms/frankendesk/.well-known/openid-configuration
+      OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-frankendesk-nextcloud-secret}
+      # Where the launchpad tiles /openproject, /xwiki, /element and /docs go.
+      OPENPROJECT_URL: ${OPENPROJECT_URL:-http://localhost:8703}
+      XWIKI_URL: ${XWIKI_URL:-http://localhost:8704}
+      ELEMENT_URL: ${ELEMENT_URL:-http://localhost:8705}
+      DOCS_URL: ${DOCS_URL:-http://localhost:8707}
+
+  keycloak:
+    extends: {file: ../../base/compose.yaml, service: keycloak}
+    ports:
+      - "${KEYCLOAK_PORT:-8702}:8080"
+    environment:
+      KC_HOSTNAME: ${KEYCLOAK_URL:-http://localhost:${KEYCLOAK_PORT:-8702}}
+      KEYCLOAK_DEMO_PASSWORD: ${DEMO_PASSWORD:-Frankendesk-demo-2026!}
+      KEYCLOAK_NEXTCLOUD_SECRET: ${KEYCLOAK_CLIENT_SECRET:-frankendesk-nextcloud-secret}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8700}}
+    volumes:
+      - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+
+  # Euro-Office, the office suite of Nextcloud and IONOS. Documents in Files
+  # open in its editor in the browser. openDesk and MijnBureau use Collabora
+  # Online in this slot.
+  office:
+    image: ghcr.io/euro-office/documentserver:${OFFICE_TAG:-v9.3.8}
+    profiles: [office]
+    restart: unless-stopped
+    ports:
+      - "${OFFICE_PORT:-8701}:80"
+    environment:
+      JWT_ENABLED: "true"
+      JWT_SECRET: ${OFFICE_JWT_SECRET:-frankendesk-office-demo-secret-change-me}
+      ALLOW_PRIVATE_IP_ADDRESS: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost/healthcheck | grep -q true"]
+      interval: 30s
+      start_period: 180s
+      start_interval: 2s
+
+  # Matrix: Synapse as the homeserver and Element as the chat client, as in
+  # openDesk and MijnBureau. Users log in only through Keycloak.
+  synapse:
+    image: matrixdotorg/synapse:${SYNAPSE_TAG:-v1.166.0}
+    profiles: [chat]
+    restart: unless-stopped
+    # Synapse keeps its keys, media and SQLite database in /data, inside the
+    # container like the rest of the demo.
+    entrypoint: ["sh", "-c", "mkdir -p /data && chown 991:991 /data && exec /start.py"]
+    ports:
+      - "${SYNAPSE_PORT:-8706}:8008"
+    environment:
+      SYNAPSE_CONFIG_PATH: /config/homeserver.yaml
+    volumes:
+      - ./matrix/homeserver.yaml:/config/homeserver.yaml:ro
+      - ./matrix/log.config:/config/log.config:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8008/health"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 2s
+
+  element:
+    image: vectorim/element-web:${ELEMENT_TAG:-v1.12.36}
+    profiles: [chat]
+    restart: unless-stopped
+    ports:
+      - "${ELEMENT_PORT:-8705}:80"
+    volumes:
+      - ./matrix/element-config.json:/app/config.json:ro
+
+  # XWiki for knowledge, as in openDesk. The first start installs the standard
+  # flavor and the OpenID Connect authenticator from extensions.xwiki.org,
+  # which needs internet and takes several minutes, then restarts once.
+  xwiki-db:
+    image: postgres:17-alpine
+    profiles: [wiki]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: xwiki
+      POSTGRES_USER: xwiki
+      POSTGRES_PASSWORD: xwiki
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "localhost", "-U", "xwiki", "-d", "xwiki"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+  xwiki:
+    image: xwiki:${XWIKI_TAG:-18.9.0-postgres-tomcat}
+    profiles: [wiki]
+    restart: unless-stopped
+    depends_on:
+      xwiki-db:
+        condition: service_healthy
+    entrypoint: ["/frankendesk/configure.sh"]
+    ports:
+      - "${XWIKI_PORT:-8704}:8080"
+    environment:
+      DB_HOST: xwiki-db
+      DB_USER: xwiki
+      DB_PASSWORD: xwiki
+      DB_DATABASE: xwiki
+      CONTEXT_PATH: xwiki
+      XWIKI_SUPERADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      KEYCLOAK_URL: ${KEYCLOAK_URL:-http://localhost:8702}
+    volumes:
+      - ./xwiki/configure.sh:/frankendesk/configure.sh:ro
+      - ./xwiki/install-oidc.xml:/frankendesk/install-oidc.xml:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost:8080/xwiki/rest/"]
+      interval: 30s
+      start_period: 1200s
+      start_interval: 5s
+
+  # OpenProject for projects and planning, as in openDesk and MijnBureau. Its
+  # Community edition has no single sign-on, so the seeder gives it the same
+  # users and password as Keycloak. The first start loads the database, which
+  # takes a few minutes.
+  openproject-db:
+    image: postgres:17-alpine
+    profiles: [projects]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: openproject
+      POSTGRES_USER: openproject
+      POSTGRES_PASSWORD: openproject
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "localhost", "-U", "openproject", "-d", "openproject"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+  openproject-seeder:
+    image: openproject/openproject:${OPENPROJECT_TAG:-17.9.8-slim}
+    profiles: [projects]
+    depends_on:
+      openproject-db:
+        condition: service_healthy
+    environment: &openproject-env
+      DATABASE_URL: postgres://openproject:openproject@openproject-db/openproject
+      SECRET_KEY_BASE: ${OPENPROJECT_SECRET:-frankendesk-openproject-demo-secret-change-me-on-a-server}
+      OPENPROJECT_HOST__NAME: ${OPENPROJECT_HOST:-localhost:8703}
+      OPENPROJECT_HTTPS: "false"
+      OPENPROJECT_DEFAULT__LANGUAGE: en
+      OPENPROJECT_SEED__ADMIN__USER__PASSWORD: ${ADMIN_PASSWORD:-admin}
+      OPENPROJECT_SEED__ADMIN__USER__PASSWORD__RESET: "false"
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Frankendesk-demo-2026!}
+    volumes:
+      - ./keycloak/realm.json:/frankendesk/realm.json:ro
+      - ./openproject/users.rb:/frankendesk/users.rb:ro
+    command: ["bash", "-c", "./docker/prod/seeder && bundle exec rails runner /frankendesk/users.rb /frankendesk/realm.json \"$$DEMO_PASSWORD\""]
+
+  openproject:
+    image: openproject/openproject:${OPENPROJECT_TAG:-17.9.8-slim}
+    profiles: [projects]
+    restart: unless-stopped
+    depends_on:
+      openproject-seeder:
+        condition: service_completed_successfully
+    ports:
+      - "${OPENPROJECT_PORT:-8703}:8080"
+    environment:
+      <<: *openproject-env
+      OPENPROJECT_WEB__WORKERS: "0"
+    command: ["./docker/prod/web"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/health_checks/default"]
+      interval: 30s
+      start_period: 300s
+      start_interval: 2s
+
+
+  # La Suite Docs, the collaborative editor of DINUM, after the compose example
+  # of suitenumerique/docs v6.1.1. Users log in through Keycloak. docs-init
+  # creates the signing keys, the bucket and the databases on the first start.
+  docs-db:
+    image: postgres:16-alpine
+    profiles: [docs]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: docs
+      POSTGRES_USER: docs
+      POSTGRES_PASSWORD: docs
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-U", "docs", "-d", "docs"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+  docs-redis:
+    image: redis:7-alpine
+    profiles: [docs]
+    restart: unless-stopped
+
+  docs-valkey:
+    image: valkey/valkey:8-alpine
+    profiles: [docs]
+    restart: unless-stopped
+    command: ["valkey-server", "--maxmemory-policy", "volatile-lru", "--appendonly", "yes", "--appendfsync", "everysec"]
+
+  docs-s3:
+    image: pgsty/silo:${DOCS_S3_TAG:-RELEASE.2026-11-12T00-00-00Z}
+    profiles: [docs]
+    restart: unless-stopped
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: docs
+      MINIO_ROOT_PASSWORD: frankendesk-docs-s3
+    healthcheck:
+      test: ["CMD", "silo", "healthcheck", "ready"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+  docs-init:
+    image: lasuite/impress-backend:${DOCS_TAG:-v6.1.1}
+    profiles: [docs]
+    user: "0"
+    depends_on:
+      docs-db:
+        condition: service_healthy
+      docs-s3:
+        condition: service_healthy
+    environment: &docs-backend-env
+      DJANGO_SETTINGS_MODULE: frankendesk_settings
+      DJANGO_CONFIGURATION: Laptop
+      PYTHONPATH: /app:/frankendesk
+      DJANGO_SECRET_KEY: ${DOCS_SECRET:-frankendesk-docs-demo-secret-change-me-on-a-server}
+      DJANGO_ALLOWED_HOSTS: localhost,docs-backend,docs-frontend
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DOCS_URL:-http://localhost:8707}
+      DB_HOST: docs-db
+      DB_NAME: docs
+      DB_USER: docs
+      DB_PASSWORD: docs
+      DB_PORT: "5432"
+      REDIS_URL: redis://docs-redis:6379/0
+      DJANGO_CELERY_BROKER_URL: redis://docs-redis:6379/0
+      JWT_PRIVATE_KEY_FILE: /keys/private.pem
+      YHUB_API_BASE_URL: http://docs-yhub:3002
+      Y_PROVIDER_API_BASE_URL: http://docs-y-provider:4444/api/
+      Y_PROVIDER_API_KEY: frankendesk-docs-yprovider
+      COLLABORATION_SERVER_ORIGIN: ${DOCS_URL:-http://localhost:8707}
+      COLLABORATION_BACKEND_BASE_URL: http://docs-frontend:8083
+      COLLABORATION_WS_URL: ${DOCS_WS_URL:-ws://localhost:8707/collaboration/ws/v1/docs}
+      AWS_S3_ENDPOINT_URL: http://docs-s3:9000
+      AWS_S3_ACCESS_KEY_ID: docs
+      AWS_S3_SECRET_ACCESS_KEY: frankendesk-docs-s3
+      AWS_STORAGE_BUCKET_NAME: docs-media-storage
+      MEDIA_BASE_URL: ${DOCS_URL:-http://localhost:8707}
+      OIDC_OP_AUTHORIZATION_ENDPOINT: ${KEYCLOAK_URL:-http://localhost:8702}/realms/frankendesk/protocol/openid-connect/auth
+      OIDC_OP_LOGOUT_ENDPOINT: ${KEYCLOAK_URL:-http://localhost:8702}/realms/frankendesk/protocol/openid-connect/logout
+      OIDC_OP_TOKEN_ENDPOINT: http://keycloak:8080/realms/frankendesk/protocol/openid-connect/token
+      OIDC_OP_USER_ENDPOINT: http://keycloak:8080/realms/frankendesk/protocol/openid-connect/userinfo
+      OIDC_OP_JWKS_ENDPOINT: http://keycloak:8080/realms/frankendesk/protocol/openid-connect/certs
+      OIDC_RP_CLIENT_ID: docs
+      OIDC_RP_CLIENT_SECRET: frankendesk-docs-secret
+      OIDC_RP_SIGN_ALGO: RS256
+      OIDC_RP_SCOPES: openid email profile
+      OIDC_USERINFO_FULLNAME_FIELDS: given_name,family_name
+      OIDC_USERINFO_SHORTNAME_FIELD: given_name
+      OIDC_VERIFY_SSL: "false"
+      LOGIN_REDIRECT_URL: ${DOCS_URL:-http://localhost:8707}
+      LOGIN_REDIRECT_URL_FAILURE: ${DOCS_URL:-http://localhost:8707}
+      LOGOUT_REDIRECT_URL: ${DOCS_URL:-http://localhost:8707}
+      OIDC_REDIRECT_ALLOWED_HOSTS: '["${DOCS_URL:-http://localhost:8707}"]'
+    volumes:
+      - ./lasuite-docs/frankendesk_settings.py:/frankendesk/frankendesk_settings.py:ro
+      - ./lasuite-docs/init.sh:/frankendesk/init.sh:ro
+      - docs-keys:/keys
+    entrypoint: ["sh", "/frankendesk/init.sh"]
+
+  docs-backend:
+    image: lasuite/impress-backend:${DOCS_TAG:-v6.1.1}
+    profiles: [docs]
+    restart: unless-stopped
+    user: "1000"
+    depends_on:
+      docs-init:
+        condition: service_completed_successfully
+      docs-redis:
+        condition: service_started
+    environment: *docs-backend-env
+    volumes:
+      - ./lasuite-docs/frankendesk_settings.py:/frankendesk/frankendesk_settings.py:ro
+      - docs-keys:/keys:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1.0/config/')"]
+      interval: 30s
+      start_period: 120s
+      start_interval: 2s
+
+  # The collaboration server. It holds the content of the documents in its own
+  # database, which docs-yhub-init creates.
+  docs-yhub-init:
+    image: lasuite/impress-yhub:${DOCS_TAG:-v6.1.1}
+    profiles: [docs]
+    user: "1000:1000"
+    depends_on:
+      docs-db:
+        condition: service_healthy
+    environment: &docs-yhub-env
+      PORT: "3002"
+      REDIS: redis://docs-valkey:6379
+      REDIS_PREFIX: yhub
+      POSTGRES: postgres://docs:docs@docs-db:5432/yhub
+      COLLABORATION_BACKEND_BASE_URL: http://docs-frontend:8083
+      COLLABORATION_SERVER_ORIGIN: ${DOCS_URL:-http://localhost:8707}
+      Y_PROVIDER_API_KEY: frankendesk-docs-yprovider
+      YHUB_JWT_PRIVATE_KEY_FILE: /keys/yhub-private.pem
+    command: ["node", "dist/init-db.js", "--attempts=10"]
+
+  docs-yhub:
+    image: lasuite/impress-yhub:${DOCS_TAG:-v6.1.1}
+    profiles: [docs]
+    restart: unless-stopped
+    user: "1000:1000"
+    depends_on:
+      docs-yhub-init:
+        condition: service_completed_successfully
+      docs-init:
+        condition: service_completed_successfully
+      docs-valkey:
+        condition: service_started
+    environment: *docs-yhub-env
+    volumes:
+      - docs-keys:/keys:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3002/collaboration/ready/v1').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 2s
+
+  # Converts between formats for import and export.
+  docs-y-provider:
+    image: lasuite/impress-y-provider:${DOCS_TAG:-v6.1.1}
+    profiles: [docs]
+    restart: unless-stopped
+    user: "1000"
+    environment:
+      Y_PROVIDER_API_KEY: frankendesk-docs-yprovider
+      COLLABORATION_SERVER_ORIGIN: ${DOCS_URL:-http://localhost:8707}
+      COLLABORATION_BACKEND_BASE_URL: http://docs-frontend:8083
+      COLLABORATION_LOGGING: "true"
+
+  # The editor in the browser, and the one entrance to Docs.
+  docs-frontend:
+    image: lasuite/impress-frontend:${DOCS_TAG:-v6.1.1}
+    profiles: [docs]
+    restart: unless-stopped
+    user: "101"
+    entrypoint: ["/docker-entrypoint.sh"]
+    command: ["nginx", "-g", "daemon off;"]
+    depends_on:
+      docs-backend:
+        condition: service_healthy
+      docs-yhub:
+        condition: service_healthy
+    ports:
+      - "${DOCS_PORT:-8707}:8083"
+    volumes:
+      - ./lasuite-docs/docs.conf.template:/etc/nginx/templates/docs.conf.template:ro
+
+volumes:
+  # Signing keys of Docs, shared by the services that sign and verify.
+  docs-keys:
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}

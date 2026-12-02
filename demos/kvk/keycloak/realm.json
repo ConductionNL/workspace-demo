@@ -1,0 +1,206 @@
+{
+	"realm": "kvk",
+	"displayName": "KVK demo",
+	"enabled": true,
+	"sslRequired": "none",
+	"registrationAllowed": false,
+	"loginWithEmailAllowed": true,
+	"resetPasswordAllowed": false,
+	"internationalizationEnabled": true,
+	"supportedLocales": [
+		"nl",
+		"en"
+	],
+	"defaultLocale": "nl",
+	"users": [
+		{
+			"username": "sanne.verhoeven",
+			"firstName": "Sanne",
+			"lastName": "Verhoeven",
+			"email": "sanne.verhoeven@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "yusuf.demir",
+			"firstName": "Yusuf",
+			"lastName": "Demir",
+			"email": "yusuf.demir@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "iris.brouwer",
+			"firstName": "Iris",
+			"lastName": "Brouwer",
+			"email": "iris.brouwer@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "marco.hendriks",
+			"firstName": "Marco",
+			"lastName": "Hendriks",
+			"email": "marco.hendriks@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "petra.kwakman",
+			"firstName": "Petra",
+			"lastName": "Kwakman",
+			"email": "petra.kwakman@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "thomas.akkerman",
+			"firstName": "Thomas",
+			"lastName": "Akkerman",
+			"email": "thomas.akkerman@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "noor.elidrissi",
+			"firstName": "Noor",
+			"lastName": "El Idrissi",
+			"email": "noor.elidrissi@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "ruud.hofstede",
+			"firstName": "Ruud",
+			"lastName": "Hofstede",
+			"email": "ruud.hofstede@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "lotte.degraaf",
+			"firstName": "Lotte",
+			"lastName": "de Graaf",
+			"email": "lotte.degraaf@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "esmee.vos",
+			"firstName": "Esmée",
+			"lastName": "Vos",
+			"email": "esmee.vos@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "bas.wolters",
+			"firstName": "Bas",
+			"lastName": "Wolters",
+			"email": "bas.wolters@kvk.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		}
+	],
+	"clients": [
+		{
+			"clientId": "nextcloud",
+			"name": "Nextcloud",
+			"enabled": true,
+			"protocol": "openid-connect",
+			"publicClient": false,
+			"clientAuthenticatorType": "client-secret",
+			"secret": "${KEYCLOAK_NEXTCLOUD_SECRET}",
+			"standardFlowEnabled": true,
+			"directAccessGrantsEnabled": false,
+			"rootUrl": "${NEXTCLOUD_URL}",
+			"baseUrl": "${NEXTCLOUD_URL}",
+			"redirectUris": [
+				"${NEXTCLOUD_URL}/*"
+			],
+			"webOrigins": [
+				"${NEXTCLOUD_URL}"
+			],
+			"attributes": {
+				"post.logout.redirect.uris": "${NEXTCLOUD_URL}/*"
+			}
+		}
+	]
+}
