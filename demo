@@ -22,6 +22,8 @@
 #     --style <set>           another house style, see ./demo styles <demo>
 #     --confirm               with --style: confirm a set that is another
 #                             organisation's house style; only with its permission
+#     --lang <code>           the demo's default language, en (default) or nl;
+#                             applies to a fresh demo, so use it with reset
 #     --wait                  return when every service is healthy
 #
 # Demos: zuiddrecht, frankendesk (La Frankendesk), kvk.
@@ -31,7 +33,7 @@ cd "$(dirname "$0")"
 demos=$(ls demos)
 
 usage() {
-    sed -n '/^#   \.\/demo/p; /^#   Options/,/^#     .*permission$/p; /^#     --wait/p' "$0" | sed 's/^#   /  /'
+    sed -n '/^#   \.\/demo/p; /^#   Options/,/^#     .*permission$/p; /^#     --lang/,/^#   .*reset$/p; /^#     --wait/p' "$0" | sed 's/^#   /  /'
     echo "Demos: $(echo $demos)"
     exit "${1:-2}"
 }
@@ -127,6 +129,8 @@ up|reset)
         --style) style=${2:?--style needs a set, e.g. --style baarn}; shift 2 ;;
         --style=*) style=${1#--style=}; shift ;;
         --confirm) confirm=yes; shift ;;
+        --lang) export DEMO_LANGUAGE=${2:?--lang needs a language, e.g. --lang nl}; shift 2 ;;
+        --lang=*) export DEMO_LANGUAGE=${1#--lang=}; shift ;;
         --wait) wait=(--wait --wait-timeout 1200); shift ;;
         *) echo "Unknown option $1" >&2; usage ;;
         esac
