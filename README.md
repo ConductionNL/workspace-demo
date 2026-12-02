@@ -1,5 +1,19 @@
 # Workspace demo
 
+A showcase of what a sovereign workspace can look like when its apps truly work together.
+
+It builds on the idea behind [MijnBureau](https://github.com/MinBZK/mijn-bureau), the Dutch government's programme that combines the German [openDesk](https://www.opendesk.eu/) and the French [La Suite numérique](https://lasuite.numerique.gouv.fr/). It uses parts of both: openDesk's choice of components and La Suite's design language. Then it takes one step further, from a set of apps to one integrated workspace.
+
+## Why integration matters
+
+Most sovereign workplaces are office suites. The apps stand next to each other. Single sign-on takes you from one to the next, and a portal shows a tile per app. Your work stays in separate places, and you copy it from one app to the other.
+
+This demo is here to show what you gain when the apps are integrated instead:
+
+- **Real widgets on the dashboard.** Your start page shows your cases and deadlines from Dossiq, customer questions from Pipelinq, work packages from OpenProject and your calendar. You see the work itself, not a tile that opens an app.
+- **Work that moves between apps.** The aim is that a mail becomes a case or a work item without retyping it. Dossiq's case email integration, which turns an incoming mail into a case, is specified and not built yet. This demo is where it will show first.
+- **One place to start.** One login, one search and one start page for every app, in your own language and your own house style.
+
 Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your own machine and its Nextcloud answers within seconds of the start, with users, dashboards, cases and customer contacts already filled in.
 
 | Demo | What it shows | Start |
@@ -7,6 +21,7 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your o
 | [Gemeente Zuiddrecht](demos/zuiddrecht/README.md) | The workplace of a municipality that does not exist, linked to OpenProject. English by default. | `./demo up zuiddrecht` |
 | [La Frankendesk](demos/frankendesk/README.md) | Nextcloud in the design language of La Suite numérique, with the parts of openDesk as options: office, chat, wiki, projects and docs. | `./demo up frankendesk` |
 | [KVK](demos/kvk/README.md) | A mock-up workplace for the Business Register, in the KVK house style. Dutch by default. | `./demo up kvk` |
+| [Rijksoverheid](docs/SETUPS.md#another-house-style), an example | The Zuiddrecht demo in the house style of the Dutch central government. Not switched on by default: see the note under the screenshots. | `./demo up zuiddrecht`, then switch the style |
 
 > **About the KVK demo.** The KVK house style and logo belong to KVK, the Netherlands Chamber of Commerce. They are used with KVK's permission, for a hackathon. All names, numbers and data in the demo are made up.
 
