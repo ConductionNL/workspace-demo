@@ -41,3 +41,4 @@ cases=$(get admin:admin "$api/dossiq/case?_limit=1" | total)
 get "sanne.verhoeven:$pw" "$base/index.php/apps/launchpad/api/announcements" | grep -q 'Storing Mijn KVK verholpen' || fail "KVK news"; ok "KVK news"
 get "sanne.verhoeven:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/sanne.verhoeven/Werkinstructies/" | grep -q 'UBO-opgave%202.3.pdf' \
     || fail "work instructions in Werkinstructies"; ok "work instructions in Werkinstructies"
+workday "sanne.verhoeven:$pw"

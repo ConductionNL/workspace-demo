@@ -1,0 +1,26 @@
+{
+	"timezone": "Europe/Brussels",
+	"calendarName": "Personal",
+	"weather": {"address": "Brussels", "lat": 50.8467, "lon": 4.3525, "altitude": 60},
+	"events": {
+		"ines": [
+			{"day": 0, "start": "09:00", "end": "09:15", "title": "Digital policy stand-up", "location": "Room Spinelli"},
+			{"day": 0, "start": "11:00", "end": "12:00", "title": "Hot-desking policy: comments with Anneli", "location": "Room Monnet", "description": "Draft 0.3: releasing desks and the quiet rooms."},
+			{"day": 0, "start": "14:00", "end": "14:45", "title": "Desk sensors fourth floor, with Agency North", "location": "Online"},
+			{"day": 0, "start": "16:00", "end": "16:30", "title": "Occupancy figures November", "location": "Room Spinelli"},
+			{"day": 1, "start": "10:00", "end": "11:30", "title": "Steering group shared workplaces", "location": "Room Monnet"},
+			{"day": 2, "start": "13:00", "end": "14:00", "title": "Walk-through of the new quiet rooms", "location": "Second floor"},
+			{"day": 3, "start": "09:30", "end": "10:30", "title": "Intranet article on the pilot, final check", "location": "Online"}
+		],
+		"lukas": [
+			{"day": 0, "start": "09:00", "end": "09:15", "title": "Digital policy stand-up", "location": "Room Spinelli"},
+			{"day": 0, "start": "13:00", "end": "13:30", "title": "Locker keys for the new colleagues", "location": "Facilities desk"},
+			{"day": 1, "start": "10:00", "end": "11:30", "title": "Steering group shared workplaces", "location": "Room Monnet"}
+		],
+		"anneli": [
+			{"day": 0, "start": "09:00", "end": "09:15", "title": "Digital policy stand-up", "location": "Room Spinelli"},
+			{"day": 0, "start": "11:00", "end": "12:00", "title": "Hot-desking policy: comments with Inês", "location": "Room Monnet"},
+			{"day": 1, "start": "10:00", "end": "11:30", "title": "Steering group shared workplaces", "location": "Room Monnet"}
+		]
+	}
+}

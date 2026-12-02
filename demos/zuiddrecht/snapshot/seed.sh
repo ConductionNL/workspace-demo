@@ -28,8 +28,11 @@ occ app:enable pipelinq
 occ app:enable calendar
 occ app:enable mail
 occ app:disable firstrunwizard
-# Launchpad is the start page; Nextcloud's own Dashboard would be a second one.
-occ app:disable dashboard
+# Launchpad is the start page; Nextcloud's own Dashboard would be a second one,
+# so it stays out of the apps menu (menu.hidden below). The app itself stays
+# enabled: its widget-items API feeds the Launchpad cards that show a Nextcloud
+# widget, such as "Unread mail"; without it they stay empty.
+occ app:enable dashboard
 occ background:cron
 
 # English by default; every user can switch to Dutch in their personal settings.
@@ -41,6 +44,7 @@ occ config:system:set defaultapp --value=launchpad
 occ thematiq:theme:set zuiddrecht --sync-core
 # The apps pinned to the top bar for everyone who has not chosen their own.
 occ config:app:set thematiq menu.pinned --value='["mail","calendar","dossiq","pipelinq"]'
+occ config:app:set thematiq menu.hidden --value='["dashboard"]'
 
 # The Zuiddrecht example set is the story: its cast (employees, residents and
 # businesses, with accounts and groups), the cases, customer contacts and Woo
@@ -86,6 +90,10 @@ for group in dossiq-medewerkers behandelaars sales klantcontact; do
     done
 done
 
+# The calendar of the day for the main characters, and a weather location
+# (base/workday.php). The first start moves the events to the day the demo
+# starts and gives every person a Mail account on the demo's mail server.
+setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json
 
 # OpenProject runs next to Nextcloud on localhost, which Nextcloud otherwise refuses to call.
 occ config:system:set allow_local_remote_servers --value=true --type=boolean

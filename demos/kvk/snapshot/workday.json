@@ -1,0 +1,23 @@
+{
+	"timezone": "Europe/Amsterdam",
+	"calendarName": "Persoonlijk",
+	"events": {
+		"sanne.verhoeven": [
+			{"day": 0, "start": "08:30", "end": "08:45", "title": "Dagstart team registratie", "location": "Teamruimte 3B"},
+			{"day": 0, "start": "10:00", "end": "10:15", "title": "Terugbellen Bakkerij De Gouden Korst (HR-2026-0412)", "location": "Telefoon"},
+			{"day": 0, "start": "13:30", "end": "14:30", "title": "Inschrijving Zonnepark Rijnvelden: stukken doorlopen", "location": "Eigen werkplek"},
+			{"day": 0, "start": "15:30", "end": "16:00", "title": "Uitleg zonneparken voor het KCC", "location": "Online"},
+			{"day": 1, "start": "09:00", "end": "10:00", "title": "Overleg team registratie", "location": "Vergaderzaal Utrecht"},
+			{"day": 2, "start": "11:00", "end": "12:00", "title": "Werkinstructie UBO-opgave, nieuwe versie", "location": "Online"}
+		],
+		"ruud.hofstede": [
+			{"day": 0, "start": "08:30", "end": "08:45", "title": "Dagstart team registratie", "location": "Teamruimte 3B"},
+			{"day": 0, "start": "11:00", "end": "12:00", "title": "Werkvoorraad en termijnen", "location": "Vergaderzaal Utrecht"},
+			{"day": 1, "start": "09:00", "end": "10:00", "title": "Overleg team registratie", "location": "Vergaderzaal Utrecht"}
+		],
+		"esmee.vos": [
+			{"day": 0, "start": "08:45", "end": "09:00", "title": "Briefing KCC", "location": "KCC"},
+			{"day": 0, "start": "15:30", "end": "16:00", "title": "Uitleg zonneparken van team registratie", "location": "Online"}
+		]
+	}
+}

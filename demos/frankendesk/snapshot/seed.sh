@@ -24,6 +24,8 @@ occ app:enable eurooffice
 occ app:enable user_oidc
 # Calendar, contacts, task boards and Talk, so their launchpad tiles appear.
 occ app:enable calendar contacts deck spreed
+# Mail, with a mailbox per person on the demo's mail server (base/mail).
+occ app:enable mail
 occ app:disable firstrunwizard
 occ background:cron
 
@@ -96,3 +98,9 @@ occ config:app:set pipelinq currency --value=EUR
 occ config:app:set pipelinq receipt_company_name --value="Joint Office for Shared Workplaces"
 occ config:app:set pipelinq demo_data_decided --value=1
 occ config:app:set pipelinq setup_dismissed_version --value=1
+
+# The calendar of the day for the digital policy unit, and Brussels as the
+# weather location (base/workday.php). The first start moves the events to the
+# day the demo starts and gives every person a Mail account on the demo's
+# mail server.
+setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json

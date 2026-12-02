@@ -63,6 +63,9 @@ RUN install-apps.sh /apps.env "${NEXTCLOUD_VERSION%%-*}"
 
 COPY --from=build /usr/src/nextcloud/custom_apps/ /usr/src/nextcloud/custom_apps/
 COPY demos/${DEMO}/image/ /opt/demo/
+# The calendar, weather and mail of the day (base/workday.php), for the seed
+# and the first start.
+COPY base/workday.php /opt/demo-base/workday.php
 
 # The demo's own config (*.config.php) and Apache rules (apache.conf) go next
 # to the shared ones. Nextcloud is served from /usr/src/nextcloud, on every

@@ -10,7 +10,7 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Frankendesk-demo-2026!'
 
-enabled thematiq launchpad openregister dossiq pipelinq eurooffice user_oidc calendar contacts deck spreed
+enabled thematiq launchpad openregister dossiq pipelinq eurooffice user_oidc calendar contacts deck spreed mail
 occ config:app:get thematiq token_set | grep -qx frankendesk || fail "token set frankendesk"; ok "token set frankendesk"
 occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
 get "" "$base/login" | grep -q frankendesk || fail "login page"; ok "login page"
@@ -44,3 +44,4 @@ fi
 if running xwiki; then
     get "" -o /dev/null "$(published xwiki 8080)/xwiki/rest/" || fail "XWiki answers"; ok "XWiki answers"
 fi
+workday "ines:$pw"
