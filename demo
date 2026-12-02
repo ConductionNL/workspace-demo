@@ -4,6 +4,8 @@
 #
 # Starts, stops and builds the workspace demos. Every command is a thin layer
 # over `docker compose`: DEMO picks the demo, --with picks its profiles.
+# setups.tsv names the setups (municipality, ministry, education, public-body,
+# business) with their folder, default house style and language.
 #
 #   ./demo up <demo> [options]               start a demo
 #   ./demo down <demo>                       stop it and throw its data away
@@ -26,21 +28,42 @@
 #                             applies to a fresh demo, so use it with reset
 #     --wait                  return when every service is healthy
 #
-# Demos: zuiddrecht, frankendesk (La Frankendesk), kvk.
 set -euo pipefail
 
 cd "$(dirname "$0")"
-demos=$(ls demos)
+# The folders that hold a runnable demo.
+demos=$(for d in demos/*/compose.yaml; do basename "$(dirname "$d")"; done)
 
 usage() {
     sed -n '/^#   \.\/demo/p; /^#   Options/,/^#     .*permission$/p; /^#     --lang/,/^#   .*reset$/p; /^#     --wait/p' "$0" | sed 's/^#   /  /'
-    echo "Demos: $(echo $demos)"
+    echo
+    echo "Setups:"
+    grep -v '^#' setups.tsv | while IFS=$'\t' read -r name folder organisation style _; do
+        if [ -f "demos/$folder/compose.yaml" ]; then
+            printf '  %-13s %s, style %s (also: %s)\n' "$name" "$organisation" "$style" "$folder"
+        else
+            printf '  %-13s %s: not ready yet\n' "$name" "$organisation"
+        fi
+    done
     exit "${1:-2}"
 }
 
+# Sets demo (the folder), setup_style and setup_language from a setup name or
+# a folder name.
 need_demo() {
     [ -n "${1:-}" ] || usage
-    [ -f "demos/$1/compose.yaml" ] || { echo "No demo '$1'. Demos: $(echo $demos)" >&2; exit 2; }
+    local name folder style language
+    demo='' setup_style=- setup_language=''
+    while IFS=$'\t' read -r name folder _ style language; do
+        if [ "$1" = "$name" ] || [ "$1" = "$folder" ]; then
+            demo=$folder setup_style=$style setup_language=$language
+        fi
+    done < <(grep -v '^#' setups.tsv)
+    demo=${demo:-$1}
+    if [ ! -f "demos/$demo/compose.yaml" ]; then
+        echo "No demo '$1' yet. ./demo help lists the setups." >&2
+        exit 2
+    fi
 }
 
 dc() { DEMO=$demo docker compose "$@"; }
@@ -147,6 +170,11 @@ up|reset)
             exit 2
         fi
     done
+    export DEMO_LANGUAGE=${DEMO_LANGUAGE:-$setup_language}
+    # The setup's own style comes from setups.tsv, so it counts as confirmed.
+    if [ -z "$style" ] && [ "$setup_style" != - ]; then
+        style=$setup_style confirm=yes
+    fi
     if [ "$cmd" = reset ]; then
         dc --profile '*' down
     fi
