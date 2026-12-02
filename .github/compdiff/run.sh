@@ -18,13 +18,16 @@ out=$(cd "$3" && pwd)
 baseline=${4:-}
 compdiff=$ds/scripts/screens/compdiff
 
-tools=$(mktemp -d)
-npm install --prefix "$tools" --no-save --no-audit --no-fund playwright@1.63.0 >/dev/null
-export PLAYWRIGHT_MODULE="$tools/node_modules/playwright"
+# PLAYWRIGHT_MODULE may point at a playwright package already on this machine.
+if [ -z "${PLAYWRIGHT_MODULE:-}" ] || [ ! -d "$PLAYWRIGHT_MODULE" ]; then
+    tools=$(mktemp -d)
+    npm install --prefix "$tools" --no-save --no-audit --no-fund playwright@1.63.0 >/dev/null
+    export PLAYWRIGHT_MODULE="$tools/node_modules/playwright"
+fi
 # The runner's own Chrome, which has its system libraries; else Playwright's Chromium.
 CHROME=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)
 if [ -z "$CHROME" ]; then
-    "$tools/node_modules/.bin/playwright" install --with-deps chromium >/dev/null
+    node "$PLAYWRIGHT_MODULE/cli.js" install --with-deps chromium >/dev/null
     CHROME=$(node -e "console.log(require(process.env.PLAYWRIGHT_MODULE).chromium.executablePath())")
 fi
 echo "compdiff browser: $CHROME ($("$CHROME" --version 2>/dev/null))"

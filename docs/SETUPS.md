@@ -156,6 +156,12 @@ git clone --depth 1 https://github.com/ConductionNL/design-system ../design-syst
 ./demo measure zuiddrecht ../design-system out/compdiff-zuiddrecht
 ```
 
+The measure installs Playwright 1.63.0 from npm into a temporary folder and uses the system Chrome when there is one. When npm is slow, point `PLAYWRIGHT_MODULE` at a `node_modules/playwright` you already have:
+
+```bash
+PLAYWRIGHT_MODULE=$HOME/tools/node_modules/playwright ./demo measure zuiddrecht ../design-system out/compdiff-zuiddrecht
+```
+
 The reports (`.md`, `.json`) and both screenshots per board land in the output folder, with `counts.md`. The measure reads the demo's address from its running container, so it works on any port. When a count drops, copy the new counts from `counts.json` into the baseline in a pull request.
 
 ## Resetting
