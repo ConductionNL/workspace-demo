@@ -338,6 +338,40 @@ bell ruud.hofstede \
     "Nieuwe zaak voor team registratie: HR-2026-0414 Inschrijving eenmanszaak, Sem de Bruijn" \
     "Iris Brouwer vraagt je HR-2026-0410 te herverdelen"
 
+# "Recente bestanden" on board kvk/Dashboard: Sanne's three files, newest
+# first, the intake form of HR-2026-0412, the work instruction she used this
+# morning and the board resolution of HR-2026-0380. The card lists the newest
+# changed files of her home (Nextcloud's recommendations), so the two case
+# documents are put in Zaken and every other entry is dated before them.
+dav="http://127.0.0.1:8099/remote.php/dav/files/sanne.verhoeven"
+now=$(date +%s)
+sanne_dav() { curl -sS -o /dev/null --fail-with-body -u "sanne.verhoeven:$password" "$@"; }
+# Sets a file's or folder's modification time (seconds since 1970).
+sanne_touch() {
+    sanne_dav -X PROPPATCH "$dav/$(printf %s "$1" | sed 's/ /%20/g')" -H 'Content-Type: application/xml' \
+        -d "<?xml version=\"1.0\"?><d:propertyupdate xmlns:d=\"DAV:\"><d:set><d:prop><d:lastmodified>$2</d:lastmodified></d:prop></d:set></d:propertyupdate>" \
+        || echo "Could not date $1 for sanne.verhoeven; Recente bestanden may list it in another order." >&2
+}
+# A one-page PDF with a title, so the documents open in the viewer.
+demo_pdf() {
+    stream="BT /F1 18 Tf 60 760 Td ($1) Tj ET"
+    printf '%%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length %d>>stream\n%s\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%%%EOF\n' "${#stream}" "$stream"
+}
+for entry in Werkinstructies "Werkinstructies/Werkinstructie UBO-opgave 2.3.pdf" "Werkinstructies/Werkinstructie afschermen bij dreiging.pdf" \
+    "Werkinstructies/Werkinstructie weigeringsgronden Hrb 5.pdf" Sjablonen Templates; do
+    sanne_dav -X PROPFIND -H 'Depth: 0' "$dav/$(printf %s "$entry" | sed 's/ /%20/g')" 2>/dev/null && sanne_touch "$entry" $((now - 5 * 86400))
+done
+sanne_dav -X MKCOL "$dav/Zaken" || true
+for case in HR-2026-0412 HR-2026-0380; do sanne_dav -X MKCOL "$dav/Zaken/$case" || true; done
+demo_pdf "Inschrijfformulier eenmanszaak Bakkerij De Gouden Korst" > /tmp/inschrijfformulier.pdf
+demo_pdf "Bestuursbesluit Stichting Buurtkracht Oost" > /tmp/bestuursbesluit.pdf
+sanne_dav -T /tmp/bestuursbesluit.pdf "$dav/Zaken/HR-2026-0380/Bestuursbesluit%20Stichting%20Buurtkracht%20Oost.pdf" \
+    -H "X-OC-Mtime: $((now - 26 * 3600))" || echo "Could not add the board resolution to Sanne's files." >&2
+sanne_dav -T /tmp/inschrijfformulier.pdf "$dav/Zaken/HR-2026-0412/Inschrijfformulier%20Bakkerij%20De%20Gouden%20Korst.pdf" \
+    -H "X-OC-Mtime: $((now - 20 * 60))" || echo "Could not add the intake form to Sanne's files." >&2
+sanne_touch "Werkinstructies/Werkinstructie inschrijven eenmanszaak 4.1.pdf" $((now - 3 * 3600))
+for folder in Zaken/HR-2026-0412 Zaken/HR-2026-0380 Zaken Werkinstructies; do sanne_touch "$folder" $((now - 5 * 86400)); done
+
 kill "$server"
 
 # Keycloak runs on plain http on localhost. The provider itself is registered
