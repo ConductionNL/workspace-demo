@@ -155,17 +155,6 @@ occ user:list --output=json | php -r 'foreach (array_keys(json_decode(stream_get
         occ user:setting "$uid" thematiq apps_menu_walkthrough_seen_version "$thematiq_version" </dev/null
     done
 
-# Three unread notifications for Sanne, so the bell in the top bar carries its
-# badge as board kvk/Header draws it. Through the notifications app's admin
-# command; a release without it leaves the bell empty, the seed goes on.
-for msg in \
-    "Nieuwe zaak in de werkvoorraad: HR-2026-0411 Inschrijving Zonnepark Rijnvelden B.V." \
-    "Termijn HR-2026-0380 verloopt over 3 dagen" \
-    "Esmée Vos (KCC) vraagt je terug te bellen over HR-2026-0412"; do
-    occ notification:generate sanne.verhoeven "$msg" </dev/null \
-        || echo "Could not notify sanne.verhoeven; the bell stays empty." >&2
-done
-
 # The set names the CRM groups in Pipelinq's app config: the KCC works the CRM,
 # every colleague reads its parties and contact moments. Pipelinq's background
 # job writes them into the register access; run it now so the snapshot has them.
@@ -323,6 +312,31 @@ done
 curl -sS -o /dev/null --fail-with-body -u "ruud.hofstede:$password" -H 'OCS-APIRequest: true' -H 'Content-Type: application/json' \
     -X POST "$base/apps/launchpad/api/announcements/3f6b2d84-7c1e-4a09-b5d2-6e8f0a1c0e02/confirm" -d '{"via": "x"}' \
     || echo "Could not close the IT news item for ruud.hofstede; his team page shows it." >&2
+
+# The bell in the top bar (boards kvk/Header, kvk/Dashboard, kvk/LpStart and
+# kvk/LpTeamLead) carries 3 for Sanne and 3 for Ruud. Earlier steps notify them
+# too (a shared start page, a closed news item), so their notifications are
+# cleared first, as each of them would with "Alles wissen", then three are
+# made through the notifications app's admin command. A release without that
+# command leaves the bell empty; the seed goes on.
+bell() {
+    uid=$1; shift
+    curl -sS -o /dev/null --fail-with-body -u "$uid:$password" -H 'OCS-APIRequest: true' \
+        -X DELETE "http://127.0.0.1:8099/ocs/v2.php/apps/notifications/api/v2/notifications" \
+        || echo "Could not clear the notifications of $uid; the bell may count more than 3." >&2
+    for msg in "$@"; do
+        occ notification:generate "$uid" "$msg" </dev/null \
+            || echo "Could not notify $uid; the bell stays empty." >&2
+    done
+}
+bell sanne.verhoeven \
+    "Nieuwe zaak in de werkvoorraad: HR-2026-0411 Inschrijving Zonnepark Rijnvelden B.V." \
+    "Termijn HR-2026-0380 verloopt over 3 dagen" \
+    "Esmée Vos (KCC) vraagt je terug te bellen over HR-2026-0412"
+bell ruud.hofstede \
+    "Termijn HR-2026-0349 is 22 dagen over tijd" \
+    "Nieuwe zaak voor team registratie: HR-2026-0414 Inschrijving eenmanszaak, Sem de Bruijn" \
+    "Iris Brouwer vraagt je HR-2026-0410 te herverdelen"
 
 kill "$server"
 
