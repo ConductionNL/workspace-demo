@@ -175,4 +175,4 @@ We chose a dashboard inside Nextcloud itself. Three reasons:
 
 ## Licence
 
-[EUPL-1.2](LICENSE). Made by [Conduction](https://conduction.nl). The KVK house style and logo, and La Suite's design language, are not covered by this licence.
+[EUPL-1.2](LICENSE). Made by [Conduction](https://conduction.nl). The KVK house style and logo, the Rijksoverheid house style and logo, and La Suite's design language are not covered by this licence. They belong to their owners.
