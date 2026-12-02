@@ -55,7 +55,7 @@ The administrator is `admin` with password `admin`.
 
 | Service | How you log in |
 |---|---|
-| Nextcloud | **Log in with Keycloak**, or user name and password |
+| Nextcloud | **Sign in with your account** (through Keycloak), or user name and password |
 | Element | Element sends you to Keycloak straight away. Your Matrix ID is `@ines:frankendesk.example`. |
 | XWiki | XWiki sends you to Keycloak. |
 | Docs | Docs sends you to Keycloak. |

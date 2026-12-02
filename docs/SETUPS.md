@@ -47,7 +47,27 @@ None of the demos runs a mail server. The Mail app is there so the top bar and t
 
 ## What it costs
 
-<!-- measurements -->
+Measured on 2 December 2026 on a busy laptop: Docker Desktop on WSL2, 23 GB of memory, several other stacks running. Memory is `docker stats` a few minutes after the start, with no one logged in; opening dossiq and pipelinq adds a few hundred MB to Nextcloud. Disk is the size of the images.
+
+| Setup | Images on disk | Memory in use | Ready after `./demo up --wait` |
+|---|---|---|---|
+| Zuiddrecht | 6.4 GB (demo 4.3 GB, database 0.7 GB, OpenProject 0.9 GB, Keycloak 0.5 GB) | 2.0 GB: OpenProject 0.8, Keycloak 0.7, Nextcloud 0.4, PostgreSQL 0.1 | 107 s. Nextcloud answered after 11 s; OpenProject and Keycloak take the rest. |
+| La Frankendesk | 5.1 GB (demo 4.0 GB, database 0.6 GB, Keycloak 0.5 GB) | 1.0 GB: Keycloak 0.6, Nextcloud 0.3, PostgreSQL 0.1 | Nextcloud answered after 5 s. Keycloak was healthy within the 108 s of the run below. |
+| La Frankendesk `--with office` | + 3.1 GB | + 2.2 GB for Euro-Office | 108 s for everything |
+| KVK | <!-- kvk-disk --> | <!-- kvk-mem --> | <!-- kvk-time --> |
+
+La Frankendesk's other parts, measured on 30 November 2026 on the same laptop, each started fresh on top of the core:
+
+| Part | Images on disk | Memory in use | Ready after |
+|---|---|---|---|
+| `chat` | 0.6 GB | 0.1 GB | 40 seconds |
+| `projects` | 1.2 GB | 0.6 GB | 9 minutes, most of it loading OpenProject's database |
+| `wiki` | 1.9 GB | 1.6 GB | 11 minutes, including the install and one restart |
+| `docs` | 1.6 GB | 1.1 GB | 34 seconds |
+
+Everything of La Frankendesk together needs about 12 GB of disk and 5 to 7 GB of memory. The three demos side by side, without La Frankendesk's parts, need about <!-- all-mem --> of memory.
+
+Building a demo yourself needs more: the build stage, the `apps` image and the snapshot take another 5 to 10 GB while it runs. A build took 28 minutes for La Frankendesk (two apps built from source) and <!-- kvk-build --> for KVK (seven apps from source). Zuiddrecht, with every app from a release, took 88 minutes of wall-clock time on a laptop that went to sleep in between; OpenProject's migrations and seed are the longest step.
 
 ## Language
 
