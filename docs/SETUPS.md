@@ -6,9 +6,9 @@ Every way to run the demos, what each one costs and how to change it.
 
 | Command | What runs | Open |
 |---|---|---|
-| `./demo up zuiddrecht` | Nextcloud, PostgreSQL, Redis, OpenProject, Keycloak | <http://localhost:8080> |
-| `./demo up frankendesk` | Nextcloud, PostgreSQL, Redis, Keycloak | <http://localhost:8700> |
-| `./demo up kvk` | Nextcloud, PostgreSQL, Redis, Keycloak | <http://localhost:8750> |
+| `./demo up zuiddrecht` | Nextcloud, PostgreSQL, Redis, OpenProject, Keycloak, GreenMail | <http://localhost:8080> |
+| `./demo up frankendesk` | Nextcloud, PostgreSQL, Redis, Keycloak, GreenMail | <http://localhost:8700> |
+| `./demo up kvk` | Nextcloud, PostgreSQL, Redis, Keycloak, GreenMail | <http://localhost:8750> |
 
 Without the script: `DEMO=zuiddrecht docker compose up -d`. Put `DEMO=zuiddrecht` in `./.env` and a plain `docker compose up -d` starts it.
 
@@ -36,14 +36,29 @@ Their default ports do not overlap: Zuiddrecht 8080 to 8082, La Frankendesk 8700
 | Wiki (XWiki) | `wiki` | no | `--with wiki` | no |
 | Projects (OpenProject) | `projects` | always on, linked to Nextcloud | `--with projects`, not linked | no |
 | Docs (La Suite Docs) | `docs` | no | `--with docs` | no |
-| Mail | none | Nextcloud Mail app, no mail server | no | Nextcloud Mail app, no mail server |
+| Mail | none | Mail app on GreenMail | Mail app on GreenMail | Mail app on GreenMail |
 | Calendar, Contacts, Talk, Deck | none | Calendar | all four | Calendar, Contacts, Talk |
 
 `./demo up frankendesk --with all` starts every part. `./demo profiles <demo>` lists the parts a demo has.
 
 Zuiddrecht's OpenProject is part of its snapshot: its database sits in the demo's PostgreSQL, and every user is connected to it ahead of time. So it is not a profile there.
 
-None of the demos runs a mail server. The Mail app is there so the top bar and the widgets show it; a user who wants a mailbox adds their own account.
+## Mail
+
+Every demo runs GreenMail, a small mail server, next to Nextcloud. It is always on and uses about 0.1 GB of memory.
+
+| | |
+|---|---|
+| IMAP | `mail`, port 3143, no encryption |
+| SMTP | `mail`, port 3025, no encryption |
+| Login | the user's email address, such as `pieter@zuiddrecht.example` |
+| Password | `demo`. GreenMail accepts any password; these values are public. |
+
+Mail stays inside the demo. GreenMail delivers every message to its own mailboxes, whatever the address, and sends nothing out. Its ports are only reachable on the demo's Docker network.
+
+Every user has a Mail account in Nextcloud, set up on the first start of the container. The main characters find a few mails waiting, some unread, one with a PDF attached. They are in `demos/<demo>/mail/`, one folder per address. GreenMail keeps mail in memory: a restart of the `mail` container empties the mailboxes and loads those mails again.
+
+To use the same mail server with another Nextcloud, see [base/mail](../base/mail/README.md).
 
 ## What it costs
 
@@ -187,6 +202,8 @@ The demos live in their containers, not in volumes. The one exception is La Fran
 | **Log in with Keycloak** fails | Keycloak takes up to a few minutes after the first start. Check `./demo status <demo>`. |
 | Work packages stay empty in Zuiddrecht | OpenProject is still starting. It needs about 1 GB of memory. |
 | A La Frankendesk tile leads nowhere | The part behind it is a profile you did not start. |
+| The weather card is empty | The weather comes from met.no and needs internet. |
+| Unread mail stays empty right after the start | The first start fetches the mail in the background, which takes up to half a minute. Reload the page. |
 
 ## Another house style
 
