@@ -45,7 +45,7 @@ Zuiddrecht's OpenProject is part of its snapshot: its database sits in the demo'
 
 ## Mail
 
-Every demo runs GreenMail, a small mail server, next to Nextcloud. It is always on and uses about 0.1 GB of memory.
+Every demo runs GreenMail, a small mail server, next to Nextcloud. It is always on. Its image takes 0.3 GB of disk, and it used 60 MB of memory with the Zuiddrecht mailboxes loaded.
 
 | | |
 |---|---|
