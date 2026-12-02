@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: EUPL-1.2
 #
 # Measures the demo's boards with design-system's compdiff against the running
-# demo on localhost:8080, one board per row of the specs file.
+# demo at the --base of each row, one board per row of the specs file.
 #
 #   run.sh <design-system checkout> <specs.tsv> <outdir> [<baseline.json>]
 #

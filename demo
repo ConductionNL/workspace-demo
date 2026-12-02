@@ -82,7 +82,10 @@ up|reset)
     if [ "$cmd" = reset ]; then
         dc --profile '*' down
     fi
-    dc "${profiles[@]}" up -d "${wait[@]}"
+    if ! dc "${profiles[@]}" up -d "${wait[@]}"; then
+        echo "The demo did not start. When its images are not on this machine or on ghcr.io yet, build them first: ./demo build $demo" >&2
+        exit 1
+    fi
     dc "${profiles[@]}" ps --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}'
     ;;
 down) dc --profile '*' down "$@" ;;
