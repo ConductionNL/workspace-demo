@@ -31,7 +31,7 @@ Their default ports do not overlap: Zuiddrecht 8080 to 8082, La Frankendesk 8700
 
 | Part | Profile | Zuiddrecht | La Frankendesk | KVK |
 |---|---|---|---|---|
-| Office (Euro-Office) | `office` | no | `--with office` | no |
+| Office (Euro-Office) | `office` | no | `--with office` | `--with office`, on :8751 |
 | Chat (Element and Synapse) | `chat` | no | `--with chat` | no |
 | Wiki (XWiki) | `wiki` | no | `--with wiki` | no |
 | Projects (OpenProject) | `projects` | always on, linked to Nextcloud | `--with projects`, not linked | no |
