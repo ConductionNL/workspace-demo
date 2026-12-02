@@ -2,8 +2,8 @@ frankendesk-Header	/apps/dossiq/cases	--lang	nl	--ds	frankendesk	--chrome
 frankendesk-Sidebar	/apps/dossiq/cases	--lang	nl	--ds	frankendesk	--chrome	--live-region	#app-navigation-vue
 frankendesk-SignIn	/login	--lang	nl	--ds	frankendesk	--login	none
 frankendesk-LpToday	/apps/launchpad/	--lang	nl	--ds	frankendesk
-frankendesk-DqCases	/apps/dossiq/cases	--lang	nl	--ds	frankendesk
+frankendesk-DqCases	/apps/dossiq/cases?savedView=default:my-caseload	--lang	nl	--ds	frankendesk
 frankendesk-LpTeamLead	/apps/launchpad/	--lang	nl	--ds	frankendesk	--login	lead
 frankendesk-AppMenu	/apps/dossiq/cases	--lang	nl	--ds	frankendesk	--chrome	--ignore	#app-content|#app-content-vue	--steps	[{"click":".app-menu__waffle"},{"wait":1500},{"clickIf":".cn-walkthrough__close"},{"wait":800}]
-frankendesk-DqCase	/apps/dossiq/cases	--lang	nl	--ds	frankendesk	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr"},{"wait":2500}]
-frankendesk-PqOrganisation	/apps/pipelinq/clients	--lang	nl	--ds	frankendesk	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr"},{"wait":2500}]
+frankendesk-DqCase	/apps/dossiq/cases	--lang	nl	--ds	frankendesk	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr:has-text(\"Onboarding Stadt Freiburg\")"},{"wait":2500}]
+frankendesk-PqOrganisation	/apps/pipelinq/clients	--lang	nl	--ds	frankendesk	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr:has-text(\"Stadt Freiburg\")"},{"wait":2500}]

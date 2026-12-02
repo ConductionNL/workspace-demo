@@ -68,12 +68,18 @@ occ launchpad:demo:load --seed=frankendesk-boards --retire-showcases --password=
 # and sees the customers; snapshot/demo.sql hands them the cases.
 occ dossiq:demo:seed
 occ pipelinq:demo:seed
-# Dossiq's navigation as board Sidebar draws it for the digital policy unit:
-# the handler's own entry reads My cases, the case types sit in the main list
-# after the cases, the case objects entry is not part of the story, and the
-# organisations come before the people. Dossiq applies this overlay over its
-# simple structure profile (menu_overlay); every label is one Dossiq translates.
-occ config:app:set dossiq menu_overlay --value='{"menu":[{"id":"WorkGroup","label":"My cases"},{"id":"CaseTypesMenu","section":"main","order":29},{"id":"OrganisationsMenu","order":81},{"id":"Contacts","order":83}],"removals":["CaseObjectsMenu"]}'
+# Stadt Freiburg and its onboarding, as boards PqOrganisation and DqCase draw
+# them: the organisation onboarding and workplace management case types (the
+# cases of board DqCases look theirs up), then the frankendesk example set
+# (OpenRegister's cast, Pipelinq's client, contacts and contact moments,
+# Dossiq's case 2026-0412). Ines comes from the Launchpad seed, so the set
+# adopts her; its dates follow the day the demo is viewed.
+occ dossiq:package:install organisatie-onboarding werkplek-beheer
+export OC_PASS="$password"
+occ openregister:example-set:install frankendesk --adopt ines --password-from-env --daily
+unset OC_PASS
+# Dossiq's navigation (board Sidebar) and Ines's case list (board DqCases) come
+# with Dossiq's frankendesk example set (menu_overlay), installed above.
 for user in ines lukas aoife matteo; do
     occ group:adduser behandelaars "$user"
     occ group:adduser sales "$user"

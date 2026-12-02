@@ -21,7 +21,8 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your o
 | [Gemeente Zuiddrecht](demos/zuiddrecht/README.md) | The workplace of a municipality that does not exist, linked to OpenProject. English by default. | `./demo up zuiddrecht` |
 | [La Frankendesk](demos/frankendesk/README.md) | Nextcloud in the design language of La Suite numérique, with the parts of openDesk as options: office, chat, wiki, projects and docs. | `./demo up frankendesk` |
 | [KVK](demos/kvk/README.md) | A mock-up workplace for the Business Register, in the KVK house style. Dutch by default. | `./demo up kvk` |
-| [Rijksoverheid](docs/SETUPS.md#another-house-style), an example | The Zuiddrecht demo in the house style of the Dutch central government. Not switched on by default: see the note under the screenshots. | `./demo up zuiddrecht`, then switch the style |
+| [Rijksoverheid](docs/SETUPS.md#house-styles), an example | The Zuiddrecht demo in the house style of the Dutch central government. Not switched on by default: see the note under the screenshots. | `./demo up zuiddrecht --style rijkshuisstijl --confirm` |
+| [Baarn, four schools and every other house style](docs/SETUPS.md#house-styles) | One of the demos in another organisation's house style, from thematiq. The people, cases and boards stay the demo's own. | `./demo up zuiddrecht --style baarn --confirm` |
 
 > **About the KVK demo.** The KVK house style and logo belong to KVK, the Netherlands Chamber of Commerce. They are used with KVK's permission, for a hackathon. All names, numbers and data in the demo are made up.
 
@@ -32,9 +33,9 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your o
 | **KVK** | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) |
 | **Rijksoverheid**, an example on the Zuiddrecht demo | ![Login page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-login.png) | ![Pieter's Today page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-start.png) |
 
-thematiq carries more token sets than these three, among them `lasuite`, `cunningham` and the Dutch central government's `rijkshuisstijl`. A set that is another organisation's house style, such as `kvk` or `rijkshuisstijl`, is applied only after an administrator confirms the organisation may use it.
+thematiq carries about seventy token sets: municipalities such as Baarn, schools, La Suite and the Dutch central government's `rijkshuisstijl`. `--style` puts a demo in any of them; [House styles](docs/SETUPS.md#house-styles) shows how each one comes up. A set that is another organisation's house style needs `--confirm`, and only with that organisation's permission.
 
-> **About the Rijksoverheid example.** The screenshots show thematiq's `rijkshuisstijl` set applied to the Zuiddrecht demo, to show what a central government workplace can look like. The Rijksoverheid house style and logo belong to the Dutch central government, which allows their use only for work it commissions. No demo ships with this style switched on. See [Another house style](docs/SETUPS.md#another-house-style).
+> **About the Rijksoverheid example.** The screenshots show thematiq's `rijkshuisstijl` set applied to the Zuiddrecht demo, to show what a central government workplace can look like. The Rijksoverheid house style and logo belong to the Dutch central government, which allows their use only for work it commissions. No demo ships with this style switched on. See [Another house style](docs/SETUPS.md#house-styles).
 
 ## Quick start
 
@@ -194,4 +195,4 @@ We chose a dashboard inside Nextcloud itself. Three reasons:
 
 ## Licence
 
-[EUPL-1.2](LICENSE). Made by [Conduction](https://conduction.nl). The KVK house style and logo, the Rijksoverheid house style and logo, and La Suite's design language are not covered by this licence. They belong to their owners.
+[EUPL-1.2](LICENSE). Made by [Conduction](https://conduction.nl). The house styles and logos of KVK, the Rijksoverheid, Baarn and every other real organisation in thematiq, and La Suite's design language, are not covered by this licence. They belong to their owners.
