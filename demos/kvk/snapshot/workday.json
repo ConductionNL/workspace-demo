@@ -2,19 +2,8 @@
 	"timezone": "Europe/Amsterdam",
 	"calendarName": "Persoonlijk",
 	"events": {
-		"sanne.verhoeven": [
-			{"day": 0, "start": "09:30", "end": "10:00", "title": "Weekstart team registratie", "location": "kamer 3.08 · Ruud Hofstede"},
-			{"day": 0, "start": "11:00", "end": "11:30", "title": "Afspraak Fenna Roelofs", "location": "balie 2 · inschrijving eenmanszaak"},
-			{"day": 0, "start": "14:00", "end": "14:15", "title": "Terugbellen Sem de Bruijn", "location": "telefonisch · starter, wil zzp'er worden"},
-			{"day": 0, "start": "15:30", "end": "16:00", "title": "Werkinstructie UBO-opgave 2.3", "location": "online · Iris Brouwer"}
-		],
-		"ruud.hofstede": [
-			{"day": 0, "start": "09:30", "end": "10:00", "title": "Weekstart team registratie", "location": "kamer 3.08 · verdeling december"},
-			{"day": 0, "start": "10:30", "end": "11:00", "title": "Bila Lotte de Graaf", "location": "deponeringen en de signalen aan het OM"},
-			{"day": 0, "start": "13:00", "end": "13:45", "title": "Overleg KCC", "location": "met Esmée Vos en Bas Wolters · terugbelverzoeken"},
-			{"day": 0, "start": "15:30", "end": "16:00", "title": "Werkinstructie UBO-opgave 2.3", "location": "online · Iris Brouwer"},
-			{"day": 0, "start": "16:30", "end": "17:00", "title": "Rooster balie zaterdag 5 december", "location": "met facilitair"}
-		],
+		"sanne.verhoeven": [],
+		"ruud.hofstede": [],
 		"esmee.vos": [
 			{"day": 0, "start": "08:45", "end": "09:00", "title": "Briefing KCC", "location": "KCC"},
 			{"day": 0, "start": "15:30", "end": "16:00", "title": "Uitleg zonneparken van team registratie", "location": "Online"}
