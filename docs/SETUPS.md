@@ -1,0 +1,163 @@
+# Setups
+
+Every way to run the demos, what each one costs and how to change it.
+
+## Each demo alone
+
+| Command | What runs | Open |
+|---|---|---|
+| `./demo up zuiddrecht` | Nextcloud, PostgreSQL, Redis, OpenProject, Keycloak | <http://localhost:8080> |
+| `./demo up frankendesk` | Nextcloud, PostgreSQL, Redis, Keycloak | <http://localhost:8700> |
+| `./demo up kvk` | Nextcloud, PostgreSQL, Redis, Keycloak | <http://localhost:8750> |
+
+Without the script: `DEMO=zuiddrecht docker compose up -d`. Put `DEMO=zuiddrecht` in `./.env` and a plain `docker compose up -d` starts it.
+
+Add `--wait` to return only when every container reports healthy.
+
+## Demos side by side
+
+Every demo has its own Compose project, network and ports, so they run together:
+
+```bash
+./demo up zuiddrecht
+./demo up frankendesk
+./demo up kvk
+./demo status
+```
+
+Their default ports do not overlap: Zuiddrecht 8080 to 8082, La Frankendesk 8700 to 8707, KVK 8750 and 8752. Memory adds up: see [What it costs](#what-it-costs).
+
+## Optional parts
+
+| Part | Profile | Zuiddrecht | La Frankendesk | KVK |
+|---|---|---|---|---|
+| Office (Euro-Office) | `office` | no | `--with office` | no |
+| Chat (Element and Synapse) | `chat` | no | `--with chat` | no |
+| Wiki (XWiki) | `wiki` | no | `--with wiki` | no |
+| Projects (OpenProject) | `projects` | always on, linked to Nextcloud | `--with projects`, not linked | no |
+| Docs (La Suite Docs) | `docs` | no | `--with docs` | no |
+| Mail | none | Nextcloud Mail app, no mail server | no | Nextcloud Mail app, no mail server |
+| Calendar, Contacts, Talk, Deck | none | Calendar | all four | Calendar, Contacts, Talk |
+
+`./demo up frankendesk --with all` starts every part. `./demo profiles <demo>` lists the parts a demo has.
+
+Zuiddrecht's OpenProject is part of its snapshot: its database sits in the demo's PostgreSQL, and every user is connected to it ahead of time. So it is not a profile there.
+
+None of the demos runs a mail server. The Mail app is there so the top bar and the widgets show it; a user who wants a mailbox adds their own account.
+
+## What it costs
+
+<!-- measurements -->
+
+## Language
+
+| Demo | Default | Other |
+|---|---|---|
+| Zuiddrecht | English | Dutch |
+| La Frankendesk | English | Dutch |
+| KVK | Dutch | English |
+
+Each user switches under **Settings**, **Personal info**, **Language**. To start a whole demo in the other language, set `DEMO_LANGUAGE` in `demos/<demo>/.env` and start it again (`./demo reset <demo>`). An administrator sets it for one person:
+
+```bash
+DEMO=zuiddrecht docker compose exec -u www-data nextcloud php occ user:setting pieter core lang nl
+```
+
+Dates follow the **Locale** setting, not the language. What stays in one language is in [HOW-IT-WORKS.md](HOW-IT-WORKS.md#what-stays-in-one-language).
+
+## Behind a domain with HTTPS
+
+Put each demo behind a reverse proxy that ends TLS, one domain per service, and set the addresses in `demos/<demo>/.env`. The values apply on the first start of the containers, so start over after a change: `./demo reset <demo>`.
+
+Zuiddrecht, with three domains:
+
+```bash
+TRUSTED_DOMAINS=localhost zuiddrecht.example.nl
+OVERWRITE_PROTOCOL=https
+OVERWRITE_CLI_URL=https://zuiddrecht.example.nl
+NEXTCLOUD_URL=https://zuiddrecht.example.nl
+OPENPROJECT_URL=https://openproject.zuiddrecht.example.nl
+OPENPROJECT_HOST=openproject.zuiddrecht.example.nl
+OPENPROJECT_HTTPS=true
+KEYCLOAK_URL=https://login.zuiddrecht.example.nl
+KEYCLOAK_CLIENT_SECRET=a-long-secret-of-your-own
+ADMIN_PASSWORD=your-own
+DEMO_PASSWORD=your-own
+```
+
+The proxy sends the first domain to `PORT`, the second to `OPENPROJECT_PORT` and the third to `KEYCLOAK_PORT`. Nextcloud and OpenProject call each other on these addresses, so the server must reach its own domains. The first start writes the new addresses into both.
+
+KVK takes the same `TRUSTED_DOMAINS`, `OVERWRITE_PROTOCOL`, `OVERWRITE_CLI_URL`, `NEXTCLOUD_URL`, `KEYCLOAK_URL` and `KEYCLOAK_CLIENT_SECRET`.
+
+La Frankendesk takes `TRUSTED_DOMAINS` (keep `nextcloud` in it: Euro-Office calls Nextcloud by that name), `OVERWRITE_PROTOCOL`, `OVERWRITE_CLI_URL`, `NEXTCLOUD_URL`, `KEYCLOAK_URL`, `OFFICE_URL` and `OFFICE_JWT_SECRET`. Its optional parts are wired to `localhost` ports in `keycloak/realm.json` and `matrix/`; on a domain, change those files too.
+
+## Building your own images
+
+The images are published to ghcr.io by the `Image` workflow, which runs only when started by hand. To build a demo on your own machine:
+
+```bash
+./demo build zuiddrecht
+./demo up zuiddrecht
+```
+
+`./demo build` runs [`base/snapshot.sh`](../base/snapshot.sh) and builds `ghcr.io/conductionnl/workspace-demo-<demo>` and `-<demo>-db` with the tag `latest`. `up` then uses those local images. A build needs internet and, for apps built from source, a GitHub token: the script takes `GITHUB_TOKEN` or the token of `gh auth`, so composer is not rate limited.
+
+### Pinning an app to a commit
+
+The pins of each demo are in `demos/<demo>/apps.env`. Change one there, or give it for one build:
+
+```bash
+THEMATIQ_REF=feat/my-change ./demo build kvk        # a branch
+LAUNCHPAD_REF=a515f775b09ad7ff98979cf50030f55fa99dbfa6 ./demo build zuiddrecht
+THEMATIQ_REF=v1.2.55-unstable.20261201170057 ./demo build frankendesk   # back to a release
+```
+
+A ref that starts with `v` is a release package. Any other ref is built from source the way the app's release does. Pins work for thematiq, launchpad, OpenRegister, dossiq, pipelinq, OpenCatalogi, learniq and decidiq.
+
+The `Image` workflow takes the same pins as inputs, resolves a branch to its commit, builds, starts the demo, runs its smoke test and compdiff, and publishes both images for amd64 and arm64.
+
+## Checking a running demo
+
+```bash
+./demo check zuiddrecht
+```
+
+runs `demos/<demo>/smoke.sh`: the apps, the token set, the logins, Keycloak, the example data and, for La Frankendesk, each optional part that runs.
+
+## Measuring against the boards
+
+compdiff, in [design-system](https://github.com/ConductionNL/design-system) (`scripts/screens/compdiff`), compares each board of a demo with the running demo, component by component. The boards and their routes and accounts are in `.github/compdiff/<demo>.tsv` and `<demo>.env`. A demo with a `<demo>.baseline.json` fails the measure when a board gets more flags than the baseline; the KVK demo has no baseline yet and only reports.
+
+Run it locally against a running demo, with Node and a design-system checkout:
+
+```bash
+git clone --depth 1 https://github.com/ConductionNL/design-system ../design-system
+./demo up zuiddrecht --wait
+./demo measure zuiddrecht ../design-system out/compdiff-zuiddrecht
+```
+
+The reports (`.md`, `.json`) and both screenshots per board land in the output folder, with `counts.md`. The measure reads the demo's address from its running container, so it works on any port. When a count drops, copy the new counts from `counts.json` into the baseline in a pull request.
+
+## Resetting
+
+| Command | What it does |
+|---|---|
+| `./demo down <demo>` | Stops the demo and removes its containers, with every change in them |
+| `./demo up <demo>` | Starts a clean demo again |
+| `./demo reset <demo> [--with ...]` | Both in one go |
+| `DEMO=<demo> docker compose stop` | Pauses the demo and keeps everything |
+| `DEMO=<demo> docker compose start` | Carries on |
+
+The demos live in their containers, not in volumes. The one exception is La Frankendesk's Docs, whose signing keys sit in the volume `docs-keys`; `./demo down frankendesk -v` removes that too.
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| `port is already allocated` | Another program uses the port. Set other ports in `demos/<demo>/.env`. |
+| `all predefined address pools have been fully subnetted` | Docker has no free networks left. Set `SUBNET=10.250.80.0/24` (or another free range) in `demos/<demo>/.env`. |
+| `manifest unknown` or `denied` when pulling a `workspace-demo` image | The images are not published yet. Build them with `./demo build <demo>`. |
+| `Access through untrusted domain` | The address is not in `TRUSTED_DOMAINS`. Add it and reset the demo. |
+| **Log in with Keycloak** fails | Keycloak takes up to a few minutes after the first start. Check `./demo status <demo>`. |
+| Work packages stay empty in Zuiddrecht | OpenProject is still starting. It needs about 1 GB of memory. |
+| A La Frankendesk tile leads nowhere | The part behind it is a profile you did not start. |

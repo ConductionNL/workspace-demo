@@ -1,0 +1,169 @@
+# Workspace demo
+
+Three demo workplaces on Nextcloud, in one Docker setup. Each one starts in seconds on your own machine, with users, dashboards, cases and customer contacts already filled in.
+
+| Demo | What it shows | Start |
+|---|---|---|
+| [Gemeente Zuiddrecht](demos/zuiddrecht/README.md) | The workplace of a municipality that does not exist, linked to OpenProject. English by default. | `./demo up zuiddrecht` |
+| [La Frankendesk](demos/frankendesk/README.md) | Nextcloud in the design language of La Suite numérique, with the parts of openDesk as options: office, chat, wiki, projects and docs. | `./demo up frankendesk` |
+| [KVK](demos/kvk/README.md) | A mock-up workplace for the Business Register, in the KVK house style. Dutch by default. | `./demo up kvk` |
+
+> **About the KVK demo.** The KVK house style and logo belong to KVK, the Netherlands Chamber of Commerce. They are used with KVK's permission, for a hackathon. All names, numbers and data in the demo are made up.
+
+<!-- screenshots -->
+
+## Quick start
+
+You need [Docker](https://docs.docker.com/get-docker/) with Compose v2 and Git. On Windows, run the commands in WSL or Git Bash.
+
+```bash
+git clone https://github.com/ConductionNL/workspace-demo.git
+cd workspace-demo
+./demo up zuiddrecht
+```
+
+Open <http://localhost:8080> and log in as `pieter` with password `Zuiddrecht-demo-2026!`.
+
+The other demos start the same way:
+
+```bash
+./demo up frankendesk                                         # http://localhost:8700, ines
+./demo up frankendesk --with office,chat,wiki,projects,docs   # La Frankendesk with every part
+./demo up kvk                                                 # http://localhost:8750, sanne.verhoeven
+```
+
+Stop and start over:
+
+```bash
+./demo status                 # every demo and its containers
+./demo logs zuiddrecht        # follow the logs
+./demo down zuiddrecht        # stop and throw the demo away
+./demo reset kvk              # a clean demo again
+```
+
+Without the script, `DEMO` picks the demo and Compose profiles pick the parts:
+
+```bash
+DEMO=zuiddrecht docker compose up -d
+DEMO=frankendesk docker compose --profile chat --profile wiki up -d
+```
+
+The images are published by hand. Until a demo's images are on ghcr.io, build them on your machine first with `./demo build <demo>` (see [docs/SETUPS.md](docs/SETUPS.md#building-your-own-images)).
+
+Every setup, with its memory, disk and start time, is in [docs/SETUPS.md](docs/SETUPS.md). How the demos are built and why they start fast is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
+
+## Ports and logins
+
+Each demo has its own ports, so they run side by side. Change them in `demos/<demo>/.env`.
+
+| Demo | Address | Service | User | Password |
+|---|---|---|---|---|
+| Zuiddrecht | <http://localhost:8080> | Nextcloud | `pieter` | `Zuiddrecht-demo-2026!` |
+| | <http://localhost:8081> | OpenProject | `pieter` | `Zuiddrecht-demo-2026!` |
+| | <http://localhost:8082> | Keycloak | `admin` | `admin` |
+| La Frankendesk | <http://localhost:8700> | Nextcloud | `ines` | `Frankendesk-demo-2026!` |
+| | <http://localhost:8701> | Euro-Office (`office`) | opened from Nextcloud | |
+| | <http://localhost:8702> | Keycloak | `admin` | `admin` |
+| | <http://localhost:8703> | OpenProject (`projects`) | `ines` | `Frankendesk-demo-2026!` |
+| | <http://localhost:8704/xwiki> | XWiki (`wiki`) | through Keycloak | |
+| | <http://localhost:8705> | Element (`chat`), with Synapse on 8706 | through Keycloak | |
+| | <http://localhost:8707> | Docs (`docs`) | through Keycloak | |
+| KVK | <http://localhost:8750> | Nextcloud | `sanne.verhoeven` | `KVK-demo-2026!` |
+| | <http://localhost:8752> | Keycloak | `admin` | `admin` |
+
+In every demo the Nextcloud administrator is `admin` with password `admin`. Each demo README lists its other users. The passwords are public: use the demos only as demos.
+
+## What is in it
+
+Every demo is one Nextcloud with Conduction's apps inside it, next to PostgreSQL, Redis and Keycloak. The other services run in the demo that names them.
+
+```mermaid
+flowchart LR
+    browser([Browser])
+
+    subgraph nc["Nextcloud 34, one per demo (openDesk, MijnBureau)"]
+        launchpad["Launchpad<br/>start page and widgets"]:::ours
+        thematiq["thematiq<br/>house style: zuiddrecht, kvk,<br/>frankendesk on La Suite's design"]:::ours
+        openregister["OpenRegister<br/>registers, BRP and KVK demo data"]:::ours
+        dossiq["dossiq<br/>cases"]:::ours
+        pipelinq["pipelinq<br/>customer contact"]:::ours
+        opencatalogi["OpenCatalogi<br/>publications (Zuiddrecht)"]:::ours
+        learniq["learniq and decidiq<br/>(KVK)"]:::ours
+        useroidc["user_oidc<br/>login through Keycloak"]:::ncapp
+        mailapp["Nextcloud Mail app<br/>(Zuiddrecht, KVK)"]:::choice
+        iop["integration_openproject<br/>(Zuiddrecht)"]:::ncapp
+        eoapp["Euro-Office connector<br/>(La Frankendesk)"]:::ncapp
+    end
+
+    pg[("PostgreSQL 17<br/>Nextcloud database")]:::infra
+    redis[("Redis")]:::infra
+    keycloak["Keycloak<br/>demo users (MijnBureau;<br/>openDesk uses Nubus)"]:::mijnbureau
+    op["OpenProject 17.9<br/>(Zuiddrecht; La Frankendesk: projects)"]:::opendesk
+    opdb[("OpenProject database<br/>in the demo's PostgreSQL (Zuiddrecht),<br/>its own PostgreSQL (La Frankendesk)")]:::infra
+    eo["Euro-Office<br/>(La Frankendesk: office)<br/>in the Collabora slot"]:::choice
+    matrix["Element and Synapse<br/>(La Frankendesk: chat)<br/>openDesk, MijnBureau"]:::opendesk
+    xwiki["XWiki<br/>(La Frankendesk: wiki)"]:::opendesk
+    docs["La Suite Docs<br/>(La Frankendesk: docs)<br/>also in openDesk and MijnBureau"]:::lasuite
+
+    browser --> launchpad
+    browser --> keycloak
+    useroidc --> keycloak
+    matrix --> keycloak
+    xwiki --> keycloak
+    docs --> keycloak
+    nc --> pg
+    nc --> redis
+    iop <--> op
+    op --> opdb
+    eoapp <--> eo
+    dossiq --> openregister
+    pipelinq --> openregister
+    opencatalogi --> openregister
+    launchpad --> dossiq
+    launchpad --> pipelinq
+
+    subgraph legend["Legend"]
+        direction LR
+        l1["Conduction app"]:::ours
+        l2["Nextcloud app"]:::ncapp
+        l3["Part of openDesk"]:::opendesk
+        l4["From La Suite numérique"]:::lasuite
+        l5["Used by MijnBureau"]:::mijnbureau
+        l6["Our choice where they differ"]:::choice
+        l7["Infrastructure"]:::infra
+    end
+
+    classDef ours fill:#dbe9ff,stroke:#1a509f,color:#0b1f3a
+    classDef ncapp fill:#e8f1fb,stroke:#0082c9,color:#0b1f3a
+    classDef opendesk fill:#ffe9d6,stroke:#c25a00,color:#3a1a00
+    classDef lasuite fill:#ebe9ff,stroke:#4844ad,color:#1d1a4d
+    classDef mijnbureau fill:#ffe0ec,stroke:#a3195b,color:#3d0a22
+    classDef choice fill:#e3f6e8,stroke:#2e7d32,color:#0f2e12
+    classDef infra fill:#eeeeee,stroke:#666666,color:#222222
+```
+
+The choices we made:
+
+- **One Nextcloud as the workplace.** Nextcloud is part of openDesk and MijnBureau. Launchpad, an app inside it, is the start page, where openDesk has a portal and MijnBureau has Bureaublad.
+- **Office: Euro-Office, not Collabora Online.** openDesk and MijnBureau use Collabora in this slot. La Frankendesk uses Euro-Office, the office suite of Nextcloud and IONOS.
+- **Mail: the Nextcloud Mail app, without a mail server.** openDesk ships OX App Suite, MijnBureau lists La Suite's Messages. Zuiddrecht and KVK have the Mail app in Nextcloud. Nobody gets a mailbox; a user adds their own account.
+- **Login: Keycloak.** MijnBureau uses Keycloak; openDesk uses Univention's Nubus for its portal and identity management.
+- **Design: thematiq.** La Frankendesk draws La Suite numérique's design language over Nextcloud with thematiq's `frankendesk` token set (built on its `lasuite` set). Zuiddrecht and KVK use their own token sets.
+
+Where the parts come from, as listed by [openDesk](https://gitlab.opencode.de/bmi/opendesk/deployment/opendesk) (Element, Notes (aka Docs), CryptPad, Nextcloud, OX App Suite, XWiki, Nubus, OpenProject, Jitsi, Collabora) and by [MijnBureau](https://minbzk.github.io/mijn-bureau-infra/docs/components/bureaublad) (among others Keycloak, Bureaublad, Docs, Drive, Nextcloud, Collabora, Element, Messages, Meet).
+
+## Inspired by
+
+This idea is not new. [MijnBureau](https://github.com/MinBZK/mijn-bureau), by the Dutch Ministry of the Interior (BZK), explores open source collaboration software for, by and with governments. It puts parts of Germany's [openDesk](https://www.opendesk.eu/en) and France's [La Suite numérique](https://lasuite.numerique.gouv.fr/en) together in one workspace. We took our inspiration from it. The blog post [La Frankendesk](https://www.conduction.nl/academy/blog/la-frankendesk/) tells how La Frankendesk came about.
+
+openDesk and MijnBureau both put a start page above the separate applications. openDesk has a portal with tiles: a click opens the application in a new tab. MijnBureau goes further with [Bureaublad](https://minbzk.github.io/mijn-bureau-infra/docs/components/bureaublad), a separate application that fetches data from the parts and shows it on one screen.
+
+We chose a dashboard inside Nextcloud itself. Three reasons:
+
+- **Fewer moving parts.** Launchpad is a Nextcloud app. There is no separate portal service with its own database, login and updates.
+- **More functionality.** Files, calendar, contacts and the whole Nextcloud App Store come with it. The dashboard does not have to rebuild them.
+- **Widgets from the apps themselves.** Every Nextcloud app can offer a widget, and Launchpad puts it on the dashboard. A new app brings its own widget. Nobody builds a connection per app.
+
+## Licence
+
+[EUPL-1.2](LICENSE). Made by [Conduction](https://conduction.nl). The KVK house style and logo, and the design languages of La Suite and the Rijksoverheid shown in the screenshots, are not covered by this licence.
