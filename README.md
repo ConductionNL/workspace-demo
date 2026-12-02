@@ -1,6 +1,6 @@
 # Workspace demo
 
-Three demo workplaces on Nextcloud, in one Docker setup. Each one starts in seconds on your own machine, with users, dashboards, cases and customer contacts already filled in.
+Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your own machine and its Nextcloud answers within seconds of the start, with users, dashboards, cases and customer contacts already filled in.
 
 | Demo | What it shows | Start |
 |---|---|---|
@@ -16,11 +16,11 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one starts in seco
 | **La Frankendesk**, in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) |
 | **KVK** | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) |
 
-thematiq carries more token sets than these three, among them `lasuite`, `cunningham` and the Dutch central government's `rijkshuisstijl`. A set that is another organisation's house style, such as `kvk` or `rijkshuisstijl`, is applied only after an administrator confirms the organisation may use it. The KVK house style and logo are used with KVK's permission, for a hackathon.
+thematiq carries more token sets than these three, among them `lasuite`, `cunningham` and the Dutch central government's `rijkshuisstijl`. A set that is another organisation's house style, such as `kvk` or `rijkshuisstijl`, is applied only after an administrator confirms the organisation may use it.
 
 ## Quick start
 
-You need [Docker](https://docs.docker.com/get-docker/) with Compose v2 and Git. On Windows, run the commands in WSL or Git Bash.
+You need [Docker](https://docs.docker.com/get-docker/) with Compose 2.20 or later (for `include`) and Git. On Windows, run the commands in WSL or Git Bash.
 
 ```bash
 git clone https://github.com/ConductionNL/workspace-demo.git
