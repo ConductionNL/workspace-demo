@@ -187,3 +187,17 @@ The demos live in their containers, not in volumes. The one exception is La Fran
 | **Log in with Keycloak** fails | Keycloak takes up to a few minutes after the first start. Check `./demo status <demo>`. |
 | Work packages stay empty in Zuiddrecht | OpenProject is still starting. It needs about 1 GB of memory. |
 | A La Frankendesk tile leads nowhere | The part behind it is a profile you did not start. |
+
+## Another house style
+
+Every demo can wear another thematiq token set. Switch it on a running demo, for example Zuiddrecht:
+
+```bash
+docker compose -p workspace-demo-zuiddrecht exec -u www-data nextcloud php occ thematiq:theme:list
+docker compose -p workspace-demo-zuiddrecht exec -u www-data nextcloud php occ thematiq:theme:set <set> --sync-core
+```
+
+Reload the page after a few seconds. `./demo reset zuiddrecht` brings the demo's own style back.
+
+A set that is another organisation's house style, such as `kvk` or `rijkshuisstijl`, is refused until an administrator confirms the organisation may use it, on thematiq's admin page. Only confirm that when it is true. The Rijksoverheid allows its house style only for work it commissions.
+

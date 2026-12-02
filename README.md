@@ -15,8 +15,11 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your o
 | **Zuiddrecht** | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) |
 | **La Frankendesk**, in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) |
 | **KVK** | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) |
+| **Rijksoverheid**, an example on the Zuiddrecht demo | ![Login page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-login.png) | ![Pieter's Today page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-start.png) |
 
 thematiq carries more token sets than these three, among them `lasuite`, `cunningham` and the Dutch central government's `rijkshuisstijl`. A set that is another organisation's house style, such as `kvk` or `rijkshuisstijl`, is applied only after an administrator confirms the organisation may use it.
+
+> **About the Rijksoverheid example.** The screenshots show thematiq's `rijkshuisstijl` set applied to the Zuiddrecht demo, to show what a central government workplace can look like. The Rijksoverheid house style and logo belong to the Dutch central government, which allows their use only for work it commissions. No demo ships with this style switched on. See [Another house style](docs/SETUPS.md#another-house-style).
 
 ## Quick start
 
