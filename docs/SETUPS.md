@@ -209,7 +209,7 @@ A set that is another organisation's house style is refused until you add `--con
 | Rijksoverheid | `rijkshuisstijl` | `./demo up zuiddrecht --style rijkshuisstijl --confirm` | no, Zuiddrecht's |
 | Gemeente Baarn | `baarn` | `./demo up zuiddrecht --style baarn --confirm` | no, Zuiddrecht's |
 | Basisschool De Wilgenboom | `wilgenboom` | `./demo up zuiddrecht --style wilgenboom` | no, Zuiddrecht's |
-| Vaartveld College | `vaartveld` | `./demo up zuiddrecht --style vaartveld` | no, Zuiddrecht's |
+| Zuiddrecht College | `vaartveld` | `./demo up zuiddrecht --style vaartveld` | no, Zuiddrecht's |
 | Esdoornveen, mbo college | `esdoornveen` | `./demo up zuiddrecht --style esdoornveen` | no, Zuiddrecht's |
 | Warmtepompacademie | `warmtepompacademie` | `./demo up zuiddrecht --style warmtepompacademie` | no, Zuiddrecht's |
 | La Suite numérique | `lasuite` | `./demo up frankendesk --style lasuite` | no, La Frankendesk's |
