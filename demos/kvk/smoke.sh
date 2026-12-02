@@ -20,6 +20,8 @@ occ config:app:get theming name | grep -qx 'Kamer van Koophandel' || fail "themi
 occ config:app:get thematiq menu.pinned | grep -qx '\["launchpad","dossiq","pipelinq","calendar","mail"\]' || fail "pinned apps"; ok "pinned apps"
 get "" "$base/index.php/apps/theming/image/logo" | grep -q '<svg' || fail "KVK logo"; ok "KVK logo"
 get "sanne.verhoeven:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "sanne.verhoeven logs in"; ok "sanne.verhoeven logs in"
+get "sanne.verhoeven:$pw" "$base/ocs/v2.php/apps/dashboard/api/v2/widget-items?widgets%5B%5D=recommendations&format=json" | grep -q '"ocs"' \
+    || fail "widget items for the Launchpad cards"; ok "widget items for the Launchpad cards"
 
 occ user_oidc:provider | grep -q KVK-account || fail "KVK-account is the OpenID Connect provider"; ok "KVK-account is the OpenID Connect provider"
 kc=$(published keycloak 8080)
