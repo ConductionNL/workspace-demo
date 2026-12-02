@@ -1,0 +1,82 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Starts GreenMail, the demo's mail server, with the demo's mailboxes in it.
+# GreenMail keeps mail in memory, so every start loads them again from
+# /demo-mail/mailboxes/<address>/<folder>/*.eml. It only delivers inside the
+# demo: mail to any address lands in a mailbox here, nothing goes out.
+#
+# Two things the files may carry for the demo:
+#   Date: <expression>   a GNU date expression ("35 minutes ago", "yesterday
+#                        14:20"), so the mail is always recent. A normal date
+#                        stays as it is.
+#   X-Demo-Read: yes     the mail starts as read; every other mail is unread.
+#
+# Any login is accepted with any password (the demo's mail password is
+# documented as public), so every demo user can sign in to their own address.
+# The healthcheck waits for /tmp/mail-ready, written once the mail is loaded.
+set -eu
+
+source=/demo-mail/mailboxes
+preload=/tmp/mailboxes
+rm -rf "$preload" /tmp/mail-ready
+mkdir -p "$preload"
+if [ -d "$source" ]; then
+    cp -R "$source/." "$preload/"
+fi
+
+find "$preload" -type f -name '*.eml' | while read -r file; do
+    expression=$(sed -n '1,/^\r\{0,1\}$/{s/^Date: *\(.*[^\r]\)\r\{0,1\}$/\1/p}' "$file" | head -n 1)
+    if [ -n "$expression" ]; then
+        date=$(date -R -d "$expression")
+        sed -i "0,/^Date: [^\r]*/s//Date: $date/" "$file"
+    fi
+done
+
+java $JAVA_OPTS \
+    -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap \
+    -Dgreenmail.hostname=0.0.0.0 \
+    -Dgreenmail.auth.disabled \
+    -Dgreenmail.users.login=email \
+    -Dgreenmail.preload.dir="$preload" \
+    -jar /home/greenmail/greenmail-standalone.jar &
+server=$!
+trap 'kill "$server"' TERM INT
+
+until (exec 3<>/dev/tcp/127.0.0.1/3143) 2>/dev/null; do
+    kill -0 "$server" || exit 1
+    sleep 1
+done
+
+# One IMAP command; prints the answer up to its tagged line.
+imap() {
+    printf '%s\r\n' "$2" >&3
+    while IFS= read -r line <&3; do
+        echo "$line"
+        case "$line" in "$1 "*) break ;; esac
+    done
+}
+
+# Marks the mail with X-Demo-Read as read, in every folder of every mailbox.
+for mailbox in "$preload"/*/; do
+    [ -d "$mailbox" ] || continue
+    address=$(basename "$mailbox")
+    exec 3<>/dev/tcp/127.0.0.1/3143
+    read -r _ <&3
+    imap a1 "a1 LOGIN $address demo" >/dev/null
+    for folder in "$mailbox"*/; do
+        [ -d "$folder" ] || continue
+        imap a2 "a2 SELECT \"$(basename "$folder")\"" >/dev/null
+        read_mail=$(imap a3 'a3 SEARCH HEADER X-Demo-Read yes' | sed -n 's/^\* SEARCH *//p' | tr -d '\r' | tr ' ' ',')
+        if [ -n "$read_mail" ]; then
+            imap a4 "a4 STORE $read_mail +FLAGS.SILENT (\\Seen)" >/dev/null
+        fi
+    done
+    imap a5 'a5 LOGOUT' >/dev/null
+    exec 3>&-
+    echo "Mailbox $address loaded."
+done
+
+touch /tmp/mail-ready
+wait "$server"
