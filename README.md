@@ -20,7 +20,7 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your o
 |---|---|---|
 | [Gemeente Zuiddrecht](demos/zuiddrecht/README.md) | The workplace of a municipality that does not exist, linked to OpenProject. English by default. | `./demo up zuiddrecht` |
 | [La Frankendesk](demos/frankendesk/README.md) | Nextcloud in the design language of La Suite numérique, with the parts of openDesk as options: office, chat, wiki, projects and docs. | `./demo up frankendesk` |
-| [KVK](demos/kvk/README.md) | A mock-up workplace for the Business Register, in the KVK house style. Dutch by default. | `./demo up kvk` |
+| [KVK](demos/kvk/README.md) | A mock-up workplace for the Business Register, in the KVK house style. English by default, `--lang nl` for Dutch. | `./demo up kvk` |
 | [Rijksoverheid](docs/SETUPS.md#house-styles), an example | The Zuiddrecht demo in the house style of the Dutch central government. Not switched on by default: see the note under the screenshots. | `./demo up zuiddrecht --style rijkshuisstijl --confirm` |
 | [Baarn, four schools and every other house style](docs/SETUPS.md#house-styles) | One of the demos in another organisation's house style, from thematiq. The people, cases and boards stay the demo's own. | `./demo up zuiddrecht --style baarn --confirm` |
 

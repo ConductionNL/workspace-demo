@@ -52,7 +52,7 @@ All people, businesses and numbers are made up. The citizen service numbers are 
 
 ## Language
 
-The demo starts in English. A user switches to Dutch under **Settings**, **Personal info**, **Language**. Dashboards, widgets, announcements and news follow the language. `DEMO_LANGUAGE=nl` in `demos/zuiddrecht/.env` starts the whole demo in Dutch. What stays in one language is listed in [docs/HOW-IT-WORKS.md](../../docs/HOW-IT-WORKS.md#what-stays-in-one-language).
+The demo starts in English. A user switches to Dutch under **Settings**, **Personal info**, **Language**. Dashboards, widgets, announcements and news follow the language. `./demo reset zuiddrecht --lang nl` starts the whole demo in Dutch. What stays in one language is listed in [docs/HOW-IT-WORKS.md](../../docs/HOW-IT-WORKS.md#what-stays-in-one-language).
 
 ## Another house style
 

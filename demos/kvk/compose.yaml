@@ -29,7 +29,7 @@ services:
     environment:
       NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1}
       SNAPSHOT_LANGUAGE: nl
-      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-nl}
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
       # The login button reads "Inloggen met KVK-account": the demo's Keycloak
       # stands in for the KVK-account staff sign in with.
       OIDC_PROVIDER: KVK-account
