@@ -218,6 +218,8 @@ Every demo can wear another house style: one of the token sets in thematiq. You 
 
 A set that is another organisation's house style is refused until you add `--confirm`. Add it only when that organisation allows it. The confirmation goes in the demo's database and is gone after `./demo reset`.
 
+Some sets leave the logo to the administrator, Baarn among them. The demo ships such logos in [styles/](../styles/README.md) and uploads the one for the set you pick.
+
 | Organisation | Set | How to bring it up | Own data |
 |---|---|---|---|
 | Gemeente Zuiddrecht | `zuiddrecht` | `./demo up zuiddrecht` | yes |
