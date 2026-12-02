@@ -27,8 +27,11 @@ for app in learniq decidiq; do
 done
 occ app:enable calendar
 occ app:disable firstrunwizard
-# Launchpad is the start page; Nextcloud's own Dashboard would be a second one.
-occ app:disable dashboard
+# Launchpad is the start page; Nextcloud's own Dashboard would be a second one,
+# so it stays out of the top bar and the apps menu (menu.hidden below). The app
+# itself stays enabled: its widget-items API feeds the Launchpad cards that show
+# a Nextcloud widget ("Recente bestanden", "E-mail"); without it they stay empty.
+occ app:enable dashboard
 # Mail (the Mail tab and the Postbus widget), Talk and Contacts: three of the
 # eleven apps of board kvk/AppMenu. The image fetched them from the app store
 # (image/appstore-apps.sh); an app it could not fetch is left out. The stack has
@@ -87,7 +90,7 @@ occ config:app:set thematiq menu.showCreateRow --value=false
 occ config:app:set thematiq menu.topBarTitles --value=true
 # Nextcloud's own apps the boards do not list stay out of the menu for everyone
 # (an administrator still reaches them by address).
-occ config:app:set thematiq menu.hidden --value='["photos","activity","openregister","richdocuments","office"]'
+occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister","richdocuments","office"]'
 # Nextcloud 34 ends the apps menu with an "App store" tile (apps.nextcloud.com)
 # for accounts without admin rights; board kvk/AppMenu has none. Core's own
 # switch hides it, administrators keep their "More apps" tile.
