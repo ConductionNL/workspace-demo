@@ -26,6 +26,10 @@ for app in learniq decidiq; do
     occ app:enable "$app" || echo "$app could not be enabled; the demo goes on without it." >&2
 done
 occ app:enable calendar
+# Euro-Office opens the documents in Files and in a case's files in the browser.
+# The document server runs next to Nextcloud with --with office.
+occ app:enable eurooffice
+occ config:system:set allow_local_remote_servers --value=true --type=boolean
 occ app:disable firstrunwizard
 # Launchpad is the start page; Nextcloud's own Dashboard would be a second one,
 # so it stays out of the top bar and the apps menu (menu.hidden below). The app

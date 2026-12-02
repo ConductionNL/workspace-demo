@@ -27,15 +27,18 @@ services:
     ports:
       - "${PORT:-8750}:80"
     environment:
-      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1}
+      # Euro-Office reaches Nextcloud by its service name.
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud}
       SNAPSHOT_LANGUAGE: nl
-      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-nl}
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
       # The login button reads "Inloggen met KVK-account": the demo's Keycloak
       # stands in for the KVK-account staff sign in with.
       OIDC_PROVIDER: KVK-account
       OIDC_LOGIN_LABEL: Inloggen met {name}
       OIDC_DISCOVERY_URI: http://keycloak:8080/realms/kvk/.well-known/openid-configuration
       OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-kvk-demo-nextcloud-secret}
+      OFFICE_URL: ${OFFICE_URL:-http://localhost:8751/}
+      OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:-kvk-demo-office-secret-change-me}
 
   # GreenMail, the demo's mail server (base/mail). Every person has a mailbox
   # at their own address; the ones in demos/kvk/mail start with mail in
@@ -56,6 +59,24 @@ services:
       NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8750}}
     volumes:
       - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+
+  # Euro-Office, the office suite of Nextcloud and IONOS: a document in a case
+  # opens in its editor in the browser. Optional: ./demo up kvk --with office.
+  office:
+    image: ghcr.io/euro-office/documentserver:${OFFICE_TAG:-v9.3.8}
+    profiles: [office]
+    restart: unless-stopped
+    ports:
+      - "${OFFICE_PORT:-8751}:80"
+    environment:
+      JWT_ENABLED: "true"
+      JWT_SECRET: ${OFFICE_JWT_SECRET:-kvk-demo-office-secret-change-me}
+      ALLOW_PRIVATE_IP_ADDRESS: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost/healthcheck | grep -q true"]
+      interval: 30s
+      start_period: 180s
+      start_interval: 2s
 
 networks:
   default:

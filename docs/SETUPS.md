@@ -31,7 +31,7 @@ Their default ports do not overlap: Zuiddrecht 8080 to 8082, La Frankendesk 8700
 
 | Part | Profile | Zuiddrecht | La Frankendesk | KVK |
 |---|---|---|---|---|
-| Office (Euro-Office) | `office` | no | `--with office` | no |
+| Office (Euro-Office) | `office` | no | `--with office` | `--with office`, on :8751 |
 | Chat (Element and Synapse) | `chat` | no | `--with chat` | no |
 | Wiki (XWiki) | `wiki` | no | `--with wiki` | no |
 | Projects (OpenProject) | `projects` | always on, linked to Nextcloud | `--with projects`, not linked | no |
@@ -90,9 +90,9 @@ Building a demo yourself needs more: the build stage, the `apps` image and the s
 |---|---|---|
 | Zuiddrecht | English | Dutch |
 | La Frankendesk | English | Dutch |
-| KVK | Dutch | English |
+| KVK | English | Dutch |
 
-Each user switches under **Settings**, **Personal info**, **Language**. To start a whole demo in the other language, set `DEMO_LANGUAGE` in `demos/<demo>/.env` and start it again (`./demo reset <demo>`). An administrator sets it for one person:
+Each user switches under **Settings**, **Personal info**, **Language**. Every demo starts in English. To start a whole demo in Dutch, give `--lang nl`: `./demo reset kvk --lang nl`. The language applies on the first start of the containers, so use it with `reset` or on a demo that is not running. `DEMO_LANGUAGE=nl` in `demos/<demo>/.env` does the same for every start. An administrator sets it for one person:
 
 ```bash
 DEMO=zuiddrecht docker compose exec -u www-data nextcloud php occ user:setting pieter core lang nl

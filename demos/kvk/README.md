@@ -8,7 +8,7 @@ A demo workplace for the Business Register (Handelsregister) in the house style 
 ./demo up kvk
 ```
 
-Open <http://localhost:8750>. Keycloak runs next to it on <http://localhost:8752>. The demo is Dutch by default. An account takes the browser's language at its first login, so with an English browser Sanne reads English; switch under **Settings**, **Personal info**, **Language**.
+Open <http://localhost:8750>. Keycloak runs next to it on <http://localhost:8752>. The demo is English by default; `./demo reset kvk --lang nl` starts it in Dutch. Each user switches under **Settings**, **Personal info**, **Language**.
 
 ## Log in
 

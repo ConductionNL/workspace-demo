@@ -20,7 +20,7 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your o
 |---|---|---|
 | [Gemeente Zuiddrecht](demos/zuiddrecht/README.md) | The workplace of a municipality that does not exist, linked to OpenProject. English by default. | `./demo up zuiddrecht` |
 | [La Frankendesk](demos/frankendesk/README.md) | Nextcloud in the design language of La Suite numérique, with the parts of openDesk as options: office, chat, wiki, projects and docs. | `./demo up frankendesk` |
-| [KVK](demos/kvk/README.md) | A mock-up workplace for the Business Register, in the KVK house style. Dutch by default. | `./demo up kvk` |
+| [KVK](demos/kvk/README.md) | A mock-up workplace for the Business Register, in the KVK house style. English by default, `--lang nl` for Dutch. | `./demo up kvk` |
 | [Rijksoverheid](docs/SETUPS.md#house-styles), an example | The Zuiddrecht demo in the house style of the Dutch central government. Not switched on by default: see the note under the screenshots. | `./demo up zuiddrecht --style rijkshuisstijl --confirm` |
 | [Baarn, four schools and every other house style](docs/SETUPS.md#house-styles) | One of the demos in another organisation's house style, from thematiq. The people, cases and boards stay the demo's own. | `./demo up zuiddrecht --style baarn --confirm` |
 
@@ -36,7 +36,7 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your o
 
 thematiq carries about seventy token sets: municipalities such as Baarn, schools, La Suite and the Dutch central government's `rijkshuisstijl`. `--style` puts a demo in any of them; [House styles](docs/SETUPS.md#house-styles) shows how each one comes up. A set that is another organisation's house style needs `--confirm`, and only with that organisation's permission.
 
-> **About the Rijksoverheid example.** The screenshots show thematiq's `rijkshuisstijl` set applied to the Zuiddrecht demo, to show what a central government workplace can look like. The Rijksoverheid house style and logo belong to the Dutch central government, which allows their use only for work it commissions. No demo ships with this style switched on. See [Another house style](docs/SETUPS.md#house-styles).
+> **About the Rijksoverheid example.** The screenshots show thematiq's `rijkshuisstijl` set applied to the Zuiddrecht demo, to show what a central government workplace can look like. The Rijksoverheid house style and logo belong to the Dutch central government, which allows their use only for work it commissions. No demo ships with this style switched on. See [House styles](docs/SETUPS.md#house-styles).
 
 > **About the Baarn example.** The screenshots show thematiq's `baarn` set and the Baarn logo on the Zuiddrecht demo: `./demo up zuiddrecht --style baarn --confirm`. The house style and logo of Gemeente Baarn belong to Gemeente Baarn. The people, cases and data are Zuiddrecht's and made up. See [House styles](docs/SETUPS.md#house-styles).
 
@@ -60,13 +60,7 @@ The other demos start the same way:
 ./demo up kvk                                                 # http://localhost:8750, sanne.verhoeven
 ```
 
-Any demo can wear another house style from thematiq. The demo's own people and cases stay:
-
-```bash
-./demo styles zuiddrecht                         # every house style, with its id
-./demo up zuiddrecht --style wilgenboom          # a school's house style
-./demo up zuiddrecht --style baarn --confirm     # another organisation's: only with its permission
-```
+Each demo starts in English and in its own house style. [Language and house style](#language-and-house-style) shows how to change both.
 
 Stop and start over:
 
@@ -88,6 +82,63 @@ The images are published by hand. Until a demo's images are on ghcr.io, build th
 
 Every setup, with its memory, disk and start time, is in [docs/SETUPS.md](docs/SETUPS.md). How the demos are built and why they start fast is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
 
+## Language and house style
+
+You choose two things when you start a demo: its language and its house style. Both have a default, so `./demo up <demo>` needs neither.
+
+| Setting | Option | Default | Takes effect | Change it later |
+|---|---|---|---|---|
+| Language | `--lang <code>` | `en` (English) | when the demo is created | `./demo reset <demo> --lang <code>`, or per person in Settings |
+| House style | `--style <set>` | the demo's own | right after the start | `./demo style <demo> <set>`, in seconds |
+
+### Language
+
+Every demo starts in English. Give `--lang nl` to start it in Dutch:
+
+```bash
+./demo up kvk                      # English
+./demo reset kvk --lang nl         # the whole demo again, in Dutch
+```
+
+The language is set when the demo's containers are made. A running demo keeps its language, so switch with `reset`. That starts the demo clean.
+
+Each person can still switch on their own, under **Settings**, **Personal info**, **Language**. Start pages, widgets, announcements and news follow the language. What stays in one language is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md#what-stays-in-one-language).
+
+### House style
+
+A house style is a token set in [thematiq](https://github.com/ConductionNL/thematiq): the colours, typeface, logo, login page and layout. Each demo starts in its own:
+
+| Demo | Its own house style |
+|---|---|
+| Zuiddrecht | `zuiddrecht` |
+| La Frankendesk | `frankendesk` |
+| KVK | `kvk` |
+
+thematiq carries about seventy sets, among them municipalities such as Baarn, schools, La Suite and the Dutch central government. Any demo can wear any of them:
+
+```bash
+./demo styles zuiddrecht                         # every set, with its id
+./demo up zuiddrecht --style wilgenboom          # start in a school's house style
+./demo style zuiddrecht vaartveld                # switch a running demo, in seconds
+./demo style zuiddrecht zuiddrecht               # back to the demo's own
+```
+
+The style changes how the demo looks, not what is in it. The people, cases and start pages stay the demo's own.
+
+Some sets are another organisation's house style, such as `kvk`, `rijkshuisstijl` and `baarn`. thematiq refuses those until you add `--confirm`. Add it only when that organisation allows it. The confirmation lives in the demo's database, so `./demo reset` forgets it.
+
+A few sets leave the logo to the organisation. For those the demo carries the logo itself, in [styles/](styles/README.md), and uploads it with the style.
+
+### Both together
+
+```bash
+./demo reset zuiddrecht --style baarn --confirm --lang nl
+```
+
+This starts Zuiddrecht clean, in Dutch, in the Baarn house style. Every set and how it comes up is in [docs/SETUPS.md](docs/SETUPS.md#house-styles).
+
+Without the script, set `DEMO_LANGUAGE=nl` in `demos/<demo>/.env` for the language, and run `occ thematiq:theme:set <set> --sync-core` in the Nextcloud container for the style.
+
 ## Ports and logins
 
 Each demo has its own ports, so they run side by side. Change them in `demos/<demo>/.env`.
@@ -106,6 +157,7 @@ Each demo has its own ports, so they run side by side. Change them in `demos/<de
 | | <http://localhost:8707> | Docs (`docs`) | through Keycloak | |
 | KVK | <http://localhost:8750> | Nextcloud | `sanne.verhoeven` | `KVK-demo-2026!` |
 | | <http://localhost:8752> | Keycloak | `admin` | `admin` |
+| | <http://localhost:8751> | Euro-Office (`office`) | opened from Nextcloud | |
 
 In every demo the Nextcloud administrator is `admin` with password `admin`. Each demo README lists its other users. The passwords are public: use the demos only as demos.
 
