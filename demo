@@ -62,10 +62,34 @@ apply_style() {
                     echo json_encode($c);' "$set"
         )" > /dev/null
     fi
-    if ! occ thematiq:theme:set "$set" --sync-core; then
+    local previous output logo file
+    previous=$(occ config:app:get thematiq token_set 2>/dev/null || true)
+    if ! output=$(occ thematiq:theme:set "$set" --sync-core); then
+        echo "$output"
         echo "The house style was not applied. './demo styles $demo' lists the sets. A set that is" >&2
         echo "another organisation's house style needs --confirm, and only with that organisation's permission." >&2
         return 1
+    fi
+    echo "$output"
+    # Some sets leave the logo to the administrator. The demo ships it in
+    # styles/<set>/ and uploads it. Otherwise a logo uploaded for the previous
+    # style is cleared: thematiq never sets the header logo, and sets the logo
+    # only when the set brings its own.
+    logo=
+    for file in styles/"$set"/logo.*; do
+        [ -f "$file" ] && logo=$file && break
+    done
+    if [ -n "$logo" ]; then
+        docker cp -q "$logo" "$(dc ps -q nextcloud):/tmp/demo-logo"
+        dc exec -T nextcloud chown www-data /tmp/demo-logo
+        occ theming:config logo /tmp/demo-logo > /dev/null
+        occ theming:config logoheader /tmp/demo-logo > /dev/null
+        echo "Uploaded the logo of $set from $logo."
+    else
+        occ theming:config --reset logoheader > /dev/null
+        if [ "$previous" != "$set" ] && ! grep -q '^Applied to Nextcloud theming:.*logo' <<< "$output"; then
+            occ theming:config --reset logo > /dev/null
+        fi
     fi
 }
 

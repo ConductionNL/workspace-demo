@@ -63,6 +63,10 @@ The administrator is `admin` with password `admin`.
 
 Inês, Lukas, Aoife and Matteo handle cases in dossiq and see the customers in pipelinq. The cases, clients and leads are the demo data of those apps, which describes a Dutch municipality. dossiq's navigation follows board Sidebar through its `menu_overlay` setting.
 
+## Another house style
+
+`./demo up frankendesk --style <set>` starts this demo in another thematiq house style; La Frankendesk's people, cases and boards stay. [House styles](../../docs/SETUPS.md#house-styles) lists every set and how it comes up.
+
 ## Settings
 
 Copy `demos/frankendesk/.env.example` to `demos/frankendesk/.env`. The settings apply on the first start; change them, then `./demo reset frankendesk`.

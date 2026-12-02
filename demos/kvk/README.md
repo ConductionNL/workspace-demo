@@ -59,6 +59,10 @@ thematiq applies another organisation's house style only after an administrator 
 
 dossiq also installs its automatic packages and municipal demo case types on every instance. They do not belong in a KVK workplace, so the seed removes every case type the four packages do not ship, with its cases. To add a package, put it in `packages` in the seed and install it with `occ dossiq:package:install`.
 
+## Another house style
+
+`./demo up kvk --style <set>` starts this demo in another thematiq house style; the KVK demo's people, cases and boards stay. [House styles](../../docs/SETUPS.md#house-styles) lists every set and how it comes up.
+
 ## Settings
 
 Copy `demos/kvk/.env.example` to `demos/kvk/.env`. The settings apply on the first start; change them, then `./demo reset kvk`.

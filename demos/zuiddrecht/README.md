@@ -54,6 +54,17 @@ All people, businesses and numbers are made up. The citizen service numbers are 
 
 The demo starts in English. A user switches to Dutch under **Settings**, **Personal info**, **Language**. Dashboards, widgets, announcements and news follow the language. `DEMO_LANGUAGE=nl` in `demos/zuiddrecht/.env` starts the whole demo in Dutch. What stays in one language is listed in [docs/HOW-IT-WORKS.md](../../docs/HOW-IT-WORKS.md#what-stays-in-one-language).
 
+## Another house style
+
+The same demo wears any of thematiq's house styles, for example Gemeente Baarn or one of the schools. The people, cases and boards stay Zuiddrecht's.
+
+```bash
+./demo up zuiddrecht --style wilgenboom
+./demo up zuiddrecht --style baarn --confirm
+```
+
+`--confirm` is for a set that is another organisation's house style; use it only with that organisation's permission. [House styles](../../docs/SETUPS.md#house-styles) lists every set and how it comes up.
+
 ## Settings
 
 Copy `demos/zuiddrecht/.env.example` to `demos/zuiddrecht/.env`. The settings apply on the first start; change them, then `./demo reset zuiddrecht`.

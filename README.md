@@ -32,10 +32,13 @@ Three demo workplaces on Nextcloud, in one Docker setup. Each one runs on your o
 | **La Frankendesk**, in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) |
 | **KVK** | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) |
 | **Rijksoverheid**, an example on the Zuiddrecht demo | ![Login page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-login.png) | ![Pieter's Today page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-start.png) |
+| **Gemeente Baarn**, on the Zuiddrecht demo | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) |
 
 thematiq carries about seventy token sets: municipalities such as Baarn, schools, La Suite and the Dutch central government's `rijkshuisstijl`. `--style` puts a demo in any of them; [House styles](docs/SETUPS.md#house-styles) shows how each one comes up. A set that is another organisation's house style needs `--confirm`, and only with that organisation's permission.
 
 > **About the Rijksoverheid example.** The screenshots show thematiq's `rijkshuisstijl` set applied to the Zuiddrecht demo, to show what a central government workplace can look like. The Rijksoverheid house style and logo belong to the Dutch central government, which allows their use only for work it commissions. No demo ships with this style switched on. See [Another house style](docs/SETUPS.md#house-styles).
+
+> **About the Baarn example.** The screenshots show thematiq's `baarn` set and the Baarn logo on the Zuiddrecht demo: `./demo up zuiddrecht --style baarn --confirm`. The house style and logo of Gemeente Baarn belong to Gemeente Baarn. The people, cases and data are Zuiddrecht's and made up. See [House styles](docs/SETUPS.md#house-styles).
 
 ## Quick start
 
@@ -55,6 +58,14 @@ The other demos start the same way:
 ./demo up frankendesk                                         # http://localhost:8700, ines
 ./demo up frankendesk --with office,chat,wiki,projects,docs   # La Frankendesk with every part
 ./demo up kvk                                                 # http://localhost:8750, sanne.verhoeven
+```
+
+Any demo can wear another house style from thematiq. The demo's own people and cases stay:
+
+```bash
+./demo styles zuiddrecht                         # every house style, with its id
+./demo up zuiddrecht --style wilgenboom          # a school's house style
+./demo up zuiddrecht --style baarn --confirm     # another organisation's: only with its permission
 ```
 
 Stop and start over:
