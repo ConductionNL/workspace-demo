@@ -108,7 +108,7 @@ occ config:app:set thematiq app_menu_config --value='{
     {"id": "spreed", "description": {"nl": "overleg met je team", "en": "talk with your team"}},
     {"id": "learniq", "title": {"nl": "Werkinstructies", "en": "Work instructions"}, "description": {"nl": "learniq, procedures", "en": "learniq, procedures"}},
     {"id": "decidiq", "title": {"nl": "Besluiten", "en": "Decisions"}, "description": {"nl": "decidiq, weigeringen", "en": "decidiq, refusals"}},
-    {"id": "thematiq", "title": {"nl": "Thema", "en": "Theme"}, "description": {"nl": "thematiq, huisstijl", "en": "thematiq, house style"}},
+    {"id": "thematiq", "title": {"nl": "Thema", "en": "Theme"}, "description": {"nl": "thematiq, huisstijl", "en": "thematiq, house style"}, "href": "/index.php/settings/user/theming"},
     {"id": "contacts", "title": {"nl": "Contacten", "en": "Contacts"}, "description": {"nl": "collega'"'"'s en kantoren", "en": "colleagues and offices"}}
   ]}],
   "external_title": {"nl": "KVK-systemen", "en": "KVK systems"},
@@ -121,6 +121,11 @@ occ config:app:set thematiq menu.externalApps --value='[
   {"id": "ubo-register", "title": "UBO-register", "payoff": "belanghebbenden", "url": "https://www.kvk.nl/ubo/", "icon": {"library": "key"}, "visible": true, "order": 2},
   {"id": "deponeringen", "title": "Deponeringen", "payoff": "jaarrekeningen", "url": "https://www.kvk.nl/deponeren/", "icon": {"library": "book"}, "visible": true, "order": 3}
 ]'
+
+# The words in the top bar's search field (boards kvk/Header and kvk/LpStart):
+# Dossiq searches by KVK number, the intranet searches itself. Other apps keep
+# Nextcloud's own words.
+occ config:app:set thematiq search_placeholders --value='{"dossiq": "Zoek op KVK-nummer", "launchpad": "Zoek op het intranet"}'
 
 # The case types: objections and appeals, and the three Handelsregister packages.
 occ dossiq:package:install bezwaar-beroep handelsregister-inschrijving handelsregister-mutaties handelsregister-kwaliteit
