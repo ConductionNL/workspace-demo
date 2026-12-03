@@ -1,0 +1,10 @@
+{
+  "name": "workspace-demo-movies",
+  "private": true,
+  "description": "Records and cuts the workspace demo movies: ./demo movie <name>",
+  "license": "EUPL-1.2",
+  "dependencies": {
+    "ffmpeg-static": "5.3.0",
+    "playwright": "1.63.0"
+  }
+}
