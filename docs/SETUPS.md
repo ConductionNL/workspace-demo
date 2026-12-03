@@ -80,6 +80,8 @@ La Frankendesk's other parts, measured on 30 November 2026 on the same laptop, e
 | `wiki` | 1.9 GB | 1.6 GB | 11 minutes, including the install and one restart |
 | `docs` | 1.6 GB | 1.1 GB | 34 seconds |
 
+Every demo also runs ClamAV, which scans each upload: OpenRegister accepts no file without a working scanner. It adds about 0.2 GB of image and 1 to 1.5 GB of memory per demo, and needs a minute or two after the start before uploads work. The measurements above were made before ClamAV was added.
+
 Everything of La Frankendesk together needs about 12 GB of disk and 5 to 7 GB of memory. The three demos side by side, without La Frankendesk's parts, need about 4 GB of memory, and 6 GB with Euro-Office.
 
 Building a demo yourself needs more: the build stage, the `apps` image and the snapshot take another 5 to 10 GB while it runs. A build took 28 minutes for La Frankendesk (two apps built from source) and 74 minutes for KVK (seven apps from source). Zuiddrecht, with every app from a release, took 88 minutes of wall-clock time on a laptop that went to sleep in between; OpenProject's migrations and seed are the longest step.

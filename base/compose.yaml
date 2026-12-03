@@ -54,3 +54,16 @@ services:
       interval: 30s
       start_period: 300s
       start_interval: 2s
+
+  # ClamAV scans every upload: OpenRegister refuses uploads until
+  # files_antivirus has a working scanner. Nextcloud reaches clamd on the
+  # Docker network (files_antivirus in daemon mode, clamav:3310). The image
+  # carries a virus database; freshclam updates it after the start.
+  clamav:
+    image: clamav/clamav:${CLAMAV_TAG:-1.4.7}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "clamdcheck.sh"]
+      interval: 30s
+      start_period: 300s
+      start_interval: 5s
