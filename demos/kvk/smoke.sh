@@ -44,4 +44,19 @@ cases=$(get admin:admin "$api/dossiq/case?_limit=1" | total)
 get "sanne.verhoeven:$pw" "$base/index.php/apps/launchpad/api/announcements" | grep -qE 'Storing Mijn KVK verholpen|Mijn KVK outage resolved' || fail "KVK news"; ok "KVK news"
 get "sanne.verhoeven:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/sanne.verhoeven/Werkinstructies/" | grep -q 'UBO-opgave%202.3.pdf' \
     || fail "work instructions in Werkinstructies"; ok "work instructions in Werkinstructies"
+# Presence of team registratie (boards kvk/LpTeamLead and kvk/LpStart): the
+# cast's user statuses as stored, and as Ruud reads them one by one (the user
+# status list answers nothing under group-limited enumeration). Printed as
+# notes, never a failure: the lines tell why a colleague reads "Offline".
+dc exec -T -u www-data nextcloud php -r 'require "lib/base.php";
+$q = \OCP\Server::get(\OCP\IDBConnection::class)->getQueryBuilder();
+$rows = $q->select("user_id", "status", "status_timestamp", "is_user_defined", "custom_message", "clear_at")->from("user_status")->executeQuery()->fetchAll();
+echo "note user_status rows: ", count($rows), " (now ", time(), ")\n";
+foreach ($rows as $r) { echo "note user_status ", implode(" | ", array_map("strval", $r)), "\n"; }' \
+    || echo "note user_status rows could not be read"
+for who in sanne.verhoeven petra.kwakman thomas.akkerman ruud.hofstede; do
+    answer=$(curl -s -u "ruud.hofstede:$pw" -H 'OCS-APIRequest: true' -w ' HTTP %{http_code}' \
+        "$base/ocs/v2.php/apps/user_status/api/v1/statuses/$who?format=json" || echo "no answer")
+    echo "note status of $who as ruud.hofstede: $(printf '%s' "$answer" | tr -d '\n' | cut -c1-400)"
+done
 workday "sanne.verhoeven:$pw"
