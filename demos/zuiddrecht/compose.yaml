@@ -82,6 +82,9 @@ services:
     volumes:
       - ./mail:/demo-mail/mailboxes:ro
 
+  clamav:
+    extends: {file: ../../base/compose.yaml, service: clamav}
+
   keycloak:
     extends: {file: ../../base/compose.yaml, service: keycloak}
     ports:
