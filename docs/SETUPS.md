@@ -177,6 +177,16 @@ The measure installs Playwright 1.63.0 from npm into a temporary folder and uses
 PLAYWRIGHT_MODULE=$HOME/tools/node_modules/playwright ./demo measure zuiddrecht ../design-system out/compdiff-zuiddrecht
 ```
 
+A demo in another house style is measured against that style's boards: give the style with `--style` (or `STYLE=<set>`), or measure a setup by name, which takes the style it starts in. The specs are named `<folder>-<style>.tsv`, with a `<folder>-<style>.env` when the style's boards show other people; without one, `<folder>.tsv` and `<folder>.env` are used.
+
+| Setup and style | Command | Specs | Boards |
+|---|---|---|---|
+| Ministry, `rijkshuisstijl` | `./demo measure ministry ../design-system` | `frankendesk-rijkshuisstijl.tsv`, `.env` | the 17 `rijkshuisstijl-*` boards, as the voorbeeldzaken cast (SignInDark is not measured) |
+| Ministry, `frankendesk` | `./demo measure frankendesk ../design-system` | `frankendesk.tsv` | the La Frankendesk boards |
+| Municipality, `baarn` | `./demo measure municipality ../design-system --style baarn` | `zuiddrecht-baarn.tsv` | Zuiddrecht's boards drawn in Baarn's style (`?ds=baarn`) |
+
+A baseline only counts for the style it was measured in, so `zuiddrecht.baseline.json` guards Zuiddrecht and not Baarn.
+
 The reports (`.md`, `.json`) and both screenshots per board land in the output folder, with `counts.md`. The measure reads the demo's address from its running container, so it works on any port. When a count drops, copy the new counts from `counts.json` into the baseline in a pull request.
 
 ## Resetting

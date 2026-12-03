@@ -17,7 +17,10 @@
 #   ./demo profiles <demo>                   the optional parts a demo has
 #   ./demo build <demo>                      snapshot and both images, locally
 #   ./demo check <demo>                      smoke test of a running demo
-#   ./demo measure <demo> <design-system>    compdiff against the boards
+#   ./demo measure <demo> <design-system> [outdir] [--style <set>]
+#                                            compdiff against the boards; with
+#                                            --style (or STYLE=<set>) the boards
+#                                            of the style the demo wears
 #
 #   Options of up and reset:
 #     --with a,b              optional parts, see ./demo profiles <demo>
@@ -221,8 +224,20 @@ build)
     ;;
 check) DEMO=$demo "demos/$demo/smoke.sh" ;;
 measure)
-    ds=${1:?usage: ./demo measure <demo> <design-system checkout> [outdir]}
-    DEMO=$demo .github/compdiff/measure.sh "$demo" "$ds" "${2:-out/compdiff-$demo}"
+    # A setup name (ministry) measures the style it starts in, unless
+    # --style or STYLE says otherwise.
+    style=${STYLE:-}
+    [ -z "$style" ] && [ "$setup_style" != - ] && style=$setup_style
+    args=()
+    while [ $# -gt 0 ]; do
+        case "$1" in
+        --style) style=${2:?--style needs a set, e.g. --style baarn}; shift 2 ;;
+        --style=*) style=${1#--style=}; shift ;;
+        *) args+=("$1"); shift ;;
+        esac
+    done
+    ds=${args[0]:?usage: ./demo measure <demo> <design-system checkout> [outdir] [--style <set>]}
+    STYLE=$style DEMO=$demo .github/compdiff/measure.sh "$demo" "$ds" "${args[1]:-out/compdiff-$demo${style:+-$style}}"
     ;;
 *) usage ;;
 esac

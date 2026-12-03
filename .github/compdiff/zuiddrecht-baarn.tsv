@@ -1,0 +1,9 @@
+DqHeader	/apps/dossiq/	--lang	en	--ds	baarn	--chrome
+DqSidebar	/apps/dossiq/dashboard	--lang	en	--ds	baarn	--chrome	--live-region	#app-navigation-vue
+AppMenu	/apps/dossiq/	--lang	en	--ds	baarn	--chrome	--ignore	#app-content|#app-content-vue	--steps	[{"click":".app-menu__waffle"},{"wait":1500},{"clickIf":".cn-walkthrough__close"},{"wait":800}]
+NcLogin	/login	--lang	en	--ds	baarn	--login	none
+LpStart	/apps/launchpad/	--lang	en	--ds	baarn
+LpToday	/apps/launchpad/	--lang	en	--ds	baarn	--width	1920
+LpDepartment	/apps/launchpad/	--lang	en	--ds	baarn	--login	teamlead
+LpManagement1440	/apps/launchpad/	--lang	en	--ds	baarn	--login	director
+LpIntranet1440	/apps/launchpad/	--lang	en	--ds	baarn	--login	comms
