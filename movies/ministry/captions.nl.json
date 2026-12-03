@@ -1,0 +1,103 @@
+{
+  "login": {
+    "start": "Ministerie van Voorbeeldzaken: werken vanuit de mailbox"
+  },
+  "mail": {
+    "inbox": "Wouter begint zijn dag in de mailbox",
+    "read": "De Koepel Digitale Gemeenten schrijft over de Wdto: 41 gemeenten kunnen eerder aansluiten"
+  },
+  "link": {
+    "panel": {
+      "text": "Onder Koppelingen zoekt Wouter de zaak bij deze mail",
+      "target": ".or-mail-sidebar"
+    },
+    "done": {
+      "text": "De mail hangt nu aan zaak MVZ-2026-4021, de nota over de Wdto",
+      "target": ".or-mail-object-card"
+    }
+  },
+  "note": {
+    "add": "Vanuit de mail zet Wouter een notitie op de zaak"
+  },
+  "task": {
+    "add": "En een taak met een deadline: de Koepel wil voor vrijdag antwoord"
+  },
+  "card": {
+    "add": "Het werk zelf komt als kaart op het projectbord van de Wdto",
+    "done": {
+      "text": "Notitie, taak en kaart, allemaal vanuit één mail",
+      "target": ".or-mail-object-card"
+    }
+  },
+  "deck": {
+    "board": {
+      "text": "Het projectbord van de Wdto in Deck, met de nieuwe kaart bij Binnengekomen",
+      "target": "[data-cy-stack=\"Binnengekomen\"]"
+    },
+    "card": {
+      "text": "De kaart verwijst terug naar de mail",
+      "target": ".app-sidebar"
+    },
+    "start": {
+      "text": "Wouter pakt de kaart op",
+      "target": "[data-cy-stack=\"In behandeling\"]"
+    },
+    "decision": {
+      "text": "De nota is bijgewerkt: de kaart gaat naar Ter besluitvorming",
+      "target": "[data-cy-stack=\"Ter besluitvorming\"]"
+    },
+    "done": {
+      "text": "De nota is vastgesteld: de kaart gaat naar Afgerond",
+      "target": "[data-cy-stack=\"Afgerond\"]"
+    }
+  },
+  "case": {
+    "open": "Zaak MVZ-2026-4021 in Dossiq: de nota over de Wet digitale toegang overheid",
+    "note": "De notitie uit de mail staat bij de zaak"
+  },
+  "document": {
+    "open": "In de zaak staat de nota. Wouter opent hem in de editor",
+    "editor": "De nota in Euro-Office, gewoon in de browser",
+    "typed": "Hij verwerkt de vroege aansluiters; de nota wordt meteen in de zaak opgeslagen"
+  },
+  "decision": {
+    "list": "In Decidiq staat het besluit over de nota klaar",
+    "open": "Het besluit hoort bij de zaak en de nota",
+    "route": {
+      "text": "Wouter biedt de nota ter goedkeuring aan",
+      "target": "[data-testid=decision-send-for-approval]"
+    },
+    "send": "Langs de route: eerst juridisch advies, dan het afdelingshoofd",
+    "sent": "De route loopt, Juridische Zaken is aan de beurt",
+    "done": {
+      "text": "Twee van twee fasen besloten: de nota is vastgesteld",
+      "target": "[data-testid=route-progress]"
+    }
+  },
+  "advice": {
+    "bell": "Daan krijgt een melding",
+    "open": {
+      "text": "Het juridisch advies is aan hem toegewezen",
+      "target": ".notification"
+    },
+    "done": "Daan keurt goed, rechtstreeks vanuit de melding"
+  },
+  "decide": {
+    "bell": "Daarna is het afdelingshoofd aan de beurt",
+    "open": {
+      "text": "Hans stelt de nota vast",
+      "target": ".notification"
+    },
+    "done": "Vastgesteld, zonder een ander scherm te openen"
+  },
+  "today": {
+    "start": "Terug op Vandaag ziet Wouter alles weer bij elkaar",
+    "tasks": "Zijn taak uit de mail",
+    "deck": "De kaart op het bord van de Wdto",
+    "decisions": "En zijn nota in de besluitvorming: vastgesteld"
+  },
+  "team": {
+    "decisions": "Hans ziet op Mijn team de besluiten van zijn afdeling",
+    "end": "Werken vanuit de mailbox: van mail tot besluit"
+  }
+}

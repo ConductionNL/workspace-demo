@@ -1,0 +1,591 @@
+// SPDX-FileCopyrightText: 2026 Conduction B.V.
+// SPDX-License-Identifier: EUPL-1.2
+//
+// The ministry movie: working from the mailbox. Wouter Dijkstra (policy
+// officer, Ministerie van Voorbeeldzaken) links a mail from the Koepel
+// Digitale Gemeenten to the Wdto policy note case, puts a note, a task and a
+// Deck card on it from the mail, moves the card across the Wdto board, writes
+// in the policy note in Euro-Office and sends the note along an approval
+// route in Decidiq. Daan Mulder (legal) and Hans Koster (head of department)
+// approve their steps from a notification, and Vandaag shows the task, the
+// card and the decision back. Three windows, one clip each; the captions are
+// in captions.<lang>.json. Run it with ./demo movie ministry, which resets the
+// demo and runs prep.sh first. The scenes click the demo's Dutch labels, so
+// the demo runs in Dutch (movie.json's reset) whatever the caption language.
+const path = require('path');
+const { execSync } = require('child_process');
+const { Movie } = require('../lib/record');
+
+const movie = new Movie(__dirname);
+const { base, log } = movie;
+const repo = path.join(__dirname, '..', '..');
+const caseId = process.env.CASE_ID;
+
+// The case, the mail in Wouter's inbox (demos/ministry/mail) and the example
+// set's Deck board, document, decision and approval route.
+const CASE = 'MVZ-2026-4021';
+const SUBJECT = 'Gemeenten die de Wdto eerder kunnen invoeren';
+const BOARD = 'Wet digitale toegang overheid';
+const NOTA = 'Nota hoofdlijnen Wdto v3';
+const DECISION = 'Nota hoofdlijnen Wet digitale toegang overheid';
+const ROUTE = 'Nota: juridisch advies en vaststelling';
+const NOTE = 'Koepel: 41 gemeenten kunnen eerder aansluiten. Vraagt om een startbijdrage en het concept van de nota.';
+const TASK = 'Koepel antwoorden over de startbijdrage';
+const LINE = 'Vroege aansluiters: 41 gemeenten in drie regio\'s kunnen de Wdto eerder invoeren.';
+
+// The demo password of an actor: DEMO_PASSWORD (prep.sh passes the demo's
+// own when its .env sets one), else movie.json's.
+const password = (who) => process.env.DEMO_PASSWORD || movie.config.actors[who].password;
+const auth = (who) => 'Basic ' + Buffer.from(`${movie.config.actors[who].user}:${password(who)}`).toString('base64');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// A day from today as yyyy-mm-dd, for a date field.
+const day = (ahead) => new Date(Date.now() + ahead * 864e5).toISOString().slice(0, 10);
+
+// A field of the mail sidebar's add dialog by its test id: the input itself,
+// or the input inside the component that carries the id.
+const addField = (page, id) => page.locator(`input[data-testid=${id}], textarea[data-testid=${id}], [data-testid=${id}] input, [data-testid=${id}] textarea`).first();
+
+// A Deck list on the board, and the movie's card in it.
+const stack = (page, title) => page.locator(`[data-cy-stack="${title}"]`).first();
+const deckCard = (page, title) => stack(page, title).locator('.card', { hasText: SUBJECT }).first();
+
+// Closes a first-visit dialog or tour that may cover the page after a login.
+async function dismiss(page) {
+  const dialog = page.locator('[role=dialog]:visible');
+  if (await movie.appears(dialog, 3000)) {
+    await page.keyboard.press('Escape');
+    await movie.pause(page, 800);
+  }
+}
+
+async function signIn(page, who) {
+  await page.goto(base + '/login');
+  await page.locator('#user').waitFor({ timeout: 60000 });
+  await movie.login(page, movie.config.actors[who].user, password(who));
+  await movie.settle(page, 6000, 1000);
+  await dismiss(page);
+}
+
+// Runs occ in the demo's Nextcloud; the output, or '' when it failed.
+function occ(args) {
+  try {
+    return execSync(`DEMO=${movie.config.demo} docker compose exec -T -u www-data nextcloud php occ ${args}`,
+      { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 180000 });
+  } catch (e) {
+    return '';
+  }
+}
+
+// Off camera: moves the approval route on. OpenRegister's FlowRunWorker
+// advances a route; every third call also runs cron.php once (it may collide
+// with the demo's own cron, a harmless race in Nextcloud 34).
+let advances = 0;
+function advance() {
+  let jobs = [];
+  try {
+    jobs = JSON.parse(occ("background-job:list --class='OCA\\OpenRegister\\BackgroundJob\\FlowRunWorker' --output=json") || '[]');
+  } catch (e) {
+    jobs = [];
+  }
+  for (const job of jobs) occ(`background-job:execute ${job.id} --force-execute`);
+  if (advances++ % 3 === 0 || !jobs.length) {
+    try {
+      execSync(`DEMO=${movie.config.demo} docker compose exec -T -u www-data nextcloud php cron.php`, { cwd: repo, stdio: 'ignore', timeout: 300000 });
+    } catch (e) {
+      log('cron run failed, the demo cron runs it too');
+    }
+  }
+}
+
+// Off camera: moves the route on until who has a notification containing
+// text, read over the notifications API.
+async function waitForNotification(who, text) {
+  for (let i = 0; i < 40; i++) {
+    advance();
+    const res = await fetch(`${base}/ocs/v2.php/apps/notifications/api/v2/notifications?format=json`, {
+      headers: { Authorization: auth(who), 'OCS-APIRequest': 'true', Accept: 'application/json' },
+    }).catch(() => null);
+    const data = res && res.ok ? await res.json().catch(() => ({})) : {};
+    const found = ((data.ocs || {}).data || []).find((n) => String(n.subject || '').includes(text));
+    if (found) {
+      log(`notification for ${who}:`, found.subject);
+      return;
+    }
+    await sleep(15000);
+  }
+  throw new Error(`no notification '${text}' for ${who} within ten minutes`);
+}
+
+// Off camera: opens a page until locator shows, moving the route on between tries.
+async function until(page, open, locator, tries = 10) {
+  for (let i = 0; i < tries; i++) {
+    await open();
+    if (await movie.appears(locator, 20000)) return true;
+    advance();
+  }
+  log('not seen after', tries, 'tries:', String(locator));
+  return false;
+}
+
+// Wouter logs in, opens the mail and links it to the Wdto case.
+async function wouterMail(page) {
+  await movie.step('login', page, async () => {
+    await page.goto(base + '/login');
+    await page.locator('#user').waitFor({ timeout: 60000 });
+    await movie.card(page, 'login.start', 3500);
+    await movie.uncard(page);
+    await movie.login(page, movie.config.actors.wouter.user, password('wouter'));
+    await movie.settle(page, 6000, 1000);
+    await dismiss(page);
+    await movie.introduce(page);
+  });
+  await movie.step('mail', page, async () => {
+    // /apps/mail/, not /index.php/apps/mail/: the latter shows an empty Mail.
+    await page.goto(base + '/apps/mail/');
+    const inbox = page.getByRole('link', { name: /^\s*Postvak in/ }).first();
+    if (await movie.appears(inbox, 15000)) await inbox.click();
+    const mail = page.getByText(SUBJECT).first();
+    // The first start fetches the mail in the background.
+    if (!(await movie.appears(mail, 60000))) {
+      await page.reload();
+      await mail.waitFor({ timeout: 60000 });
+    }
+    await movie.settle(page, 4000, 1000);
+    await movie.card(page, 'mail.inbox', 3000);
+    await mail.click();
+    await movie.settle(page, 5000, 1500);
+    await movie.card(page, 'mail.read', 4500);
+  });
+  await movie.step('link', page, async () => {
+    const panel = page.locator('.or-mail-sidebar');
+    if (!(await panel.isVisible().catch(() => false))) {
+      await page.locator('.or-mail-connections-button').first().click();
+    }
+    await panel.waitFor({ timeout: 30000 });
+    await movie.settle(page, 3000, 1000);
+    await movie.card(page, 'link.panel', 3000);
+    // The case schema's row: its label is the schema's title (Zaak or Case).
+    const block = panel.locator('.or-action-block').filter({ has: page.locator('label.or-action-label', { hasText: /^\s*(Zaak|Case|Zaken|Cases)\s*$/ }) }).first();
+    const input = block.locator('input.or-action-input').first();
+    await input.scrollIntoViewIfNeeded();
+    await input.click();
+    await input.pressSequentially('Wdto', { delay: 110 });
+    const hit = block.locator('.or-action-result', { hasText: CASE }).first();
+    await hit.waitFor({ timeout: 20000 });
+    await movie.pause(page, 1200);
+    await movie.uncard(page);
+    await hit.click();
+    await movie.settle(page, 6000, 1500);
+  });
+}
+
+// The card of the case in the mail sidebar, once the link is there.
+async function linkedCase(page) {
+  const cards = page.locator('.or-mail-sidebar .or-mail-object-card');
+  const withId = cards.filter({ hasText: CASE }).first();
+  if (await movie.appears(withId, 20000)) return withId;
+  await cards.first().waitFor({ timeout: 20000 });
+  return cards.first();
+}
+
+// Opens the add dialog of kind (note, task or card) on the linked case.
+async function openAdd(page, item, kind) {
+  await item.locator(`[data-testid^=or-mail-add-${kind}-]`).first().click();
+  await page.locator('[data-testid=or-add-to-item-save]').waitFor({ timeout: 15000 });
+  await movie.pause(page, 1000);
+}
+
+// Saves the add dialog and waits until it is gone.
+async function saveAdd(page) {
+  await movie.uncard(page);
+  const save = page.locator('[data-testid=or-add-to-item-save]');
+  await save.click();
+  await save.waitFor({ state: 'hidden', timeout: 30000 }).catch(() => log('the add dialog stayed open'));
+  await movie.settle(page, 3000, 1000);
+}
+
+// Picks option in an NcSelect of the add dialog, unless it is picked already.
+async function pick(page, id, option) {
+  const box = page.locator(`[data-testid=${id}]`).first();
+  await box.waitFor({ timeout: 15000 });
+  if (await box.getByText(option, { exact: true }).count()) return;
+  const input = box.locator('input').first();
+  await input.click();
+  await input.pressSequentially(option.split(' ')[0], { delay: 80 });
+  const item = page.locator('.vs__dropdown-menu li').filter({ hasText: option }).first();
+  await item.waitFor({ timeout: 15000 });
+  await movie.pause(page, 600);
+  await item.click();
+  await movie.pause(page, 800);
+}
+
+// From the mail, Wouter puts a note, a task and a Deck card on the case.
+async function wouterWorksFromMail(page) {
+  let item;
+  await movie.step('note', page, async () => {
+    item = await linkedCase(page);
+    await item.scrollIntoViewIfNeeded();
+    await movie.card(page, 'link.done', 3500);
+    await openAdd(page, item, 'note');
+    await movie.card(page, 'note.add', 1500);
+    await addField(page, 'or-add-to-item-text').pressSequentially(NOTE, { delay: 25 });
+    await movie.pause(page, 1000);
+    await saveAdd(page);
+  });
+  await movie.step('task', page, async () => {
+    await openAdd(page, item, 'task');
+    await movie.card(page, 'task.add', 1500);
+    const title = addField(page, 'or-add-to-item-title');
+    await title.click();
+    await title.press('Control+A');
+    await title.pressSequentially(TASK, { delay: 40 });
+    await movie.pause(page, 600);
+    await addField(page, 'or-add-to-item-due').fill(day(3));
+    await movie.pause(page, 1500);
+    await saveAdd(page);
+  });
+  await movie.step('card', page, async () => {
+    await openAdd(page, item, 'card');
+    await movie.card(page, 'card.add', 2000);
+    await pick(page, 'or-add-to-item-board', BOARD);
+    await pick(page, 'or-add-to-item-stack', 'Binnengekomen');
+    await addField(page, 'or-add-to-item-due').fill(day(7));
+    await movie.pause(page, 1500);
+    await saveAdd(page);
+    await movie.card(page, 'card.done', 3000);
+  });
+}
+
+// Opens the Wdto board in Deck and waits for its lists.
+async function openBoard(page) {
+  if (process.env.BOARD_ID) {
+    await page.goto(`${base}/apps/deck/board/${process.env.BOARD_ID}`);
+  } else {
+    await page.goto(`${base}/apps/deck/`);
+  }
+  if (!(await movie.appears(stack(page, 'Binnengekomen'), 30000))) {
+    await page.getByRole('link', { name: BOARD }).first().click();
+    await stack(page, 'Binnengekomen').waitFor({ timeout: 60000 });
+  }
+  await movie.settle(page, 5000, 1500);
+}
+
+// Moves the card to another list over the Deck API, when the drag did not.
+async function moveByApi(to) {
+  const headers = { Authorization: auth('wouter'), 'OCS-APIRequest': 'true', 'Content-Type': 'application/json', Accept: 'application/json' };
+  const api = `${base}/index.php/apps/deck/api/v1.0/boards`;
+  let board = process.env.BOARD_ID;
+  if (!board) {
+    const boards = await (await fetch(api, { headers })).json();
+    board = (boards.find((b) => b.title === BOARD) || {}).id;
+  }
+  const stacks = await (await fetch(`${api}/${board}/stacks`, { headers })).json();
+  const target = stacks.find((s) => s.title === to);
+  for (const s of stacks) {
+    const card = (s.cards || []).find((c) => c.title === SUBJECT);
+    if (card && target) {
+      await fetch(`${api}/${board}/stacks/${s.id}/cards/${card.id}/reorder`, {
+        method: 'PUT', headers, body: JSON.stringify({ stackId: target.id, order: 0 }),
+      });
+      return;
+    }
+  }
+  throw new Error(`the card is not on the board, or there is no list ${to}`);
+}
+
+// Drags the card from one list to the next, slow enough to follow. Falls back
+// to the Deck API and a reload when the card did not land.
+async function dragCard(page, from, to) {
+  const card = deckCard(page, from);
+  await card.waitFor({ timeout: 20000 });
+  await card.scrollIntoViewIfNeeded();
+  const a = await card.boundingBox();
+  const b = await stack(page, to).boundingBox();
+  const sx = a.x + a.width / 2;
+  const sy = a.y + a.height * 0.7;
+  const tx = b.x + b.width / 2;
+  const ty = b.y + Math.max(Math.min(b.height - 20, 140), b.height / 2);
+  await page.mouse.move(sx, sy, { steps: 10 });
+  await movie.pause(page, 400);
+  await page.mouse.down();
+  await movie.pause(page, 300);
+  await page.mouse.move(sx + 8, sy + 8, { steps: 6 });
+  await page.mouse.move(tx, ty, { steps: 45 });
+  await movie.pause(page, 600);
+  await page.mouse.up();
+  await movie.settle(page, 3000, 800);
+  if (!(await movie.appears(deckCard(page, to), 5000))) {
+    log(`the drag to ${to} did not land, moving over the Deck API`);
+    await moveByApi(to);
+    await page.reload();
+    await deckCard(page, to).waitFor({ timeout: 30000 });
+    await movie.settle(page, 3000, 800);
+  }
+  await movie.pause(page, 1200);
+}
+
+async function wouterDeck(page) {
+  await movie.step('deck', page, async () => {
+    await openBoard(page);
+    await deckCard(page, 'Binnengekomen').waitFor({ timeout: 30000 });
+    await movie.card(page, 'deck.board', 3500);
+    // The card's details show the mail it came from.
+    try {
+      await deckCard(page, 'Binnengekomen').locator('.card-upper').first().click({ timeout: 5000 });
+      const sidebar = page.locator('.app-sidebar');
+      if (await movie.appears(sidebar, 10000)) {
+        await movie.settle(page, 3000, 1000);
+        await movie.card(page, 'deck.card', 3500);
+        await movie.uncard(page);
+        const close = page.locator('.app-sidebar__close').first();
+        if (await close.count()) await close.click(); else await page.keyboard.press('Escape');
+        await sidebar.waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+        await movie.pause(page, 1000);
+      }
+    } catch (e) {
+      log('card details not shown:', e.message.split('\n')[0]);
+    }
+    await movie.card(page, 'deck.start', 1500);
+    await movie.uncard(page);
+    await dragCard(page, 'Binnengekomen', 'In behandeling');
+  });
+}
+
+// Wouter opens the case's policy note in Euro-Office.
+async function wouterOpensNota(page) {
+  await movie.step('case', page, async () => {
+    if (!caseId) throw new Error(`prep.sh found no case ${CASE}`);
+    await page.goto(`${base}/apps/dossiq/cases/${caseId}`);
+    await movie.appears(page.getByText(CASE));
+    await movie.settle(page, 5000, 1500);
+    await movie.card(page, 'case.open', 3000);
+    // The mail's note is on the case: shown when the page has it in view.
+    const note = page.getByText(NOTE.slice(0, 40)).first();
+    if (await movie.appears(note, 5000)) {
+      await note.scrollIntoViewIfNeeded().catch(() => {});
+      await movie.card(page, 'case.note', 3000);
+      await page.evaluate(() => window.scrollTo(0, 0));
+    } else {
+      log('the note is not on the case page');
+    }
+  });
+  await movie.step('document-open', page, async () => {
+    const tab = page.getByRole('tab', { name: /^\s*(Documenten|Bestanden)/ }).or(page.getByRole('link', { name: /^\s*(Documenten|Bestanden)\s*$/ })).first();
+    if (await movie.appears(tab, 10000)) {
+      await tab.click();
+    } else {
+      await page.goto(`${base}/apps/dossiq/cases/${caseId}?_tab=case-files`);
+    }
+    const name = page.getByText(NOTA).first();
+    await name.waitFor({ timeout: 30000 });
+    await movie.settle(page, 3000, 1000);
+    await movie.card(page, 'document.open', 3000);
+    await movie.uncard(page);
+    // The row's menu offers Openen in editor; without it the name opens the file.
+    const row = name.locator('xpath=ancestor::*[self::tr or @role="row"][1]');
+    let opened = false;
+    if (await row.count()) {
+      await row.getByRole('button', { name: /Acties|Actions|Meer|More/ }).or(row.locator('button').last()).first().click();
+      await movie.pause(page, 1200);
+      const open = page.getByRole('menuitem', { name: /^\s*(Openen in editor|Open in editor)\s*$/ }).first();
+      if (await movie.appears(open, 5000)) {
+        await open.click();
+        opened = true;
+      } else {
+        await page.keyboard.press('Escape');
+      }
+    }
+    if (!opened) await name.click();
+  });
+}
+
+// Off camera: waits until Euro-Office shows its toolbar. A cold editor has
+// taken minutes after a reset; one reload when it does not come.
+async function waitForEditor(page) {
+  for (let round = 0; round < 2; round++) {
+    for (let i = 0; i < 180; i++) {
+      await movie.pause(page, 1000);
+      const editor = page.frames().find((f) => f.name() === 'frameEditor');
+      const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full')).catch(() => false);
+      if (ready) return editor;
+    }
+    log('the editor did not show its toolbar, reloading');
+    await page.reload();
+  }
+  throw new Error('the editor did not open');
+}
+
+async function wouterWritesNota(page, editor) {
+  await movie.step('document', page, async () => {
+    await movie.pause(page, 1500);
+    // The editor's first-visit tips and notices.
+    await editor.getByRole('button', { name: /^(OK|Sluiten|Close)$/ }).first().click({ timeout: 2000 }).catch(() => {});
+    await movie.card(page, 'document.editor', 3000);
+    await movie.uncard(page);
+    await page.mouse.click(800, 450);
+    await movie.pause(page, 600);
+    await page.keyboard.press('Control+End');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type(LINE, { delay: 50 });
+    await movie.pause(page, 800);
+    await movie.card(page, 'document.typed', 3500);
+  });
+}
+
+// Wouter sends the decision on the note along the approval route. Returns
+// the decision's address.
+async function wouterSendsDecision(page) {
+  let url = '';
+  await movie.step('decision', page, async () => {
+    await page.goto(`${base}/apps/decidiq/`);
+    await movie.settle(page, 5000, 1000);
+    await dismiss(page);
+    const nav = page.getByRole('link', { name: /^\s*Besluiten\s*$/ }).first();
+    if (await movie.appears(nav, 20000)) {
+      await nav.click();
+    } else {
+      await page.goto(`${base}/apps/decidiq/decisions`);
+    }
+    const row = page.getByText(DECISION).first();
+    await row.waitFor({ timeout: 30000 });
+    await movie.settle(page, 3000, 1000);
+    await movie.card(page, 'decision.list', 3000);
+    await row.click();
+    const tab = page.getByRole('tab', { name: /Route en stemming/ }).or(page.getByRole('link', { name: /Route en stemming/ })).first();
+    await tab.waitFor({ timeout: 30000 });
+    await movie.settle(page, 4000, 1500);
+    url = page.url();
+    await movie.card(page, 'decision.open', 3000);
+    await tab.click();
+    const send = page.locator('[data-testid=decision-send-for-approval]').or(page.getByRole('button', { name: 'Ter goedkeuring aanbieden' })).first();
+    await send.waitFor({ timeout: 30000 });
+    await movie.settle(page, 3000, 1000);
+    await movie.card(page, 'decision.route', 3000);
+    await movie.uncard(page);
+    await send.click();
+    const confirm = page.locator('[data-testid=send-for-approval-send]');
+    await confirm.waitFor({ timeout: 20000 });
+    const route = page.getByText(ROUTE).last();
+    await route.waitFor({ timeout: 20000 });
+    await movie.pause(page, 1000);
+    await route.click();
+    await movie.card(page, 'decision.send', 3000);
+    await movie.uncard(page);
+    await confirm.click();
+    await confirm.waitFor({ state: 'hidden', timeout: 30000 }).catch(() => log('the send dialog stayed open'));
+    await movie.settle(page, 5000, 1500);
+    await movie.card(page, 'decision.sent', 3500);
+  });
+  return url;
+}
+
+// Opens the decision on its Route en stemming tab.
+async function openRoute(page, url) {
+  await page.goto(url);
+  const tab = page.getByRole('tab', { name: /Route en stemming/ }).or(page.getByRole('link', { name: /Route en stemming/ })).first();
+  if (await movie.appears(tab, 30000)) await tab.click();
+  await movie.settle(page, 4000, 1000);
+}
+
+// An approver signs in and approves the step from the notification.
+async function approve(page, who, scene, text) {
+  await movie.step(`${scene}-login`, page, async () => {
+    await signIn(page, who);
+    await movie.introduce(page);
+  });
+  await movie.step(scene, page, async () => {
+    const bell = page.getByRole('button', { name: /^\s*(Meldingen|Notifications)/ }).or(page.locator('.notifications-button')).first();
+    await bell.waitFor({ timeout: 30000 });
+    await movie.card(page, `${scene}.bell`, 3000);
+    await movie.uncard(page);
+    await bell.click();
+    const item = page.locator('.notification').filter({ hasText: text }).first();
+    await item.waitFor({ timeout: 30000 });
+    await movie.pause(page, 1500);
+    await movie.card(page, `${scene}.open`, 3000);
+    await movie.uncard(page);
+    await item.getByRole('button', { name: 'Goedkeuren' }).or(item.getByRole('link', { name: 'Goedkeuren' })).first().click();
+    await movie.settle(page, 5000, 1500);
+    await movie.card(page, `${scene}.done`, 3000);
+  });
+}
+
+(async () => {
+  let failed = false;
+  try {
+    const wouter = await movie.actor('wouter');
+    await movie.shot('wouter', () => wouterMail(wouter));
+    await movie.shot('wouter', () => wouterWorksFromMail(wouter));
+    await movie.shot('wouter', () => wouterDeck(wouter));
+    await movie.shot('wouter', () => wouterOpensNota(wouter));
+    // The editor's start stays out of the movie.
+    const editor = await waitForEditor(wouter);
+    await movie.shot('wouter', () => wouterWritesNota(wouter, editor));
+    await movie.shot('wouter', () => movie.step('deck-decision', wouter, async () => {
+      await openBoard(wouter);
+      await movie.card(wouter, 'deck.decision', 2000);
+      await movie.uncard(wouter);
+      await dragCard(wouter, 'In behandeling', 'Ter besluitvorming');
+    }));
+    const decisionUrl = await movie.shot('wouter', () => wouterSendsDecision(wouter));
+
+    await waitForNotification('daan', 'Juridisch advies');
+    const daan = await movie.actor('daan');
+    await movie.shot('daan', () => approve(daan, 'daan', 'advice', 'Juridisch advies'));
+
+    await waitForNotification('hans', 'Vaststelling');
+    const hans = await movie.actor('hans');
+    await movie.shot('hans', () => approve(hans, 'hans', 'decide', 'Vaststelling'));
+
+    // Off camera: the route records Hans's decision, then Wouter's decision page shows it.
+    advance();
+    await until(wouter, () => openRoute(wouter, decisionUrl), wouter.getByText(/2 van 2 fasen besloten/));
+    await movie.shot('wouter', async () => {
+      await movie.step('decision-done', wouter, async () => {
+        await movie.card(wouter, 'decision.done', 4000);
+      });
+      await movie.step('deck-done', wouter, async () => {
+        await openBoard(wouter);
+        await movie.card(wouter, 'deck.done', 2000);
+        await movie.uncard(wouter);
+        await dragCard(wouter, 'Ter besluitvorming', 'Afgerond');
+      });
+    });
+
+    // Off camera: Vandaag, until the decision shows there as decided.
+    await until(wouter, async () => { await wouter.goto(`${base}/apps/launchpad/`); await movie.settle(wouter, 6000, 500); },
+      wouter.getByText('Vastgesteld'), 5);
+    await movie.shot('wouter', () => movie.step('today', wouter, async () => {
+      await movie.settle(wouter, 3000, 1000);
+      await dismiss(wouter);
+      await movie.card(wouter, 'today.start', 3000);
+      for (const [title, key] of [['Mijn taken', 'today.tasks'], [BOARD, 'today.deck'], ['Mijn stukken in besluitvorming', 'today.decisions']]) {
+        const widget = wouter.getByText(title, { exact: true }).first();
+        if (await movie.appears(widget, 10000)) {
+          await widget.scrollIntoViewIfNeeded().catch(() => {});
+        } else {
+          log('widget not seen:', title);
+        }
+        await movie.card(wouter, key, 3500);
+      }
+    }));
+
+    await until(hans, async () => { await hans.goto(`${base}/apps/launchpad/`); await movie.settle(hans, 6000, 500); },
+      hans.getByText('Besluiten van de afdeling'), 3);
+    await movie.shot('hans', () => movie.step('team', hans, async () => {
+      await dismiss(hans);
+      const widget = hans.getByText('Besluiten van de afdeling', { exact: true }).first();
+      await widget.scrollIntoViewIfNeeded().catch(() => {});
+      await movie.settle(hans, 3000, 1000);
+      await movie.card(hans, 'team.decisions', 3500);
+      movie.poster(hans);
+      await movie.card(hans, 'team.end', 5000);
+    }));
+  } catch (e) {
+    failed = true;
+    log('stopped', e.message.split('\n')[0]);
+    await movie.snapshot('stopped');
+  }
+  await movie.finish();
+  process.exit(failed ? 1 : 0);
+})();
