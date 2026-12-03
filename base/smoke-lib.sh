@@ -26,14 +26,33 @@ enabled() {
 # The number in "total" of an OpenRegister listing.
 total() { grep -o '"total":[0-9]*' | head -n 1 | cut -d: -f2; }
 fail() { echo "FAIL $*" >&2; exit 1; }
+# The number of events from yesterday to tomorrow (UTC days) in all calendars
+# of one person (user:password), read over CalDAV.
+events_today() {
+    local auth=$1 user=${1%%:*} home cal count=0 n body
+    home="$base/remote.php/dav/calendars/$user/"
+    body='<?xml version="1.0"?><c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:getetag/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:time-range start="'"$(date -u -d yesterday +%Y%m%dT000000Z)"'" end="'"$(date -u -d '+2 days' +%Y%m%dT000000Z)"'"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>'
+    for cal in $(get "$auth" -X PROPFIND -H 'Depth: 1' "$home" | grep -o '<d:href>[^<]*/</d:href>' | sed 's/<[^>]*>//g'); do
+        case "$cal" in */inbox/|*/outbox/|*/trashbin/|"/remote.php/dav/calendars/$user/") continue ;; esac
+        n=$(get "$auth" -X REPORT -H 'Depth: 1' -H 'Content-Type: application/xml' --data "$body" "$base$cal" | grep -o '<d:getetag>' | wc -l) || n=0
+        count=$((count + n))
+    done
+    echo "$count"
+}
 # The day of one person (user:password): unread mail and calendar events, as
 # the start page widgets read them. The first start fetches the mail in the
-# background, so this waits up to a minute for it.
+# background, so this waits up to a minute for it. The calendar widget lists
+# only events still to come, so after the last appointment of the day (the
+# image workflow runs at any hour) the events of today count, read over CalDAV.
 workday() {
-    local auth=$1 widget tries
+    local auth=$1 widget tries today
     for widget in mail-unread calendar; do
         tries=0
         until get "$auth" "$base/ocs/v2.php/apps/dashboard/api/v2/widget-items?widgets%5B%5D=$widget&format=json" | grep -q '"items":\[{'; do
+            if [ "$widget" = calendar ] && today=$(events_today "$auth") && [ "$today" -gt 0 ]; then
+                ok "calendar for ${auth%%:*}: nothing still to come today, $today events around today over CalDAV"
+                continue 2
+            fi
             tries=$((tries + 1))
             [ "$tries" -lt 30 ] || fail "$widget for ${auth%%:*}"
             sleep 2
