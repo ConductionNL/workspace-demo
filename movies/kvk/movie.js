@@ -41,7 +41,8 @@ async function sanneMailToCase(page) {
   });
   await movie.step('link', page, async () => {
     await movie.card(page, 'link.search', 2000);
-    const input = page.locator('.or-mail-sidebar label:text-is("Case")').locator('xpath=following::input[1]');
+    // The case section is labelled in the reader's language (Zaak) on OpenRegister >= f131803d.
+    const input = page.locator('.or-mail-sidebar label').filter({ hasText: /^\s*(Zaak|Case)\s*$/ }).first().locator('xpath=following::input[1]');
     await input.scrollIntoViewIfNeeded();
     await input.click();
     await input.pressSequentially('HR-2026-0412', { delay: 90 });

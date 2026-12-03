@@ -1,0 +1,296 @@
+{
+ "realm": "education",
+ "displayName": "Zuiddrecht College",
+ "enabled": true,
+ "sslRequired": "none",
+ "registrationAllowed": false,
+ "loginWithEmailAllowed": true,
+ "resetPasswordAllowed": false,
+ "internationalizationEnabled": true,
+ "supportedLocales": [
+  "nl",
+  "en"
+ ],
+ "defaultLocale": "en",
+ "users": [
+  {
+   "username": "vo-administratie-01",
+   "firstName": "Hatice",
+   "lastName": "Kamilleveld",
+   "email": "hatice.kamilleveld@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-decaan-01",
+   "firstName": "Marloes",
+   "lastName": "Peters",
+   "email": "marloes.peters@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-01",
+   "firstName": "Pieter",
+   "lastName": "Jansen",
+   "email": "pieter.jansen@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-03",
+   "firstName": "Fatma",
+   "lastName": "Yildiz",
+   "email": "fatma.yildiz@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-07",
+   "firstName": "Sander",
+   "lastName": "Bos",
+   "email": "sander.bos@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-10",
+   "firstName": "Joost",
+   "lastName": "Willems",
+   "email": "joost.willems@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-11",
+   "firstName": "Naima",
+   "lastName": "Vos",
+   "email": "naima.vos@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-12",
+   "firstName": "Wouter",
+   "lastName": "Mulder",
+   "email": "wouter.mulder@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-13",
+   "firstName": "Thomas",
+   "lastName": "de Boer",
+   "email": "thomas.de.boer@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-14",
+   "firstName": "Ellen",
+   "lastName": "Hendriks",
+   "email": "ellen.hendriks@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-15",
+   "firstName": "Anouk",
+   "lastName": "Smit",
+   "email": "anouk.smit@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-19",
+   "firstName": "Bart",
+   "lastName": "Dijkstra",
+   "email": "bart.dijkstra@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-docent-21",
+   "firstName": "Youssef",
+   "lastName": "El Idrissi",
+   "email": "youssef.el.idrissi@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-leerling-121",
+   "firstName": "Fenna",
+   "lastName": "de Jong",
+   "email": "fenna.de.jong@leerling.zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-teamleider-02",
+   "firstName": "Jeroen",
+   "lastName": "Smit",
+   "email": "jeroen.smit@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-vertrouwenspersoon-01",
+   "firstName": "Pieter",
+   "lastName": "Jansen",
+   "email": "vertrouwenspersoon@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "vo-zorgcoordinator-01",
+   "firstName": "Anouk",
+   "lastName": "Visser",
+   "email": "anouk.visser@zuiddrechtcollege.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  }
+ ],
+ "clients": [
+  {
+   "clientId": "nextcloud",
+   "name": "Nextcloud",
+   "enabled": true,
+   "protocol": "openid-connect",
+   "publicClient": false,
+   "clientAuthenticatorType": "client-secret",
+   "secret": "${KEYCLOAK_NEXTCLOUD_SECRET}",
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": false,
+   "rootUrl": "${NEXTCLOUD_URL}",
+   "baseUrl": "${NEXTCLOUD_URL}",
+   "redirectUris": [
+    "${NEXTCLOUD_URL}/*"
+   ],
+   "webOrigins": [
+    "${NEXTCLOUD_URL}"
+   ],
+   "attributes": {
+    "post.logout.redirect.uris": "${NEXTCLOUD_URL}/*"
+   }
+  }
+ ]
+}
