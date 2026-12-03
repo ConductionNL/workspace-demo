@@ -30,13 +30,13 @@ Every setup starts in English. The old names `zuiddrecht` and `kvk` start the sa
 
 > **About the KVK demo.** The KVK house style and logo belong to KVK, the Netherlands Chamber of Commerce. They are used with KVK's permission, for a hackathon. All names, numbers and data in the demo are made up.
 
-| | Login | Start page |
-|---|---|---|
-| **Municipality**: Zuiddrecht | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) |
-| **Example: La Frankendesk**, the ministry in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) |
-| **Public body**: KVK | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) |
-| **Ministry**: Rijkshuisstijl (shown here on the Zuiddrecht data) | ![Login page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-login.png) | ![Pieter's Today page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-start.png) |
-| **Example: Gemeente Baarn**, on the municipality | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) |
+| | Login | Start page | Movie |
+|---|---|---|---|
+| **Municipality**: Zuiddrecht | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) | |
+| **Example: La Frankendesk**, the ministry in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) | |
+| **Public body**: KVK | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) | [![Fenna's overview in Mijn KVK, from the KVK movie](docs/movies/kvk-movie.png)](docs/movies/kvk-movie.mp4)<br>7 minutes, in Dutch: Sanne registers Fenna's bakery from her mail, and Fenna reports the bakery's move in Mijn KVK |
+| **Ministry**: Rijkshuisstijl (shown here on the Zuiddrecht data) | ![Login page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-login.png) | ![Pieter's Today page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-start.png) | |
+| **Example: Gemeente Baarn**, on the municipality | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) | |
 
 thematiq carries about seventy token sets: municipalities such as Baarn, schools, La Suite and the Dutch central government's `rijkshuisstijl`. `--style` puts a demo in any of them; [House styles](docs/SETUPS.md#house-styles) shows how each one comes up. A set that is another organisation's house style needs `--confirm`, and only with that organisation's permission.
 
@@ -84,7 +84,7 @@ DEMO=frankendesk docker compose --profile chat --profile wiki up -d
 
 The images are published by hand. Until a demo's images are on ghcr.io, build them on your machine first with `./demo build <demo>` (see [docs/SETUPS.md](docs/SETUPS.md#building-your-own-images)).
 
-Every setup, with its memory, disk and start time, is in [docs/SETUPS.md](docs/SETUPS.md). How the demos are built and why they start fast is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
+Every setup, with its memory, disk and start time, is in [docs/SETUPS.md](docs/SETUPS.md). How the demos are built and why they start fast is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md). How the movies are recorded and how to remake one with `./demo movie <name>` is in [docs/MOVIES.md](docs/MOVIES.md).
 
 ## Language and house style
 
