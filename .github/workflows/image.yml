@@ -104,7 +104,11 @@ jobs:
           ./demo up "$DEMO" --wait
           echo "Healthy after $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
 
+      # A failed check stops the publishing, not the movie: the run still ends
+      # red at the last step.
       - name: Smoke test
+        id: smoke
+        continue-on-error: true
         run: ./demo check "$DEMO"
 
       # The pixel measure: the demo's boards in design-system against the
@@ -149,7 +153,7 @@ jobs:
 
       # Without arm64 the images built and tested above are the ones published.
       - name: Push the tested images
-        if: inputs.push && !inputs.arm64
+        if: inputs.push && !inputs.arm64 && steps.smoke.outcome == 'success'
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           sha=sha-$(git rev-parse --short HEAD)
@@ -159,11 +163,11 @@ jobs:
               docker push "$image:$sha"
           done
 
-      - if: inputs.push && inputs.arm64
+      - if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success'
         uses: docker/setup-qemu-action@v3
-      - if: inputs.push && inputs.arm64
+      - if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success'
         uses: docker/setup-buildx-action@v3
-      - if: inputs.push && inputs.arm64
+      - if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success'
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -171,7 +175,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - id: meta
-        if: inputs.push && inputs.arm64
+        if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success'
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.IMAGE }}
@@ -179,7 +183,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha,format=short
       - id: meta-db
-        if: inputs.push && inputs.arm64
+        if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success'
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.IMAGE }}-db
@@ -190,7 +194,7 @@ jobs:
       # The arm64 database image restores the dump under QEMU, so its data
       # directory is written by arm64 PostgreSQL itself.
       - name: Push the database image
-        if: inputs.push && inputs.arm64
+        if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success'
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -203,7 +207,7 @@ jobs:
           labels: ${{ steps.meta-db.outputs.labels }}
 
       - name: Push the Nextcloud image
-        if: inputs.push && inputs.arm64
+        if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success'
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -215,3 +219,9 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           secrets: github_token=${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fail when the smoke test failed
+        if: steps.smoke.outcome != 'success'
+        run: |
+          echo 'The smoke test failed, so nothing was published.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
