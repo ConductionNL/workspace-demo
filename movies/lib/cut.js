@@ -8,10 +8,13 @@
 // is 1600 x 900 at 25 fps. Writes <out>.mp4 (H.264 + AAC, under 16 MB where
 // possible) and <out>.png, the poster.
 //
-//   node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--poster <s>]
+//   node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--poster <s>]
 //
-// --lang     picks movies/assets/closing.<lang>.mp4 (closing.mp4 is Dutch);
-//            default: the language marks.json was recorded in
+// --lang     the closing's language; default: the language marks.json was
+//            recorded in
+// --app      the closing's lead cell, movies/assets/closing-<app>.<lang>.mp4
+//            (movies/assets/render.sh <checkout> <app> makes it); default:
+//            the app in marks.json, from movie.json
 // --poster   the poster frame, in seconds from the start of the movie;
 //            default: the moment movie.js marked with movie.poster(), or
 //            three seconds after the opening
@@ -40,7 +43,7 @@ for (let i = 0; i < argv.length; i++) {
 }
 const [marksFile, out] = files;
 if (!marksFile || !out) {
-  console.error('usage: node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--poster <s>]');
+  console.error('usage: node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--poster <s>]');
   process.exit(2);
 }
 
@@ -62,9 +65,12 @@ const jsonOf = (text) => JSON.parse(text.slice(text.lastIndexOf('{'), text.lastI
 const recording = JSON.parse(fs.readFileSync(marksFile, 'utf8'));
 const lang = opts.lang || recording.lang || 'nl';
 const opening = path.join(ASSETS, 'opening.mp4');
-const closing = [path.join(ASSETS, `closing.${lang}.mp4`), path.join(ASSETS, 'closing.mp4')].find((f) => fs.existsSync(f));
+const app = opts.app || recording.app || 'openregister';
+const closing = path.join(ASSETS, `closing-${app}.${lang}.mp4`);
 const click = path.join(ASSETS, 'click.wav');
-for (const f of [opening, closing, click]) if (!f || !fs.existsSync(f)) throw new Error(`missing ${f || 'closing.mp4'} in ${ASSETS}`);
+for (const f of [opening, closing, click]) {
+  if (!fs.existsSync(f)) throw new Error(`missing ${f}; movies/assets/render.sh <design-system checkout> ${app} renders a closing`);
+}
 const clips = Object.entries(recording.clips).filter(([, f]) => f);
 for (const [, f] of clips) if (!fs.existsSync(f)) throw new Error(`missing clip ${f}`);
 

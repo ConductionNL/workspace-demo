@@ -197,7 +197,13 @@ movie)
             exit 1
         fi
     fi
-    node movies/lib/cut.js "$out/marks.json" "$final" --lang "$lang"
+    # The closing with the movie's app as its lead cell, rendered once from a
+    # design-system checkout (DESIGN_SYSTEM, default ~/ds-film) when missing.
+    app=$(setting app)
+    if [ ! -f "movies/assets/closing-$app.$lang.mp4" ]; then
+        movies/assets/render.sh "${DESIGN_SYSTEM:-$HOME/ds-film}" "$app"
+    fi
+    node movies/lib/cut.js "$out/marks.json" "$final" --lang "$lang" --app "$app"
     exit 0 ;;
 esac
 

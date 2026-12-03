@@ -5,14 +5,18 @@
 # Renders the opening, the closings and the card click with the Conduction
 # film engine, from a checkout of ConductionNL/design-system:
 #
-#   movies/assets/render.sh [design-system checkout]     (default ~/ds-film)
+#   movies/assets/render.sh [design-system checkout] [app ...]
 #
-# opening.mp4       the Conduction opening (3 bars, never voiced), with the
-#                   handover, so it ends on the plain field
-# closing.mp4       Built on Nextcloud, then the install board, in Dutch,
-#                   with Dossiq as the lead cell
-# closing.en.mp4    the same in English
-# click.wav         the house click, unnormalised, laid under every card
+#   With no app: everything, with the closings of every app a movie.json
+#   names. With apps: only the closings of those apps (the movie's `app`).
+#   The checkout defaults to ~/ds-film.
+#
+# opening.mp4             the Conduction opening (3 bars, never voiced), with
+#                         the handover, so it ends on the plain field
+# closing-<app>.nl.mp4    Built on Nextcloud with <app> as the lead cell, then
+#                         the install board, in Dutch
+# closing-<app>.en.mp4    the same in English
+# click.wav               the house click, unnormalised, laid under every card
 #
 # All at 1600 x 900, 25 fps, H.264 + AAC, the sound mixed by the engine's
 # score.mjs to -14 LUFS with the true peak at -1.5 dBTP. README.md records
@@ -22,6 +26,16 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 movies=$(dirname "$here")
 ds=$(cd "${1:-$HOME/ds-film}" && pwd)
+shift || true
+apps=("$@")
+everything=no
+if [ ${#apps[@]} -eq 0 ]; then
+    everything=yes
+    mapfile -t apps < <(cd "$movies" && node -e "const fs = require('fs'); const s = new Set(); for (const d of fs.readdirSync('.')) { try { s.add(require('./' + d + '/movie.json').app) } catch (e) {} } console.log([...s].filter(Boolean).join('\\n'))")
+fi
+for app in "${apps[@]}"; do
+    [[ $app =~ ^[a-z]+$ ]] || { echo "Not an app id: $app" >&2; exit 2; }
+done
 [ -f "$ds/scripts/films/film.mjs" ] || { echo "No film engine in $ds (scripts/films/film.mjs)." >&2; exit 2; }
 [ -d "$movies/node_modules/playwright-core" ] || (cd "$movies" && npm ci --no-audit --no-fund)
 
@@ -97,9 +111,17 @@ render() {
     echo "$name: kept at $i LUFS, $peak dBTP" >&2
 }
 
-render 'preview/films/opening/index.html?handover' "$here/opening.mp4"
-render 'preview/films/closing-concepts/index.html?handoff&nl&app=dossiq' "$here/closing.mp4"
-render 'preview/films/closing-concepts/index.html?handoff&app=dossiq' "$here/closing.en.mp4"
+if [ "$everything" = yes ]; then
+    render 'preview/films/opening/index.html?handover' "$here/opening.mp4"
+fi
+# The closing's lead cell is the movie's app. The line under the headline
+# rolls through the Nextcloud apps the lead works with and lands on the last
+# one (Polls, "Peilingen"): that is the design (bible, round 28j).
+for app in "${apps[@]}"; do
+    render "preview/films/closing-concepts/index.html?handoff&nl&app=$app" "$here/closing-$app.nl.mp4"
+    render "preview/films/closing-concepts/index.html?handoff&app=$app" "$here/closing-$app.en.mp4"
+done
+[ "$everything" = yes ] || { echo "Rendered the closings of ${apps[*]} in $here"; exit 0; }
 
 # The click: the house click (dry, as on the install board's first slogan),
 # kept as score.mjs mixes it, before the loudness pass (a lone click has no
@@ -110,4 +132,4 @@ JSON
 node score.mjs --cues "$work/click.cues.json" --out "$work/click.wav" > /dev/null 2>&1 || true
 [ -f "$work/click.raw.wav" ] || { echo "score.mjs made no click." >&2; exit 1; }
 cp "$work/click.raw.wav" "$here/click.wav"
-echo "Rendered opening.mp4, closing.mp4, closing.en.mp4 and click.wav in $here"
+echo "Rendered opening.mp4, the closings of ${apps[*]} and click.wav in $here"

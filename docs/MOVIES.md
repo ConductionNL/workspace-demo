@@ -35,7 +35,7 @@ movies/
   lib/record.js                     the recorder: a window per actor, marks, cards, waits, login
   lib/cut.js                        joins the marks between the opening and the closing
   lib/card.js                       the caption card (until it is there, a plain caption bar)
-  assets/                           opening.mp4, closing.mp4, closing.en.mp4, click.wav, render.sh
+  assets/                           opening.mp4, closing-<app>.<lang>.mp4, click.wav, render.sh
   kvk/
     movie.json                      setup, reset options, address, language, actors
     movie.js                        the scenes, nothing else
@@ -47,7 +47,7 @@ movies/
 
 The cut:
 
-- the opening (5.6 s), every mark in recording order, the closing (13.1 s) in the movie's language;
+- the opening (5.6 s), every mark in recording order, the closing (13.1 s) with the movie's `app` as its lead cell, in the movie's language. A closing that is not in `movies/assets/` yet is rendered first, from the design-system checkout in `DESIGN_SYSTEM` (default `~/ds-film`);
 - 1600 x 900 at 25 fps; a clip of another size is fitted and framed in the Conduction blue;
 - a click under every caption card, at the moment the card appears;
 - the sound normalised to -14 LUFS with the true peak at -1.5 dBTP;

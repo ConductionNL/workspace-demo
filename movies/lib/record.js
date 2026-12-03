@@ -186,7 +186,7 @@ class Movie {
     if (this.browser) await this.browser.close();
     const file = path.join(this.out, 'marks.json');
     fs.writeFileSync(file, JSON.stringify({
-      movie: this.name, lang: this.lang, size: SIZE, clips, marks: this.marks, cards: this.cards, poster: this.posterAt,
+      movie: this.name, app: this.config.app, lang: this.lang, size: SIZE, clips, marks: this.marks, cards: this.cards, poster: this.posterAt,
     }, null, 1));
     log('marks', this.marks.length, 'cards', this.cards.length, 'written to', file);
     return file;
