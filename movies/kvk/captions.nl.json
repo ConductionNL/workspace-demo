@@ -1,0 +1,58 @@
+{
+  "login": {
+    "start": "Sanne Verhoeven, registratiemedewerker bij KVK, begint haar werkdag",
+    "home": "Haar startpagina: werkvoorraad, agenda en ongelezen mail op één plek"
+  },
+  "mail": {
+    "new": "Een nieuwe mail van Fenna Roelofs over de inschrijving van haar bakkerij",
+    "read": "Fenna wil een tweede handelsnaam en beschrijft wat ze doet"
+  },
+  "link": {
+    "search": "Via Koppelingen zoekt Sanne de zaak bij deze mail",
+    "done": "De mail hangt nu aan zaak HR-2026-0412"
+  },
+  "case": {
+    "open": "De zaak in Dossiq: de inschrijving van Bakkerij De Gouden Korst",
+    "bag": "Het adres bestaat in de BAG: Broodmarkt 12 in Amersfoort",
+    "address": "Op hetzelfde adres staan nog drie andere inschrijvingen",
+    "owner": "Fenna Roelofs is de eigenaar, gevonden in de BRP (BSN 999997002)"
+  },
+  "edit": {
+    "names": "Sanne legt beide handelsnamen vast",
+    "sbi": "En de SBI-codes: bakkerij, winkel en de zaterdagmarkt"
+  },
+  "document": {
+    "open": "In de zaak staat de bevestigingsbrief voor Fenna. Sanne opent hem in de editor",
+    "typed": "Ze vult de tweede handelsnaam aan; Euro-Office slaat de brief meteen op in de zaak"
+  },
+  "register": {
+    "start": "Alles klopt. Sanne schrijft de onderneming in",
+    "done": "De zaak is afgerond; de onderneming staat actief in het Handelsregister"
+  },
+  "account": {
+    "open": "In het register opent Sanne de onderneming en maakt een account voor Mijn KVK",
+    "done": "Fenna krijgt een inlognaam en een tijdelijk wachtwoord"
+  },
+  "portal": {
+    "login": "Fenna gaat naar Mijn KVK en logt in met haar nieuwe account",
+    "home": "Haar overzicht in Mijn KVK: de onderneming, haar zaken en berichten"
+  },
+  "move": {
+    "start": "De bakkerij verhuist. Fenna geeft het nieuwe adres door",
+    "check": "Ze controleert het nieuwe adres en verstuurt de wijziging"
+  },
+  "moveCase": {
+    "list": "Haar verhuizing staat direct bij Mijn zaken",
+    "follow": "Fenna houdt de stand van haar zaak in beeld"
+  },
+  "handle": {
+    "queue": "Bij KVK staat de verhuizing in de werkvoorraad van team Registratie",
+    "take": "Sanne neemt de zaak in behandeling",
+    "check": "Het nieuwe adres klopt met de BAG",
+    "register": "Sanne schrijft de verhuizing in; het register krijgt het nieuwe adres"
+  },
+  "follow": {
+    "taken": "Bij Fenna verandert de stand vanzelf mee",
+    "done": "En Fenna ziet dat haar verhuizing is ingeschreven"
+  }
+}

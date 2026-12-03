@@ -1,3 +1,4 @@
 .env
 demos/*/.env
 out/
+node_modules/
