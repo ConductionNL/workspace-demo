@@ -32,6 +32,28 @@ find "$preload" -type f -name '*.eml' | while read -r file; do
         date=$(date -R -d "$expression")
         sed -i "0,/^Date: [^\r]*/s//Date: $date/" "$file"
     fi
+    # Nextcloud Mail cannot load the body of a single-part message from
+    # GreenMail, so a mail that is not multipart gets its body wrapped in a
+    # multipart/mixed with one part, keeping its own content headers.
+    if ! sed -n '1,/^\r\{0,1\}$/p' "$file" | grep -qi '^Content-Type: *multipart/'; then
+        awk '
+            head && /^\r?$/ {
+                print "Content-Type: multipart/mixed; boundary=\"demo-part\""
+                print ""
+                print "--demo-part"
+                print (type != "" ? type : "Content-Type: text/plain; charset=\"utf-8\"")
+                if (encoding != "") print encoding
+                print ""
+                head = 0
+                next
+            }
+            head && tolower($0) ~ /^content-type:/ { type = $0; next }
+            head && tolower($0) ~ /^content-transfer-encoding:/ { encoding = $0; next }
+            { print }
+            END { print ""; print "--demo-part--" }
+        ' head=1 "$file" > "$file.wrapped"
+        mv "$file.wrapped" "$file"
+    fi
 done
 
 java $JAVA_OPTS \

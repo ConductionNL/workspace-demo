@@ -167,17 +167,6 @@ occ user:list --output=json | php -r 'foreach (array_keys(json_decode(stream_get
         occ user:setting "$uid" thematiq apps_menu_walkthrough_seen_version "$thematiq_version" </dev/null
     done
 
-# Three unread notifications for Sanne, so the bell in the top bar carries its
-# badge as board kvk/Header draws it. Through the notifications app's admin
-# command; a release without it leaves the bell empty, the seed goes on.
-for msg in \
-    "Nieuwe zaak in de werkvoorraad: HR-2026-0411 Inschrijving Zonnepark Rijnvelden B.V." \
-    "Termijn HR-2026-0380 verloopt over 3 dagen" \
-    "Esmée Vos (KCC) vraagt je terug te bellen over HR-2026-0412"; do
-    occ notification:generate sanne.verhoeven "$msg" </dev/null \
-        || echo "Could not notify sanne.verhoeven; the bell stays empty." >&2
-done
-
 # The set names the CRM groups in Pipelinq's app config: the KCC works the CRM,
 # every colleague reads its parties and contact moments. Pipelinq's background
 # job writes them into the register access; run it now so the snapshot has them.
@@ -335,6 +324,65 @@ done
 curl -sS -o /dev/null --fail-with-body -u "ruud.hofstede:$password" -H 'OCS-APIRequest: true' -H 'Content-Type: application/json' \
     -X POST "$base/apps/launchpad/api/announcements/3f6b2d84-7c1e-4a09-b5d2-6e8f0a1c0e02/confirm" -d '{"via": "x"}' \
     || echo "Could not close the IT news item for ruud.hofstede; his team page shows it." >&2
+
+# The bell in the top bar (boards kvk/Header, kvk/Dashboard, kvk/LpStart and
+# kvk/LpTeamLead) carries 3 for Sanne and 3 for Ruud. Earlier steps notify them
+# too (a shared start page, a closed news item), so their notifications are
+# cleared first, as each of them would with "Alles wissen", then three are
+# made through the notifications app's admin command. A release without that
+# command leaves the bell empty; the seed goes on.
+bell() {
+    uid=$1; shift
+    curl -sS -o /dev/null --fail-with-body -u "$uid:$password" -H 'OCS-APIRequest: true' \
+        -X DELETE "http://127.0.0.1:8099/ocs/v2.php/apps/notifications/api/v2/notifications" \
+        || echo "Could not clear the notifications of $uid; the bell may count more than 3." >&2
+    for msg in "$@"; do
+        occ notification:generate "$uid" "$msg" </dev/null \
+            || echo "Could not notify $uid; the bell stays empty." >&2
+    done
+}
+bell sanne.verhoeven \
+    "Nieuwe zaak in de werkvoorraad: HR-2026-0411 Inschrijving Zonnepark Rijnvelden B.V." \
+    "Termijn HR-2026-0380 verloopt over 3 dagen" \
+    "Esmée Vos (KCC) vraagt je terug te bellen over HR-2026-0412"
+bell ruud.hofstede \
+    "Termijn HR-2026-0349 is 22 dagen over tijd" \
+    "Nieuwe zaak voor team registratie: HR-2026-0414 Inschrijving eenmanszaak, Sem de Bruijn" \
+    "Iris Brouwer vraagt je HR-2026-0410 te herverdelen"
+
+# "Recente bestanden" on board kvk/Dashboard: Sanne's three files, newest
+# first, the intake form of HR-2026-0412, the work instruction she used this
+# morning and the board resolution of HR-2026-0380. The card lists the newest
+# changed files of her home (Nextcloud's recommendations), so the two case
+# documents are put in Zaken and every other entry is dated before them.
+dav="http://127.0.0.1:8099/remote.php/dav/files/sanne.verhoeven"
+now=$(date +%s)
+sanne_dav() { curl -sS -o /dev/null --fail-with-body -u "sanne.verhoeven:$password" "$@"; }
+# Sets a file's or folder's modification time (seconds since 1970).
+sanne_touch() {
+    sanne_dav -X PROPPATCH "$dav/$(printf %s "$1" | sed 's/ /%20/g')" -H 'Content-Type: application/xml' \
+        -d "<?xml version=\"1.0\"?><d:propertyupdate xmlns:d=\"DAV:\"><d:set><d:prop><d:lastmodified>$2</d:lastmodified></d:prop></d:set></d:propertyupdate>" \
+        || echo "Could not date $1 for sanne.verhoeven; Recente bestanden may list it in another order." >&2
+}
+# A one-page PDF with a title, so the documents open in the viewer.
+demo_pdf() {
+    stream="BT /F1 18 Tf 60 760 Td ($1) Tj ET"
+    printf '%%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length %d>>stream\n%s\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%%%EOF\n' "${#stream}" "$stream"
+}
+for entry in Werkinstructies "Werkinstructies/Werkinstructie UBO-opgave 2.3.pdf" "Werkinstructies/Werkinstructie afschermen bij dreiging.pdf" \
+    "Werkinstructies/Werkinstructie weigeringsgronden Hrb 5.pdf" Sjablonen Templates; do
+    sanne_dav -X PROPFIND -H 'Depth: 0' "$dav/$(printf %s "$entry" | sed 's/ /%20/g')" 2>/dev/null && sanne_touch "$entry" $((now - 5 * 86400))
+done
+sanne_dav -X MKCOL "$dav/Zaken" || true
+for case in HR-2026-0412 HR-2026-0380; do sanne_dav -X MKCOL "$dav/Zaken/$case" || true; done
+demo_pdf "Inschrijfformulier eenmanszaak Bakkerij De Gouden Korst" > /tmp/inschrijfformulier.pdf
+demo_pdf "Bestuursbesluit Stichting Buurtkracht Oost" > /tmp/bestuursbesluit.pdf
+sanne_dav -T /tmp/bestuursbesluit.pdf "$dav/Zaken/HR-2026-0380/Bestuursbesluit%20Stichting%20Buurtkracht%20Oost.pdf" \
+    -H "X-OC-Mtime: $((now - 26 * 3600))" || echo "Could not add the board resolution to Sanne's files." >&2
+sanne_dav -T /tmp/inschrijfformulier.pdf "$dav/Zaken/HR-2026-0412/Inschrijfformulier%20Bakkerij%20De%20Gouden%20Korst.pdf" \
+    -H "X-OC-Mtime: $((now - 20 * 60))" || echo "Could not add the intake form to Sanne's files." >&2
+sanne_touch "Werkinstructies/Werkinstructie inschrijven eenmanszaak 4.1.pdf" $((now - 3 * 3600))
+for folder in Zaken/HR-2026-0412 Zaken/HR-2026-0380 Zaken Werkinstructies; do sanne_touch "$folder" $((now - 5 * 86400)); done
 
 kill "$server"
 
