@@ -55,7 +55,12 @@ occ config:app:set thematiq menu.hidden --value='["dashboard"]'
 # when something did not arrive and names each, which leaves the rest of the
 # demo usable, so only a refusal (1) stops the build. --daily keeps the dates
 # of the cases following the day the demo is viewed.
+# Euro-Office opens the documents on a case in the browser (--with office).
+occ app:enable eurooffice
 occ dossiq:package:install lhs-matrix
+# Administrative decision-making: the college, council and mandate decisions
+# (case type College-besluit and its route to Besluit genomen).
+occ dossiq:package:install besluitvorming
 occ openregister:example-set:install zuiddrecht --check
 status=0
 setpriv --reuid=www-data --regid=www-data --init-groups env OC_PASS="$password" \
