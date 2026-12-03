@@ -18,6 +18,8 @@ occ app:enable launchpad
 occ app:enable user_oidc
 occ app:enable openregister
 occ app:enable dossiq
+# A demo shows no donation request: dossiq's support note stays off for everyone.
+occ config:app:set dossiq show_support_note --value=false
 occ app:enable pipelinq
 # Werkinstructies (learniq) and Besluiten (decidiq), two tiles of board
 # kvk/AppMenu. Both keep their data in OpenRegister, enabled above. If one
