@@ -61,6 +61,14 @@ occ dossiq:package:install lhs-matrix
 # Administrative decision-making: the college, council and mandate decisions
 # (case type College-besluit and its route to Besluit genomen).
 occ dossiq:package:install besluitvorming
+# OpenCatalogi's TOOI value lists, which cron would fetch later: without them
+# every Woo publication of the set is refused ('DiWoo metadata is incomplete').
+# Needs outbound HTTPS to repository.officiele-overheidspublicaties.nl.
+occ opencatalogi:value-lists:refresh
+# The citizens' portal goes in before the set, which adds its residents.
+occ app:enable buildiq portaliq
+occ portaliq:example-site:install zuiddrecht
+occ config:app:set portaliq example_resident_demo_login --value=yes
 occ openregister:example-set:install zuiddrecht --check
 status=0
 setpriv --reuid=www-data --regid=www-data --init-groups env OC_PASS="$password" \
