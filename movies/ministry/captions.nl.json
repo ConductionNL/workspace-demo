@@ -93,6 +93,7 @@
   "today": {
     "start": "Terug op Vandaag ziet Wouter alles weer bij elkaar",
     "tasks": "Zijn taak uit de mail",
+    "notes": "Zijn notitie bij de mail, met de zaak erbij",
     "deck": "De kaart op het bord van de Wdto",
     "decisions": "En zijn nota in de besluitvorming: vastgesteld"
   },

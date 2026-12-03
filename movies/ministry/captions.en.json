@@ -93,6 +93,7 @@
   "today": {
     "start": "Back on Vandaag, Wouter sees it all together again",
     "tasks": "His task from the mail",
+    "notes": "His note on the mail, with its case",
     "deck": "The card on the Wdto board",
     "decisions": "And his note in decision-making: adopted"
   },

@@ -559,7 +559,7 @@ async function approve(page, who, scene, text) {
       await movie.settle(wouter, 3000, 1000);
       await dismiss(wouter);
       await movie.card(wouter, 'today.start', 3000);
-      for (const [title, key] of [['Mijn taken', 'today.tasks'], [BOARD, 'today.deck'], ['Mijn stukken in besluitvorming', 'today.decisions']]) {
+      for (const [title, key] of [['Mijn taken', 'today.tasks'], ['Mijn notities', 'today.notes'], [BOARD, 'today.deck'], ['Mijn stukken in besluitvorming', 'today.decisions']]) {
         const widget = wouter.getByText(title, { exact: true }).first();
         if (await movie.appears(widget, 10000)) {
           await widget.scrollIntoViewIfNeeded().catch(() => {});
