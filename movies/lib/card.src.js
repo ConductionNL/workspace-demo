@@ -6,9 +6,11 @@
  *
  * One shape, two uses: a cobalt pointy-top hex on the left holding a white mark
  * (the Conduction C, an app glyph, an organisation mark or a person's initials),
- * and a white card attached to it whose right corners are cut at the hex angle,
- * so the card reads as a stretched hex. A caption may point at the thing on
- * screen it is about with one orange leader line (the scene's one orange).
+ * and a smaller white card that sits inside the hex's height and ends in a true
+ * hex end: its two cut edges run parallel to the hex's right sides, so hex and
+ * card read as one elongated hexagon. A caption may point at the thing on screen
+ * it is about with one orange leader line ending in an arrow (the scene's one
+ * orange).
  *
  * Build: this is the source; `node build-card.js` inlines the mark, the app
  * glyphs and the Figtree faces from ./assets and writes card.js. The demo page
@@ -19,10 +21,10 @@
  *   await page.evaluate(fs.readFileSync('movies/lib/card.js', 'utf8'))  // a page already open
  *   await page.evaluate(() => window.movieCard.show({
  *     text: 'Via Koppelingen zoekt Sanne de zaak bij deze mail.',
- *     icon: 'dossiq',                       // 'conduction' | '<app id>' | '<svg …>'
+ *     icon: 'dossiq',                       // 'conduction' | '<app id>' | '<svg …>' | initials text
  *     target: '.cn-page-header .primary',   // optional: css selector or {x, y, width, height}
  *     place: 'auto',                        // 'auto' | 'near' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right'
- *     route: 'direct',                      // 'direct' | 'elbow': how the leader reaches the target
+ *     route: 'elbow',                       // 'elbow' | 'direct': how the leader reaches the target
  *   }))
  *   await page.evaluate(() => window.movieCard.show({ name: 'Karin Verbeek', role: 'Wethouder verkeer, Gemeente Zuiddrecht', icon: 'KV' }))
  *   await page.evaluate(() => window.movieCard.hide())
@@ -31,12 +33,18 @@
  * is gone. The last card is kept in sessionStorage and shown again, without the
  * entrance, after a navigation, until hide() is called. The card never takes
  * pointer events and sits above Nextcloud modals and any iframe.
+ *
+ * Entrance, at 24 fps: the hex lands first (frames 0 to 8), the card unfolds
+ * out of the hex (4 to 14), the text comes with it (8 to 14), the line draws
+ * (14 to 22) and the arrow lands (22 to 25). Exit: the line goes first (0 to 4),
+ * the card folds back into the hex (0 to 8), the hex leaves (4 to 10).
+ * movieCard.seek(ms) pauses the running entrance at a time, for frame strips.
  */
 (function () {
 	'use strict'
-	// Not in an iframe inside the demo page, except the demo's own tiles.
+	// Not in an iframe inside the page, except the demo's own tiles.
 	if (window !== window.top && window.name !== 'movie-card-demo') return
-	if (window.movieCard && window.movieCard.version === 1) return
+	if (window.movieCard && window.movieCard.version === 2) return
 
 	const ASSETS = /*__ASSETS__*/{}
 
@@ -44,28 +52,32 @@
 	const C = {
 		cobalt: '#21468B',
 		cobalt600: '#1B3A75',
-		cobalt900: '#0A172F',
 		orange: '#F36C21',
 		white: '#FFFFFF',
 	}
 	// Motion tokens from preview/films/_lib/motion.js, at 24 fps.
 	const FPS = 24
-	const frames = (n) => Math.round(n / FPS * 1000)
+	const F = (n) => Math.round(n / FPS * 1000)
 	const EASE = {
 		arrive: 'cubic-bezier(0.2, 0, 0, 1)',
 		leave: 'cubic-bezier(0.55, 0, 1, 0.45)',
 	}
-	const T = { arrive: frames(10), leave: frames(8), line: frames(8), lineHide: frames(4) }
 
-	// Geometry, in px at scale 1 (designed for a 1440 wide frame).
-	const R = 44 // hex circumradius: height 2R, width sqrt(3) R
+	// Geometry at scale 1 (designed for a 1440 wide frame), on an 8 px grid where a hex allows it.
+	const R = 44 // hex circumradius: height 88, width 76.2
 	const HEX_W = Math.sqrt(3) * R
-	const CUT_X = HEX_W / 2 // the right corners are cut along a hex side: dx = sqrt(3)/2 R, dy = R/2
-	const CUT_Y = R / 2
-	const PAD_L = 18
-	const PAD_R = 26
-	const MARGIN = 36
+	const CARD_H = 72 // the card sits inside the hex's height, centred
+	const END_R = CARD_H / 2 // the card's right end is a hex end of this circumradius
+	const CUT_X = Math.sqrt(3) / 2 * END_R // its cut edges: dx = sqrt(3)/2 r, dy = r/2, the hex side's own slope
+	const CUT_Y = END_R / 2
+	const PAD_L = 16
+	const PAD_R = 32
+	const MARGIN = 40
 	const MAX_TEXT = 640
+	const LINE_W = 3
+	const ARROW_L = 5 * LINE_W
+	const ARROW_W = 4 * LINE_W
+	const GAP = 4 // between the arrow tip and the target's edge
 
 	const STORE = 'movieCard.state'
 	const ID = 'movie-card-root'
@@ -77,15 +89,12 @@
 	font-family: 'Conduction Figtree', Figtree, system-ui, sans-serif;
 	-webkit-font-smoothing: antialiased; letter-spacing: -0.01em;
 }
-#${ID} .mc-card {
-	position: absolute; left: 0; top: 0; opacity: 0;
-	filter: drop-shadow(0 6px 12px rgba(10, 23, 47, 0.28));
-	will-change: transform, opacity;
-}
-#${ID} .mc-shape { position: absolute; left: 0; top: 0; overflow: visible; }
+#${ID} .mc-card { position: absolute; left: 0; top: 0; filter: drop-shadow(0 4px 10px rgba(10, 23, 47, 0.28)); }
+#${ID} .mc-plate { position: absolute; left: 0; top: 0; }
+#${ID} .mc-hex { position: absolute; left: 0; top: 0; }
 #${ID} .mc-icon {
 	position: absolute; display: flex; align-items: center; justify-content: center;
-	color: ${C.white}; font-weight: 700; line-height: 1; text-align: center;
+	color: ${C.white}; font-weight: 700; line-height: 1; text-align: center; letter-spacing: 0;
 }
 #${ID} .mc-icon svg { display: block; width: 100%; height: 100%; }
 #${ID} .mc-text {
@@ -97,22 +106,31 @@
 #${ID} .mc-measure { position: absolute; left: -99999px; top: 0; visibility: hidden; white-space: normal; }
 #${ID} .mc-lead { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
 #${ID} .mc-lead path { fill: none; stroke: ${C.orange}; stroke-linecap: round; stroke-linejoin: round; }
-#${ID} .mc-lead circle { fill: none; stroke: ${C.orange}; }
+#${ID} .mc-lead polygon { fill: ${C.orange}; }
 `
 
-	let root, style, card, shape, iconEl, textEl, measure, lead, leadPath, leadRing
+	let root, style, card, plate, hexEl, iconEl, textEl, measure, lead, leadPath, arrowG, arrow
 	let state = null // what is shown now, as passed to show()
 	let layout = null // the card's box, in viewport px
 	let raf = 0
 	let lineShown = false
+	let lineLen = 0
+	let running = [] // the animations of the current entrance or exit
+	let holdLine = false // true while the card is still entering: the line waits
+	let lineOffset = 0 // ms into the entrance at which the line's animations were started
 
 	function fontFace(weight, data) {
 		return `@font-face { font-family: 'Conduction Figtree'; font-weight: ${weight}; font-style: normal; src: url(data:font/woff2;base64,${data}) format('woff2'); font-display: block; }\n`
 	}
 
+	function svgEl(tag, attrs) {
+		const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+		for (const k in attrs) el.setAttribute(k, attrs[k])
+		return el
+	}
+
 	function ensureRoot() {
 		if (root && root.isConnected) return root
-		const host = document.documentElement
 		root = document.getElementById(ID)
 		if (!root) {
 			root = document.createElement('div')
@@ -123,39 +141,45 @@
 			root.appendChild(style)
 			lead = svgEl('svg', { class: 'mc-lead' })
 			leadPath = svgEl('path', {})
-			leadRing = svgEl('circle', {})
+			arrowG = svgEl('g', {})
+			arrow = svgEl('polygon', {})
+			arrowG.appendChild(arrow)
 			lead.appendChild(leadPath)
-			lead.appendChild(leadRing)
+			lead.appendChild(arrowG)
 			lead.style.opacity = '0'
 			root.appendChild(lead)
 			card = document.createElement('div')
 			card.className = 'mc-card'
-			shape = svgEl('svg', { class: 'mc-shape' })
-			iconEl = document.createElement('div')
-			iconEl.className = 'mc-icon'
+			plate = svgEl('svg', { class: 'mc-plate' })
 			textEl = document.createElement('div')
 			textEl.className = 'mc-text'
+			hexEl = svgEl('svg', { class: 'mc-hex' })
+			iconEl = document.createElement('div')
+			iconEl.className = 'mc-icon'
 			measure = document.createElement('div')
 			measure.className = 'mc-text mc-measure'
-			card.appendChild(shape)
-			card.appendChild(iconEl)
+			card.appendChild(plate)
 			card.appendChild(textEl)
+			card.appendChild(hexEl)
+			card.appendChild(iconEl)
 			root.appendChild(card)
 			root.appendChild(measure)
 		}
 		// Last child of <html>, so a modal mounted later on <body> still sits below it.
-		host.appendChild(root)
+		document.documentElement.appendChild(root)
 		return root
-	}
-
-	function svgEl(tag, attrs) {
-		const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
-		for (const k in attrs) el.setAttribute(k, attrs[k])
-		return el
 	}
 
 	function scaleFor() {
 		return Math.max(0.75, Math.min(1.5, window.innerWidth / 1440))
+	}
+
+	function escapeHtml(s) {
+		return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+	}
+
+	function isInitials(icon) {
+		return icon && icon !== 'conduction' && !/^\s*<svg/i.test(icon) && !ASSETS.glyphs[icon]
 	}
 
 	function iconMarkup(icon, scale) {
@@ -164,67 +188,73 @@
 		if (ASSETS.glyphs[icon]) return ASSETS.glyphs[icon]
 		// Anything else is shown as initials: a person or an organisation without a mark.
 		const initials = icon.trim().split(/[\s.]+/).map((p) => p[0] || '').join('').slice(0, 3).toUpperCase()
-		const px = Math.round((initials.length > 2 ? 24 : 30) * scale)
-		return `<span style="font-size:${px}px">${escapeHtml(initials)}</span>`
-	}
-
-	function escapeHtml(s) {
-		return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+		const px = Math.round((initials.length > 2 ? 22 : 28) * scale)
+		return `<span style="font-size:${px}px;transform:translateY(${Math.round(scale)}px)">${escapeHtml(initials)}</span>`
 	}
 
 	function textMarkup(st, scale) {
+		const px = (n) => Math.round(n * scale) + 'px'
 		if (st.name) {
-			return `<div class="mc-name" style="font-size:${Math.round(25 * scale)}px;line-height:1.2">${escapeHtml(st.name)}</div>`
-				+ `<div class="mc-role" style="font-size:${Math.round(17 * scale)}px;line-height:1.3;margin-top:${Math.round(3 * scale)}px">${escapeHtml(st.role || '')}</div>`
+			return `<div class="mc-name" style="font-size:${px(24)};line-height:${px(28)}">${escapeHtml(st.name)}</div>`
+				+ `<div class="mc-role" style="font-size:${px(16)};line-height:${px(20)};margin-top:${px(2)}">${escapeHtml(st.role || '')}</div>`
 		}
-		return `<div style="font-size:${Math.round(23 * scale)}px;line-height:1.3">${escapeHtml(st.text || '')}</div>`
+		return `<div style="font-size:${px(22)};line-height:${px(28)}">${escapeHtml(st.text || '')}</div>`
 	}
 
-	// Lays the card out: measures the text, sizes the shape, places the card.
+	// Lays the card out: measures the text, sizes the shapes, places the card.
 	function render() {
 		ensureRoot()
 		const s = scaleFor()
-		const r = R * s, hexW = HEX_W * s, cutX = CUT_X * s, cutY = CUT_Y * s
+		const r = R * s, hexW = HEX_W * s, hexH = 2 * r
+		const cardH = CARD_H * s, cutX = CUT_X * s, cutY = CUT_Y * s
 		const padL = PAD_L * s, padR = PAD_R * s
-		const h = 2 * r
 
 		measure.innerHTML = textMarkup(state, s)
-		measure.style.width = 'auto'
 		measure.style.maxWidth = Math.min(MAX_TEXT * s, window.innerWidth * 0.5) + 'px'
 		const textW = Math.ceil(measure.getBoundingClientRect().width) + 1
-		const textH = Math.ceil(measure.getBoundingClientRect().height)
-		const cardH = Math.max(h, textH + 2 * 12 * s)
 		const w = Math.ceil(hexW + padL + textW + padR + cutX)
+		const cy = hexH / 2
+		const top = cy - cardH / 2
 
 		card.style.width = w + 'px'
-		card.style.height = cardH + 'px'
-		shape.setAttribute('width', w)
-		shape.setAttribute('height', cardH)
-		shape.setAttribute('viewBox', `0 0 ${w} ${cardH}`)
-		const cy = cardH / 2
-		const hexTop = cy - r
-		const plate = `M${hexW / 2},${hexTop} H${w - cutX} L${w},${hexTop + cutY} V${hexTop + h - cutY} L${w - cutX},${hexTop + h} H${hexW / 2} Z`
-		const hex = `M${hexW / 2},${hexTop} L${hexW},${hexTop + r / 2} L${hexW},${hexTop + 1.5 * r} L${hexW / 2},${hexTop + h} L0,${hexTop + 1.5 * r} L0,${hexTop + r / 2} Z`
-		shape.innerHTML = `<path d="${plate}" fill="${C.white}"/><path d="${hex}" fill="${C.cobalt}"/>`
+		card.style.height = hexH + 'px'
 
-		const iconSize = Math.round((state.name && !ASSETS.glyphs[state.icon] && state.icon !== 'conduction' && state.icon ? 46 : 42) * s)
+		// The plate: starts under the hex, ends in a hex end of circumradius cardH/2.
+		plate.setAttribute('width', w)
+		plate.setAttribute('height', hexH)
+		plate.setAttribute('viewBox', `0 0 ${w} ${hexH}`)
+		const d = `M${hexW / 2},${top} H${w - cutX} L${w},${top + cutY} V${top + cardH - cutY} L${w - cutX},${top + cardH} H${hexW / 2} Z`
+		plate.innerHTML = `<path d="${d}" fill="${C.white}"/>`
+
+		hexEl.setAttribute('width', hexW)
+		hexEl.setAttribute('height', hexH)
+		hexEl.setAttribute('viewBox', `0 0 ${hexW} ${hexH}`)
+		hexEl.innerHTML = `<path d="M${hexW / 2},0 L${hexW},${r / 2} L${hexW},${1.5 * r} L${hexW / 2},${hexH} L0,${1.5 * r} L0,${r / 2} Z" fill="${C.cobalt}"/>`
+
+		// The mark: 40 px on the hex's centre; initials sit on the same optical centre.
+		const iconSize = Math.round(40 * s)
 		iconEl.style.width = iconSize + 'px'
 		iconEl.style.height = iconSize + 'px'
 		iconEl.style.left = Math.round(hexW / 2 - iconSize / 2) + 'px'
 		iconEl.style.top = Math.round(cy - iconSize / 2) + 'px'
 		iconEl.innerHTML = iconMarkup(state.icon, s)
 
+		// Text: left on the grid from the hex's edge, centred on the card's height, one
+		// px down so the x-height sits on the optical centre.
 		textEl.innerHTML = measure.innerHTML
 		textEl.style.left = Math.round(hexW + padL) + 'px'
-		textEl.style.top = '0'
-		textEl.style.height = cardH + 'px'
+		textEl.style.top = Math.round(top + s) + 'px'
+		textEl.style.height = Math.round(cardH) + 'px'
 		textEl.style.width = textW + 'px'
 
 		const t = targetRect()
-		const pos = place(state.place || 'auto', w, cardH, t, s)
+		const pos = place(state.place || 'auto', w, hexH, t, s)
 		card.style.left = Math.round(pos.left) + 'px'
 		card.style.top = Math.round(pos.top) + 'px'
-		layout = { left: pos.left, top: pos.top, width: w, height: cardH, hexW, cutX, cutY, r, cy, s }
+		layout = {
+			left: Math.round(pos.left), top: Math.round(pos.top), width: w, height: hexH,
+			cardTop: Math.round(pos.top) + top, cardHeight: cardH, hexW, hexH, cutX, cutY, r, cy, s,
+		}
 		updateLead(t)
 	}
 
@@ -253,7 +283,7 @@
 		if (mode === 'near' && t) {
 			// Docked under the target, left-aligned to it; above it when there is no room below.
 			const gap = 40 * s
-			let left = Math.min(Math.max(m, t.x), vw - m - w)
+			const left = Math.min(Math.max(m, t.x), vw - m - w)
 			let top = t.y + t.height + gap
 			if (top + h > vh - m) top = t.y - gap - h
 			if (top < m) top = vh - m - h
@@ -269,83 +299,88 @@
 		return corners['bottom-left']
 	}
 
-	// The leader line: from the card's straight edge nearest the target to the
-	// target's nearest edge, ending in a ring. Hidden when the target is off screen.
+	// The leader: out of the card's hex end (or its top edge), one rounded turn,
+	// and an arrow landing just outside the target's edge. Hidden when the
+	// target is off screen.
 	function updateLead(t) {
 		if (!t || !layout || state.name) return setLine(false)
+		if (holdLine) return
 		const vw = window.innerWidth, vh = window.innerHeight
 		const onScreen = t.x + t.width > 0 && t.x < vw && t.y + t.height > 0 && t.y < vh
 		if (!onScreen) return setLine(false)
 		const L = layout, s = L.s
+		const lw = LINE_W * s, aL = ARROW_L * s, aW = ARROW_W * s, gap = GAP * s
 		const tcx = t.x + t.width / 2, tcy = t.y + t.height / 2
-		const cardBottom = L.top + L.height, cardRight = L.left + L.width
-		const above = tcy < L.top, below = tcy > cardBottom
-		let start, end
-		if (above || below) {
-			const y = above ? L.top : cardBottom
-			const x = Math.min(Math.max(tcx, L.left + L.hexW + 8 * s), cardRight - L.cutX - 8 * s)
-			start = { x, y }
-			end = above ? { x: tcx, y: t.y + t.height + 6 * s } : { x: tcx, y: t.y - 6 * s }
-		} else {
-			const right = tcx > cardRight
-			start = { x: right ? cardRight : L.left, y: L.top + L.cy }
-			end = right ? { x: t.x - 6 * s, y: tcy } : { x: t.x + t.width + 6 * s, y: tcy }
-		}
-		const route = state.route || 'direct'
-		let d
+		const cardTop = L.cardTop, cardBottom = L.cardTop + L.cardHeight, cardRight = L.left + L.width
+		const cardCy = L.top + L.cy
+		const route = state.route || 'elbow'
+		let start, tip, dir, d
+		const fromEnd = tcx > cardRight - L.cutX // the target is beyond the card's end: leave through the hex end
 		if (route === 'elbow') {
-			// Orthogonal: out of the card's right edge when the target is beside or above
-			// it, then a rounded turn into the target; otherwise up from the top edge and
-			// across. Reads as a callout rather than a slash across the screen.
-			const fromRight = tcx > cardRight - L.cutX
-			if (fromRight) {
-				start = { x: cardRight - L.cutX / 2, y: L.top + L.cy }
-				const dirY = tcy < start.y ? -1 : 1
-				end = { x: tcx, y: dirY < 0 ? t.y + t.height + 6 * s : t.y - 6 * s }
-				const rr = Math.min(24 * s, Math.abs(end.x - start.x) / 2, Math.abs(end.y - start.y) / 2)
-				d = `M${start.x},${start.y} H${end.x - rr} Q${end.x},${start.y} ${end.x},${start.y + dirY * rr} V${end.y}`
+			if (fromEnd) {
+				start = { x: cardRight, y: cardCy }
+				const dirY = tcy < cardCy ? -1 : 1
+				dir = { x: 0, y: dirY }
+				tip = { x: tcx, y: dirY < 0 ? t.y + t.height + gap : t.y - gap }
+				const base = tip.y - dirY * aL
+				const rr = Math.min(24 * s, Math.abs(tip.x - start.x) / 2, Math.abs(base - start.y) / 2)
+				d = `M${start.x},${start.y} H${tip.x - rr} Q${tip.x},${start.y} ${tip.x},${start.y + dirY * rr} V${base}`
 			} else {
-				const dirY = above ? -1 : 1, dirX = tcx >= start.x ? 1 : -1
-				start = { x: Math.min(Math.max(L.left + L.hexW + 16 * s, L.left + L.hexW + 16 * s), cardRight - L.cutX - 8 * s), y: above ? L.top : cardBottom }
-				end = dirX > 0 ? { x: t.x - 6 * s, y: tcy } : { x: t.x + t.width + 6 * s, y: tcy }
-				const rr = Math.min(24 * s, Math.abs(end.y - start.y) / 2, Math.abs(end.x - start.x) / 2)
-				d = `M${start.x},${start.y} V${end.y - dirY * rr} Q${start.x},${end.y} ${start.x + dirX * rr},${end.y} H${end.x}`
+				const above = tcy < cardCy
+				const dirY = above ? -1 : 1
+				const sx = Math.min(Math.max(tcx, L.left + L.hexW + 16 * s), cardRight - L.cutX - 8 * s)
+				start = { x: sx, y: above ? cardTop : cardBottom }
+				const dirX = tcx >= sx ? 1 : -1
+				dir = { x: dirX, y: 0 }
+				tip = { x: dirX > 0 ? t.x - gap : t.x + t.width + gap, y: tcy }
+				const base = tip.x - dirX * aL
+				const rr = Math.min(24 * s, Math.abs(base - sx) / 2, Math.abs(tcy - start.y) / 2)
+				d = `M${sx},${start.y} V${tcy - dirY * rr} Q${sx},${tcy} ${sx + dirX * rr},${tcy} H${base}`
 			}
 		} else {
-			d = `M${start.x},${start.y} L${end.x},${end.y}`
+			start = fromEnd ? { x: cardRight, y: cardCy }
+				: { x: Math.min(Math.max(tcx, L.left + L.hexW + 16 * s), cardRight - L.cutX - 8 * s), y: tcy < cardCy ? cardTop : cardBottom }
+			// Aim at the centre; stop at the edge of the target's box, plus the gap.
+			const vx = tcx - start.x, vy = tcy - start.y
+			const len = Math.hypot(vx, vy) || 1
+			dir = { x: vx / len, y: vy / len }
+			const hw = t.width / 2 + gap, hh = t.height / 2 + gap
+			const k = Math.min(Math.abs(dir.x) > 1e-6 ? hw / Math.abs(dir.x) : Infinity, Math.abs(dir.y) > 1e-6 ? hh / Math.abs(dir.y) : Infinity)
+			tip = { x: tcx - dir.x * k, y: tcy - dir.y * k }
+			d = `M${start.x},${start.y} L${tip.x - dir.x * aL},${tip.y - dir.y * aL}`
 		}
 		leadPath.setAttribute('d', d)
-		leadPath.setAttribute('stroke-width', 3 * s)
-		leadRing.setAttribute('cx', end.x + (end.x < tcx ? -6 * s : end.x > tcx ? 6 * s : 0))
-		leadRing.setAttribute('cy', end.y + (end.y < tcy ? -6 * s : end.y > tcy ? 6 * s : 0))
-		leadRing.setAttribute('r', 7 * s)
-		leadRing.setAttribute('stroke-width', 3 * s)
+		leadPath.setAttribute('stroke-width', lw)
+		// The arrow: tip at the gap, base on the line's end, pointing along the last segment.
+		const ang = Math.atan2(dir.y, dir.x) * 180 / Math.PI
+		arrow.setAttribute('points', `0,0 ${-aL},${-aW / 2} ${-aL * 0.82},0 ${-aL},${aW / 2}`)
+		// The group carries the placement; the polygon's own transform is free for its entrance.
+		arrowG.setAttribute('transform', `translate(${tip.x},${tip.y}) rotate(${ang})`)
 		const len = leadPath.getTotalLength()
 		leadPath.style.strokeDasharray = len
 		setLine(true, len)
 	}
 
-	let lineLen = 0
 	function setLine(on, len) {
 		if (on) {
 			if (!lineShown) {
 				lineShown = true
-				lead.style.transition = `opacity ${T.line}ms ${EASE.arrive}`
 				lead.style.opacity = '1'
-				leadPath.style.transition = 'none'
 				leadPath.style.strokeDashoffset = len
-				void leadPath.getBoundingClientRect()
-				leadPath.style.transition = `stroke-dashoffset ${T.line}ms ${EASE.arrive}`
-				leadPath.style.strokeDashoffset = '0'
+				arrow.style.opacity = '0'
+				const anims = [
+					leadPath.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: F(8), easing: EASE.arrive, fill: 'both' }),
+					arrow.animate([{ opacity: 0, transform: 'scale(0.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: F(3), delay: F(8), easing: EASE.arrive, fill: 'both' }),
+				]
+				for (const a of anims) a.mcOffset = lineOffset
+				running.push(...anims)
 			} else if (len !== lineLen) {
-				leadPath.style.transition = 'none'
 				leadPath.style.strokeDashoffset = '0'
 			}
 			lineLen = len
 		} else if (lineShown) {
 			lineShown = false
-			lead.style.transition = `opacity ${T.lineHide}ms ${EASE.leave}`
-			lead.style.opacity = '0'
+			lead.animate([{ opacity: 1 }, { opacity: 0 }], { duration: F(4), easing: EASE.leave, fill: 'both' })
 		}
 	}
 
@@ -383,34 +418,68 @@
 		document.addEventListener('DOMContentLoaded', fn, { once: true })
 	}
 
+	function clearAnimations() {
+		for (const a of running) a.cancel()
+		running = []
+		for (const el of [lead, leadPath, arrow, card, plate, textEl, hexEl, iconEl]) if (el) el.getAnimations().forEach((a) => a.cancel())
+	}
+
+	// The entrance: hex, then the card unfolds out of it, then the line.
+	function enter() {
+		const L = layout
+		const hx = `${L.hexW / 2}px ${L.cy}px`
+		const folded = `inset(0 ${L.width - L.hexW / 2}px 0 0)`
+		for (const el of [hexEl, iconEl]) {
+			el.style.transformOrigin = hx
+			running.push(el.animate([{ opacity: 0, transform: 'scale(0.5)' }, { opacity: 1, transform: 'scale(1)' }], { duration: F(8), easing: EASE.arrive, fill: 'both' }))
+		}
+		running.push(plate.animate([{ clipPath: folded }, { clipPath: 'inset(0 0 0 0)' }], { duration: F(10), delay: F(4), easing: EASE.arrive, fill: 'both' }))
+		running.push(textEl.animate([{ opacity: 0, clipPath: folded }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: F(6), delay: F(8), easing: EASE.arrive, fill: 'both' }))
+	}
+
+	// The exit: the line first, the card folds back into the hex, the hex leaves.
+	function exit() {
+		const L = layout
+		const hx = `${L.hexW / 2}px ${L.cy}px`
+		const folded = `inset(0 ${L.width - L.hexW / 2}px 0 0)`
+		setLine(false)
+		running.push(plate.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: folded }], { duration: F(8), easing: EASE.leave, fill: 'both' }))
+		running.push(textEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: F(4), easing: EASE.leave, fill: 'both' }))
+		for (const el of [hexEl, iconEl]) {
+			el.style.transformOrigin = hx
+			running.push(el.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.5)' }], { duration: F(6), delay: F(4), easing: EASE.leave, fill: 'both' }))
+		}
+	}
+
 	function show(opts, instant) {
 		return new Promise((resolve) => whenReady(async () => {
 			state = Object.assign({}, opts)
 			save()
 			ensureRoot()
 			await fontsReady()
+			clearAnimations()
 			lineShown = false
-			lead.style.transition = 'none'
 			lead.style.opacity = '0'
+			card.style.visibility = 'visible'
+			holdLine = !instant
+			lineOffset = 0
 			render()
 			window.addEventListener('resize', onResize)
 			window.addEventListener('scroll', onResize, true)
 			follow()
-			const dy = 14 * layout.s
 			if (instant) {
-				card.style.transition = 'none'
-				card.style.transform = 'none'
-				card.style.opacity = '1'
+				for (const a of running) a.finish()
 				return resolve()
 			}
-			card.style.transition = 'none'
-			card.style.transform = `translateY(${dy}px)`
-			card.style.opacity = '0'
-			void card.getBoundingClientRect()
-			card.style.transition = `transform ${T.arrive}ms ${EASE.arrive}, opacity ${T.arrive}ms ${EASE.arrive}`
-			card.style.transform = 'none'
-			card.style.opacity = '1'
-			setTimeout(resolve, T.arrive + (state.target ? T.line : 0) + frames(1))
+			enter()
+			const cardIn = F(14)
+			setTimeout(() => {
+				if (!state) return
+				holdLine = false
+				lineOffset = cardIn
+				updateLead(targetRect())
+			}, cardIn)
+			setTimeout(resolve, cardIn + (state.target ? F(11) : 0) + F(1))
 		}))
 	}
 
@@ -422,19 +491,26 @@
 			cancelAnimationFrame(raf)
 			window.removeEventListener('resize', onResize)
 			window.removeEventListener('scroll', onResize, true)
-			setLine(false)
-			const dy = 10 * (layout ? layout.s : 1)
-			card.style.transition = `transform ${T.leave}ms ${EASE.leave}, opacity ${T.leave}ms ${EASE.leave}`
-			card.style.transform = `translateY(${dy}px)`
-			card.style.opacity = '0'
-			setTimeout(() => { card.style.transform = 'none'; resolve() }, T.leave + frames(1))
+			clearAnimations()
+			exit()
+			setTimeout(() => { card.style.visibility = 'hidden'; resolve() }, F(10) + F(1))
 		})
 	}
 
+	/** Pauses every running animation of the card at `ms` into the entrance, for a frame strip. */
+	function seek(ms) {
+		const all = [lead, leadPath, arrow, card, plate, textEl, hexEl, iconEl].flatMap((el) => el ? el.getAnimations() : [])
+		for (const a of all) {
+			a.pause()
+			a.currentTime = Math.max(0, ms - (a.mcOffset || 0))
+		}
+	}
+
 	window.movieCard = {
-		version: 1,
+		version: 2,
 		show: (opts) => show(opts, false),
 		hide,
+		seek,
 		/** The card's box in viewport px, for tests and for composing a frame. */
 		layout: () => layout && Object.assign({}, layout),
 		icons: Object.keys(ASSETS.glyphs).concat('conduction'),
