@@ -61,7 +61,6 @@ java $JAVA_OPTS \
     -Dgreenmail.hostname=0.0.0.0 \
     -Dgreenmail.auth.disabled \
     -Dgreenmail.users.login=email \
-    -Dgreenmail.preload.dir="$preload" \
     -jar /home/greenmail/greenmail-standalone.jar &
 server=$!
 trap 'kill "$server"' TERM INT
@@ -80,7 +79,10 @@ imap() {
     done
 }
 
-# Marks the mail with X-Demo-Read as read, in every folder of every mailbox.
+# Puts the mail in over IMAP once the server is up. GreenMail's own preload
+# runs while the port is already open, so a login could create a user it then
+# fails to create, which stopped the preload half-way; appending after the
+# login has no such race. The mail starts unread; X-Demo-Read marks it read.
 for mailbox in "$preload"/*/; do
     [ -d "$mailbox" ] || continue
     address=$(basename "$mailbox")
@@ -89,7 +91,20 @@ for mailbox in "$preload"/*/; do
     imap a1 "a1 LOGIN $address demo" >/dev/null
     for folder in "$mailbox"*/; do
         [ -d "$folder" ] || continue
-        imap a2 "a2 SELECT \"$(basename "$folder")\"" >/dev/null
+        name=$(basename "$folder")
+        [ "$name" = INBOX ] || imap a0 "a0 CREATE \"$name\"" >/dev/null
+        for file in "$folder"*.eml; do
+            [ -e "$file" ] || continue
+            sed 's/\r\{0,1\}$/\r/' "$file" > /tmp/append.eml
+            printf 'a6 APPEND "%s" {%d}\r\n' "$name" "$(wc -c < /tmp/append.eml)" >&3
+            read -r _ <&3
+            cat /tmp/append.eml >&3
+            printf '\r\n' >&3
+            while IFS= read -r line <&3; do
+                case "$line" in "a6 "*) break ;; esac
+            done
+        done
+        imap a2 "a2 SELECT \"$name\"" >/dev/null
         read_mail=$(imap a3 'a3 SEARCH HEADER X-Demo-Read yes' | sed -n 's/^\* SEARCH *//p' | tr -d '\r' | tr ' ' ',')
         if [ -n "$read_mail" ]; then
             imap a4 "a4 STORE $read_mail +FLAGS.SILENT (\\Seen)" >/dev/null
