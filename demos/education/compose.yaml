@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Education setup (Zuiddrecht College): ./demo up education, then open
+# http://localhost:8760. Keycloak runs next to it on :8762. Settings go in
+# demos/education/.env (see .env.example there).
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down education` throws it away and the
+# next `up` starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-education-db:${TAG:-latest}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-education:${TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8760}:80"
+    environment:
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1}
+      SNAPSHOT_LANGUAGE: nl
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
+      # The demo's Keycloak stands in for the school's own accounts.
+      OIDC_PROVIDER: Schoolaccount
+      OIDC_DISCOVERY_URI: http://keycloak:8080/realms/education/.well-known/openid-configuration
+      OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-education-demo-nextcloud-secret}
+
+  # GreenMail, the demo's mail server (base/mail). Every person has a mailbox
+  # at their own address; the ones in demos/education/mail start with mail in
+  # them. Internal only: nothing is published, and no mail goes out.
+  mail:
+    extends: {file: ../../base/mail/compose.yaml, service: mail}
+    volumes:
+      - ./mail:/demo-mail/mailboxes:ro
+
+  keycloak:
+    extends: {file: ../../base/compose.yaml, service: keycloak}
+    ports:
+      - "${KEYCLOAK_PORT:-8762}:8080"
+    environment:
+      KC_HOSTNAME: ${KEYCLOAK_URL:-http://localhost:${KEYCLOAK_PORT:-8762}}
+      KEYCLOAK_DEMO_PASSWORD: ${DEMO_PASSWORD:-Zuiddrecht-demo-2026!}
+      KEYCLOAK_NEXTCLOUD_SECRET: ${KEYCLOAK_CLIENT_SECRET:-education-demo-nextcloud-secret}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8760}}
+    volumes:
+      - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}
