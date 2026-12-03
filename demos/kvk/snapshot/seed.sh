@@ -18,6 +18,8 @@ occ app:enable launchpad
 occ app:enable user_oidc
 occ app:enable openregister
 occ app:enable dossiq
+# A demo shows no donation request: dossiq's support note stays off for everyone.
+occ config:app:set dossiq show_support_note --value=false
 occ app:enable pipelinq
 # Werkinstructies (learniq) and Besluiten (decidiq), two tiles of board
 # kvk/AppMenu. Both keep their data in OpenRegister, enabled above. If one
@@ -142,12 +144,24 @@ occ config:app:set thematiq search_placeholders --value='{"*": "Zoeken in KVK", 
 # The case types: objections and appeals, and the three Handelsregister packages.
 occ dossiq:package:install bezwaar-beroep handelsregister-inschrijving handelsregister-mutaties handelsregister-kwaliteit
 
-# The kvk example set: staff accounts and groups from the cast, the mock BRP
-# and KVK registers, the cases and the customer contacts. First a dry run that
+# Mijn KVK, the business portal of the KVK movie. Its site goes in before the
+# example set, which adds the portal's own objects (the move form needs buildiq).
+occ app:enable buildiq portaliq
+occ portaliq:example-site:install mijn-kvk
+
+# The kvk example set: staff accounts and groups from the cast, the mock BRP,
+# BAG and KVK registers, the cases and the customer contacts. First a dry run that
 # validates every object, then the install. --daily keeps its dates relative
 # to the day the demo is viewed.
 OC_PASS="$password" occ openregister:example-set:install kvk --check --password-from-env
 OC_PASS="$password" occ openregister:example-set:install kvk --password-from-env --daily
+# "Account aanmaken" on an organisation makes its account on Mijn KVK. The
+# registration team may do that: portaliq lets only admins provision accounts
+# until its action matrix (app config `actions`) names a group.
+occ config:app:set portaliq object_account_portal --value=mijn-kvk
+actions=$(occ config:app:get portaliq actions 2>/dev/null \
+    | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; $a["portal.provision"] = ["kvk-registratie"]; echo json_encode($a);')
+occ config:app:set portaliq actions --value="$actions"
 
 # The apps menu's first-run tour is marked seen for every account the set made,
 # at the installed thematiq version, so it never covers the menu in the demo.

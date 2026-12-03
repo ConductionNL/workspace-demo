@@ -24,6 +24,8 @@ occ app:enable openregister
 # OpenCatalogi publishes the Woo decisions of the story's cases.
 occ app:enable opencatalogi
 occ app:enable dossiq
+# A demo shows no donation request: dossiq's support note stays off for everyone.
+occ config:app:set dossiq show_support_note --value=false
 occ app:enable pipelinq
 occ app:enable calendar
 occ app:enable mail
