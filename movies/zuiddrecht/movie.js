@@ -122,6 +122,7 @@ async function larsMailToCase(movie, page) {
     await title.press('Control+A');
     await title.pressSequentially(TITLE, { delay: 45 });
     await movie.pause(page, 800);
+    await fillRequired(movie, page, dialog);
     await movie.card(page, 'caseForm.create', 2500);
     await movie.uncard(page);
     const saved = page.waitForResponse((r) => r.request().method() === 'POST'
@@ -149,6 +150,37 @@ async function larsMailToCase(movie, page) {
   if (!caseId) throw new Error(`no case '${TITLE}' found after the create`);
   movie.log('case', caseId);
   return caseId;
+}
+
+// The values for fields a case type requires, by label. The dialog offers a
+// 'Vul in: <label>' link for each required field that is still empty.
+const REQUIRED = { Portefeuillehouder: 'Karin Verbeek' };
+
+async function fillRequired(movie, page, dialog) {
+  const create = dialog.getByRole('button', { name: /^\s*(Zaak aanmaken|Create case)\s*$/ }).last();
+  for (let i = 0; i < 5 && await create.isDisabled().catch(() => false); i++) {
+    const link = dialog.getByText(/^\s*(Vul in|Fill in):\s*/).first();
+    if (!(await link.count())) break;
+    const label = (await link.innerText()).replace(/^\s*(Vul in|Fill in):\s*/, '').trim();
+    const value = REQUIRED[label] || 'Karin Verbeek';
+    movie.log('required field', label);
+    await link.click();
+    await movie.pause(page, 800);
+    const box = field(dialog, label);
+    const search = box.locator('input[type=search]').first();
+    if (await search.count()) {
+      await search.click();
+      await search.pressSequentially(value.split(' ')[0], { delay: 80 });
+      const option = page.locator('.vs__dropdown-menu li').filter({ hasText: value }).first();
+      const any = page.locator('.vs__dropdown-menu li').first();
+      await ((await movie.appears(option, 8000)) ? option : any).click();
+    } else {
+      const input = box.locator('input, textarea').first();
+      await input.click();
+      await input.pressSequentially(value, { delay: 45 });
+    }
+    await movie.pause(page, 1000);
+  }
 }
 
 // Lars opens the case and makes the collegeadvies from its document type.
