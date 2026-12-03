@@ -19,6 +19,8 @@ occ app:enable launchpad
 occ app:enable openregister
 # Case handling and customer contact, both on OpenRegister.
 occ app:enable dossiq
+# A demo shows no donation request: dossiq's support note stays off for everyone.
+occ config:app:set dossiq show_support_note --value=false
 occ app:enable pipelinq
 occ app:enable eurooffice
 occ app:enable user_oidc
