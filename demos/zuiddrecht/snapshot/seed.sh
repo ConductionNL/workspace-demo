@@ -76,6 +76,9 @@ setpriv --reuid=www-data --regid=www-data --init-groups env OC_PASS="$password" 
 if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then
     exit "$status"
 fi
+# One cron run carries each case's handling teams to the read rules, so the
+# college and the team leads can open the cases they sign off or decide.
+setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
 
 # Demo users, groups and the boards of identity.conduction.nl/screens, in
 # every language the seed ships: each user reads them in their own language.
