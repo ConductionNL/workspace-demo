@@ -1,0 +1,191 @@
+{
+ "realm": "business",
+ "displayName": "Zuidwaard Installatietechniek",
+ "enabled": true,
+ "sslRequired": "none",
+ "registrationAllowed": false,
+ "loginWithEmailAllowed": true,
+ "resetPasswordAllowed": false,
+ "internationalizationEnabled": true,
+ "supportedLocales": [
+  "nl",
+  "en"
+ ],
+ "defaultLocale": "en",
+ "users": [
+  {
+   "username": "marloes.verbrugge",
+   "firstName": "Marloes",
+   "lastName": "Verbrugge",
+   "email": "marloes.verbrugge@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "joost.hermans",
+   "firstName": "Joost",
+   "lastName": "Hermans",
+   "email": "joost.hermans@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "lotte.bakkum",
+   "firstName": "Lotte",
+   "lastName": "Bakkum",
+   "email": "lotte.bakkum@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "ilse.dewit",
+   "firstName": "Ilse",
+   "lastName": "de Wit",
+   "email": "ilse.dewit@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "kees.rozendaal",
+   "firstName": "Kees",
+   "lastName": "Rozendaal",
+   "email": "kees.rozendaal@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "bram.oosterhof",
+   "firstName": "Bram",
+   "lastName": "Oosterhof",
+   "email": "bram.oosterhof@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "youssef.haddaoui",
+   "firstName": "Youssef",
+   "lastName": "Haddaoui",
+   "email": "youssef.haddaoui@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "niek.vandoorn",
+   "firstName": "Niek",
+   "lastName": "van Doorn",
+   "email": "niek.vandoorn@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "femke.stam",
+   "firstName": "Femke",
+   "lastName": "Stam",
+   "email": "femke.stam@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  },
+  {
+   "username": "ellen.vink",
+   "firstName": "Ellen",
+   "lastName": "Vink",
+   "email": "ellen.vink@zuidwaard.example",
+   "emailVerified": true,
+   "enabled": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "${KEYCLOAK_DEMO_PASSWORD}",
+     "temporary": false
+    }
+   ]
+  }
+ ],
+ "clients": [
+  {
+   "clientId": "nextcloud",
+   "name": "Nextcloud",
+   "enabled": true,
+   "protocol": "openid-connect",
+   "publicClient": false,
+   "clientAuthenticatorType": "client-secret",
+   "secret": "${KEYCLOAK_NEXTCLOUD_SECRET}",
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": false,
+   "rootUrl": "${NEXTCLOUD_URL}",
+   "baseUrl": "${NEXTCLOUD_URL}",
+   "redirectUris": [
+    "${NEXTCLOUD_URL}/*"
+   ],
+   "webOrigins": [
+    "${NEXTCLOUD_URL}"
+   ],
+   "attributes": {
+    "post.logout.redirect.uris": "${NEXTCLOUD_URL}/*"
+   }
+  }
+ ]
+}
