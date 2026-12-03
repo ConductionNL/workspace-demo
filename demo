@@ -21,6 +21,10 @@
 #                                            compdiff against the boards; with
 #                                            --style (or STYLE=<set>) the boards
 #                                            of the style the demo wears
+#   ./demo movie <name> [--lang <code>] [--no-reset] [--cut-only]
+#                                            reset the demo, record the movie in
+#                                            movies/<name> and cut it to
+#                                            out/movies/<name>.mp4, see docs/MOVIES.md
 #
 #   Options of up and reset:
 #     --with a,b              optional parts, see ./demo profiles <demo>
@@ -138,6 +142,62 @@ status)
             dc --profile '*' ps --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}'
         done
     fi
+    exit 0 ;;
+movie)
+    # A movie is a folder in movies/ with movie.json (which setup, how to
+    # reset it, the actors), movie.js (the scenes), captions.<lang>.json and
+    # an optional prep.sh. The demo starts clean, prep.sh readies it and
+    # prints KEY=value lines for the scenes, movie.js records a clip per
+    # actor, and movies/lib/cut.js joins them between the Conduction opening
+    # and closing. --no-reset records on the running demo, --cut-only cuts
+    # the last recording again.
+    name=${1:-}
+    if [ -z "$name" ] || [ ! -f "movies/$name/movie.json" ]; then
+        echo "No movie '${name}'. The movies:" $(ls movies/*/movie.json 2>/dev/null | cut -d/ -f2) >&2
+        exit 2
+    fi
+    shift
+    lang= reset=yes record=yes
+    while [ $# -gt 0 ]; do
+        case "$1" in
+        --lang) lang=${2:?--lang needs a language, e.g. --lang nl}; shift 2 ;;
+        --lang=*) lang=${1#--lang=}; shift ;;
+        --no-reset) reset=no; shift ;;
+        --cut-only) record=no; shift ;;
+        *) echo "Unknown option $1" >&2; usage ;;
+        esac
+    done
+    # Playwright and ffmpeg live in movies/node_modules, outside git.
+    [ -d movies/node_modules/playwright ] || (cd movies && npm ci --no-audit --no-fund)
+    (cd movies && npx playwright install chromium-headless-shell > /dev/null)
+    setting() { node -e "const m = require('./movies/$name/movie.json'); const v = m[process.argv[1]]; console.log(Array.isArray(v) ? v.join('\n') : (v ?? ''))" "$1"; }
+    lang=${lang:-$(setting language)}
+    out=out/movies/$name
+    final=out/movies/$name.mp4
+    [ "$lang" = "$(setting language)" ] || final=out/movies/$name.$lang.mp4
+    if [ "$record" = yes ]; then
+        demo=$(setting demo)
+        # The demo's own port, when its .env moves it.
+        port=$(sed -n 's/^PORT=//p' "demos/$demo/.env" 2>/dev/null || true)
+        [ -n "$port" ] && export MOVIE_BASE=http://localhost:$port
+        if [ "$reset" = yes ]; then
+            mapfile -t reset_args < <(setting reset)
+            "./$(basename "$0")" reset "$(setting setup)" "${reset_args[@]}" --wait
+        fi
+        rm -rf "$out"
+        mkdir -p "$out"
+        if [ -x "movies/$name/prep.sh" ]; then
+            vars=$("movies/$name/prep.sh")
+            while IFS= read -r line; do
+                if [[ $line =~ ^[A-Z_]+= ]]; then export "${line?}"; fi
+            done <<< "$vars"
+        fi
+        if ! MOVIE_OUT=$PWD/$out MOVIE_LANG=$lang node "movies/$name/movie.js" 2>&1 | tee "$out/record.log"; then
+            echo "The recording stopped; see $out/record.log and $out/stopped-*.png. './demo movie $name --cut-only' cuts what was recorded." >&2
+            exit 1
+        fi
+    fi
+    node movies/lib/cut.js "$out/marks.json" "$final" --lang "$lang"
     exit 0 ;;
 esac
 
