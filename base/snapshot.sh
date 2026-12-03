@@ -52,8 +52,10 @@ docker build -f base/Dockerfile --build-arg DEMO="$demo" --target apps ${BUILD_F
 occ() { docker exec -u www-data "$nc" php occ "$@"; }
 psql_nc() { docker exec -i "$pg" psql -q -v ON_ERROR_STOP=1 -U nextcloud -d nextcloud "$@"; }
 
+# Large example sets (the business set) write many objects in one transaction;
+# PostgreSQL's default of 64 locks per transaction aborts them.
 pg=$(docker run -d -e POSTGRES_DB=nextcloud -e POSTGRES_USER=nextcloud \
-    -e POSTGRES_PASSWORD="$demo" postgres:17-alpine)
+    -e POSTGRES_PASSWORD="$demo" postgres:17-alpine -c max_locks_per_transaction=1024)
 until docker exec "$pg" pg_isready -q -h localhost -U nextcloud -d nextcloud; do sleep 1; done
 
 before_seed
