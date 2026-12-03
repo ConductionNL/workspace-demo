@@ -173,7 +173,7 @@ Mail runs inside each demo and has no port of its own. Open the Mail app: every 
 
 ## What is in it
 
-Every demo is one Nextcloud with Conduction's apps inside it, next to PostgreSQL, Redis and Keycloak. The other services run in the demo that names them.
+Every demo is one Nextcloud with Conduction's apps inside it, next to PostgreSQL, Redis, Keycloak, a mail server (GreenMail) and a virus scanner (ClamAV) that checks every upload. The other services run in the demo that names them.
 
 ```mermaid
 flowchart LR
