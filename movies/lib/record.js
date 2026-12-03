@@ -47,6 +47,13 @@ const FALLBACK_CARD = `(() => {
   };
 })();`;
 
+// Icons card.js has no glyph for (it has Conduction and the app glyphs), as
+// inline SVG in the glyphs' style. Without one a name would show as initials.
+const GLYPHS = {
+  // Lucide "mail" (ISC licence).
+  mail: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>',
+};
+
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 class Movie {
@@ -116,9 +123,13 @@ class Movie {
     const value = key.split('.').reduce((o, k) => (o == null ? o : o[k]), this.captions);
     if (value == null) throw new Error(`no caption ${key} in captions.${this.lang}.json`);
     const card = typeof value === 'string' ? { text: value } : value;
+    // The icon: the caption's own, else movie.json's icon for the scene (the
+    // part of the key before the dot), else the movie's, else Conduction's.
+    const scene = key.split('.')[0];
+    const icon = card.icon || (this.config.icons || {})[scene] || this.config.icon || 'conduction';
     // Ruben's pick (variant C): the card bottom left, with an elbow line to
     // its target when the caption names one.
-    return { icon: this.config.icon || 'conduction', place: 'bottom-left', route: 'elbow', ...card };
+    return { place: 'bottom-left', route: 'elbow', ...card, icon: GLYPHS[icon] || icon };
   }
 
   // Shows the card for key on page and holds it for hold ms. The click cue

@@ -77,7 +77,7 @@ The cut:
    ```
 
    Wait for what the viewer has to see (`movie.appears(locator)`, `locator.waitFor()`), not for a fixed time. Use `movie.pause()` only for the viewer's sake. Call `movie.poster(page)` at the frame that should be the poster. `movie.uncard(page)` takes a card away before a button it would cover.
-3. Put every caption in `captions.<lang>.json` under the key the scene uses. A caption is a string, or `{ "text": ..., "icon": ..., "target": ... }` for the card. Every card sits bottom left; with a `target` (a selector) an elbow line points at it. `movie.introduce(page)` shows the actor's name and role from `movie.json` as a lower third. Captions follow the house style: sentence case, no full stop at the end, no em-dashes.
+3. Put every caption in `captions.<lang>.json` under the key the scene uses. A caption is a string, or `{ "text": ..., "icon": ..., "target": ... }` for the card. Every card sits bottom left; with a `target` (a selector) an elbow line points at it. `movie.introduce(page)` shows the actor's name and role from `movie.json` as a lower third. The card's icon comes from `icons` in `movie.json`, by scene (the part of the key before the dot): an app id such as `dossiq` or `portaliq`, `mail`, or `conduction`. Captions follow the house style: sentence case, no full stop at the end, no em-dashes.
 4. When the demo needs work before the movie, add an executable `prep.sh` that prints `KEY=value` lines; the scenes read them from `process.env`. Give it absolute paths: `./demo` runs it from the repository root.
 5. `./demo movie <name>`.
 
