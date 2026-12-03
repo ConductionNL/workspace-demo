@@ -33,7 +33,7 @@ on:
         type: boolean
         default: false
       movie:
-        description: 'Record this movie on the built demo (a folder in movies/), empty for none'
+        description: 'Movies to record on the built demo (folders in movies/, separated by spaces), empty for none'
         required: false
         default: ''
 
@@ -126,14 +126,20 @@ jobs:
           path: compdiff-out/
           if-no-files-found: ignore
 
+      # One movie or several, separated by spaces; each resets the demo first.
       - name: Movie
         if: inputs.movie != ''
-        run: ./demo movie "${{ inputs.movie }}"
+        env:
+          MOVIES: ${{ inputs.movie }}
+        run: |
+          status=0
+          for movie in $MOVIES; do ./demo movie "$movie" || status=1; done
+          exit $status
       - name: Upload the movie
         if: always() && inputs.movie != ''
         uses: actions/upload-artifact@v4
         with:
-          name: movie-${{ inputs.movie }}
+          name: movies-${{ inputs.demo }}
           path: out/movies/
           if-no-files-found: ignore
 
