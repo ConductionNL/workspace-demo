@@ -84,7 +84,7 @@ DEMO=frankendesk docker compose --profile chat --profile wiki up -d
 
 The images are published by hand. Until a demo's images are on ghcr.io, build them on your machine first with `./demo build <demo>` (see [docs/SETUPS.md](docs/SETUPS.md#building-your-own-images)).
 
-Every setup, with its memory, disk and start time, is in [docs/SETUPS.md](docs/SETUPS.md). How the demos are built and why they start fast is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
+Every setup, with its memory, disk and start time, is in [docs/SETUPS.md](docs/SETUPS.md). How the demos are built and why they start fast is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md). How the movies are recorded and how to remake one with `./demo movie <name>` is in [docs/MOVIES.md](docs/MOVIES.md).
 
 ## Language and house style
 
