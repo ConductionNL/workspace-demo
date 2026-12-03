@@ -131,11 +131,11 @@ occ config:app:set thematiq menu.externalApps --value='[
 ]'
 
 # The words in the top bar's search field (boards kvk/Header, kvk/LpStart and
-# kvk/Dashboard): Dossiq searches by KVK number, the intranet searches itself,
-# a dashboard opened by its address searches every app (a key starting with /
-# names the start of a page address and wins over the app's words). Other apps
-# keep Nextcloud's own words.
-occ config:app:set thematiq search_placeholders --value='{"dossiq": "Zoek op KVK-nummer", "launchpad": "Zoek op het intranet", "/apps/launchpad/dashboards/": "Zoek in alle apps"}'
+# kvk/Dashboard): the work apps read the generic "Zoeken in KVK" (Ruben, 3 Dec),
+# the intranet searches itself, a dashboard opened by its address searches
+# every app (a key starting with / names the start of a page address and wins
+# over the app's words). `*` gives every other app the same generic words.
+occ config:app:set thematiq search_placeholders --value='{"*": "Zoeken in KVK", "dossiq": "Zoeken in KVK", "pipelinq": "Zoeken in KVK", "launchpad": "Zoek op het intranet", "/apps/launchpad/dashboards/": "Zoek in alle apps"}'
 
 # The case types: objections and appeals, and the three Handelsregister packages.
 occ dossiq:package:install bezwaar-beroep handelsregister-inschrijving handelsregister-mutaties handelsregister-kwaliteit
