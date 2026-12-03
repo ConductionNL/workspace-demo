@@ -64,6 +64,12 @@ if [ ! -f data/.first-start-done ]; then
             --mapping-display-name=name \
             --mapping-email=email
     fi
+    # PortalIQ signs portal sessions with a secret of its own, stored encrypted
+    # with the instance secret, so each container makes a new one.
+    if occ config:app:get portaliq installed_version > /dev/null 2>&1; then
+        occ config:app:set portaliq jwt_signing_secret --sensitive \
+            --value="$(php -r 'echo bin2hex(random_bytes(24));')" > /dev/null
+    fi
     # The demo's own first start, when it has one (demos/<demo>/image/first-start.php).
     if [ -f /opt/demo/first-start.php ]; then
         setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo/first-start.php \
