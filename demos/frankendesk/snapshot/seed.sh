@@ -28,12 +28,20 @@ occ app:enable user_oidc
 occ app:enable calendar contacts deck spreed
 # Mail, with a mailbox per person on the demo's mail server (base/mail).
 occ app:enable mail
+# Tasks and decidiq go in before the example set: the movie's task lands in
+# Tasks, and decidiq's part of the set writes the approval route and the draft
+# decision.
+occ app:enable tasks decidiq
 occ app:disable firstrunwizard
 occ background:cron
 
 occ config:system:set default_language --value=en
 occ config:system:set default_locale --value=en_GB
 occ config:system:set defaultapp --value=launchpad
+# Cron writes the links in notifications, such as Approve on a step of an
+# approval route, from this address. The default port; a container started
+# with NEXTCLOUD_URL uses that instead (image/frankendesk.config.php).
+occ config:system:set overwrite.cli.url --value=http://localhost:8700
 
 # The office server and the identity provider run next to Nextcloud, on the
 # demo's own Docker network.
@@ -74,12 +82,18 @@ occ pipelinq:demo:seed
 # them: the organisation onboarding and workplace management case types (the
 # cases of board DqCases look theirs up), then the frankendesk example set
 # (OpenRegister's cast, Pipelinq's client, contacts and contact moments,
-# Dossiq's case 2026-0412). Ines and Anneli come from the Launchpad seed, so
-# the set adopts them; its dates follow the day the demo is viewed.
-occ dossiq:package:install organisatie-onboarding werkplek-beheer
+# Dossiq's case 2026-0412, and the movie's hot-desking policy case 2026-0421 on
+# the beleidsnota case type with its Deck board, and decidiq's approval route
+# and draft decision). Ines, Anneli, Lukas and Matteo come from the Launchpad
+# seed, so the set adopts them; its dates follow the day the demo is viewed.
+occ dossiq:package:install organisatie-onboarding werkplek-beheer beleidsnota
 export OC_PASS="$password"
-occ openregister:example-set:install frankendesk --adopt ines --adopt anneli --password-from-env --daily
+occ openregister:example-set:install frankendesk --adopt ines --adopt anneli --adopt lukas --adopt matteo --password-from-env --daily
 unset OC_PASS
+# decidiq's first-visit support dialog stays closed for the movie's cast.
+for u in ines matteo lukas; do
+    occ user:setting "$u" decidiq pref_support-dialog-seen 1
+done
 # Dossiq's navigation (board Sidebar) and Ines's case list (board DqCases) come
 # with Dossiq's frankendesk example set (menu_overlay), installed above.
 for user in ines lukas aoife matteo; do
