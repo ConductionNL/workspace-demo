@@ -1,6 +1,6 @@
 # Logos for house styles
 
-Some thematiq token sets leave the logo to the administrator, because the set is another organisation's house style. `./demo up <demo> --style <set>` and `./demo style` upload `styles/<set>/logo.*` when it is here, as the Nextcloud logo and the header logo. A `styles/<set>/logoheader.*` is uploaded as the header logo instead (the arms alone, which the workplace bar draws as a square). A `styles/<set>/name` names the demo after the organisation (Nextcloud theming's name).
+Some thematiq token sets leave the logo to the administrator, because the set is another organisation's house style. `./demo up <demo> --style <set>` and `./demo style` upload `styles/<set>/logo.*` when it is here, as the Nextcloud logo and the header logo. A `styles/<set>/logoheader.*` is uploaded as the header logo instead (the arms alone, which the workplace bar draws as a square). A `styles/<set>/name` names the demo after the organisation (Nextcloud theming's name). A `styles/<set>/weather.json` (`{"weather": {...}}`, as a demo's workday.json) sets the weather widget's location for every person of the demo. A `styles/<set>/menu.json` (`{"<key>": <value>}`) sets thematiq's menu settings `menu.<key>` as the style's boards draw the bar and the apps menu.
 
 | Set | Logo | Owner | Source |
 |---|---|---|---|

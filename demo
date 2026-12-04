@@ -148,6 +148,25 @@ apply_style() {
         occ theming:config name "$(head -n 1 styles/"$set"/name)" > /dev/null
         echo "Named the demo $(head -n 1 styles/"$set"/name)."
     fi
+    # A style that is another organisation's places it too: styles/<set>/weather.json
+    # ({"weather": {"address", "lat", "lon", "altitude"}}, as workday.json) is the
+    # weather widget's location for every person of the demo.
+    if [ -f styles/"$set"/weather.json ]; then
+        docker cp -q styles/"$set"/weather.json "$(dc ps -q nextcloud):/tmp/demo-weather.json"
+        dc exec -T nextcloud chown www-data /tmp/demo-weather.json
+        dc exec -T -u www-data nextcloud php /opt/demo-base/workday.php seed /tmp/demo-weather.json
+    fi
+    # A style may arrange the apps menu as its boards draw it: styles/<set>/menu.json
+    # ({"<key>": <value>}) sets thematiq's menu.<key> for the demo, a list or an
+    # object as JSON (Baarn's bar pins no apps: {"pinned": []}).
+    if [ -f styles/"$set"/menu.json ]; then
+        local key value
+        while IFS=$'\t' read -r key value; do
+            [ -n "$key" ] || continue
+            occ config:app:set thematiq "menu.$key" --value="$value" < /dev/null > /dev/null
+            echo "Set the menu's $key for $set: $value"
+        done < <(dc exec -T nextcloud php -r 'foreach (json_decode(stream_get_contents(STDIN), true) ?: [] as $k => $v) { echo $k, "\t", is_string($v) ? $v : json_encode($v), "\n"; }' < styles/"$set"/menu.json)
+    fi
     # The PortalIQ portals wear the same house style: with this switch every
     # portal follows thematiq's active set on its next page load.
     if occ config:app:get portaliq installed_version > /dev/null 2>&1; then

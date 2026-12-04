@@ -37,6 +37,11 @@
     "add": {
       "text": "En een taak met een deadline: de Koepel wil voor vrijdag antwoord",
       "icon": "task"
+    },
+    "assign": {
+      "text": "Hij wijst de taak aan zichzelf toe, in zijn eigen takenlijst",
+      "icon": "person",
+      "target": "[data-testid=or-add-to-item-assignee]"
     }
   },
   "card": {
