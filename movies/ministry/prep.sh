@@ -56,6 +56,27 @@ else
     echo "office warm-up skipped: the upload failed" >&2
 fi
 
+# The voorbeeldzaken set's Nota is refused while the image is built (no virus
+# scanner runs then), so Wouter uploads the set's own file the normal way,
+# scanned by ClamAV, from the dossiq commit the demo pins.
+nota="Nota hoofdlijnen Wdto v3.docx"
+if [ -n "$case_id" ] && ! curl -fs -u "$wouter" -H 'OCS-APIRequest: true' "$api/dossiq/case/$case_id/files" | grep -q "$nota"; then
+    ref=$(sed -n 's/^DOSSIQ_REF=//p' "$repo/demos/ministry/apps.env")
+    copy=$repo/out/movies/ministry-nota.docx
+    mkdir -p "$(dirname "$copy")"
+    curl -fsL -o "$copy" "https://raw.githubusercontent.com/ConductionNL/dossiq/$ref/lib/Settings/example-sets/voorbeeldzaken/Nota%20hoofdlijnen%20Wdto%20v3.docx" || true
+    code=none
+    # ClamAV needs a few minutes after the start; until then the upload is refused.
+    for _ in $(seq 60); do
+        [ -s "$copy" ] || break
+        code=$(curl -s -o /dev/null -w '%{http_code}' -u "$wouter" -H 'OCS-APIRequest: true' -X POST \
+            -F "files[]=@$copy;filename=$nota" "$api/dossiq/case/$case_id/filesMultipart" || true)
+        [ "$code" = 200 ] && break
+        sleep 5
+    done
+    echo "nota upload: $code" >&2
+fi
+
 echo "CASE_ID=$case_id"
 echo "BOARD_ID=$board_id"
 if [ -n "$demo_password" ]; then
