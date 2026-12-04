@@ -126,6 +126,31 @@ apply_style() {
             occ theming:config --reset logo > /dev/null
         fi
     fi
+    # The PortalIQ portals wear the same house style: with this switch every
+    # portal follows thematiq's active set on its next page load.
+    if occ config:app:get portaliq installed_version > /dev/null 2>&1; then
+        occ config:app:set portaliq theme_follows_house_style --value=1 > /dev/null
+        echo "The portals follow $set."
+    fi
+}
+
+# Checks that every PortalIQ portal of the running demo wears the active set.
+check_portals() {
+    local set slug slugs failed=0
+    occ config:app:get portaliq installed_version > /dev/null 2>&1 || return 0
+    set=$(occ config:app:get thematiq token_set)
+    slugs=$(dc exec -T -u www-data nextcloud curl -fs -u admin:"${ADMIN_PASSWORD:-admin}" \
+        "http://localhost/index.php/apps/openregister/api/objects/portaliq/portal?_limit=50" \
+        | dc exec -T nextcloud php -r 'foreach (json_decode(stream_get_contents(STDIN), true)["results"] ?? [] as $p) { if (!empty($p["slug"])) echo $p["slug"], "\n"; }')
+    for slug in $slugs; do
+        if dc exec -T nextcloud curl -fs "http://localhost/index.php/apps/portaliq/api/content/site?portal=$slug" | grep -q "\"theme\":\"$set\""; then
+            echo "ok   portal $slug wears $set"
+        else
+            echo "FAIL portal $slug does not wear $set" >&2
+            failed=1
+        fi
+    done
+    return $failed
 }
 
 cmd=${1:-}
@@ -288,7 +313,10 @@ build)
     docker build -f base/Dockerfile --build-arg DEMO="$demo" "${flags[@]}" -t "$image:latest" .
     echo "Built $image and $image-db in $(( $(date +%s) - start )) s."
     ;;
-check) DEMO=$demo "demos/$demo/smoke.sh" ;;
+check)
+    DEMO=$demo "demos/$demo/smoke.sh"
+    check_portals
+    ;;
 measure)
     # A setup name (ministry) measures the style it starts in, unless
     # --style or STYLE says otherwise.
