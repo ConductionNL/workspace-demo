@@ -428,9 +428,19 @@ async function inesOpensBrief(page) {
     await movie.uncard(page);
     await make.click();
     const dialog = page.locator('[role=dialog]').last();
-    const type = dialog.getByText(DOCTYPE, { exact: true }).first();
-    await type.waitFor({ timeout: 30000 });
-    await type.click().catch(() => {});
+    const types = dialog.locator('[data-testid=starting-document-type]');
+    await types.first().waitFor({ timeout: 30000 });
+    // The type whose label holds DOCTYPE, also when the label arrives as the
+    // raw translations ({"en":"Policy brief","nl":"Beleidsnotitie"}); else
+    // the second type, the brief in the example set's order.
+    let type = types.filter({ hasText: new RegExp(DOCTYPE) }).first();
+    if (!(await type.count())) {
+      log(`no document type '${DOCTYPE}'; types: ${(await types.allTextContents()).map((x) => x.trim()).join(' | ')}`);
+      type = types.nth((await types.count()) > 1 ? 1 : 0);
+    }
+    const radio = type.locator('input[type=radio]');
+    await type.locator('label').first().click({ timeout: 3000 }).catch(() => {});
+    if (!(await radio.isChecked().catch(() => false))) await radio.evaluate((el) => el.click()).catch(() => {});
     await movie.pause(page, 1000);
     await movie.card(page, 'document.type', 3000);
     await movie.uncard(page);
