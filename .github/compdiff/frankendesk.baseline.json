@@ -1,7 +1,7 @@
 {
  "boards": {
   "frankendesk-AppMenu": {
-   "high": 35,
+   "high": 33,
    "medium": 0
   },
   "frankendesk-DqCase": {
@@ -17,11 +17,11 @@
    "medium": 0
   },
   "frankendesk-LpTeamLead": {
-   "high": 14,
+   "high": 13,
    "medium": 1
   },
   "frankendesk-LpToday": {
-   "high": 12,
+   "high": 11,
    "medium": 4
   },
   "frankendesk-PqOrganisation": {
