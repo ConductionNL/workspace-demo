@@ -68,15 +68,28 @@ docker exec -u www-data "$nc" php occ maintenance:install -n \
     --database-user=nextcloud --database-pass="$demo" \
     --admin-user=admin --admin-pass=admin \
     --data-dir=/usr/src/nextcloud/data
-docker exec "$nc" sh /snapshot/seed.sh "$PASSWORD"
-# Uploads are scanned by the stack's ClamAV (base/compose.yaml). Switched on
-# after the seed, which has no scanner to reach.
+# OpenRegister refuses every file until a virus scanner answers, so the
+# example sets' documents need one during the seed: a ClamAV next to the
+# build's Nextcloud (same network, localhost). The stack's own ClamAV
+# (base/compose.yaml) takes over after the seed.
+scanner=no
 if docker exec "$nc" test -d /usr/src/nextcloud/custom_apps/files_antivirus; then
+    av=$(docker run -d --network "container:$pg" clamav/clamav:1.4.7)
+    EXTRA_CONTAINERS="${EXTRA_CONTAINERS:-} $av"
+    for _ in $(seq 120); do
+        docker exec "$av" clamdcheck.sh > /dev/null 2>&1 && scanner=yes && break
+        sleep 5
+    done
     occ app:enable files_antivirus
     occ config:app:set files_antivirus av_mode --value=daemon
-    occ config:app:set files_antivirus av_host --value=clamav
+    occ config:app:set files_antivirus av_host --value=localhost
     occ config:app:set files_antivirus av_port --value=3310
     occ config:app:set files_antivirus av_infected_action --value=delete
+    echo "Virus scanner for the seed: $scanner" >&2
+fi
+docker exec "$nc" sh /snapshot/seed.sh "$PASSWORD"
+if docker exec "$nc" test -d /usr/src/nextcloud/custom_apps/files_antivirus; then
+    occ config:app:set files_antivirus av_host --value=clamav
 fi
 
 after_seed
