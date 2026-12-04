@@ -153,6 +153,8 @@ A ref that starts with `v` is a release package. Any other ref is built from sou
 
 The `Image` workflow takes the same pins as inputs, resolves a branch to its commit, builds, starts the demo, runs its smoke test and compdiff, and publishes both images for amd64 and arm64.
 
+With `screenshots` on, the default, it also retakes the README screenshots after a green smoke test: `docs/screenshots/<name>-login.png` and `<name>-start.png`, where `<name>` is the demo or the `style` it was switched to. Each is taken by the board that draws it, the `/login` row and the `LpToday` (else `LpStart`) row of the demo's compdiff spec: same route, account, language and width, at the board's height, once no widget is still loading. On `main` with `push` on, the workflow opens a pull request with the pictures that changed. Locally, against a running demo: `STYLE=<set> .github/screenshots/take.sh <demo> <design-system checkout>`.
+
 ## Checking a running demo
 
 ```bash
