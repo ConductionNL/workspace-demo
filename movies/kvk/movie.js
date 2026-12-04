@@ -38,12 +38,27 @@ async function sanneMailToCase(page) {
   });
   await movie.step('link', page, async () => {
     await movie.card(page, 'link.search', 2000);
-    // The case section is labelled in the reader's language (Zaak) on OpenRegister >= f131803d.
-    const input = page.locator('.or-mail-sidebar label').filter({ hasText: /^\s*(Zaak|Case)\s*$/ }).first().locator('xpath=following::input[1]');
+    // One 'Koppelen aan' field searches every kind at once (OpenRegister >= 7ee61dce).
+    const panel = page.locator('.or-mail-sidebar');
+    const input = panel.locator('input[data-testid="or-connect-field"]')
+      .or(panel.locator('[data-testid="or-connect-field"] input'))
+      .first();
+    // The panel opens off camera.
+    await movie.ready(page, {
+      go: async () => {
+        if (!(await panel.isVisible().catch(() => false))) await page.locator('.or-mail-connections-button').first().click();
+      },
+      until: input,
+    });
+    await input.waitFor({ timeout: 30000 });
     await input.scrollIntoViewIfNeeded();
     await input.click();
     await input.pressSequentially('HR-2026-0412', { delay: 90 });
-    const hit = page.locator('.or-mail-sidebar').getByText('#HR-2026-0412').first();
+    // The matches are grouped per kind; the case group is labelled in the reader's language.
+    const hit = panel.getByRole('group', { name: /^\s*(Zaak|Zaken|Case|Cases)\s*$/ })
+      .getByRole('option').filter({ hasText: '#HR-2026-0412' })
+      .or(panel.getByRole('option').filter({ hasText: '#HR-2026-0412' }))
+      .first();
     await hit.waitFor({ timeout: 15000 });
     await movie.pause(page, 1000);
     await movie.ready(page, { go: () => hit.click() });

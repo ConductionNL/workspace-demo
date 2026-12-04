@@ -20,6 +20,10 @@
       "text": "Under Koppelingen, Lars turns this mail into a case",
       "icon": "link",
       "target": ".or-mail-sidebar"
+    },
+    "create": {
+      "text": "With the + he makes a new case from the mail",
+      "icon": "case"
     }
   },
   "caseForm": {

@@ -92,14 +92,25 @@ async function larsMailToCase(movie, page) {
     });
     await panel.waitFor({ timeout: 30000 });
     await movie.card(page, 'link.panel');
-    // The case schema's row: its label is the schema's title (Case, or Zaak).
-    const block = panel.locator('.or-action-block').filter({ has: page.locator('label.or-action-label', { hasText: /^\s*(Case|Zaak|Cases|Zaken)\s*$/ }) }).first();
-    const create = block.locator('button.or-action-create')
-      .or(panel.getByRole('button', { name: /^\s*(Nieuwe (case|zaak) vanuit deze e-mail|New case from this (e-)?mail)\s*$/i }))
+    // The plus next to 'Koppelen aan' creates from the mail: a menu of kinds,
+    // the case kind named in the reader's language ('Nieuwe zaak').
+    const plus = panel.locator('[data-testid="or-connect-create"]');
+    const trigger = plus.getByRole('button', { name: /^\s*(Nieuw vanuit deze e-mail|New from this e-?mail)\s*$/i })
+      .or(panel.locator('[data-testid="or-connect-create"] button, button[data-testid="or-connect-create"]'))
+      .or(panel.locator('.or-connect-row__create button'))
       .first();
-    await create.scrollIntoViewIfNeeded();
+    await trigger.waitFor({ timeout: 30000 });
+    await trigger.scrollIntoViewIfNeeded();
     await movie.uncard(page);
-    await create.click();
+    await trigger.click();
+    // With one kind on offer the plus is that kind's button and opens the dialog itself.
+    const kind = page.getByRole('menuitem', { name: /^\s*(Nieuwe zaak|New case)\s*$/i });
+    await movie.appears(kind.or(page.locator('[role=dialog]')), 5000);
+    if (await kind.first().isVisible().catch(() => false)) {
+      await movie.card(page, 'link.create');
+      await movie.uncard(page);
+      await kind.first().click();
+    }
   });
   await movie.step('case-form', page, async () => {
     // Dossiq's own New case dialog, seeded from the mail.

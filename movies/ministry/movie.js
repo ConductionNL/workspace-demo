@@ -169,13 +169,19 @@ async function wouterMail(page) {
     });
     await panel.waitFor({ timeout: 30000 });
     await movie.card(page, 'link.panel');
-    // The case schema's row: its label is the schema's title (Zaak or Case).
-    const block = panel.locator('.or-action-block').filter({ has: page.locator('label.or-action-label', { hasText: /^\s*(Zaak|Case|Zaken|Cases)\s*$/ }) }).first();
-    const input = block.locator('input.or-action-input').first();
+    // One 'Koppelen aan' field searches every kind at once; the matches are
+    // grouped per kind, the case group labelled in the reader's language.
+    const input = panel.locator('input[data-testid="or-connect-field"]')
+      .or(panel.locator('[data-testid="or-connect-field"] input'))
+      .first();
+    await input.waitFor({ timeout: 30000 });
     await input.scrollIntoViewIfNeeded();
     await input.click();
     await input.pressSequentially('Wdto', { delay: 110 });
-    const hit = block.locator('.or-action-result', { hasText: CASE }).first();
+    const hit = panel.getByRole('group', { name: /^\s*(Zaak|Zaken|Case|Cases)\s*$/ })
+      .getByRole('option').filter({ hasText: CASE })
+      .or(panel.getByRole('option').filter({ hasText: CASE }))
+      .first();
     await hit.waitFor({ timeout: 20000 });
     await movie.pause(page, 1200);
     await movie.uncard(page);
@@ -192,11 +198,35 @@ async function linkedCase(page) {
   return cards.first();
 }
 
-// Opens the add dialog of kind (note, task or card) on the linked case.
+// The linked card's actions menu entries, in Dutch and English.
+const ADD = {
+  note: /^\s*(Notitie toevoegen|Add note)\s*$/i,
+  task: /^\s*(Taak toevoegen|Add task)\s*$/i,
+  card: /^\s*(Kaart toevoegen|Add card)\s*$/i,
+};
+
+// Opens the add dialog of kind (note, task or card) on the linked case,
+// through the card's one actions menu.
 async function openAdd(page, item, kind) {
-  await item.locator(`[data-testid^=or-mail-add-${kind}-]`).first().click();
+  const menu = item.locator('[data-testid^=or-mail-card-actions-] button, button[data-testid^=or-mail-card-actions-]')
+    .or(item.getByRole('button', { name: /^(Acties voor|Actions for) / }))
+    .first();
+  await menu.click();
+  const entry = page.getByRole('menuitem', { name: ADD[kind] });
+  await entry.first().waitFor({ timeout: 15000 });
+  await movie.pause(page, 700);
+  await entry.first().click();
   await page.locator('[data-testid=or-add-to-item-save]').waitFor({ timeout: 15000 });
   await movie.pause(page, 1000);
+}
+
+// Waits until the task dialog has picked its defaults: the signed-in person
+// under Toegewezen aan and their first list under Takenlijst.
+async function taskDefaults(page) {
+  const picked = page.locator('[data-testid=or-add-to-item-list] .vs__selected')
+    .or(page.locator('.or-add-to-item-dialog .vs__selected').nth(1))
+    .first();
+  if (!(await movie.appears(picked, 15000))) log('the task list did not show a default');
 }
 
 // Saves the add dialog and waits until it is gone.
@@ -239,6 +269,9 @@ async function wouterWorksFromMail(page) {
   await movie.step('task', page, async () => {
     await openAdd(page, item, 'task');
     await movie.card(page, 'task.add', 1500);
+    // The dialog picks its defaults off camera.
+    await movie.ready(page, { until: () => taskDefaults(page) });
+    await movie.card(page, 'task.assign');
     const title = addField(page, 'or-add-to-item-title');
     await title.click();
     await title.press('Control+A');

@@ -54,15 +54,17 @@ occ config:app:set thematiq login_copy --value="$(cat /snapshot/login-copy.json)
 
 # The top bar and the apps menu of boards rijkshuisstijl/Header and
 # rijkshuisstijl/AppMenu, for everyone who has not chosen their own: five
-# pinned apps as text tabs (Intranet, Dossiq, Pipelinq, Agenda, Mail), one
-# section "Apps van de werkplek" with each app's purpose, the Rijk's systems as
-# external apps, and no create row (the board draws the create button in the
+# pinned apps as text tabs (Intranet, Dossiq, Pipelinq, Agenda, Mail), the
+# panel titled "Apps van de werkplek" with the ministry beside it, each app's
+# purpose and outline icon, the Rijk's systems in their own open section, the
+# footer's "Appmenu instellen" and count (Deck and Decidiq are not on the
+# board, so they stay out of the menu), and no create row (the board draws the create button in the
 # bar). Apps the board names that this setup does not install (Talk, learniq,
 # Contacten) are left out.
 occ config:app:set thematiq menu.pinned --value='["launchpad","dossiq","pipelinq","calendar","mail"]'
 occ config:app:set thematiq menu.showCreateRow --value=false
 occ config:app:set thematiq menu.topBarTitles --value=true
-occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister","richdocuments","buildiq","portaliq"]'
+occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister","richdocuments","buildiq","portaliq","deck","decidiq"]'
 occ config:app:set core appstore_link_shown --value=false --type=boolean
 occ config:app:set thematiq menu.rowsAboveFold --value=3
 occ config:app:set thematiq menu.personalPolicy --value='{"pinned":"additive","hidden":"additive"}'
@@ -78,9 +80,29 @@ occ config:app:set thematiq app_menu_config --value='{
     {"id": "tasks", "title": {"nl": "Taken", "en": "Tasks"}, "description": {"nl": "acties uit overleggen", "en": "actions from meetings"}},
     {"id": "thematiq", "title": {"nl": "Thema", "en": "Theme"}, "description": {"nl": "thematiq, huisstijl", "en": "thematiq, house style"}, "href": "/index.php/settings/user/theming"}
   ]}],
+  "title": {"nl": "Apps van de werkplek", "en": "Workplace apps"},
+  "hint": {"nl": "Ministerie van Voorbeeldzaken · directie Beleid", "en": "Ministerie van Voorbeeldzaken · directie Beleid"},
+  "hint_place": "title",
   "external_title": {"nl": "Systemen van het Rijk", "en": "Government systems"},
-  "hint": {"nl": "Sleep een app naar de bovenbalk om hem vast te zetten", "en": "Drag an app to the top bar to pin it"},
-  "manage_label": {"nl": "Appmenu instellen", "en": "Set up the apps menu"}
+  "external_open": true,
+  "manage_label": {"nl": "Appmenu instellen", "en": "Set up the apps menu"},
+  "settings_label": {"nl": "Appmenu instellen", "en": "Set up the apps menu"},
+  "count": {"nl": "{apps} apps, {systems} systemen", "en": "{apps} apps, {systems} systems"},
+  "app_icons": {
+    "launchpad": {"path": "M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "stroke": 1.6},
+    "dossiq": {"path": "M3 7h18v13H3zM8 7V4h8v3M3 12h18", "stroke": 1.6},
+    "pipelinq": {"path": "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2", "stroke": 1.6},
+    "files": {"path": "M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "stroke": 1.6},
+    "eurooffice": {"path": "M6 3h9l5 5v13H6zM15 3v5h5M9 13h6M9 17h6", "stroke": 1.6},
+    "calendar": {"path": "M4 5h16v15H4zM8 3v4M16 3v4M4 10h16", "stroke": 1.6},
+    "mail": {"path": "M3 6h18v12H3zM3 7l9 6 9-6", "stroke": 1.6},
+    "tasks": {"path": "M4 5h16v15H4zM8 12l3 3 5-6", "stroke": 1.6},
+    "thematiq": {"path": "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5S13 18 12 18a2 2 0 0 1 0-4h2a4 4 0 0 0 4-4c0-4-3-7-6-7zM8 12h.01M10 8h.01M15 8h.01", "stroke": 1.6},
+    "external-kamerstukken": {"path": "M6 3h12v18H6zM9 8h6M9 12h6M9 16h4", "stroke": 1.6},
+    "external-wetgevingsagenda": {"path": "M4 5h16v15H4zM8 3v4M16 3v4M8 14h3M13 14h3", "stroke": 1.6},
+    "external-documentair-systeem": {"path": "M4 4h16v4H4zM4 8v12h16V8M10 12h4", "stroke": 1.6},
+    "external-personeelsportaal": {"path": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6", "stroke": 1.6}
+  }
 }'
 occ config:app:set thematiq menu.externalApps --value='[
   {"id": "kamerstukken", "title": "Kamerstukken", "payoff": "parlementaire documenten", "url": "https://www.tweedekamer.nl/kamerstukken", "icon": {"library": "book"}, "visible": true, "order": 0},
