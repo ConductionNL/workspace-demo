@@ -376,26 +376,21 @@ async function wouterOpensNota(page) {
     } else {
       await page.goto(`${base}/apps/dossiq/cases/${caseId}?_tab=case-files`);
     }
-    const name = page.getByText(NOTA).first();
-    await name.waitFor({ timeout: 30000 });
+    // A new nota from the case type's template (beleidsnota 1.2.0).
+    const make = page.getByRole('button', { name: /^\s*Nieuw document\s*$/ }).first();
+    await make.waitFor({ timeout: 30000 });
     await movie.settle(page, 3000, 1000);
     await movie.card(page, 'document.open', 3000);
     await movie.uncard(page);
-    // The row's menu offers Openen in editor; without it the name opens the file.
-    const row = name.locator('xpath=ancestor::*[self::tr or @role="row"][1]');
-    let opened = false;
-    if (await row.count()) {
-      await row.getByRole('button', { name: /Acties|Actions|Meer|More/ }).or(row.locator('button').last()).first().click();
-      await movie.pause(page, 1200);
-      const open = page.getByRole('menuitem', { name: /^\s*(Openen in editor|Open in editor)\s*$/ }).first();
-      if (await movie.appears(open, 5000)) {
-        await open.click();
-        opened = true;
-      } else {
-        await page.keyboard.press('Escape');
-      }
-    }
-    if (!opened) await name.click();
+    await make.click();
+    const dialog = page.locator('[role=dialog]').last();
+    const type = dialog.getByText(/^\s*Nota\s*$/).first();
+    await type.waitFor({ timeout: 30000 });
+    await type.click().catch(() => {});
+    await movie.pause(page, 1000);
+    await movie.card(page, 'document.type', 3000);
+    await movie.uncard(page);
+    await dialog.locator('[data-testid=starting-document-make]').click();
   });
 }
 

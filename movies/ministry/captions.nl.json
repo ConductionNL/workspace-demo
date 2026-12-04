@@ -56,9 +56,10 @@
     "note": "De notitie uit de mail staat bij de zaak"
   },
   "document": {
-    "open": "In de zaak staat de nota. Wouter opent hem in de editor",
+    "open": "Wouter maakt een nota voor deze zaak",
+    "type": "Het zaaktype geeft het sjabloon: een nota met beslispunten",
     "editor": "De nota in Euro-Office, gewoon in de browser",
-    "typed": "Hij verwerkt de vroege aansluiters; de nota wordt meteen in de zaak opgeslagen"
+    "typed": "Hij schrijft de vroege aansluiters in de nota; die staat meteen in de zaak"
   },
   "decision": {
     "list": "In Decidiq staat het besluit over de nota klaar",
