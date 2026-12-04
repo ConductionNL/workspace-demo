@@ -44,10 +44,16 @@ on:
         description: 'Movies to record on the built demo (folders in movies/, separated by spaces), empty for none'
         required: false
         default: ''
+      screenshots:
+        description: 'Retake the README screenshots (login and start page, by their boards); on main with push, open a pull request with them'
+        required: false
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write
   packages: write
+  pull-requests: write
 
 env:
   DEMO: ${{ inputs.demo }}
@@ -148,6 +154,55 @@ jobs:
           name: compdiff-${{ inputs.demo }}${{ inputs.style != '' && format('-{0}', inputs.style) || '' }}
           path: compdiff-out/
           if-no-files-found: ignore
+
+      # The README screenshots, docs/screenshots/<name>-login.png and
+      # <name>-start.png, in the view and at the size of their boards (see
+      # .github/screenshots/take.sh). Taken before a movie resets the demo; a
+      # failure here stops neither the movie nor the publishing.
+      - name: Screenshots
+        id: screenshots
+        if: inputs.screenshots && steps.smoke.outcome == 'success'
+        continue-on-error: true
+        env:
+          STYLE: ${{ inputs.style }}
+        run: .github/screenshots/take.sh "$DEMO" design-system docs/screenshots
+      - name: Upload the screenshots
+        if: always() && steps.screenshots.outputs.name != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ inputs.demo }}${{ inputs.style != '' && format('-{0}', inputs.style) || '' }}
+          path: docs/screenshots/${{ steps.screenshots.outputs.name }}-*.png
+          if-no-files-found: ignore
+      # On main with push, the changed screenshots go to a pull request for a
+      # person to merge; a failure here does not stop the publishing.
+      - name: Screenshots pull request
+        if: inputs.push && github.ref == 'refs/heads/main' && steps.screenshots.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NAME: ${{ steps.screenshots.outputs.name }}
+        run: |
+          files=("docs/screenshots/$NAME-login.png" "docs/screenshots/$NAME-start.png")
+          if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
+              echo "The $NAME screenshots did not change: no pull request." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+          fi
+          branch=screenshots/$NAME-$(git rev-parse --short HEAD)
+          git config user.name 'Ruben van der Linde'
+          git config user.email 'ruben@conduction.nl'
+          # Back on the built commit afterwards: the image push tags by HEAD.
+          git switch -c "$branch"
+          trap 'git switch -q -' EXIT
+          git add -- "${files[@]}"
+          git commit -m "docs(screenshots): $NAME from run $GITHUB_RUN_ID [skip ci]" -m 'Assisted-by: ClaudeCode:claude-opus-5-5'
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+              run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              gh pr create --base main --head "$branch" \
+                  --title "docs(screenshots): $NAME from run $GITHUB_RUN_ID [skip ci]" \
+                  --body "The README screenshots of \`$NAME\`, retaken by the Image workflow in [run $GITHUB_RUN_ID]($run_url) after a green smoke test, in the view and at the size of their boards (.github/screenshots/take.sh). Taken automatically; review the pictures before merging."
+          fi
+          echo "Screenshots of $NAME on branch $branch" >> "$GITHUB_STEP_SUMMARY"
 
       # One movie or several, separated by spaces; each resets the demo first.
       - name: Movie
