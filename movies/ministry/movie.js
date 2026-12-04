@@ -446,11 +446,17 @@ async function wouterSendsDecision(page) {
     } else {
       await page.goto(`${base}/apps/decidiq/decisions`);
     }
-    const row = page.getByText(DECISION).first();
+    // The title cell is narrow and clips the title, so the row's link is clicked.
+    const row = page.locator('tr, [role=row]').filter({ hasText: DECISION }).first();
     await row.waitFor({ timeout: 30000 });
     await movie.settle(page, 3000, 1000);
     await movie.card(page, 'decision.list', 3000);
-    await row.click();
+    const link = row.locator('a').first();
+    if (await link.count()) {
+      await link.click({ force: true });
+    } else {
+      await row.click({ position: { x: 120, y: 15 } });
+    }
     const tab = page.getByRole('tab', { name: /Route en stemming/ }).or(page.getByRole('link', { name: /Route en stemming/ })).first();
     await tab.waitFor({ timeout: 30000 });
     await movie.settle(page, 4000, 1500);
