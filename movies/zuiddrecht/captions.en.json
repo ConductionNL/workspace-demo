@@ -1,0 +1,62 @@
+{
+  "login": {
+    "start": "Municipality of Zuiddrecht: from the alderman's question to a decision of the college"
+  },
+  "mail": {
+    "new": "Alderman Karin Verbeek mails Lars about lighting the Lindelaan cycle path",
+    "read": "She asks him to prepare a college decision, with a short advice"
+  },
+  "link": {
+    "panel": {
+      "text": "Under Koppelingen, Lars turns this mail into a case",
+      "target": ".or-mail-sidebar"
+    }
+  },
+  "caseForm": {
+    "type": "He picks the case type College-besluit",
+    "create": "Lars gives the case a title and creates it",
+    "filed": {
+      "text": "The case is in Dossiq, with the mail in it",
+      "target": ".or-mail-panel__connected"
+    }
+  },
+  "case": {
+    "open": "The case in Dossiq, with the alderman's mail on it"
+  },
+  "document": {
+    "new": "Lars makes the college advice from the case",
+    "type": {
+      "text": "The Collegeadvies template is ready to use",
+      "target": "[data-testid=starting-document-type]"
+    },
+    "open": "The advice opens in Euro-Office, right in the browser",
+    "typed": "Lars writes his advice; Euro-Office saves it in the case straight away"
+  },
+  "offer": {
+    "start": "The advice is ready. Lars takes the next step",
+    "confirm": {
+      "text": "He offers the advice for initialling",
+      "target": "[data-testid=case-acts-confirm]"
+    },
+    "done": "Now the case waits for the team lead"
+  },
+  "initial": {
+    "open": "Marleen sees the case that waits for her initials",
+    "confirm": {
+      "text": "She initials it and puts it on the college agenda",
+      "target": "[data-testid=case-acts-confirm]"
+    },
+    "done": "The proposal is on the agenda of the college meeting"
+  },
+  "decide": {
+    "open": "In the college meeting, alderman Karin Verbeek records the decision",
+    "confirm": {
+      "text": "Result: decision taken. That closes the case",
+      "target": "[data-testid=case-acts-confirm]"
+    }
+  },
+  "decision": {
+    "closed": "The case is closed with the result Besluit genomen",
+    "recorded": "The college decision is in the case, dated today"
+  }
+}
