@@ -60,7 +60,7 @@ const BROWSER_NOTIFICATION = `
       box.setAttribute('role', 'status');
       box.style.cssText = 'position:fixed;top:16px;right:16px;z-index:2147483646;width:360px;background:#fff;color:#1f1f1f;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:14px/1.4 system-ui,sans-serif;padding:14px 16px;display:flex;gap:12px;pointer-events:none;transform:translateX(420px);transition:transform .35s cubic-bezier(.2,0,0,1)';
       const icon = document.createElement('img');
-      icon.src = location.origin + '/favicon.ico';
+      icon.src = location.origin + '/index.php/apps/theming/favicon';
       icon.style.cssText = 'width:36px;height:36px;border-radius:6px;flex:none';
       const text = document.createElement('div');
       const site = document.createElement('div');
