@@ -74,11 +74,13 @@ occ pipelinq:demo:seed
 # them: the organisation onboarding and workplace management case types (the
 # cases of board DqCases look theirs up), then the frankendesk example set
 # (OpenRegister's cast, Pipelinq's client, contacts and contact moments,
-# Dossiq's case 2026-0412). Ines and Anneli come from the Launchpad seed, so
-# the set adopts them; its dates follow the day the demo is viewed.
-occ dossiq:package:install organisatie-onboarding werkplek-beheer
+# Dossiq's case 2026-0412, and the policy brief 2026-0421 of the movie, whose
+# case type comes from the beleidsnota package). Ines, Anneli, Lukas and Matteo
+# come from the Launchpad seed, so the set adopts them; its dates follow the
+# day the demo is viewed.
+occ dossiq:package:install organisatie-onboarding werkplek-beheer beleidsnota
 export OC_PASS="$password"
-occ openregister:example-set:install frankendesk --adopt ines --adopt anneli --password-from-env --daily
+occ openregister:example-set:install frankendesk --adopt ines --adopt anneli --adopt lukas --adopt matteo --password-from-env --daily
 unset OC_PASS
 # Dossiq's navigation (board Sidebar) and Ines's case list (board DqCases) come
 # with Dossiq's frankendesk example set (menu_overlay), installed above.
