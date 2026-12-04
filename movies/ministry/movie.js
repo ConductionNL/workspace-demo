@@ -109,7 +109,7 @@ async function waitForNotification(who, text) {
     const found = ((data.ocs || {}).data || []).find((n) => String(n.subject || '').includes(text));
     if (found) {
       log(`notification for ${who}:`, found.subject);
-      return;
+      return found;
     }
     await sleep(15000);
   }
@@ -489,11 +489,34 @@ async function openRoute(page, url) {
 }
 
 // An approver signs in and approves the step from the notification.
-async function approve(page, who, scene, text) {
+// Daan signs in before the nota reaches him, and waits on his Vandaag.
+async function signsInFirst(page, who, scene) {
   await movie.step(`${scene}-login`, page, async () => {
     await signIn(page, who);
     await movie.introduce(page);
   });
+}
+
+// The route reaches who: the browser notification, the task on Vandaag, then
+// the approval from the bell.
+async function notified(page, who, scene, found) {
+  await movie.step(`${scene}-notified`, page, async () => {
+    await movie.notify(page, { title: found.subject, body: found.message || '' });
+    await movie.card(page, `${scene}.notified`, 2500);
+    await movie.uncard(page);
+    await page.goto(`${base}/apps/launchpad/`);
+    await movie.settle(page, 6000, 1000);
+    const tasks = page.getByText('Mijn taken', { exact: true }).first();
+    if (await movie.appears(tasks, 15000)) {
+      await tasks.scrollIntoViewIfNeeded();
+      await movie.card(page, `${scene}.task`, 3000);
+      await movie.uncard(page);
+    }
+  });
+}
+
+async function approve(page, who, scene, text, signedIn = false) {
+  if (!signedIn) await signsInFirst(page, who, scene);
   await movie.step(scene, page, async () => {
     const bell = page.getByRole('button', { name: /^\s*(Meldingen|Notifications)/ }).or(page.locator('.notifications-button')).first();
     await bell.waitFor({ timeout: 30000 });
@@ -528,11 +551,14 @@ async function approve(page, who, scene, text) {
       await movie.uncard(wouter);
       await dragCard(wouter, 'In behandeling', 'Ter besluitvorming');
     }));
+    // Daan is signed in and at work before the nota reaches him.
+    const daan = await movie.actor('daan');
+    await movie.shot('daan', () => signsInFirst(daan, 'daan', 'advice'));
     const decisionUrl = await movie.shot('wouter', () => wouterSendsDecision(wouter));
 
-    await waitForNotification('daan', 'Juridisch advies');
-    const daan = await movie.actor('daan');
-    await movie.shot('daan', () => approve(daan, 'daan', 'advice', 'Juridisch advies'));
+    const forDaan = await waitForNotification('daan', 'Juridisch advies');
+    await movie.shot('daan', () => notified(daan, 'daan', 'advice', forDaan));
+    await movie.shot('daan', () => approve(daan, 'daan', 'advice', 'Juridisch advies', true));
 
     await waitForNotification('hans', 'Vaststelling');
     const hans = await movie.actor('hans');
