@@ -125,6 +125,8 @@ class Movie {
     this.readUntil = {};
     this.actors = {};
     this.log = log;
+    this.perf = { steps: [], slow: [] };
+    this.currentStep = '';
   }
 
   // Opens a window for one of movie.json's actors and starts its clip.
@@ -142,6 +144,14 @@ class Movie {
     await context.addInitScript({ content: BROWSER_NOTIFICATION });
     const page = await context.newPage();
     page.movieWho = who;
+    // Every request slower than half a second goes into perf.json, with the step it fell in.
+    page.on('requestfinished', (request) => {
+      const t = request.timing();
+      const ms = Math.round(t.responseEnd);
+      if (ms < 500) return;
+      const url = new URL(request.url());
+      this.perf.slow.push({ who, step: this.currentStep, ms, method: request.method(), path: url.pathname + (url.search.length > 80 ? url.search.slice(0, 80) + '...' : url.search) });
+    });
     this.actors[who] = { who, person, context, page, started: performance.now() };
     return page;
   }
@@ -190,8 +200,11 @@ class Movie {
   // Runs one scene step; on failure keeps a screenshot next to the clips.
   async step(name, page, fn) {
     log('step', name);
+    this.currentStep = name;
+    const begun = Date.now();
     try {
       await fn();
+      this.perf.steps.push({ step: name, who: page.movieWho, seconds: (Date.now() - begun) / 1000 });
     } catch (e) {
       log('FAILED', name, e.message.split('\n')[0]);
       await page.screenshot({ path: path.join(this.out, `failed-${name}.png`) }).catch(() => {});
@@ -340,6 +353,9 @@ class Movie {
       movie: this.name, app: this.config.app, lang: this.lang, size: SIZE, clips, marks: this.marks, cards: this.cards, keeps: this.keeps, poster: this.posterAt,
     }, null, 1));
     log('marks', this.marks.length, 'cards', this.cards.length, 'written to', file);
+    this.perf.slow.sort((a, b) => b.ms - a.ms);
+    fs.writeFileSync(path.join(this.out, 'perf.json'), JSON.stringify(this.perf, null, 1));
+    log('perf', this.perf.slow.length, 'requests over 500 ms; slowest', this.perf.slow.slice(0, 5).map((r) => `${r.ms} ms ${r.method} ${r.path}`).join(' | '));
     return file;
   }
 
