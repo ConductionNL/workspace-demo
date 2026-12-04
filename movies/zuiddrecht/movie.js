@@ -200,7 +200,7 @@ async function larsMakesAdvice(movie, page, caseUrl) {
     await movie.card(page, 'case.open');
   });
   await movie.step('new-document', page, async () => {
-    const tab = page.getByRole('tab', { name: /^\s*Bestanden/ }).or(page.getByRole('link', { name: /^\s*Bestanden\s*$/ })).first();
+    const tab = page.locator('#app-content, #app-content-vue, main').getByRole('tab', { name: /^\s*Bestanden/ }).first();
     const make = page.getByRole('button', { name: /^\s*Nieuw document\s*$/ }).first();
     await movie.ready(page, {
       go: async () => {
@@ -364,7 +364,7 @@ async function karinDecides(movie, page, caseUrl) {
     // The decision: on the case page, else under its Besluiten tab.
     const decision = page.getByText(/Collegebesluit:/).first();
     if (!(await movie.appears(decision, 5000))) {
-      const tab = page.getByRole('tab', { name: /^\s*Besluiten/ }).or(page.getByRole('link', { name: /^\s*Besluiten\s*$/ })).first();
+      const tab = page.locator('#app-content, #app-content-vue, main').getByRole('tab', { name: /^\s*Besluiten/ }).first();
       if (await movie.appears(tab, 5000)) {
         await tab.click();
       } else {
