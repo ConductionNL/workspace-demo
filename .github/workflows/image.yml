@@ -32,6 +32,14 @@ on:
         required: false
         type: boolean
         default: false
+      style:
+        description: 'House style to switch the demo to before measuring and recording (a thematiq set, e.g. baarn), empty for its own'
+        required: false
+        default: ''
+      boards:
+        description: 'Measure only these boards of the spec (names separated by spaces or commas), empty for all'
+        required: false
+        default: ''
       movie:
         description: 'Movies to record on the built demo (folders in movies/, separated by spaces), empty for none'
         required: false
@@ -104,6 +112,14 @@ jobs:
           ./demo up "$DEMO" --wait
           echo "Healthy after $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: House style
+        if: inputs.style != ''
+        env:
+          STYLE: ${{ inputs.style }}
+        run: |
+          DEMO="$DEMO" ./demo style "$DEMO" "$STYLE" --confirm
+          echo "Switched to style $STYLE" >> "$GITHUB_STEP_SUMMARY"
+
       # A failed check stops the publishing, not the movie: the run still ends
       # red at the last step.
       - name: Smoke test
@@ -121,12 +137,15 @@ jobs:
           path: design-system
       - name: Pixel measure (compdiff)
         continue-on-error: true
+        env:
+          STYLE: ${{ inputs.style }}
+          BOARDS: ${{ inputs.boards }}
         run: ./demo measure "$DEMO" design-system compdiff-out
       - name: Upload the compdiff reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: compdiff-${{ inputs.demo }}
+          name: compdiff-${{ inputs.demo }}${{ inputs.style != '' && format('-{0}', inputs.style) || '' }}
           path: compdiff-out/
           if-no-files-found: ignore
 
