@@ -146,6 +146,14 @@
     "done": {
       "text": "Daan approves, straight from the notification",
       "icon": "approve"
+    },
+    "notified": {
+      "text": "Daan gets a notification in his browser right away",
+      "icon": "bell"
+    },
+    "task": {
+      "text": "On his Vandaag the task is already under My tasks",
+      "icon": "task"
     }
   },
   "decide": {

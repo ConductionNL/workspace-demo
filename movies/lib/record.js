@@ -47,6 +47,51 @@ const FALLBACK_CARD = `(() => {
   };
 })();`;
 
+// A system-style notification at the top right of the page. window.Notification
+// is replaced so a real Web Notification from the app is drawn the same way.
+const BROWSER_NOTIFICATION = `
+(() => {
+  function show(title, body) {
+    const mount = () => {
+      const old = document.getElementById('movie-browser-notification');
+      if (old) old.remove();
+      const box = document.createElement('div');
+      box.id = 'movie-browser-notification';
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'position:fixed;top:16px;right:16px;z-index:2147483646;width:360px;background:#fff;color:#1f1f1f;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:14px/1.4 system-ui,sans-serif;padding:14px 16px;display:flex;gap:12px;pointer-events:none;transform:translateX(420px);transition:transform .35s cubic-bezier(.2,0,0,1)';
+      const icon = document.createElement('img');
+      icon.src = location.origin + '/favicon.ico';
+      icon.style.cssText = 'width:36px;height:36px;border-radius:6px;flex:none';
+      const text = document.createElement('div');
+      const site = document.createElement('div');
+      site.textContent = 'Nextcloud \u00b7 ' + location.host;
+      site.style.cssText = 'font-size:12px;color:#5f6368;margin-bottom:2px';
+      const t = document.createElement('div');
+      t.textContent = title;
+      t.style.cssText = 'font-weight:600';
+      const b = document.createElement('div');
+      b.textContent = body || '';
+      b.style.cssText = 'color:#3c4043';
+      text.append(site, t, b);
+      box.append(icon, text);
+      document.documentElement.appendChild(box);
+      requestAnimationFrame(() => requestAnimationFrame(() => { box.style.transform = 'translateX(0)'; }));
+      setTimeout(() => { box.style.transform = 'translateX(420px)'; setTimeout(() => box.remove(), 400); }, 5000);
+    };
+    if (document.documentElement) mount(); else addEventListener('DOMContentLoaded', mount);
+  }
+  window.__movieNotify = show;
+  class MovieNotification {
+    constructor(title, options = {}) { show(title, options.body); this.title = title; }
+    close() {}
+    addEventListener() {}
+    static requestPermission(cb) { if (cb) cb('granted'); return Promise.resolve('granted'); }
+  }
+  MovieNotification.permission = 'granted';
+  window.Notification = MovieNotification;
+})();
+`;
+
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 class Movie {
@@ -76,12 +121,31 @@ class Movie {
       viewport: SIZE,
       locale: this.config.locale || 'nl-NL',
       recordVideo: { dir: path.join(this.out, 'clips'), size: SIZE },
+      permissions: ['notifications'],
     });
     await context.addInitScript(fs.existsSync(CARD) ? { path: CARD } : { content: FALLBACK_CARD });
+    await context.addInitScript({ content: BROWSER_NOTIFICATION });
     const page = await context.newPage();
     page.movieWho = who;
     this.actors[who] = { who, person, context, page, started: Date.now() };
     return page;
+  }
+
+  // Shows a browser notification on the page as the system draws one: headless
+  // Chrome paints no system notifications, so the movie draws the app's own
+  // title and text. Also used when the app sends a real Web Notification.
+  async notify(page, { title, body = '' }) {
+    await page.evaluate(([t, b]) => window.__movieNotify && window.__movieNotify(t, b), [title, body]);
+    await this.pause(page, 5500);
+  }
+
+  // The newest Nextcloud notification of a user whose subject matches, from the
+  // notifications API: what the app itself would put in a browser notification.
+  async lastNotification(user, password, match) {
+    const auth = 'Basic ' + Buffer.from(`${user}:${password}`).toString('base64');
+    const res = await fetch(`${this.base}/ocs/v2.php/apps/notifications/api/v2/notifications?format=json`, { headers: { Authorization: auth, 'OCS-APIRequest': 'true' } });
+    const list = (await res.json()).ocs?.data || [];
+    return list.find((n) => match.test(`${n.subject} ${n.message}`)) || null;
   }
 
   // Seconds into the clip of who.

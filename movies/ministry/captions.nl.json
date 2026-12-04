@@ -146,6 +146,14 @@
     "done": {
       "text": "Daan keurt goed, rechtstreeks vanuit de melding",
       "icon": "approve"
+    },
+    "notified": {
+      "text": "Daan krijgt meteen een melding in zijn browser",
+      "icon": "bell"
+    },
+    "task": {
+      "text": "Op zijn Vandaag staat de taak al onder Mijn taken",
+      "icon": "task"
     }
   },
   "decide": {
