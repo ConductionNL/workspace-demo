@@ -52,8 +52,10 @@ docker build -f base/Dockerfile --build-arg DEMO="$demo" --target apps ${BUILD_F
 occ() { docker exec -u www-data "$nc" php occ "$@"; }
 psql_nc() { docker exec -i "$pg" psql -q -v ON_ERROR_STOP=1 -U nextcloud -d nextcloud "$@"; }
 
+# Large example sets (the business set) write many objects in one transaction;
+# PostgreSQL's default of 64 locks per transaction aborts them.
 pg=$(docker run -d -e POSTGRES_DB=nextcloud -e POSTGRES_USER=nextcloud \
-    -e POSTGRES_PASSWORD="$demo" postgres:17-alpine)
+    -e POSTGRES_PASSWORD="$demo" postgres:17-alpine -c max_locks_per_transaction=1024)
 until docker exec "$pg" pg_isready -q -h localhost -U nextcloud -d nextcloud; do sleep 1; done
 
 before_seed
@@ -67,6 +69,15 @@ docker exec -u www-data "$nc" php occ maintenance:install -n \
     --admin-user=admin --admin-pass=admin \
     --data-dir=/usr/src/nextcloud/data
 docker exec "$nc" sh /snapshot/seed.sh "$PASSWORD"
+# Uploads are scanned by the stack's ClamAV (base/compose.yaml). Switched on
+# after the seed, which has no scanner to reach.
+if docker exec "$nc" test -d /usr/src/nextcloud/custom_apps/files_antivirus; then
+    occ app:enable files_antivirus
+    occ config:app:set files_antivirus av_mode --value=daemon
+    occ config:app:set files_antivirus av_host --value=clamav
+    occ config:app:set files_antivirus av_port --value=3310
+    occ config:app:set files_antivirus av_infected_action --value=delete
+fi
 
 after_seed
 
@@ -79,6 +90,9 @@ occ config:app:delete openregister audit_chain_keyed_from
 # Decidiq (in the KVK demo) writes this key on install, encrypted the same way,
 # and makes a new one on first use. Without Decidiq the delete changes nothing.
 occ config:app:delete decidiq voter_token_secret
+# PortalIQ makes its session signing secret on install, encrypted the same
+# way; the first start of a container makes a new one (base/entrypoint.sh).
+occ config:app:delete portaliq jwt_signing_secret
 psql_nc -c 'DELETE FROM oc_openregister_tenant_keys'
 # Dossiq registers two API consumers for its development and test clients,
 # with credentials encrypted the same way. The demos do not use them.

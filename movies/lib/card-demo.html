@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Conduction B.V.
+SPDX-License-Identifier: EUPL-1.2
+
+The caption card over a still, in each of its variants. Open the file in a
+browser: without a query it shows the four variants side by side; with
+?v=<variant> it shows one, at the still's own size, and that is what the
+grid embeds. Variants: bottom-left, near, elbow, name.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Movie card demo</title>
+<style>
+	html, body { margin: 0; background: #0A172F; color: #fff; font: 15px/1.4 Figtree, system-ui, sans-serif; }
+	.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; max-width: 1500px; margin: 0 auto; }
+	.tile { display: flex; flex-direction: column; gap: 8px; }
+	.tile h2 { margin: 0; font-size: 15px; font-weight: 600; }
+	.tile code { color: #B6C2DD; font: 13px/1.4 'IBM Plex Mono', monospace; }
+	.frame { position: relative; width: 100%; aspect-ratio: 1280 / 800; overflow: hidden; background: #fff; }
+	.frame iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; }
+	.one { width: 1280px; height: 800px; overflow: hidden; background: url(../../docs/screenshots/kvk-start.png) 0 0 / 1280px 800px no-repeat; }
+</style>
+</head>
+<body>
+<script>
+	const variants = {
+		'bottom-left': { text: 'Haar startpagina: werkvoorraad, agenda en ongelezen mail op één plek.', icon: 'dossiq', target: { x: 760, y: 215, width: 230, height: 36 }, place: 'bottom-left', route: 'direct' },
+		near: { text: 'Wat nu? Sanne kiest de volgende stap.', icon: 'dossiq', target: { x: 760, y: 215, width: 230, height: 36 }, place: 'near' },
+		elbow: { text: 'Via Koppelingen zoekt Sanne de zaak bij deze mail.', icon: 'conduction', target: { x: 760, y: 215, width: 230, height: 36 }, place: 'bottom-left', route: 'elbow' },
+		name: { name: 'Karin Verbeek', role: 'Wethouder verkeer, Gemeente Zuiddrecht', icon: 'Karin Verbeek' },
+	}
+	const v = new URLSearchParams(location.search).get('v')
+	if (v && variants[v]) {
+		document.body.innerHTML = '<div class="one"></div>'
+		const s = document.createElement('script')
+		s.src = 'card.js'
+		s.onload = () => window.movieCard.show(variants[v])
+		document.body.appendChild(s)
+	} else {
+		const grid = document.createElement('div')
+		grid.className = 'grid'
+		for (const key of Object.keys(variants)) {
+			const tile = document.createElement('div')
+			tile.className = 'tile'
+			tile.innerHTML = `<h2>${key}</h2><div class="frame"><iframe name="movie-card-demo" src="card-demo.html?v=${key}"></iframe></div><code>movieCard.show(${JSON.stringify(variants[key])})</code>`
+			grid.appendChild(tile)
+		}
+		document.body.appendChild(grid)
+		const fit = () => document.querySelectorAll('.frame iframe').forEach((f) => { f.style.transform = `scale(${f.parentElement.clientWidth / 1280})` })
+		window.addEventListener('resize', fit)
+		fit()
+	}
+</script>
+</body>
+</html>

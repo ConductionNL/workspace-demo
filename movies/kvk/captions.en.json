@@ -1,0 +1,58 @@
+{
+  "login": {
+    "start": "Sanne Verhoeven, registration officer at KVK, starts her working day",
+    "home": "Her start page: work queue, calendar and unread mail in one place"
+  },
+  "mail": {
+    "new": "A new mail from Fenna Roelofs about registering her bakery",
+    "read": "Fenna wants a second trade name and describes what she does"
+  },
+  "link": {
+    "search": "Under Links, Sanne looks up the case for this mail",
+    "done": "The mail now belongs to case HR-2026-0412"
+  },
+  "case": {
+    "open": "The case in Dossiq: registering Bakkerij De Gouden Korst",
+    "bag": "The address exists in the BAG: Broodmarkt 12 in Amersfoort",
+    "address": "Three other businesses are registered at the same address",
+    "owner": "Fenna Roelofs is the owner, found in the BRP (BSN 999997002)"
+  },
+  "edit": {
+    "names": "Sanne records both trade names",
+    "sbi": "And the SBI codes: bakery, shop and the Saturday market"
+  },
+  "document": {
+    "open": "The case holds the confirmation letter for Fenna. Sanne opens it in the editor",
+    "typed": "She adds the second trade name; Euro-Office saves the letter in the case straight away"
+  },
+  "register": {
+    "start": "Everything checks out. Sanne registers the business",
+    "done": "The case is closed; the business is active in the Business Register"
+  },
+  "account": {
+    "open": "In the register, Sanne opens the business and creates a Mijn KVK account",
+    "done": "Fenna gets a user name and a temporary password"
+  },
+  "portal": {
+    "login": "Fenna goes to Mijn KVK and logs in with her new account",
+    "home": "Her overview in Mijn KVK: the business, her cases and messages"
+  },
+  "move": {
+    "start": "The bakery is moving. Fenna reports the new address",
+    "check": "She checks the new address and sends the change"
+  },
+  "moveCase": {
+    "list": "Her move shows under My cases right away",
+    "follow": "Fenna keeps an eye on her case"
+  },
+  "handle": {
+    "queue": "At KVK, the move lands in team Registration's work queue",
+    "take": "Sanne takes the case on",
+    "check": "The new address matches the BAG",
+    "register": "Sanne registers the move; the register gets the new address"
+  },
+  "follow": {
+    "taken": "Fenna sees the status change by itself",
+    "done": "And Fenna sees that her move is registered"
+  }
+}

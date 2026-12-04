@@ -1,0 +1,34 @@
+{
+  "title": "Ministerie van Voorbeeldzaken: werken vanuit de mailbox",
+  "description": "Wouter puts a note, a task and a Deck card on a mail, writes the policy note in Euro-Office and sends it along an approval route; Daan advises, Hans decides, and Vandaag shows it all back",
+  "setup": "ministry",
+  "demo": "ministry",
+  "app": "dossiq",
+  "icon": "conduction",
+  "icons": {
+    "login": "conduction",
+    "mail": "mail",
+    "link": "mail",
+    "note": "mail",
+    "task": "mail",
+    "card": "mail",
+    "deck": "conduction",
+    "case": "dossiq",
+    "document": "conduction",
+    "decision": "decidiq",
+    "advice": "decidiq",
+    "decide": "decidiq",
+    "today": "launchpad",
+    "team": "launchpad"
+  },
+  "reset": ["--with", "office", "--lang", "nl"],
+  "url": "http://localhost:8780",
+  "language": "nl",
+  "languages": ["nl", "en"],
+  "locale": "nl-NL",
+  "actors": {
+    "wouter": { "name": "Wouter Dijkstra", "role": "Beleidsmedewerker, Ministerie van Voorbeeldzaken", "user": "wouter.dijkstra", "password": "Voorbeeldzaken-demo-2026!" },
+    "daan": { "name": "Daan Mulder", "role": "Jurist, Juridische Zaken", "user": "daan.mulder", "password": "Voorbeeldzaken-demo-2026!" },
+    "hans": { "name": "Hans Koster", "role": "Afdelingshoofd, Ministerie van Voorbeeldzaken", "user": "hans.koster", "password": "Voorbeeldzaken-demo-2026!" }
+  }
+}

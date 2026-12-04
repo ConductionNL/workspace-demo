@@ -1,0 +1,91 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Ministry setup (Ministerie van Voorbeeldzaken): ./demo up ministry, then open
+# http://localhost:8780. Keycloak runs next to it on :8782, Euro-Office on :8781
+# with --with office. Settings go in demos/ministry/.env (see .env.example).
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down ministry` throws it away and the next
+# `up` starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-ministry-db:${TAG:-latest}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-ministry:${TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8780}:80"
+    environment:
+      # Euro-Office reaches Nextcloud by its service name.
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud}
+      SNAPSHOT_LANGUAGE: nl
+      # The address in links that cron writes, such as a notification's Goedkeuren.
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8780}}
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
+      # The demo's Keycloak stands in for the ministry's own staff accounts.
+      OIDC_PROVIDER: Rijksaccount
+      OIDC_LOGIN_LABEL: Inloggen met {name}
+      OIDC_DISCOVERY_URI: http://keycloak:8080/realms/ministry/.well-known/openid-configuration
+      OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-ministry-demo-nextcloud-secret}
+      OFFICE_URL: ${OFFICE_URL:-http://localhost:8781/}
+      OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:-ministry-demo-office-secret-change-me}
+
+  # GreenMail, the demo's mail server (base/mail). Every person has a mailbox
+  # at their own address; the ones in demos/ministry/mail start with mail in
+  # them. Internal only: nothing is published, and no mail goes out.
+  mail:
+    extends: {file: ../../base/mail/compose.yaml, service: mail}
+    volumes:
+      - ./mail:/demo-mail/mailboxes:ro
+
+  clamav:
+    extends: {file: ../../base/compose.yaml, service: clamav}
+
+  keycloak:
+    extends: {file: ../../base/compose.yaml, service: keycloak}
+    ports:
+      - "${KEYCLOAK_PORT:-8782}:8080"
+    environment:
+      KC_HOSTNAME: ${KEYCLOAK_URL:-http://localhost:${KEYCLOAK_PORT:-8782}}
+      KEYCLOAK_DEMO_PASSWORD: ${DEMO_PASSWORD:-Voorbeeldzaken-demo-2026!}
+      KEYCLOAK_NEXTCLOUD_SECRET: ${KEYCLOAK_CLIENT_SECRET:-ministry-demo-nextcloud-secret}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8780}}
+    volumes:
+      - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+
+  # Euro-Office, the office suite of Nextcloud and IONOS: a document in a case
+  # opens in its editor in the browser. Optional: ./demo up ministry --with office.
+  office:
+    image: ghcr.io/euro-office/documentserver:${OFFICE_TAG:-v9.3.8}
+    profiles: [office]
+    restart: unless-stopped
+    ports:
+      - "${OFFICE_PORT:-8781}:80"
+    environment:
+      JWT_ENABLED: "true"
+      JWT_SECRET: ${OFFICE_JWT_SECRET:-ministry-demo-office-secret-change-me}
+      ALLOW_PRIVATE_IP_ADDRESS: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost/healthcheck | grep -q true"]
+      interval: 30s
+      start_period: 180s
+      start_interval: 2s
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}

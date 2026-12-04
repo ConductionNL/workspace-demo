@@ -108,6 +108,7 @@ RUN set -eux; \
     install -d -o postgres -g postgres -m 0700 "$PGDATA"; \
     gosu postgres initdb --username=nextcloud --auth-local=trust --auth-host=scram-sha-256 >/dev/null; \
     echo 'host all all all scram-sha-256' >> "$PGDATA/pg_hba.conf"; \
+    echo 'max_locks_per_transaction = 1024' >> "$PGDATA/postgresql.conf"; \
     gosu postgres pg_ctl -w -o "-c listen_addresses=''" start; \
     gosu postgres psql -q -v ON_ERROR_STOP=1 -U nextcloud -d postgres -f /tmp/db.sql >/dev/null; \
     gosu postgres pg_ctl -w -m fast stop; \

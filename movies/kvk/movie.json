@@ -1,0 +1,32 @@
+{
+  "title": "KVK: van mail tot verhuizing",
+  "description": "Sanne registers Fenna's bakery from her mail, and Fenna reports the bakery's move in Mijn KVK",
+  "setup": "public-body",
+  "demo": "kvk",
+  "app": "dossiq",
+  "icon": "conduction",
+  "icons": {
+    "login": "conduction",
+    "mail": "mail",
+    "link": "mail",
+    "case": "dossiq",
+    "edit": "dossiq",
+    "document": "conduction",
+    "register": "dossiq",
+    "account": "dossiq",
+    "portal": "portaliq",
+    "move": "portaliq",
+    "moveCase": "portaliq",
+    "handle": "dossiq",
+    "follow": "portaliq"
+  },
+  "reset": ["--with", "office", "--lang", "nl"],
+  "url": "http://localhost:8750",
+  "language": "nl",
+  "languages": ["nl", "en"],
+  "locale": "nl-NL",
+  "actors": {
+    "sanne": { "name": "Sanne Verhoeven", "role": "Registratiemedewerker, KVK", "user": "sanne.verhoeven", "password": "KVK-demo-2026!" },
+    "fenna": { "name": "Fenna Roelofs", "role": "Eigenaar, Bakkerij De Gouden Korst", "user": "fenna@degoudenkorst.example" }
+  }
+}
