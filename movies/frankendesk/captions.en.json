@@ -37,6 +37,11 @@
     "add": {
       "text": "And a task with a deadline: Anneli wants the comments by Friday",
       "icon": "deadline"
+    },
+    "assign": {
+      "text": "She assigns the task to herself, in her own task list",
+      "icon": "person",
+      "target": "[data-testid=or-add-to-item-assignee]"
     }
   },
   "card": {
