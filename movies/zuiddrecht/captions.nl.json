@@ -1,62 +1,116 @@
 {
   "login": {
-    "start": "Gemeente Zuiddrecht: van een vraag van de wethouder naar een besluit van het college"
+    "start": {
+      "text": "Gemeente Zuiddrecht: van een vraag van de wethouder naar een besluit van het college",
+      "icon": "government"
+    }
   },
   "mail": {
-    "new": "Wethouder Karin Verbeek mailt Lars over de verlichting van het fietspad Lindelaan",
-    "read": "Ze vraagt hem een collegebesluit voor te bereiden, met een kort collegeadvies"
+    "new": {
+      "text": "Wethouder Karin Verbeek mailt Lars over de verlichting van het fietspad Lindelaan",
+      "icon": "mail"
+    },
+    "read": {
+      "text": "Ze vraagt hem een collegebesluit voor te bereiden, met een kort collegeadvies",
+      "icon": "read"
+    }
   },
   "link": {
     "panel": {
       "text": "Via Koppelingen maakt Lars van deze mail meteen een zaak",
+      "icon": "link",
       "target": ".or-mail-sidebar"
     }
   },
   "caseForm": {
-    "type": "Hij kiest het zaaktype College-besluit",
-    "create": "Lars geeft de zaak een titel en maakt hem aan",
+    "type": {
+      "text": "Hij kiest het zaaktype College-besluit",
+      "icon": "template"
+    },
+    "create": {
+      "text": "Lars geeft de zaak een titel en maakt hem aan",
+      "icon": "case"
+    },
     "filed": {
       "text": "De zaak staat in Dossiq, met de mail erin",
+      "icon": "link",
       "target": ".or-mail-panel__connected"
     }
   },
   "case": {
-    "open": "De zaak in Dossiq, met de mail van de wethouder erbij"
+    "open": {
+      "text": "De zaak in Dossiq, met de mail van de wethouder erbij",
+      "icon": "case"
+    }
   },
   "document": {
-    "new": "Lars maakt het collegeadvies vanuit de zaak",
+    "new": {
+      "text": "Lars maakt het collegeadvies vanuit de zaak",
+      "icon": "new-document"
+    },
     "type": {
       "text": "Het sjabloon Collegeadvies staat al klaar",
+      "icon": "template",
       "target": "[data-testid=starting-document-type]"
     },
-    "open": "Het advies opent in Euro-Office, gewoon in de browser",
-    "typed": "Lars schrijft zijn advies; Euro-Office bewaart het meteen in de zaak"
+    "open": {
+      "text": "Het advies opent in Euro-Office, gewoon in de browser",
+      "icon": "document"
+    },
+    "typed": {
+      "text": "Lars schrijft zijn advies; Euro-Office bewaart het meteen in de zaak",
+      "icon": "write"
+    }
   },
   "offer": {
-    "start": "Het advies is klaar. Lars zet de volgende stap",
+    "start": {
+      "text": "Het advies is klaar. Lars zet de volgende stap",
+      "icon": "send"
+    },
     "confirm": {
       "text": "Hij biedt het advies aan ter parafering",
+      "icon": "sign",
       "target": "[data-testid=case-acts-confirm]"
     },
-    "done": "Nu ligt de zaak bij de teamleider"
+    "done": {
+      "text": "Nu ligt de zaak bij de teamleider",
+      "icon": "person"
+    }
   },
   "initial": {
-    "open": "Marleen ziet de zaak die op haar paraaf wacht",
+    "open": {
+      "text": "Marleen ziet de zaak die op haar paraaf wacht",
+      "icon": "sign"
+    },
     "confirm": {
       "text": "Ze parafeert en zet het voorstel op de agenda van het college",
+      "icon": "calendar",
       "target": "[data-testid=case-acts-confirm]"
     },
-    "done": "Het voorstel staat op de agenda van de collegevergadering"
+    "done": {
+      "text": "Het voorstel staat op de agenda van de collegevergadering",
+      "icon": "calendar"
+    }
   },
   "decide": {
-    "open": "In de collegevergadering legt wethouder Karin Verbeek het besluit vast",
+    "open": {
+      "text": "In de collegevergadering legt wethouder Karin Verbeek het besluit vast",
+      "icon": "decision"
+    },
     "confirm": {
       "text": "Resultaat: besluit genomen. Dat sluit de zaak",
+      "icon": "decision",
       "target": "[data-testid=case-acts-confirm]"
     }
   },
   "decision": {
-    "closed": "De zaak is afgesloten met het resultaat Besluit genomen",
-    "recorded": "Het collegebesluit staat in de zaak, met de datum van vandaag"
+    "closed": {
+      "text": "De zaak is afgesloten met het resultaat Besluit genomen",
+      "icon": "done"
+    },
+    "recorded": {
+      "text": "Het collegebesluit staat in de zaak, met de datum van vandaag",
+      "icon": "document"
+    }
   }
 }

@@ -1,58 +1,148 @@
 {
   "login": {
-    "start": "Sanne Verhoeven, registration officer at KVK, starts her working day",
-    "home": "Her start page: work queue, calendar and unread mail in one place"
+    "start": {
+      "text": "Sanne Verhoeven, registration officer at KVK, starts her working day",
+      "icon": "login"
+    },
+    "home": {
+      "text": "Her start page: work queue, calendar and unread mail in one place",
+      "icon": "dashboard"
+    }
   },
   "mail": {
-    "new": "A new mail from Fenna Roelofs about registering her bakery",
-    "read": "Fenna wants a second trade name and describes what she does"
+    "new": {
+      "text": "A new mail from Fenna Roelofs about registering her bakery",
+      "icon": "mail"
+    },
+    "read": {
+      "text": "Fenna wants a second trade name and describes what she does",
+      "icon": "read"
+    }
   },
   "link": {
-    "search": "Under Links, Sanne looks up the case for this mail",
-    "done": "The mail now belongs to case HR-2026-0412"
+    "search": {
+      "text": "Under Links, Sanne looks up the case for this mail",
+      "icon": "link"
+    },
+    "done": {
+      "text": "The mail now belongs to case HR-2026-0412",
+      "icon": "link"
+    }
   },
   "case": {
-    "open": "The case in Dossiq: registering Bakkerij De Gouden Korst",
-    "bag": "The address exists in the BAG: Broodmarkt 12 in Amersfoort",
-    "address": "Three other businesses are registered at the same address",
-    "owner": "Fenna Roelofs is the owner, found in the BRP (BSN 999997002)"
+    "open": {
+      "text": "The case in Dossiq: registering Bakkerij De Gouden Korst",
+      "icon": "case"
+    },
+    "bag": {
+      "text": "The address exists in the BAG: Broodmarkt 12 in Amersfoort",
+      "icon": "address"
+    },
+    "address": {
+      "text": "Three other businesses are registered at the same address",
+      "icon": "address"
+    },
+    "owner": {
+      "text": "Fenna Roelofs is the owner, found in the BRP (BSN 999997002)",
+      "icon": "person"
+    }
   },
   "edit": {
-    "names": "Sanne records both trade names",
-    "sbi": "And the SBI codes: bakery, shop and the Saturday market"
+    "names": {
+      "text": "Sanne records both trade names",
+      "icon": "edit"
+    },
+    "sbi": {
+      "text": "And the SBI codes: bakery, shop and the Saturday market",
+      "icon": "edit"
+    }
   },
   "document": {
-    "open": "The case holds the confirmation letter for Fenna. Sanne opens it in the editor",
-    "typed": "She adds the second trade name; Euro-Office saves the letter in the case straight away"
+    "open": {
+      "text": "The case holds the confirmation letter for Fenna. Sanne opens it in the editor",
+      "icon": "document"
+    },
+    "typed": {
+      "text": "She adds the second trade name; Euro-Office saves the letter in the case straight away",
+      "icon": "write"
+    }
   },
   "register": {
-    "start": "Everything checks out. Sanne registers the business",
-    "done": "The case is closed; the business is active in the Business Register"
+    "start": {
+      "text": "Everything checks out. Sanne registers the business",
+      "icon": "register"
+    },
+    "done": {
+      "text": "The case is closed; the business is active in the Business Register",
+      "icon": "done"
+    }
   },
   "account": {
-    "open": "In the register, Sanne opens the business and creates a Mijn KVK account",
-    "done": "Fenna gets a user name and a temporary password"
+    "open": {
+      "text": "In the register, Sanne opens the business and creates a Mijn KVK account",
+      "icon": "account"
+    },
+    "done": {
+      "text": "Fenna gets a user name and a temporary password",
+      "icon": "account"
+    }
   },
   "portal": {
-    "login": "Fenna goes to Mijn KVK and logs in with her new account",
-    "home": "Her overview in Mijn KVK: the business, her cases and messages"
+    "login": {
+      "text": "Fenna goes to Mijn KVK and logs in with her new account",
+      "icon": "login"
+    },
+    "home": {
+      "text": "Her overview in Mijn KVK: the business, her cases and messages",
+      "icon": "portal"
+    }
   },
   "move": {
-    "start": "The bakery is moving. Fenna reports the new address",
-    "check": "She checks the new address and sends the change"
+    "start": {
+      "text": "The bakery is moving. Fenna reports the new address",
+      "icon": "move"
+    },
+    "check": {
+      "text": "She checks the new address and sends the change",
+      "icon": "address"
+    }
   },
   "moveCase": {
-    "list": "Her move shows under My cases right away",
-    "follow": "Fenna keeps an eye on her case"
+    "list": {
+      "text": "Her move shows under My cases right away",
+      "icon": "case"
+    },
+    "follow": {
+      "text": "Fenna keeps an eye on her case",
+      "icon": "look"
+    }
   },
   "handle": {
-    "queue": "At KVK, the move lands in team Registration's work queue",
-    "take": "Sanne takes the case on",
-    "check": "The new address matches the BAG",
-    "register": "Sanne registers the move; the register gets the new address"
+    "queue": {
+      "text": "At KVK, the move lands in team Registration's work queue",
+      "icon": "queue"
+    },
+    "take": {
+      "text": "Sanne takes the case on",
+      "icon": "take"
+    },
+    "check": {
+      "text": "The new address matches the BAG",
+      "icon": "address"
+    },
+    "register": {
+      "text": "Sanne registers the move; the register gets the new address",
+      "icon": "register"
+    }
   },
   "follow": {
-    "taken": "Fenna sees the status change by itself",
-    "done": "And Fenna sees that her move is registered"
+    "taken": {
+      "text": "Fenna sees the status change by itself",
+      "icon": "look"
+    },
+    "done": {
+      "text": "And Fenna sees that her move is registered",
+      "icon": "done"
+    }
   }
 }

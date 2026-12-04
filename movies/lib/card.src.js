@@ -5,10 +5,12 @@
  * The caption card for recorded demo movies, and the lower third for interviews.
  *
  * One shape, two uses: a cobalt pointy-top hex on the left holding a white mark
- * (the Conduction C, an app glyph, an organisation mark or a person's initials),
- * and a smaller white card that sits inside the hex's height and ends in a true
- * hex end: its two cut edges run parallel to the hex's right sides, so hex and
- * card read as one elongated hexagon. A caption may point at the thing on screen
+ * (an icon that fits the caption, the Conduction C, an app glyph, an
+ * organisation mark or a person's initials), and a smaller white card that sits
+ * inside the hex's height and ends in a true hex end: its two cut edges run
+ * parallel to the hex's right sides, so hex and card read as one elongated
+ * hexagon. Both ends have softly rounded corners, the card's end a little more
+ * than the hex, so the pair reads as one family. A caption may point at the thing on screen
  * it is about with one orange leader line ending in an arrow (the scene's one
  * orange).
  *
@@ -21,7 +23,7 @@
  *   await page.evaluate(fs.readFileSync('movies/lib/card.js', 'utf8'))  // a page already open
  *   await page.evaluate(() => window.movieCard.show({
  *     text: 'Via Koppelingen zoekt Sanne de zaak bij deze mail.',
- *     icon: 'dossiq',                       // 'conduction' | '<app id>' | '<svg …>' | initials text
+ *     icon: 'link',                         // an icon name (movieCard.icons) | 'conduction' | '<app id>' | '<svg …>' | initials text
  *     target: '.cn-page-header .primary',   // optional: css selector or {x, y, width, height}
  *     place: 'auto',                        // 'auto' | 'near' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right'
  *     route: 'elbow',                       // 'elbow' | 'direct': how the leader reaches the target
@@ -44,7 +46,7 @@
 	'use strict'
 	// Not in an iframe inside the page, except the demo's own tiles.
 	if (window !== window.top && window.name !== 'movie-card-demo') return
-	if (window.movieCard && window.movieCard.version === 2) return
+	if (window.movieCard && window.movieCard.version === 3) return
 
 	const ASSETS = /*__ASSETS__*/{}
 
@@ -70,6 +72,10 @@
 	const END_R = CARD_H / 2 // the card's right end is a hex end of this circumradius
 	const CUT_X = Math.sqrt(3) / 2 * END_R // its cut edges: dx = sqrt(3)/2 r, dy = r/2, the hex side's own slope
 	const CUT_Y = END_R / 2
+	const ROUND_HEX = 5 // corner radius of the cobalt hex
+	const ROUND_END = 8 // corner radius of the card's hex end
+	const ICON = 50 // a caption icon on the hex; filled marks (the C, app glyphs) take ICON_FILL
+	const ICON_FILL = 44
 	const PAD_L = 16
 	const PAD_R = 32
 	const MARGIN = 40
@@ -170,6 +176,26 @@
 		return root
 	}
 
+	// A closed polygon with its corners rounded: r is one radius for every corner,
+	// or one per corner (0 keeps a corner sharp). A rounded corner becomes a short
+	// quadratic curve between two points r along its edges (clamped to a half edge).
+	function roundedPath(points, r) {
+		const n = points.length
+		let d = ''
+		for (let i = 0; i < n; i++) {
+			const p = points[i], a = points[(i + n - 1) % n], b = points[(i + 1) % n]
+			const ri = Array.isArray(r) ? r[i] : r
+			const cmd = i === 0 ? 'M' : 'L'
+			if (!ri) { d += `${cmd}${p[0].toFixed(2)},${p[1].toFixed(2)} `; continue }
+			const la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1])
+			const ra = Math.min(ri, la / 2), rb = Math.min(ri, lb / 2)
+			const p1 = [p[0] + (a[0] - p[0]) / la * ra, p[1] + (a[1] - p[1]) / la * ra]
+			const p2 = [p[0] + (b[0] - p[0]) / lb * rb, p[1] + (b[1] - p[1]) / lb * rb]
+			d += `${cmd}${p1[0].toFixed(2)},${p1[1].toFixed(2)} Q${p[0].toFixed(2)},${p[1].toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)} `
+		}
+		return d + 'Z'
+	}
+
 	function scaleFor() {
 		return Math.max(0.75, Math.min(1.5, window.innerWidth / 1440))
 	}
@@ -178,17 +204,14 @@
 		return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 	}
 
-	function isInitials(icon) {
-		return icon && icon !== 'conduction' && !/^\s*<svg/i.test(icon) && !ASSETS.glyphs[icon]
-	}
-
 	function iconMarkup(icon, scale) {
 		if (!icon || icon === 'conduction') return ASSETS.mark
 		if (/^\s*<svg/i.test(icon)) return icon
+		if (ASSETS.icons[icon]) return ASSETS.icons[icon]
 		if (ASSETS.glyphs[icon]) return ASSETS.glyphs[icon]
 		// Anything else is shown as initials: a person or an organisation without a mark.
 		const initials = icon.trim().split(/[\s.]+/).map((p) => p[0] || '').join('').slice(0, 3).toUpperCase()
-		const px = Math.round((initials.length > 2 ? 22 : 28) * scale)
+		const px = Math.round((initials.length > 2 ? 24 : 30) * scale)
 		return `<span style="font-size:${px}px;transform:translateY(${Math.round(scale)}px)">${escapeHtml(initials)}</span>`
 	}
 
@@ -223,16 +246,18 @@
 		plate.setAttribute('width', w)
 		plate.setAttribute('height', hexH)
 		plate.setAttribute('viewBox', `0 0 ${w} ${hexH}`)
-		const d = `M${hexW / 2},${top} H${w - cutX} L${w},${top + cutY} V${top + cardH - cutY} L${w - cutX},${top + cardH} H${hexW / 2} Z`
+		// The plate's left corners sit under the hex and stay sharp; its hex end is rounded.
+		const pr = ROUND_END * s
+		const d = roundedPath([[hexW / 2, top], [w - cutX, top], [w, top + cutY], [w, top + cardH - cutY], [w - cutX, top + cardH], [hexW / 2, top + cardH]], [0, pr, pr, pr, pr, 0])
 		plate.innerHTML = `<path d="${d}" fill="${C.white}"/>`
 
 		hexEl.setAttribute('width', hexW)
 		hexEl.setAttribute('height', hexH)
 		hexEl.setAttribute('viewBox', `0 0 ${hexW} ${hexH}`)
-		hexEl.innerHTML = `<path d="M${hexW / 2},0 L${hexW},${r / 2} L${hexW},${1.5 * r} L${hexW / 2},${hexH} L0,${1.5 * r} L0,${r / 2} Z" fill="${C.cobalt}"/>`
+		hexEl.innerHTML = `<path d="${roundedPath([[hexW / 2, 0], [hexW, r / 2], [hexW, 1.5 * r], [hexW / 2, hexH], [0, 1.5 * r], [0, r / 2]], ROUND_HEX * s)}" fill="${C.cobalt}"/>`
 
-		// The mark: 40 px on the hex's centre; initials sit on the same optical centre.
-		const iconSize = Math.round(40 * s)
+		// The mark on the hex's centre: a stroke icon at ICON, a filled mark or initials at ICON_FILL.
+		const iconSize = Math.round((ASSETS.icons[state.icon] ? ICON : ICON_FILL) * s)
 		iconEl.style.width = iconSize + 'px'
 		iconEl.style.height = iconSize + 'px'
 		iconEl.style.left = Math.round(hexW / 2 - iconSize / 2) + 'px'
@@ -507,13 +532,15 @@
 	}
 
 	window.movieCard = {
-		version: 2,
+		version: 3,
 		show: (opts) => show(opts, false),
 		hide,
 		seek,
 		/** The card's box in viewport px, for tests and for composing a frame. */
 		layout: () => layout && Object.assign({}, layout),
-		icons: Object.keys(ASSETS.glyphs).concat('conduction'),
+		/** Every name show() accepts as icon: the caption icons, then the app glyphs, then the mark. */
+		icons: Object.keys(ASSETS.icons).concat(Object.keys(ASSETS.glyphs), 'conduction'),
+		captionIcons: Object.keys(ASSETS.icons),
 	}
 
 	// After a navigation the last card comes straight back, without its entrance.

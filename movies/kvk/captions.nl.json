@@ -1,58 +1,148 @@
 {
   "login": {
-    "start": "Sanne Verhoeven, registratiemedewerker bij KVK, begint haar werkdag",
-    "home": "Haar startpagina: werkvoorraad, agenda en ongelezen mail op één plek"
+    "start": {
+      "text": "Sanne Verhoeven, registratiemedewerker bij KVK, begint haar werkdag",
+      "icon": "login"
+    },
+    "home": {
+      "text": "Haar startpagina: werkvoorraad, agenda en ongelezen mail op één plek",
+      "icon": "dashboard"
+    }
   },
   "mail": {
-    "new": "Een nieuwe mail van Fenna Roelofs over de inschrijving van haar bakkerij",
-    "read": "Fenna wil een tweede handelsnaam en beschrijft wat ze doet"
+    "new": {
+      "text": "Een nieuwe mail van Fenna Roelofs over de inschrijving van haar bakkerij",
+      "icon": "mail"
+    },
+    "read": {
+      "text": "Fenna wil een tweede handelsnaam en beschrijft wat ze doet",
+      "icon": "read"
+    }
   },
   "link": {
-    "search": "Via Koppelingen zoekt Sanne de zaak bij deze mail",
-    "done": "De mail hangt nu aan zaak HR-2026-0412"
+    "search": {
+      "text": "Via Koppelingen zoekt Sanne de zaak bij deze mail",
+      "icon": "link"
+    },
+    "done": {
+      "text": "De mail hangt nu aan zaak HR-2026-0412",
+      "icon": "link"
+    }
   },
   "case": {
-    "open": "De zaak in Dossiq: de inschrijving van Bakkerij De Gouden Korst",
-    "bag": "Het adres bestaat in de BAG: Broodmarkt 12 in Amersfoort",
-    "address": "Op hetzelfde adres staan nog drie andere inschrijvingen",
-    "owner": "Fenna Roelofs is de eigenaar, gevonden in de BRP (BSN 999997002)"
+    "open": {
+      "text": "De zaak in Dossiq: de inschrijving van Bakkerij De Gouden Korst",
+      "icon": "case"
+    },
+    "bag": {
+      "text": "Het adres bestaat in de BAG: Broodmarkt 12 in Amersfoort",
+      "icon": "address"
+    },
+    "address": {
+      "text": "Op hetzelfde adres staan nog drie andere inschrijvingen",
+      "icon": "address"
+    },
+    "owner": {
+      "text": "Fenna Roelofs is de eigenaar, gevonden in de BRP (BSN 999997002)",
+      "icon": "person"
+    }
   },
   "edit": {
-    "names": "Sanne legt beide handelsnamen vast",
-    "sbi": "En de SBI-codes: bakkerij, winkel en de zaterdagmarkt"
+    "names": {
+      "text": "Sanne legt beide handelsnamen vast",
+      "icon": "edit"
+    },
+    "sbi": {
+      "text": "En de SBI-codes: bakkerij, winkel en de zaterdagmarkt",
+      "icon": "edit"
+    }
   },
   "document": {
-    "open": "In de zaak staat de bevestigingsbrief voor Fenna. Sanne opent hem in de editor",
-    "typed": "Ze vult de tweede handelsnaam aan; Euro-Office slaat de brief meteen op in de zaak"
+    "open": {
+      "text": "In de zaak staat de bevestigingsbrief voor Fenna. Sanne opent hem in de editor",
+      "icon": "document"
+    },
+    "typed": {
+      "text": "Ze vult de tweede handelsnaam aan; Euro-Office slaat de brief meteen op in de zaak",
+      "icon": "write"
+    }
   },
   "register": {
-    "start": "Alles klopt. Sanne schrijft de onderneming in",
-    "done": "De zaak is afgerond; de onderneming staat actief in het Handelsregister"
+    "start": {
+      "text": "Alles klopt. Sanne schrijft de onderneming in",
+      "icon": "register"
+    },
+    "done": {
+      "text": "De zaak is afgerond; de onderneming staat actief in het Handelsregister",
+      "icon": "done"
+    }
   },
   "account": {
-    "open": "In het register opent Sanne de onderneming en maakt een account voor Mijn KVK",
-    "done": "Fenna krijgt een inlognaam en een tijdelijk wachtwoord"
+    "open": {
+      "text": "In het register opent Sanne de onderneming en maakt een account voor Mijn KVK",
+      "icon": "account"
+    },
+    "done": {
+      "text": "Fenna krijgt een inlognaam en een tijdelijk wachtwoord",
+      "icon": "account"
+    }
   },
   "portal": {
-    "login": "Fenna gaat naar Mijn KVK en logt in met haar nieuwe account",
-    "home": "Haar overzicht in Mijn KVK: de onderneming, haar zaken en berichten"
+    "login": {
+      "text": "Fenna gaat naar Mijn KVK en logt in met haar nieuwe account",
+      "icon": "login"
+    },
+    "home": {
+      "text": "Haar overzicht in Mijn KVK: de onderneming, haar zaken en berichten",
+      "icon": "portal"
+    }
   },
   "move": {
-    "start": "De bakkerij verhuist. Fenna geeft het nieuwe adres door",
-    "check": "Ze controleert het nieuwe adres en verstuurt de wijziging"
+    "start": {
+      "text": "De bakkerij verhuist. Fenna geeft het nieuwe adres door",
+      "icon": "move"
+    },
+    "check": {
+      "text": "Ze controleert het nieuwe adres en verstuurt de wijziging",
+      "icon": "address"
+    }
   },
   "moveCase": {
-    "list": "Haar verhuizing staat direct bij Mijn zaken",
-    "follow": "Fenna houdt de stand van haar zaak in beeld"
+    "list": {
+      "text": "Haar verhuizing staat direct bij Mijn zaken",
+      "icon": "case"
+    },
+    "follow": {
+      "text": "Fenna houdt de stand van haar zaak in beeld",
+      "icon": "look"
+    }
   },
   "handle": {
-    "queue": "Bij KVK staat de verhuizing in de werkvoorraad van team Registratie",
-    "take": "Sanne neemt de zaak in behandeling",
-    "check": "Het nieuwe adres klopt met de BAG",
-    "register": "Sanne schrijft de verhuizing in; het register krijgt het nieuwe adres"
+    "queue": {
+      "text": "Bij KVK staat de verhuizing in de werkvoorraad van team Registratie",
+      "icon": "queue"
+    },
+    "take": {
+      "text": "Sanne neemt de zaak in behandeling",
+      "icon": "take"
+    },
+    "check": {
+      "text": "Het nieuwe adres klopt met de BAG",
+      "icon": "address"
+    },
+    "register": {
+      "text": "Sanne schrijft de verhuizing in; het register krijgt het nieuwe adres",
+      "icon": "register"
+    }
   },
   "follow": {
-    "taken": "Bij Fenna verandert de stand vanzelf mee",
-    "done": "En Fenna ziet dat haar verhuizing is ingeschreven"
+    "taken": {
+      "text": "Bij Fenna verandert de stand vanzelf mee",
+      "icon": "look"
+    },
+    "done": {
+      "text": "En Fenna ziet dat haar verhuizing is ingeschreven",
+      "icon": "done"
+    }
   }
 }
