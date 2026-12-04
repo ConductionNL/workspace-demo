@@ -146,6 +146,10 @@ occ dossiq:package:install bezwaar-beroep handelsregister-inschrijving handelsre
 
 # Mijn KVK, the business portal of the KVK movie. Its site goes in before the
 # example set, which adds the portal's own objects (the move form needs buildiq).
+# Mijn KVK is the demo's only portal. PortalIQ's install otherwise provisions
+# its own "Open Catalogi" sample portal (slug demo) on an empty register, which
+# is no part of the KVK story and does not wear the KVK house style.
+occ config:app:set portaliq demo_portal --value=no
 occ app:enable buildiq portaliq
 occ portaliq:example-site:install mijn-kvk
 

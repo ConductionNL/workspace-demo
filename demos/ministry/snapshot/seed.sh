@@ -52,6 +52,45 @@ occ theming:config url "https://github.com/ConductionNL/workspace-demo"
 # the administrator's login copy (thematiq merges it over the set's, key by key).
 occ config:app:set thematiq login_copy --value="$(cat /snapshot/login-copy.json)"
 
+# The top bar and the apps menu of boards rijkshuisstijl/Header and
+# rijkshuisstijl/AppMenu, for everyone who has not chosen their own: five
+# pinned apps as text tabs (Intranet, Dossiq, Pipelinq, Agenda, Mail), one
+# section "Apps van de werkplek" with each app's purpose, the Rijk's systems as
+# external apps, and no create row (the board draws the create button in the
+# bar). Apps the board names that this setup does not install (Talk, learniq,
+# Contacten) are left out.
+occ config:app:set thematiq menu.pinned --value='["launchpad","dossiq","pipelinq","calendar","mail"]'
+occ config:app:set thematiq menu.showCreateRow --value=false
+occ config:app:set thematiq menu.topBarTitles --value=true
+occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister","richdocuments","buildiq","portaliq"]'
+occ config:app:set core appstore_link_shown --value=false --type=boolean
+occ config:app:set thematiq menu.rowsAboveFold --value=3
+occ config:app:set thematiq menu.personalPolicy --value='{"pinned":"additive","hidden":"additive"}'
+occ config:app:set thematiq app_menu_config --value='{
+  "groups": [{"title": {"nl": "Apps van de werkplek", "en": "Workplace apps"}, "apps": [
+    {"id": "launchpad", "title": {"nl": "Intranet", "en": "Intranet"}, "description": {"nl": "nieuws en mijn dag", "en": "news and my day"}},
+    {"id": "dossiq", "description": {"nl": "dossiers, nota'"'"'s, Kamervragen", "en": "files, memos, parliamentary questions"}},
+    {"id": "pipelinq", "description": {"nl": "stakeholders en contact", "en": "stakeholders and contact"}},
+    {"id": "files", "description": {"nl": "dossiermappen en delen", "en": "file folders and sharing"}},
+    {"id": "eurooffice", "title": {"nl": "Office", "en": "Office"}, "description": {"nl": "nota'"'"'s en brieven schrijven", "en": "write memos and letters"}},
+    {"id": "calendar", "title": {"nl": "Agenda", "en": "Calendar"}, "description": {"nl": "overleg en Kamerdebatten", "en": "meetings and debates"}},
+    {"id": "mail", "title": {"nl": "Mail", "en": "Mail"}, "description": {"nl": "postbus en parafen per mail", "en": "mailbox and sign-offs by mail"}},
+    {"id": "tasks", "title": {"nl": "Taken", "en": "Tasks"}, "description": {"nl": "acties uit overleggen", "en": "actions from meetings"}},
+    {"id": "thematiq", "title": {"nl": "Thema", "en": "Theme"}, "description": {"nl": "thematiq, huisstijl", "en": "thematiq, house style"}, "href": "/index.php/settings/user/theming"}
+  ]}],
+  "external_title": {"nl": "Systemen van het Rijk", "en": "Government systems"},
+  "hint": {"nl": "Sleep een app naar de bovenbalk om hem vast te zetten", "en": "Drag an app to the top bar to pin it"},
+  "manage_label": {"nl": "Appmenu instellen", "en": "Set up the apps menu"}
+}'
+occ config:app:set thematiq menu.externalApps --value='[
+  {"id": "kamerstukken", "title": "Kamerstukken", "payoff": "parlementaire documenten", "url": "https://www.tweedekamer.nl/kamerstukken", "icon": {"library": "book"}, "visible": true, "order": 0},
+  {"id": "wetgevingsagenda", "title": "Wetgevingsagenda", "payoff": "planning van wetsvoorstellen", "url": "https://wetgevingskalender.overheid.nl/", "icon": {"library": "key"}, "visible": true, "order": 1},
+  {"id": "documentair-systeem", "title": "Documentair systeem", "payoff": "archief van het ministerie", "url": "https://example.org/documentair-systeem", "icon": {"library": "building"}, "visible": true, "order": 2},
+  {"id": "personeelsportaal", "title": "Personeelsportaal", "payoff": "verlof, declaraties, rooster", "url": "https://example.org/personeelsportaal", "icon": {"library": "people"}, "visible": true, "order": 3}
+]'
+# The words in the top bar's search field (board rijkshuisstijl/Header).
+occ config:app:set thematiq search_placeholders --value='{"dossiq": "Zoek op dossier of nota", "pipelinq": "Zoek een organisatie of persoon", "launchpad": "Zoek op het intranet"}'
+
 # MijnOverheid (voorbeeld), the citizens' portal, goes in before the example
 # set: the set adds Esther van Dam's portal account and her messages to it.
 occ portaliq:example-site:install mijnoverheid-voorbeeld
