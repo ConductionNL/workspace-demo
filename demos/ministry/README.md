@@ -21,6 +21,7 @@ MijnOverheid (voorbeeld), the citizens' portal, is at <http://localhost:8780/ind
 - **dossiq**: Woo requests, Kamervragen, subsidy decisions and policy notes, with the 'Nota hoofdlijnen Wdto v3.docx' to open from its case.
 - **pipelinq**: relations such as the Koepel Digitale Gemeenten, contacts and contact moments.
 - **PortalIQ**: MijnOverheid (voorbeeld), with Esther van Dam's Woo request, its timeline and letters.
+- **decidiq** with Deck and Tasks: the Wdto project board, and the route along which Wouter's policy note is approved, from legal advice to Hans Koster's decision.
 - **launchpad**: Vandaag and Mijn team, as the Rijkshuisstijl boards draw them, in Dutch and English.
 - **thematiq** with the `rijkshuisstijl` set. `--style frankendesk` shows the same ministry in La Suite's design language.
 

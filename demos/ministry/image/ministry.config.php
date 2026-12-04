@@ -12,3 +12,9 @@ $CONFIG = [
 		'jwt_secret' => getenv('OFFICE_JWT_SECRET') ?: 'ministry-demo-office-secret-change-me',
 	],
 ];
+// The address cron and occ write into links, such as Goedkeuren in a
+// notification about a step of an approval route: the demo's public address
+// (NEXTCLOUD_URL in compose.yaml), else the one the seed set.
+if (getenv('NEXTCLOUD_URL')) {
+	$CONFIG['overwrite.cli.url'] = getenv('NEXTCLOUD_URL');
+}

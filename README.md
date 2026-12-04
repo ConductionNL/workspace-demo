@@ -11,7 +11,7 @@ Most sovereign workplaces are office suites. The apps stand next to each other. 
 This demo is here to show what you gain when the apps are integrated instead:
 
 - **Real widgets on the dashboard.** Your start page shows your cases and deadlines from Dossiq, customer questions from Pipelinq, work packages from OpenProject and your calendar. You see the work itself, not a tile that opens an app.
-- **Work that moves between apps.** The aim is that a mail becomes a case or a work item without retyping it. Dossiq's case email integration, which turns an incoming mail into a case, is specified and not built yet. This demo is where it will show first.
+- **Work that moves between apps.** A mail becomes a case or a work item without retyping it: in the movies below a mail turns into a case in Dossiq, with the mail filed on it.
 - **One place to start.** One login, one search and one start page for every app, in your own language and your own house style.
 
 Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, a school, a public body and a business. Each one runs on your own machine and its Nextcloud answers within seconds of the start, with users, start pages, cases and customer contacts already filled in.
@@ -19,10 +19,10 @@ Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, 
 | Setup | Organisation | Its own house style | Start |
 |---|---|---|---|
 | Municipality | [Gemeente Zuiddrecht](demos/zuiddrecht/README.md), a municipality that does not exist, linked to OpenProject | `zuiddrecht` | `./demo up municipality` |
-| Ministry | Ministerie van Voorbeeldzaken, a ministry that does not exist, with the parts of openDesk as options: office, chat, wiki, projects and docs. Its own people and cases are on their way; until then it carries La Frankendesk's. | `rijkshuisstijl` | `./demo up ministry` |
-| Education | Zuiddrecht College, a secondary school. Coming soon. | `vaartveld` | `./demo up education` |
+| Ministry | Ministerie van Voorbeeldzaken, a ministry that does not exist, with its own people and cases (policy notes, Kamervragen, subsidies) and the parts of openDesk as options: office, chat, wiki, projects and docs. | `rijkshuisstijl` | `./demo up ministry` |
+| Education | Zuiddrecht College, a secondary school, with a portal for pupils and parents. | `vaartveld` | `./demo up education` |
 | Public body | [KVK](demos/kvk/README.md), a mock-up workplace for the Business Register | `kvk` | `./demo up public-body` |
-| Business | Zuidwaard Installatietechniek, an installer of heat pumps and solar panels. Coming soon. | its own, coming | `./demo up business` |
+| Business | Zuidwaard Installatietechniek, an installer of heat pumps and solar panels, with Mijn Zuidwaard for its customers. | `zuidwaard` | `./demo up business` |
 | Example: [La Frankendesk](demos/frankendesk/README.md) | The ministry in the design language of La Suite numérique | `frankendesk` | `./demo up frankendesk` |
 | Example: [Gemeente Baarn and every other house style](#house-style) | Any setup in another organisation's house style. The people, cases and start pages stay the setup's own. | `baarn` | `./demo up municipality --style baarn --confirm` |
 
@@ -32,17 +32,17 @@ Every setup starts in English. The old names `zuiddrecht` and `kvk` start the sa
 
 | | Login | Start page | Movie |
 |---|---|---|---|
-| **Municipality**: Zuiddrecht | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) | |
+| **Municipality**: Zuiddrecht | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) | [![The closed case in the Zuiddrecht movie](docs/movies/zuiddrecht-movie.png)](docs/movies/zuiddrecht-movie.mp4)<br>7 minutes, in Dutch: Lars turns the alderman's mail into a case, writes the advice, and the college decides |
 | **Example: La Frankendesk**, the ministry in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) | |
-| **Public body**: KVK | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) | [![Fenna's overview in Mijn KVK, from the KVK movie](docs/movies/kvk-movie.png)](docs/movies/kvk-movie.mp4)<br>7 minutes, in Dutch: Sanne registers Fenna's bakery from her mail, and Fenna reports the bakery's move in Mijn KVK |
-| **Ministry**: Rijkshuisstijl (shown here on the Zuiddrecht data) | ![Login page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-login.png) | ![Pieter's Today page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-start.png) | |
-| **Example: Gemeente Baarn**, on the municipality | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) | |
+| **Public body**: KVK | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) | [![Fenna's overview in Mijn KVK, from the KVK movie](docs/movies/kvk-movie.png)](docs/movies/kvk-movie.mp4)<br>5 minutes, in Dutch: Sanne registers Fenna's bakery from her mail, and Fenna reports the bakery's move in Mijn KVK |
+| **Ministry**: Rijkshuisstijl (shown here on the Zuiddrecht data) | ![Login page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-login.png) | ![Pieter's Today page in the Rijksoverheid house style](docs/screenshots/rijkshuisstijl-start.png) | [![A mail linked to a case in the ministry movie](docs/movies/ministry-movie.png)](docs/movies/ministry-movie.mp4)<br>6 minutes, in Dutch: Wouter works from his mailbox: a note, a task and a Deck card from one mail, a new nota, and a decision through decidiq |
+| **Example: Gemeente Baarn**, on the municipality | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) | [![The decision movie in the Baarn house style](docs/movies/baarn-movie.png)](docs/movies/baarn-movie.mp4)<br>7 minutes, in Dutch: the Zuiddrecht decision movie in Baarn's house style |
 
 thematiq carries about seventy token sets: municipalities such as Baarn, schools, La Suite and the Dutch central government's `rijkshuisstijl`. `--style` puts a demo in any of them; [House styles](docs/SETUPS.md#house-styles) shows how each one comes up. A set that is another organisation's house style needs `--confirm`, and only with that organisation's permission.
 
 > **About the Rijksoverheid house style.** The ministry wears thematiq's `rijkshuisstijl` set, to show what a central government workplace can look like. The Rijksoverheid house style and logo belong to the Dutch central government, which allows their use only for work it commissions. Start the ministry in another style with `--style`, for example `./demo up ministry --style frankendesk`.
 
-> **About the Baarn example.** The screenshots show thematiq's `baarn` set and the Baarn logo on the Zuiddrecht demo: `./demo up municipality --style baarn --confirm`. The house style and logo of Gemeente Baarn belong to Gemeente Baarn. The people, cases and data are Zuiddrecht's and made up. See [House styles](docs/SETUPS.md#house-styles).
+> **About the Baarn example.** The screenshots and the movie show thematiq's `baarn` set and the Baarn logo on the Zuiddrecht demo: `./demo up municipality --style baarn --confirm`. The house style and logo of Gemeente Baarn belong to Gemeente Baarn. The people, cases and data are Zuiddrecht's and made up. See [House styles](docs/SETUPS.md#house-styles).
 
 ## Quick start
 
@@ -118,7 +118,7 @@ A house style is a token set in [thematiq](https://github.com/ConductionNL/thema
 | Ministry | `rijkshuisstijl` |
 | Education | `vaartveld` (Zuiddrecht College) |
 | Public body | `kvk` |
-| Business | its own, coming |
+| Business | `zuidwaard` |
 
 The setups and their styles are listed in [setups.tsv](setups.tsv). A setup's own style needs no `--confirm`, also when it is another organisation's house style, such as the ministry's Rijkshuisstijl.
 

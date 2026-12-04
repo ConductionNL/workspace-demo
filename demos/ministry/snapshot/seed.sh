@@ -14,7 +14,9 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-for app in thematiq openregister launchpad dossiq pipelinq portaliq buildiq eurooffice user_oidc calendar mail dashboard; do
+# Deck, Tasks and decidiq go in before the example set: the set writes the Wdto
+# Deck board, and decidiq's approval route and draft decision.
+for app in thematiq openregister launchpad dossiq decidiq pipelinq portaliq buildiq eurooffice user_oidc calendar mail deck tasks dashboard; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
@@ -29,6 +31,10 @@ occ config:system:set default_language --value=nl
 occ config:system:set default_locale --value=nl_NL
 occ config:system:set default_phone_region --value=NL
 occ config:system:set defaultapp --value=launchpad
+# Cron writes the links in notifications, such as Goedkeuren on a step of an
+# approval route, from this address. The default port; a container started
+# with NEXTCLOUD_URL uses that instead (image/ministry.config.php).
+occ config:system:set overwrite.cli.url --value=http://localhost:8780
 
 # The Rijkshuisstijl is another organisation's house style: thematiq applies it
 # only once an administrator confirms the organisation may use it. It is this
@@ -60,6 +66,11 @@ OC_PASS="$password" occ openregister:example-set:install voorbeeldzaken \
     --adopt=femke.dewit --adopt=daan.mulder --adopt=yasmin.bouzid --adopt=wouter.dijkstra \
     --adopt=lieke.brouwer --adopt=hans.koster --adopt=annemiek.vos --adopt=sophie.vanleeuwen \
     --password-from-env --daily
+
+# decidiq's first-visit support dialog stays closed for the movie's cast.
+for user in wouter.dijkstra daan.mulder hans.koster; do
+    occ user:setting "$user" decidiq pref_support-dialog-seen 1
+done
 
 # Pipelinq's background job writes the CRM groups into the register access;
 # without it the staff read none of the relations. Run it now for the snapshot.
