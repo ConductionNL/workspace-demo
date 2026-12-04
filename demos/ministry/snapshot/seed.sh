@@ -122,8 +122,8 @@ occ config:app:set portaliq example_resident_demo_login --value=yes
 # Hans Koster. Before the example set, which adopts these accounts.
 occ launchpad:demo:load --seed=voorbeeldzaken-boards --retire-showcases --password="$password"
 
-# The case types: subsidies, Kamervragen and policy notes (Woo comes with dossiq).
-occ dossiq:package:install subsidie kamervragen beleidsnota
+# The case types: subsidies, Kamervragen, policy notes and the policy dossier (Woo comes with dossiq).
+occ dossiq:package:install subsidie kamervragen beleidsnota beleidsdossier
 
 # The ministry's work: Woo requests (Esther van Dam's among them), Kamervragen,
 # subsidy decisions and the Wdto policy notes, with relations, contacts and
