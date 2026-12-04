@@ -40,12 +40,12 @@ async function dismiss(movie, page) {
   }
 }
 
+// Signs in: the typing on camera, the load and a first-visit dialog off camera.
 async function signIn(movie, page, who) {
-  await page.goto(movie.base + '/login');
+  await movie.visit(page, movie.base + '/login', { until: page.locator('#user'), timeout: 60000 });
   await page.locator('#user').waitFor({ timeout: 60000 });
   await movie.login(page, movie.config.actors[who].user, password(movie, who));
-  await movie.settle(page, 6000, 1000);
-  await dismiss(movie, page);
+  await movie.ready(page, { go: () => dismiss(movie, page) });
 }
 
 // The case Lars just made, over the API: the newest case with the movie's title.
@@ -64,35 +64,34 @@ async function caseByTitle(movie) {
 async function larsMailToCase(movie, page) {
   let caseId = '';
   await movie.step('login', page, async () => {
-    await page.goto(movie.base + '/login');
+    await movie.visit(page, movie.base + '/login', { until: page.locator('#user'), timeout: 60000 });
     await page.locator('#user').waitFor({ timeout: 60000 });
-    await movie.card(page, 'login.start', 3500);
+    await movie.card(page, 'login.start');
     await movie.uncard(page);
     await movie.login(page, movie.config.actors.lars.user, password(movie, 'lars'));
-    await movie.settle(page, 6000, 1000);
-    await dismiss(movie, page);
+    await movie.ready(page, { go: () => dismiss(movie, page) });
     await movie.introduce(page);
   });
   await movie.step('mail', page, async () => {
     // /apps/mail/, not /index.php/apps/mail/: the latter shows an empty Mail.
-    await page.goto(movie.base + '/apps/mail/');
     const mail = page.getByText(SUBJECT).first();
+    await movie.visit(page, movie.base + '/apps/mail/', { until: mail, timeout: 60000 });
     await mail.waitFor({ timeout: 60000 });
-    await movie.settle(page, 4000, 1000);
-    await movie.card(page, 'mail.new', 3000);
-    await mail.click();
-    await movie.settle(page, 5000, 1500);
-    await movie.card(page, 'mail.read', 4000);
+    await movie.card(page, 'mail.new');
+    await movie.ready(page, { go: () => mail.click() });
+    await movie.card(page, 'mail.read');
   });
   await movie.step('link', page, async () => {
     // The Koppelingen panel; its button sits in the mail's header.
     const panel = page.locator('.or-mail-sidebar');
-    if (!(await panel.isVisible().catch(() => false))) {
-      await page.locator('.or-mail-connections-button').first().click();
-    }
+    await movie.ready(page, {
+      go: async () => {
+        if (!(await panel.isVisible().catch(() => false))) await page.locator('.or-mail-connections-button').first().click();
+      },
+      until: panel,
+    });
     await panel.waitFor({ timeout: 30000 });
-    await movie.settle(page, 3000, 1000);
-    await movie.card(page, 'link.panel', 3000);
+    await movie.card(page, 'link.panel');
     // The case schema's row: its label is the schema's title (Case, or Zaak).
     const block = panel.locator('.or-action-block').filter({ has: page.locator('label.or-action-label', { hasText: /^\s*(Case|Zaak|Cases|Zaken)\s*$/ }) }).first();
     const create = block.locator('button.or-action-create')
@@ -123,7 +122,7 @@ async function larsMailToCase(movie, page) {
     await title.pressSequentially(TITLE, { delay: 45 });
     await movie.pause(page, 800);
     await fillRequired(movie, page, dialog);
-    await movie.card(page, 'caseForm.create', 2500);
+    await movie.card(page, 'caseForm.create');
     await movie.uncard(page);
     const saved = page.waitForResponse((r) => r.request().method() === 'POST'
       && /\/api\/objects\/[^/]+\/[^/?]+(\?|$)/.test(r.url()) && r.ok(), { timeout: 60000 }).catch(() => null);
@@ -140,8 +139,8 @@ async function larsMailToCase(movie, page) {
     if (/College|Lindelaan/.test(JSON.stringify(body).slice(0, 20000))) {
       caseId = body.id || (body['@self'] || {}).id || '';
     }
-    await movie.settle(page, 5000, 1500);
-    await movie.card(page, 'caseForm.filed', 3500);
+    await movie.ready(page);
+    await movie.card(page, 'caseForm.filed');
   });
   for (let i = 0; !caseId && i < 10; i++) {
     caseId = await caseByTitle(movie);
@@ -186,28 +185,27 @@ async function fillRequired(movie, page, dialog) {
 // Lars opens the case and makes the collegeadvies from its document type.
 async function larsMakesAdvice(movie, page, caseUrl) {
   await movie.step('case', page, async () => {
-    await page.goto(caseUrl);
-    await movie.appears(page.getByText(TITLE));
-    await movie.settle(page, 5000, 1500);
-    await movie.card(page, 'case.open', 3500);
+    await movie.visit(page, caseUrl, { until: page.getByText(TITLE) });
+    await movie.card(page, 'case.open');
   });
   await movie.step('new-document', page, async () => {
     const tab = page.getByRole('tab', { name: /^\s*Bestanden/ }).or(page.getByRole('link', { name: /^\s*Bestanden\s*$/ })).first();
-    if (await movie.appears(tab, 10000)) {
-      await tab.click();
-    } else {
-      await page.goto(`${caseUrl}?_tab=case-files`);
-    }
     const make = page.getByRole('button', { name: /^\s*Nieuw document\s*$/ }).first();
+    await movie.ready(page, {
+      go: async () => {
+        if (await movie.appears(tab, 10000)) await tab.click();
+        else await page.goto(`${caseUrl}?_tab=case-files`);
+      },
+      until: make,
+    });
     await make.waitFor({ timeout: 30000 });
-    await movie.settle(page, 3000, 1000);
-    await movie.card(page, 'document.new', 2500);
+    await movie.card(page, 'document.new');
     await movie.uncard(page);
     await make.click();
     const dialog = page.locator('[role=dialog]').last();
     await dialog.getByText('Collegeadvies').first().waitFor({ timeout: 30000 });
     await movie.pause(page, 1000);
-    await movie.card(page, 'document.type', 3000);
+    await movie.card(page, 'document.type');
     await movie.uncard(page);
     await dialog.locator('[data-testid=starting-document-make]').click();
   });
@@ -236,7 +234,7 @@ async function larsWritesAdvice(movie, page, editor, caseUrl) {
     // The editor's first-visit tips ('Nieuw') and notices.
     await editor.getByRole('button', { name: /^(OK|Sluiten|Close)$/ }).first().click({ timeout: 2000 }).catch(() => {});
     await editor.locator('.asc-tooltip .close, .tooltip .close, .tip-arrow + .close, [class*="tip"] [class*="close"]').first().click({ timeout: 2000 }).catch(() => {});
-    await movie.card(page, 'document.open', 3000);
+    await movie.card(page, 'document.open');
     await movie.uncard(page);
     await page.mouse.click(800, 450);
     await movie.pause(page, 600);
@@ -244,10 +242,8 @@ async function larsWritesAdvice(movie, page, editor, caseUrl) {
     await page.keyboard.press('Enter');
     await page.keyboard.type(ADVICE, { delay: 50 });
     await movie.pause(page, 800);
-    await movie.card(page, 'document.typed', 3500);
-    await page.goto(caseUrl);
-    await movie.appears(page.getByRole('button', { name: 'Volgende stap' }));
-    await movie.settle(page, 4000, 1500);
+    await movie.card(page, 'document.typed');
+    await movie.visit(page, caseUrl, { until: page.getByRole('button', { name: 'Volgende stap' }) });
   });
 }
 
@@ -271,7 +267,7 @@ async function act(movie, page, choice, reason, card, outcome = '') {
     await (outcome ? options.filter({ hasText: outcome }) : options).first().click();
     await movie.pause(page, 800);
   }
-  await movie.card(page, card, 2500);
+  await movie.card(page, card);
   await movie.uncard(page);
   await dialog.locator('[data-testid=case-acts-confirm]').click();
   await dialog.waitFor({ state: 'hidden', timeout: 30000 }).catch(() => movie.log('the acts dialog stayed open'));
@@ -291,8 +287,7 @@ async function nextStep(movie, page) {
     await page.getByRole('button', { name: 'Volgende stap' }).last().click();
     if (await movie.appears(dialog, 15000)) return;
     movie.log('no acts dialog, reloading the case');
-    await page.reload();
-    await movie.settle(page, 8000, 1500);
+    await movie.ready(page, { go: () => page.reload() });
   }
   throw new Error('the acts dialog did not open');
 }
@@ -309,19 +304,18 @@ async function lifecycle(movie, page) {
       .first().click();
     if (await movie.appears(dialog, 15000)) return;
     movie.log('no acts dialog, reloading the case');
-    await page.reload();
-    await movie.settle(page, 8000, 1500);
+    await movie.ready(page, { go: () => page.reload() });
   }
   throw new Error('the acts dialog did not open');
 }
 
 async function larsOffers(movie, page) {
   await movie.step('offer', page, async () => {
-    await movie.card(page, 'offer.start', 2500);
+    await movie.card(page, 'offer.start');
     await movie.uncard(page);
     await nextStep(movie, page);
     await act(movie, page, 'Ter parafering aanbieden', 'Collegeadvies verlichting fietspad Lindelaan is klaar voor paraaf.', 'offer.confirm');
-    await movie.card(page, 'offer.done', 3000);
+    await movie.card(page, 'offer.done');
   });
 }
 
@@ -329,9 +323,7 @@ async function larsOffers(movie, page) {
 async function openCase(movie, page, who, caseUrl) {
   await movie.step(`${who}-login`, page, async () => {
     await signIn(movie, page, who);
-    await page.goto(caseUrl);
-    await movie.appears(page.getByText(TITLE));
-    await movie.settle(page, 5000, 1500);
+    await movie.visit(page, caseUrl, { until: page.getByText(TITLE) });
     await movie.introduce(page);
   });
 }
@@ -339,27 +331,25 @@ async function openCase(movie, page, who, caseUrl) {
 async function marleenInitials(movie, page, caseUrl) {
   await openCase(movie, page, 'marleen', caseUrl);
   await movie.step('initial', page, async () => {
-    await movie.card(page, 'initial.open', 3000);
+    await movie.card(page, 'initial.open');
     await movie.uncard(page);
     await lifecycle(movie, page);
     await act(movie, page, 'Paraferen en agenderen voor het college', 'Akkoord, op de agenda van de collegevergadering.', 'initial.confirm');
-    await movie.card(page, 'initial.done', 3000);
+    await movie.card(page, 'initial.done');
   });
 }
 
 async function karinDecides(movie, page, caseUrl) {
   await openCase(movie, page, 'karin', caseUrl);
   await movie.step('decide', page, async () => {
-    await movie.card(page, 'decide.open', 3000);
+    await movie.card(page, 'decide.open');
     await movie.uncard(page);
     await lifecycle(movie, page);
     await act(movie, page, 'Besluit van het college vastleggen', 'Het college stemt in met de verlichting van het fietspad.', 'decide.confirm', 'Besluit genomen');
   });
   await movie.step('decision', page, async () => {
-    await page.reload();
-    await movie.appears(page.getByText(TITLE));
-    await movie.settle(page, 5000, 1500);
-    await movie.card(page, 'decision.closed', 3500);
+    await movie.ready(page, { go: () => page.reload(), until: page.getByText(TITLE) });
+    await movie.card(page, 'decision.closed');
     // The decision: on the case page, else under its Besluiten tab.
     const decision = page.getByText(/Collegebesluit:/).first();
     if (!(await movie.appears(decision, 5000))) {
@@ -375,9 +365,9 @@ async function karinDecides(movie, page, caseUrl) {
     } else {
       movie.log('decision not seen on the case page');
     }
-    await movie.settle(page, 3000, 1000);
+    await movie.ready(page);
     movie.poster(page);
-    await movie.card(page, 'decision.recorded', 4500);
+    await movie.card(page, 'decision.recorded');
   });
 }
 
