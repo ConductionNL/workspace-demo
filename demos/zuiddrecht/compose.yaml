@@ -30,7 +30,8 @@ services:
       - "${PORT:-8080}:80"
       - "${OPENPROJECT_PORT:-8081}:${OPENPROJECT_PORT:-8081}"
     environment:
-      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1}
+      # Euro-Office reaches Nextcloud by its service name.
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud}
       NEXTCLOUD_PORT: ${PORT:-8080}
       NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8080}}
       OPENPROJECT_URL: ${OPENPROJECT_URL:-http://localhost:${OPENPROJECT_PORT:-8081}}
@@ -38,6 +39,8 @@ services:
       DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
       OIDC_DISCOVERY_URI: http://keycloak:8080/realms/zuiddrecht/.well-known/openid-configuration
       OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-zuiddrecht-nextcloud-secret}
+      OFFICE_URL: ${OFFICE_URL:-http://localhost:${OFFICE_PORT:-8083}/}
+      OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:-zuiddrecht-office-demo-secret-change-me}
 
   # The official OpenProject image on the database baked into the -db image.
   # It reaches Nextcloud, and Nextcloud reaches it, on the addresses a browser
@@ -93,6 +96,24 @@ services:
       NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8080}}
     volumes:
       - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+
+  # Euro-Office, the office suite of Nextcloud and IONOS: a document on a case
+  # opens in its editor in the browser. Optional: ./demo up municipality --with office.
+  office:
+    image: ghcr.io/euro-office/documentserver:${OFFICE_TAG:-v9.3.8}
+    profiles: [office]
+    restart: unless-stopped
+    ports:
+      - "${OFFICE_PORT:-8083}:80"
+    environment:
+      JWT_ENABLED: "true"
+      JWT_SECRET: ${OFFICE_JWT_SECRET:-zuiddrecht-office-demo-secret-change-me}
+      ALLOW_PRIVATE_IP_ADDRESS: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost/healthcheck | grep -q true"]
+      interval: 30s
+      start_period: 180s
+      start_interval: 2s
 
 networks:
   default:

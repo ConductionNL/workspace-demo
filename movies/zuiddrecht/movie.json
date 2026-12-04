@@ -1,0 +1,30 @@
+{
+  "title": "Zuiddrecht: van mail tot collegebesluit",
+  "description": "Lars makes a College-besluit case from the alderman's mail and writes the collegeadvies, Marleen initials it for the college agenda, and Karin records the college's decision, which closes the case",
+  "setup": "municipality",
+  "demo": "zuiddrecht",
+  "app": "dossiq",
+  "icon": "conduction",
+  "icons": {
+    "login": "conduction",
+    "mail": "mail",
+    "link": "mail",
+    "caseForm": "dossiq",
+    "case": "dossiq",
+    "document": "conduction",
+    "offer": "dossiq",
+    "initial": "dossiq",
+    "decide": "dossiq",
+    "decision": "dossiq"
+  },
+  "reset": ["--with", "office", "--lang", "nl"],
+  "url": "http://localhost:8080",
+  "language": "nl",
+  "languages": ["nl", "en"],
+  "locale": "nl-NL",
+  "actors": {
+    "lars": { "name": "Lars de Koning", "role": "Beleidsadviseur verkeer, Gemeente Zuiddrecht", "user": "lars.dekoning", "password": "Zuiddrecht-demo-2026!" },
+    "marleen": { "name": "Marleen Postma", "role": "Teamleider, Gemeente Zuiddrecht", "user": "marleen.postma", "password": "Zuiddrecht-demo-2026!" },
+    "karin": { "name": "Karin Verbeek", "role": "Wethouder verkeer en openbare ruimte, Gemeente Zuiddrecht", "user": "karin.verbeek", "password": "Zuiddrecht-demo-2026!" }
+  }
+}

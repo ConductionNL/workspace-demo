@@ -1,0 +1,62 @@
+{
+  "login": {
+    "start": "Gemeente Zuiddrecht: van een vraag van de wethouder naar een besluit van het college"
+  },
+  "mail": {
+    "new": "Wethouder Karin Verbeek mailt Lars over de verlichting van het fietspad Lindelaan",
+    "read": "Ze vraagt hem een collegebesluit voor te bereiden, met een kort collegeadvies"
+  },
+  "link": {
+    "panel": {
+      "text": "Via Koppelingen maakt Lars van deze mail meteen een zaak",
+      "target": ".or-mail-sidebar"
+    }
+  },
+  "caseForm": {
+    "type": "Hij kiest het zaaktype College-besluit",
+    "create": "Lars geeft de zaak een titel en maakt hem aan",
+    "filed": {
+      "text": "De zaak staat in Dossiq, met de mail erin",
+      "target": ".or-mail-panel__connected"
+    }
+  },
+  "case": {
+    "open": "De zaak in Dossiq, met de mail van de wethouder erbij"
+  },
+  "document": {
+    "new": "Lars maakt het collegeadvies vanuit de zaak",
+    "type": {
+      "text": "Het sjabloon Collegeadvies staat al klaar",
+      "target": "[data-testid=starting-document-type]"
+    },
+    "open": "Het advies opent in Euro-Office, gewoon in de browser",
+    "typed": "Lars schrijft zijn advies; Euro-Office bewaart het meteen in de zaak"
+  },
+  "offer": {
+    "start": "Het advies is klaar. Lars zet de volgende stap",
+    "confirm": {
+      "text": "Hij biedt het advies aan ter parafering",
+      "target": "[data-testid=case-acts-confirm]"
+    },
+    "done": "Nu ligt de zaak bij de teamleider"
+  },
+  "initial": {
+    "open": "Marleen ziet de zaak die op haar paraaf wacht",
+    "confirm": {
+      "text": "Ze parafeert en zet het voorstel op de agenda van het college",
+      "target": "[data-testid=case-acts-confirm]"
+    },
+    "done": "Het voorstel staat op de agenda van de collegevergadering"
+  },
+  "decide": {
+    "open": "In de collegevergadering legt wethouder Karin Verbeek het besluit vast",
+    "confirm": {
+      "text": "Resultaat: besluit genomen. Dat sluit de zaak",
+      "target": "[data-testid=case-acts-confirm]"
+    }
+  },
+  "decision": {
+    "closed": "De zaak is afgesloten met het resultaat Besluit genomen",
+    "recorded": "Het collegebesluit staat in de zaak, met de datum van vandaag"
+  }
+}

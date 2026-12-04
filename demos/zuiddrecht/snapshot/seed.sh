@@ -57,7 +57,20 @@ occ config:app:set thematiq menu.hidden --value='["dashboard"]'
 # when something did not arrive and names each, which leaves the rest of the
 # demo usable, so only a refusal (1) stops the build. --daily keeps the dates
 # of the cases following the day the demo is viewed.
+# Euro-Office opens the documents on a case in the browser (--with office).
+occ app:enable eurooffice
 occ dossiq:package:install lhs-matrix
+# Administrative decision-making: the college, council and mandate decisions
+# (case type College-besluit and its route to Besluit genomen).
+occ dossiq:package:install besluitvorming
+# OpenCatalogi's TOOI value lists, which cron would fetch later: without them
+# every Woo publication of the set is refused ('DiWoo metadata is incomplete').
+# Needs outbound HTTPS to repository.officiele-overheidspublicaties.nl.
+occ opencatalogi:value-lists:refresh
+# The citizens' portal goes in before the set, which adds its residents.
+occ app:enable buildiq portaliq
+occ portaliq:example-site:install zuiddrecht
+occ config:app:set portaliq example_resident_demo_login --value=yes
 occ openregister:example-set:install zuiddrecht --check
 status=0
 setpriv --reuid=www-data --regid=www-data --init-groups env OC_PASS="$password" \
@@ -65,6 +78,9 @@ setpriv --reuid=www-data --regid=www-data --init-groups env OC_PASS="$password" 
 if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then
     exit "$status"
 fi
+# One cron run carries each case's handling teams to the read rules, so the
+# college and the team leads can open the cases they sign off or decide.
+setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
 
 # Demo users, groups and the boards of identity.conduction.nl/screens, in
 # every language the seed ships: each user reads them in their own language.
