@@ -46,6 +46,11 @@ occ thematiq:theme:set rijkshuisstijl --sync-core
 occ theming:config name "Ministerie van Voorbeeldzaken"
 occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
 occ theming:config url "https://github.com/ConductionNL/workspace-demo"
+# The login page of the board rijkshuisstijl/SignIn: the set brings the Rijk's
+# own words; the ministry's name and tagline beside the lint, its footer line,
+# the two figures and the Werkplek block are this ministry's, so they go in as
+# the administrator's login copy (thematiq merges it over the set's, key by key).
+occ config:app:set thematiq login_copy --value="$(cat /snapshot/login-copy.json)"
 
 # MijnOverheid (voorbeeld), the citizens' portal, goes in before the example
 # set: the set adds Esther van Dam's portal account and her messages to it.
