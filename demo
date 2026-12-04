@@ -97,7 +97,7 @@ apply_style() {
                     echo json_encode($c);' "$set"
         )" > /dev/null
     fi
-    local previous output logo file
+    local previous output logo header file
     previous=$(occ config:app:get thematiq token_set 2>/dev/null || true)
     if ! output=$(occ thematiq:theme:set "$set" --sync-core); then
         echo "$output"
@@ -107,24 +107,46 @@ apply_style() {
     fi
     echo "$output"
     # Some sets leave the logo to the administrator. The demo ships it in
-    # styles/<set>/ and uploads it. Otherwise a logo uploaded for the previous
-    # style is cleared: thematiq never sets the header logo, and sets the logo
-    # only when the set brings its own.
-    logo=
+    # styles/<set>/ and uploads it: logo.* as the Nextcloud logo (the login
+    # page) and, unless styles/<set>/logoheader.* is there, as the header logo
+    # too; logoheader.* (the arms alone, for the bar's brand block) as the
+    # header logo. Otherwise a logo uploaded for the previous style is
+    # cleared: thematiq never sets the header logo, and sets the logo only
+    # when the set brings its own.
+    logo= header=
     for file in styles/"$set"/logo.*; do
         [ -f "$file" ] && logo=$file && break
+    done
+    for file in styles/"$set"/logoheader.*; do
+        [ -f "$file" ] && header=$file && break
     done
     if [ -n "$logo" ]; then
         docker cp -q "$logo" "$(dc ps -q nextcloud):/tmp/demo-logo"
         dc exec -T nextcloud chown www-data /tmp/demo-logo
         occ theming:config logo /tmp/demo-logo > /dev/null
-        occ theming:config logoheader /tmp/demo-logo > /dev/null
+        if [ -z "$header" ]; then
+            occ theming:config logoheader /tmp/demo-logo > /dev/null
+        fi
         echo "Uploaded the logo of $set from $logo."
-    else
+    fi
+    if [ -n "$header" ]; then
+        docker cp -q "$header" "$(dc ps -q nextcloud):/tmp/demo-logoheader"
+        dc exec -T nextcloud chown www-data /tmp/demo-logoheader
+        occ theming:config logoheader /tmp/demo-logoheader > /dev/null
+        echo "Uploaded the header logo of $set from $header."
+    fi
+    if [ -z "$logo" ] && [ -z "$header" ]; then
         occ theming:config --reset logoheader > /dev/null
         if [ "$previous" != "$set" ] && ! grep -q '^Applied to Nextcloud theming:.*logo' <<< "$output"; then
             occ theming:config --reset logo > /dev/null
         fi
+    fi
+    # A style that is another organisation's names it too: styles/<set>/name
+    # holds the organisation's name, which Nextcloud theming shows on the
+    # login page and the bar's brand block.
+    if [ -f styles/"$set"/name ]; then
+        occ theming:config name "$(head -n 1 styles/"$set"/name)" > /dev/null
+        echo "Named the demo $(head -n 1 styles/"$set"/name)."
     fi
     # The PortalIQ portals wear the same house style: with this switch every
     # portal follows thematiq's active set on its next page load.
