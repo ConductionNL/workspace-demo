@@ -6,7 +6,7 @@ SPDX-License-Identifier: EUPL-1.2
 The caption card over a still, in each of its variants. Open the file in a
 browser: without a query it shows the four variants side by side; with
 ?v=<variant> it shows one, at the still's own size, and that is what the
-grid embeds. Variants: bottom-left, near, elbow, name.
+grid embeds. Variants: bottom-left, near, elbow, name; ?v=icons shows the caption icon sheet.
 -->
 <html lang="en">
 <head>
@@ -26,13 +26,38 @@ grid embeds. Variants: bottom-left, near, elbow, name.
 <body>
 <script>
 	const variants = {
-		'bottom-left': { text: 'Haar startpagina: werkvoorraad, agenda en ongelezen mail op één plek.', icon: 'dossiq', target: { x: 760, y: 215, width: 230, height: 36 }, place: 'bottom-left', route: 'direct' },
-		near: { text: 'Wat nu? Sanne kiest de volgende stap.', icon: 'dossiq', target: { x: 760, y: 215, width: 230, height: 36 }, place: 'near' },
-		elbow: { text: 'Via Koppelingen zoekt Sanne de zaak bij deze mail.', icon: 'conduction', target: { x: 760, y: 215, width: 230, height: 36 }, place: 'bottom-left', route: 'elbow' },
+		'bottom-left': { text: 'Haar startpagina: werkvoorraad, agenda en ongelezen mail op één plek.', icon: 'dashboard', target: { x: 760, y: 215, width: 230, height: 36 }, place: 'bottom-left', route: 'direct' },
+		near: { text: 'Wat nu? Sanne kiest de volgende stap.', icon: 'take', target: { x: 760, y: 215, width: 230, height: 36 }, place: 'near' },
+		elbow: { text: 'Via Koppelingen zoekt Sanne de zaak bij deze mail.', icon: 'link', target: { x: 760, y: 215, width: 230, height: 36 }, place: 'bottom-left', route: 'elbow' },
 		name: { name: 'Karin Verbeek', role: 'Wethouder verkeer, Gemeente Zuiddrecht', icon: 'Karin Verbeek' },
 	}
 	const v = new URLSearchParams(location.search).get('v')
-	if (v && variants[v]) {
+	if (v === 'icons') {
+		// The icon sheet: every caption icon on its hex, with its name.
+		const s = document.createElement('script')
+		s.src = 'card.js'
+		s.onload = () => {
+			const sheet = document.createElement('div')
+			sheet.style.cssText = 'display:flex;flex-wrap:wrap;gap:16px;padding:24px;background:#fff'
+			for (const name of window.movieCard.captionIcons) {
+				const tile = document.createElement('div')
+				tile.style.cssText = 'width:160px;text-align:center;color:#21468B;font:600 14px/1.3 Figtree,system-ui,sans-serif'
+				tile.innerHTML = `<div class="hex" data-icon="${name}" style="width:76px;height:88px;margin:0 auto 6px;background:#21468B;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;color:#fff"></div>${name}`
+				sheet.appendChild(tile)
+			}
+			document.body.appendChild(sheet)
+			// Borrow each icon's markup from the card itself.
+			const fill = async () => {
+				for (const hex of sheet.querySelectorAll('.hex')) {
+					await window.movieCard.show({ text: hex.dataset.icon, icon: hex.dataset.icon })
+					hex.innerHTML = `<div style="width:50px;height:50px">${document.querySelector('#movie-card-root .mc-icon').innerHTML}</div>`
+				}
+				await window.movieCard.hide()
+			}
+			fill()
+		}
+		document.body.appendChild(s)
+	} else if (v && variants[v]) {
 		document.body.innerHTML = '<div class="one"></div>'
 		const s = document.createElement('script')
 		s.src = 'card.js'

@@ -1,105 +1,198 @@
 {
   "login": {
-    "start": "Ministerie van Voorbeeldzaken: working from the mailbox"
+    "start": {
+      "text": "Ministerie van Voorbeeldzaken: working from the mailbox",
+      "icon": "government"
+    }
   },
   "mail": {
-    "inbox": "Wouter starts his day in the mailbox",
-    "read": "The Koepel Digitale Gemeenten writes about the Wdto: 41 municipalities can join early"
+    "inbox": {
+      "text": "Wouter starts his day in the mailbox",
+      "icon": "inbox"
+    },
+    "read": {
+      "text": "The Koepel Digitale Gemeenten writes about the Wdto: 41 municipalities can join early",
+      "icon": "read"
+    }
   },
   "link": {
     "panel": {
       "text": "Under Koppelingen, Wouter looks up the case for this mail",
+      "icon": "link",
       "target": ".or-mail-sidebar"
     },
     "done": {
       "text": "The mail is now on case MVZ-2026-4021, the policy note on the Wdto",
+      "icon": "link",
       "target": ".or-mail-object-card"
     }
   },
   "note": {
-    "add": "From the mail, Wouter puts a note on the case"
+    "add": {
+      "text": "From the mail, Wouter puts a note on the case",
+      "icon": "note"
+    }
   },
   "task": {
-    "add": "And a task with a deadline: the Koepel wants an answer by Friday"
+    "add": {
+      "text": "And a task with a deadline: the Koepel wants an answer by Friday",
+      "icon": "task"
+    }
   },
   "card": {
-    "add": "The work itself goes on the Wdto project board as a card",
+    "add": {
+      "text": "The work itself goes on the Wdto project board as a card",
+      "icon": "deck"
+    },
     "done": {
       "text": "Note, task and card, all from one mail",
+      "icon": "mail",
       "target": ".or-mail-object-card"
     }
   },
   "deck": {
     "board": {
       "text": "The Wdto project board in Deck, with the new card under Binnengekomen",
+      "icon": "deck",
       "target": "[data-cy-stack=\"Binnengekomen\"]"
     },
     "card": {
       "text": "The card points back to the mail",
+      "icon": "link",
       "target": ".app-sidebar"
     },
     "start": {
       "text": "Wouter picks up the card",
+      "icon": "take",
       "target": "[data-cy-stack=\"In behandeling\"]"
     },
     "decision": {
       "text": "The note is updated: the card moves to Ter besluitvorming",
+      "icon": "decision",
       "target": "[data-cy-stack=\"Ter besluitvorming\"]"
     },
     "done": {
       "text": "The note is adopted: the card moves to Afgerond",
+      "icon": "done",
       "target": "[data-cy-stack=\"Afgerond\"]"
     }
   },
   "case": {
-    "open": "Case MVZ-2026-4021 in Dossiq: the policy note on the Wet digitale toegang overheid",
-    "note": "The note from the mail is on the case"
+    "open": {
+      "text": "Case MVZ-2026-4021 in Dossiq: the policy note on the Wet digitale toegang overheid",
+      "icon": "case"
+    },
+    "note": {
+      "text": "The note from the mail is on the case",
+      "icon": "note"
+    }
   },
   "document": {
-    "open": "Wouter makes a note for this case",
-    "type": "The case type gives the template: a note with decision points",
-    "editor": "The note in Euro-Office, right in the browser",
-    "typed": "He writes the early adopters into the note; it is filed on the case at once"
+    "open": {
+      "text": "Wouter makes a note for this case",
+      "icon": "new-document"
+    },
+    "type": {
+      "text": "The case type gives the template: a note with decision points",
+      "icon": "template"
+    },
+    "editor": {
+      "text": "The note in Euro-Office, right in the browser",
+      "icon": "document"
+    },
+    "typed": {
+      "text": "He writes the early adopters into the note; it is filed on the case at once",
+      "icon": "write"
+    }
   },
   "decision": {
-    "list": "In Decidiq the decision on the note is ready",
-    "open": "The decision belongs to the case and the note",
+    "list": {
+      "text": "In Decidiq the decision on the note is ready",
+      "icon": "decision"
+    },
+    "open": {
+      "text": "The decision belongs to the case and the note",
+      "icon": "link"
+    },
     "route": {
       "text": "Wouter sends the note for approval",
+      "icon": "send",
       "target": "[data-testid=decision-send-for-approval]"
     },
-    "send": "Along the route: legal advice first, then the head of department",
-    "sent": "The route is running, Legal Affairs is up first",
+    "send": {
+      "text": "Along the route: legal advice first, then the head of department",
+      "icon": "route"
+    },
+    "sent": {
+      "text": "The route is running, Legal Affairs is up first",
+      "icon": "route"
+    },
     "done": {
       "text": "Two of two stages decided: the note is adopted",
+      "icon": "done",
       "target": "[data-testid=route-progress]"
     }
   },
   "advice": {
-    "bell": "Daan gets a notification",
+    "bell": {
+      "text": "Daan gets a notification",
+      "icon": "bell"
+    },
     "open": {
       "text": "The legal advice is assigned to him",
+      "icon": "person",
       "target": ".notification"
     },
-    "done": "Daan approves, straight from the notification"
+    "done": {
+      "text": "Daan approves, straight from the notification",
+      "icon": "approve"
+    }
   },
   "decide": {
-    "bell": "Then it is the head of department's turn",
+    "bell": {
+      "text": "Then it is the head of department's turn",
+      "icon": "bell"
+    },
     "open": {
       "text": "Hans adopts the note",
+      "icon": "person",
       "target": ".notification"
     },
-    "done": "Adopted, without opening another screen"
+    "done": {
+      "text": "Adopted, without opening another screen",
+      "icon": "done"
+    }
   },
   "today": {
-    "start": "Back on Vandaag, Wouter sees it all together again",
-    "tasks": "His task from the mail",
-    "notes": "His note on the mail, with its case",
-    "deck": "The card on the Wdto board",
-    "decisions": "And his note in decision-making: adopted"
+    "start": {
+      "text": "Back on Vandaag, Wouter sees it all together again",
+      "icon": "dashboard"
+    },
+    "tasks": {
+      "text": "His task from the mail",
+      "icon": "task"
+    },
+    "notes": {
+      "text": "His note on the mail, with its case",
+      "icon": "note"
+    },
+    "deck": {
+      "text": "The card on the Wdto board",
+      "icon": "deck"
+    },
+    "decisions": {
+      "text": "And his note in decision-making: adopted",
+      "icon": "decision"
+    }
   },
   "team": {
-    "decisions": "On Mijn team, Hans sees his department's decisions",
-    "end": "Working from the mailbox: from mail to decision"
+    "decisions": {
+      "text": "On Mijn team, Hans sees his department's decisions",
+      "icon": "team"
+    },
+    "end": {
+      "text": "Working from the mailbox: from mail to decision",
+      "icon": "mail"
+    }
   }
 }
