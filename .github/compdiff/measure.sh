@@ -5,7 +5,7 @@
 # Measures a running demo against its boards in design-system, with compdiff.
 # The same steps run locally (./demo measure) and in the Image workflow.
 #
-#   [STYLE=<set>] measure.sh <demo> <design-system checkout> <outdir>
+#   [STYLE=<set>] [BOARDS=<board,...>] measure.sh <demo> <design-system checkout> <outdir>
 #
 # Reads <spec>.tsv (board, route, flags), <spec>.env (the accounts) and, when
 # it exists, <spec>.baseline.json: then it exits 1 when a board's high or
@@ -54,6 +54,10 @@ done
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 specs=$tmp/$spec.tsv
-awk -v base="$base" 'BEGIN { FS = OFS = "\t" } NF == 0 { print; next } { print $0, "--base", base }' \
+# BOARDS (names separated by spaces or commas) keeps only those rows of the spec.
+awk -v base="$base" -v only="${BOARDS:-}" 'BEGIN { FS = OFS = "\t"; n = split(only, list, /[ ,]+/); for (i = 1; i <= n; i++) if (list[i] != "") keep[list[i]] = 1 }
+    NF == 0 { print; next }
+    only != "" && !($1 in keep) { next }
+    { print $0, "--base", base }' \
     "$here/$spec.tsv" > "$specs"
 "$here/run.sh" "$ds" "$specs" "$out" $baseline
