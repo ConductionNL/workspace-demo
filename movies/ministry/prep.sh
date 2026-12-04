@@ -34,6 +34,8 @@ first_id() {
 version=$(occ config:app:get thematiq installed_version 2>/dev/null || true)
 for user in wouter.dijkstra daan.mulder hans.koster; do
     [ -n "$version" ] && occ user:setting "$user" thematiq apps_menu_walkthrough_seen_version "$version" > /dev/null 2>&1 || true
+    # The launchpad tour (version 3) would cover the first Vandaag.
+    occ user:setting "$user" launchpad pref_walkthroughcompletedversion 3 > /dev/null 2>&1 || true
     occ user:setting "$user" decidiq pref_support-dialog-seen 1 > /dev/null 2>&1 || true
 done
 
