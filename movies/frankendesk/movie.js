@@ -412,7 +412,8 @@ async function inesOpensBrief(page) {
     }
   });
   await movie.step('document-open', page, async () => {
-    const tab = page.getByRole('tab', { name: /^\s*(Documents|Files)/ }).or(page.getByRole('link', { name: /^\s*(Documents|Files)\s*$/ })).first();
+    // Only the case page's own tabs: the top bar has a 'Files' link too.
+    const tab = page.locator('#app-content, #app-content-vue, main').getByRole('tab', { name: /^\s*(Documents|Files)/ }).first();
     if (await movie.appears(tab, 10000)) {
       await tab.click();
     } else {
