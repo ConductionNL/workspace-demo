@@ -102,6 +102,10 @@ occ group:adduser controllers anneli
 occ config:app:set thematiq menu.topBarTitles --value=true
 occ user:setting ines thematiq menu.pinned '["launchpad","files","dossiq","calendar"]'
 occ user:profile ines role 'Adviseur gedeelde werkplekken'
+# Board Sidebar: Ines pinned two views of Dossiq's case list under My views
+# (Dossiq's frankendesk example set ships them as default views); the list is
+# her own preference, the one Add to menu in the Filters panel saves.
+occ user:setting ines dossiq pref_cn_saved_view_menu '[{"id":"default:onboardings-this-month","page":"Cases","name":"Onboardings deze maand"},{"id":"default:awaiting-organisation","page":"Cases","name":"Wacht op de organisatie"}]'
 # Pipelinq's first-run wizard asks for a currency and an organisation; the
 # demo answers it.
 occ config:app:set pipelinq currency --value=EUR
