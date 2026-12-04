@@ -104,7 +104,57 @@ const readingMs = (text) => {
 
 // What a page shows while it is still loading. Only what is in view counts:
 // a widget below the fold may keep its skeleton until it is scrolled to.
-const BUSY = '[class*=skeleton], .icon-loading, .icon-loading-small, .icon-loading-dark, .loading-icon, [aria-busy=true]';
+//   Nextcloud: the loading icons.
+//   nextcloud-vue: CnWidgetPlaceholder (.cn-widget-placeholder, aria-hidden,
+//     so no aria-busy when a list waits in it: CnDataTable's
+//     .cn-table-loading--placeholder), CnWidgetWrapper's aria-busy card,
+//     CnDetailGridCell's aria-busy cell, the BEM __loading / --loading states
+//     and CnObjectDataWidget's __skeleton bar.
+//   LaunchPad: the server's first-paint shell #launchpad-first-paint (grey
+//     frames under "Loading widgets"), gone once the grid has laid out.
+//   Anything else: an indeterminate progress bar (no aria-valuenow).
+const BUSY = [
+  '[class*=skeleton]', '[class*=shimmer]', '.cn-widget-placeholder', '.cn-table-loading', '.cn-app-loading',
+  '[class*="__loading"]', '[class*="--loading"]',
+  '.icon-loading', '.icon-loading-small', '.icon-loading-dark', '.loading-icon',
+  '#launchpad-first-paint', '[aria-busy=true]', '[role=progressbar]:not([aria-valuenow])',
+].join(', ');
+// A status line that says the page is loading (LaunchPad's "Widgets worden
+// geladen" / "Nog 3 widgets worden geladen", "Loading widgets" / "Still
+// loading 3 widgets"); "could not be loaded" is an error, not a wait.
+const BUSY_STATUS = '[role=status], [aria-live=polite], [aria-live=assertive]';
+const BUSY_TEXT = '\\b(loading|laden|wordt geladen|worden geladen)\\b';
+const NOT_BUSY_TEXT = '\\b(niet|not|failed|mislukt)\\b';
+// How long the page has to stay without a loading sign, so a panel that
+// starts its request just after the network went quiet is still waited for.
+const CALM_MS = 600;
+// The longest ready() waits for the loading signs to go.
+const BUSY_CAP_MS = 20000;
+
+// In the page (window.movieBusy): the first loading sign in view, described
+// for the log, or '' when there is none.
+function loadingSign(b) {
+  const shown = (el) => {
+    const r = el.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight)) return false;
+    if (el.checkVisibility) return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    const css = getComputedStyle(el);
+    return css.visibility !== 'hidden' && css.display !== 'none' && +css.opacity > 0;
+  };
+  const name = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '');
+  const mark = [...document.querySelectorAll(b.sel)].find(shown);
+  if (mark) return name(mark);
+  const busy = new RegExp(b.text, 'i');
+  const not = new RegExp(b.not, 'i');
+  const line = [...document.querySelectorAll(b.status)].find((el) => {
+    const text = el.textContent || '';
+    const r = el.getBoundingClientRect();
+    // A visually hidden announcer (1 px) is for screen readers, not the camera.
+    return r.width > 2 && r.height > 2 && busy.test(text) && !not.test(text) && shown(el);
+  });
+  return line ? `${name(line)} "${line.textContent.trim().slice(0, 60)}"` : '';
+}
+const LOADING_SIGN = `window.movieBusy = ${loadingSign.toString()};`;
 
 class Movie {
   constructor(dir) {
@@ -142,6 +192,7 @@ class Movie {
     });
     await context.addInitScript(fs.existsSync(CARD) ? { path: CARD } : { content: FALLBACK_CARD });
     await context.addInitScript({ content: BROWSER_NOTIFICATION });
+    await context.addInitScript({ content: LOADING_SIGN });
     const page = await context.newPage();
     page.movieWho = who;
     // Every request slower than half a second goes into perf.json, with the step it fell in.
@@ -294,11 +345,20 @@ class Movie {
     if (go) await go();
     if (until) await (typeof until === 'function' ? until() : this.appears(until, timeout));
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-    await page.waitForFunction((sel) => ![...document.querySelectorAll(sel)].some((el) => {
-      const r = el.getBoundingClientRect();
-      const css = getComputedStyle(el);
-      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && css.visibility !== 'hidden' && css.display !== 'none' && +css.opacity > 0;
-    }), BUSY, { timeout: 15000, polling: 100 }).catch(() => log('still loading after 15 s:', page.url()));
+    await page.evaluate(() => { delete window.movieCalmFrom; }).catch(() => {});
+    const busy = { sel: BUSY, status: BUSY_STATUS, text: BUSY_TEXT, not: NOT_BUSY_TEXT, calm: CALM_MS };
+    await page.waitForFunction((b) => {
+      const now = performance.now();
+      if (window.movieBusy(b)) {
+        delete window.movieCalmFrom;
+        return false;
+      }
+      if (window.movieCalmFrom === undefined) window.movieCalmFrom = now;
+      return now - window.movieCalmFrom >= b.calm;
+    }, busy, { timeout: BUSY_CAP_MS, polling: 100 }).catch(async () => {
+      const what = await page.evaluate((b) => window.movieBusy(b), busy).catch(() => '');
+      log(`still loading after ${BUSY_CAP_MS / 1000} s:`, page.url(), what || '');
+    });
     // The last paint after the spinners went.
     await page.waitForTimeout(300);
     const t1 = this.clock(who);
