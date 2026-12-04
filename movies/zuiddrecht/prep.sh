@@ -32,6 +32,8 @@ occ config:app:set dossiq show_support_note --value=false > /dev/null
 version=$(occ config:app:get thematiq installed_version 2>/dev/null || true)
 for user in lars.dekoning marleen.postma karin.verbeek; do
     [ -n "$version" ] && occ user:setting "$user" thematiq apps_menu_walkthrough_seen_version "$version" > /dev/null 2>&1 || true
+    # The launchpad tour (version 3) would cover the first Vandaag.
+    occ user:setting "$user" launchpad pref_walkthroughcompletedversion 3 > /dev/null 2>&1 || true
 done
 
 if curl -fs -u "lars.dekoning:$password" -H 'OCS-APIRequest: true' "$api/dossiq/caseType?_search=College-besluit&_limit=5" | grep -q 'College-besluit'; then
