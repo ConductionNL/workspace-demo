@@ -82,6 +82,24 @@ occ() { dc exec -T -u www-data nextcloud php occ "$@"; }
 # Puts the running demo in thematiq's token set $1. A set that is another
 # organisation's house style is refused, unless $2 is yes: then it is first
 # confirmed for the demo, as an administrator does on thematiq's admin page.
+# Replaces the names of a styles/<set>/rename file (lines <from>=<to>) in the
+# demo's stored launchpad texts; with reverse, <to> back to <from>.
+rename_texts() {
+    local file=$1 direction=${2:-} from to swap
+    while IFS='=' read -r from to || [ -n "$from" ]; do
+        case $from in ''|\#*) continue ;; esac
+        [ -n "$to" ] || continue
+        if [ "$direction" = reverse ]; then
+            swap=$from from=$to to=$swap
+        fi
+        if occ launchpad:demo:rename "$from" "$to" < /dev/null | tail -n 1; then
+            :
+        else
+            echo "Could not rename $from to $to: launchpad:demo:rename needs launchpad#3428 or later." >&2
+        fi
+    done < "$file"
+}
+
 apply_style() {
     local set=$1 confirm=$2 _
     # Apache answers once the first start of the container is done.
@@ -155,6 +173,16 @@ apply_style() {
         docker cp -q styles/"$set"/weather.json "$(dc ps -q nextcloud):/tmp/demo-weather.json"
         dc exec -T nextcloud chown www-data /tmp/demo-weather.json
         dc exec -T -u www-data nextcloud php /opt/demo-base/workday.php seed /tmp/demo-weather.json
+    fi
+    # A style that is another organisation's speaks of it: styles/<set>/rename
+    # holds lines <from>=<to> (Zuiddrecht=Baarn), and launchpad replaces each
+    # name in the demo's stored texts (dashboards, widgets, announcements).
+    # Leaving that style turns the names back.
+    if [ -n "$previous" ] && [ "$previous" != "$set" ] && [ -f styles/"$previous"/rename ]; then
+        rename_texts styles/"$previous"/rename reverse
+    fi
+    if [ "$previous" != "$set" ] && [ -f styles/"$set"/rename ]; then
+        rename_texts styles/"$set"/rename
     fi
     # A style may arrange the apps menu as its boards draw it: styles/<set>/menu.json
     # ({"<key>": <value>}) sets thematiq's menu.<key> for the demo, a list or an

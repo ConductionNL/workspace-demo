@@ -4,8 +4,8 @@ rijkshuisstijl-AppMenu	/apps/dossiq/cases	--lang	nl	--ds	rijkshuisstijl	--chrome
 rijkshuisstijl-SignIn	/login	--lang	nl	--ds	rijkshuisstijl	--login	none
 rijkshuisstijl-LpToday	/apps/launchpad/	--lang	nl	--ds	rijkshuisstijl	--chrome	header
 rijkshuisstijl-LpTeamLead	/apps/launchpad/	--lang	nl	--ds	rijkshuisstijl	--chrome	header	--login	lead
-rijkshuisstijl-DqKamervragen	/apps/dossiq/cases	--lang	nl	--ds	rijkshuisstijl	--login	parliament	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"wait":1500}]
-rijkshuisstijl-DqDossier	/apps/dossiq/cases	--lang	nl	--ds	rijkshuisstijl	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr:has-text(\"Wetsvoorstel digitale toegang\")"},{"wait":2500}]
+rijkshuisstijl-DqKamervragen	/apps/dossiq/cases?savedView=default:parliamentary-questions	--lang	nl	--ds	rijkshuisstijl	--login	parliament	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"wait":1500}]
+rijkshuisstijl-DqDossier	/apps/dossiq/cases	--lang	nl	--ds	rijkshuisstijl	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr:has-text(\"Wetsvoorstel digitale toegang\"):not(:has-text(\"Nota hoofdlijnen\"))"},{"wait":2500}]
 rijkshuisstijl-DqNota	/apps/dossiq/cases	--lang	nl	--ds	rijkshuisstijl	--login	director	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr:has-text(\"Nota hoofdlijnen\")"},{"wait":2500}]
 rijkshuisstijl-DocNota	/apps/dossiq/cases	--lang	nl	--ds	rijkshuisstijl	--login	director	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr:has-text(\"Nota hoofdlijnen\")"},{"wait":2500},{"click":"text=Nota openen in Office"},{"wait":8000}]
 rijkshuisstijl-PqOrganisation	/apps/pipelinq/clients	--lang	nl	--ds	rijkshuisstijl	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr:has-text(\"Koepel Digitale Gemeenten\")"},{"wait":2500}]
