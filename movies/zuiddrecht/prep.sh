@@ -28,6 +28,25 @@ password=${demo_password:-Zuiddrecht-demo-2026!}
 
 occ() { DEMO=zuiddrecht docker compose exec -T -u www-data nextcloud php occ "$@"; }
 
+# Euro-Office starts cold after a reset; one opening off camera warms it up,
+# alongside the settings below (it is waited for before the movie starts).
+warm_office() {
+    # A copy of the KVK movie's letter in the administrator's files, removed after.
+    dav=$base/remote.php/dav/files/admin/movie-warm-up.docx
+    if curl -fs -o /dev/null -u "admin:$admin_password" -T "$repo/movies/kvk/Bevestiging inschrijving Bakkerij De Gouden Korst.docx" "$dav"; then
+        file_id=$(curl -fs -u "admin:$admin_password" -X PROPFIND -H 'Depth: 0' \
+            --data '<?xml version="1.0"?><d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns"><d:prop><oc:fileid/></d:prop></d:propfind>' \
+            "$dav" | sed -n 's:.*<oc\:fileid>\([0-9]*\)</oc\:fileid>.*:\1:p' || true)
+        FILE_ID=$file_id ADMIN_PASSWORD=$admin_password node "$here/warm-office.js" >&2 || echo "office warm-up failed" >&2
+        curl -fs -o /dev/null -u "admin:$admin_password" -X DELETE "$dav" || true
+    else
+        echo "office warm-up skipped: the upload failed" >&2
+    fi
+}
+warm_office &
+warm=$!
+
+
 occ config:app:set dossiq show_support_note --value=false > /dev/null
 version=$(occ config:app:get thematiq installed_version 2>/dev/null || true)
 for user in lars.dekoning marleen.postma karin.verbeek; do
@@ -42,18 +61,7 @@ else
     echo "warning: Lars reads no College-besluit case type (besluitvorming package?)" >&2
 fi
 
-# Euro-Office starts cold after a reset; one opening off camera warms it up.
-# A copy of the KVK movie's letter in the administrator's files, removed after.
-dav=$base/remote.php/dav/files/admin/movie-warm-up.docx
-if curl -fs -o /dev/null -u "admin:$admin_password" -T "$repo/movies/kvk/Bevestiging inschrijving Bakkerij De Gouden Korst.docx" "$dav"; then
-    file_id=$(curl -fs -u "admin:$admin_password" -X PROPFIND -H 'Depth: 0' \
-        --data '<?xml version="1.0"?><d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns"><d:prop><oc:fileid/></d:prop></d:propfind>' \
-        "$dav" | sed -n 's:.*<oc\:fileid>\([0-9]*\)</oc\:fileid>.*:\1:p' || true)
-    FILE_ID=$file_id ADMIN_PASSWORD=$admin_password node "$here/warm-office.js" >&2 || echo "office warm-up failed" >&2
-    curl -fs -o /dev/null -u "admin:$admin_password" -X DELETE "$dav" || true
-else
-    echo "office warm-up skipped: the upload failed" >&2
-fi
+wait "$warm" || true
 
 if [ -n "$demo_password" ]; then
     echo "DEMO_PASSWORD=$demo_password"
