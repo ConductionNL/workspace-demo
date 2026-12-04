@@ -1,0 +1,115 @@
+{
+  "brand_name": {
+    "nl": "Ministerie van Voorbeeldzaken",
+    "en": "Ministerie van Voorbeeldzaken"
+  },
+  "brand_tagline": {
+    "nl": "werkplek voor beleid en wetgeving",
+    "en": "workplace for policy and legislation"
+  },
+  "footer": {
+    "nl": "Ministerie van Voorbeeldzaken · werkplek op Nextcloud",
+    "en": "Ministerie van Voorbeeldzaken · workplace on Nextcloud"
+  },
+  "aside": {
+    "figures": [
+      {
+        "label": {
+          "nl": "Kamervragen deze week",
+          "en": "Parliamentary questions this week"
+        },
+        "value": "14",
+        "caption": {
+          "nl": "waarvan 12 binnen de termijn van drie weken",
+          "en": "12 of them within the three-week term"
+        }
+      },
+      {
+        "label": {
+          "nl": "Nota's in de parafeerroute",
+          "en": "Notes in the approval route"
+        },
+        "value": "31",
+        "caption": {
+          "nl": "gemiddeld 4,2 dagen van opsteller tot minister",
+          "en": "4.2 days on average from drafter to minister"
+        }
+      }
+    ],
+    "feature": {
+      "eyebrow": {
+        "nl": "Werkplek",
+        "en": "Workplace"
+      },
+      "title": {
+        "nl": "Eén werkplek voor beleid, wetgeving en de Kamer.",
+        "en": "One workplace for policy, legislation and parliament."
+      },
+      "text": {
+        "nl": "Dossiers, nota's in hun parafeerroute, Kamervragen met hun termijn en de contacten met het veld op één plek. Gebouwd op Nextcloud, in de Rijkshuisstijl.",
+        "en": "Files, notes in their approval route, parliamentary questions with their term and the contacts with the field in one place. Built on Nextcloud, in the Rijkshuisstijl."
+      }
+    }
+  },
+  "grid": {
+    "formSide": "start",
+    "widgets": [
+      {
+        "id": "figures",
+        "widgetKey": "login-figures",
+        "gridX": 0,
+        "gridY": 0,
+        "gridWidth": 12,
+        "gridHeight": 1,
+        "props": {
+          "figures": [
+            {
+              "label": {
+                "nl": "Kamervragen deze week",
+                "en": "Parliamentary questions this week"
+              },
+              "value": "14",
+              "caption": {
+                "nl": "waarvan 12 binnen de termijn van drie weken",
+                "en": "12 of them within the three-week term"
+              }
+            },
+            {
+              "label": {
+                "nl": "Nota's in de parafeerroute",
+                "en": "Notes in the approval route"
+              },
+              "value": "31",
+              "caption": {
+                "nl": "gemiddeld 4,2 dagen van opsteller tot minister",
+                "en": "4.2 days on average from drafter to minister"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "feature",
+        "widgetKey": "login-feature",
+        "gridX": 0,
+        "gridY": 1,
+        "gridWidth": 12,
+        "gridHeight": 1,
+        "props": {
+          "eyebrow": {
+            "nl": "Werkplek",
+            "en": "Workplace"
+          },
+          "title": {
+            "nl": "Eén werkplek voor beleid, wetgeving en de Kamer.",
+            "en": "One workplace for policy, legislation and parliament."
+          },
+          "text": {
+            "nl": "Dossiers, nota's in hun parafeerroute, Kamervragen met hun termijn en de contacten met het veld op één plek. Gebouwd op Nextcloud, in de Rijkshuisstijl.",
+            "en": "Files, notes in their approval route, parliamentary questions with their term and the contacts with the field in one place. Built on Nextcloud, in the Rijkshuisstijl."
+          }
+        }
+      }
+    ]
+  }
+}
