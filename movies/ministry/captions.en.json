@@ -56,9 +56,10 @@
     "note": "The note from the mail is on the case"
   },
   "document": {
-    "open": "The policy note is in the case. Wouter opens it in the editor",
+    "open": "Wouter makes a note for this case",
+    "type": "The case type gives the template: a note with decision points",
     "editor": "The note in Euro-Office, right in the browser",
-    "typed": "He adds the early joiners; the note is saved in the case straight away"
+    "typed": "He writes the early adopters into the note; it is filed on the case at once"
   },
   "decision": {
     "list": "In Decidiq the decision on the note is ready",
