@@ -56,12 +56,12 @@ occ theming:config slogan "Joint Office for Shared Workplaces"
 occ config:app:set thematiq menu.externalApps --value='[{"id":"keycloak","title":"Keycloak","payoff":"accounts en realms","url":"http://localhost:8702/admin/","icon":{"library":"shield"},"order":0},{"id":"personeel","title":"Personeelsportaal","payoff":"verlof en declaraties","url":"https://personeel.frankendesk.example/","icon":{"library":"people"},"order":1},{"id":"uren","title":"Urenregistratie","payoff":"uren per werkplek","url":"https://uren.frankendesk.example/","icon":{"library":"chart"},"order":2},{"id":"status","title":"Statuspagina","payoff":"storing en onderhoud","url":"http://localhost:8700/status.php","icon":{"library":"support"},"order":3}]'
 
 # Boards AppMenu and Header draw no Create row, no quick add button and no
-# contacts button, and the Dashboard and Photos apps are not part of the menu (thematiq's
+# contacts button, and the Dashboard, Photos and Activity apps are not part of the menu (thematiq's
 # menu settings, the defaults an administrator sets in Menu settings).
 occ config:app:set thematiq menu.showCreateRow --value=false
 occ config:app:set thematiq menu.showCreateButton --value=false
 occ config:app:set thematiq menu.showContactsMenu --value=false
-occ config:app:set thematiq menu.hidden --value='["dashboard","photos"]'
+occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity"]'
 
 # Demo users, groups and boards, with their texts in English and Dutch.
 occ launchpad:demo:load --seed=frankendesk-boards --retire-showcases --password="$password"
