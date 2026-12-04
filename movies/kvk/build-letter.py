@@ -7,7 +7,7 @@
 # from real paragraph and table styles (no text boxes), so Euro-Office and
 # LibreOffice render and edit it cleanly. Colours and type come from
 # thematiq's kvk token set (basis.color.accent-1 #00526e, action-1 #aa418c,
-# highlight #ff9300, default border #d9d9d9, Roboto). KVK's logo is not
+# highlight #ff9300, default border #d9d9d9, Open Sans). KVK's logo is not
 # used: its licence keeps it to KVK, so the letter carries a text mark.
 #
 #   python3 movies/kvk/build-letter.py            # writes the .docx next to this file
@@ -29,7 +29,7 @@ INK = RGBColor(0x34, 0x34, 0x34)
 MUTED = RGBColor(0x6B, 0x6B, 0x6B)
 HAIRLINE = 'D9D9D9'
 WASH = 'E6F2F5'
-FONT = 'Roboto'
+FONT = 'Open Sans'
 
 OUT = Path(__file__).parent / 'Bevestiging inschrijving Bakkerij De Gouden Korst.docx'
 
