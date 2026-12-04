@@ -96,8 +96,10 @@ occ config:app:set thematiq menu.showCreateRow --value=false
 # The pins as text tabs (icon and name), as board kvk/Header draws them.
 occ config:app:set thematiq menu.topBarTitles --value=true
 # Nextcloud's own apps the boards do not list stay out of the menu for everyone
-# (an administrator still reaches them by address).
-occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister","richdocuments","office"]'
+# (an administrator still reaches them by address). Portaliq and Buildiq run
+# Mijn KVK and its forms for the KVK movie; they are no tile of board
+# kvk/AppMenu (an extra tile pushes the "11 apps, 4 systemen" footer down).
+occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister","richdocuments","office","portaliq","buildiq"]'
 # Nextcloud 34 ends the apps menu with an "App store" tile (apps.nextcloud.com)
 # for accounts without admin rights; board kvk/AppMenu has none. Core's own
 # switch hides it, administrators keep their "More apps" tile.
