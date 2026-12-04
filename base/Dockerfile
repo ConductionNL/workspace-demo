@@ -22,7 +22,7 @@ FROM --platform=$BUILDPLATFORM composer:2.11.3 AS composer
 # Puts the ConductionNL apps of the demo in place: a release package, or a
 # commit built from source (build-app.sh). What it makes is the same on every
 # CPU, so it runs once, on the platform of the builder.
-FROM --platform=$BUILDPLATFORM nextcloud:${NEXTCLOUD_VERSION} AS build
+FROM --platform=$BUILDPLATFORM nextcloud:${NEXTCLOUD_VERSION} AS buildenv
 
 COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
@@ -39,6 +39,10 @@ RUN set -eux; \
 ENV COMPOSER_ALLOW_SUPERUSER=1
 COPY --chmod=0755 base/build-app.sh base/build-apps.sh /usr/local/bin/
 
+# base/prebuild-apps.sh runs base/build-app.sh in this stage, one container per
+# app, and leaves the results in out/apps/, which the build stage copies.
+FROM buildenv AS build
+
 ARG DEMO
 # A pin given as a build argument wins over apps.env: a commit or branch, or
 # v<version> for a release.
@@ -50,8 +54,14 @@ ARG PIPELINQ_REF
 ARG OPENCATALOGI_REF
 ARG LEARNIQ_REF
 ARG DECIDIQ_REF
+ARG PORTALIQ_REF
+ARG BUILDIQ_REF
+ARG SHILLINQ_REF
+ARG HUMANIQ_REF
+ARG PLANNINQ_REF
 COPY demos/${DEMO}/apps.env /apps.env
-RUN --mount=type=secret,id=github_token build-apps.sh /apps.env
+RUN --mount=type=secret,id=github_token --mount=type=bind,source=out/apps,target=/prebuilt \
+    build-apps.sh /apps.env
 
 FROM nextcloud:${NEXTCLOUD_VERSION} AS apps
 

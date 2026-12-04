@@ -368,16 +368,17 @@ profiles) dc config --profiles ;;
 build)
     # Pins given in the environment (THEMATIQ_REF=... ./demo build kvk) win
     # over apps.env. A GitHub token, when there is one, lifts composer's API limit.
-    flags=()
-    for var in $(env | grep -oE '^[A-Z]+_REF=.' | cut -d= -f1); do
-        flags+=(--build-arg "$var=${!var}")
-    done
+    # The apps from source are built first (base/prebuild-apps.sh), side by
+    # side and from the per-app cache; every pin goes on resolved to its commit.
     token=${GITHUB_TOKEN:-$(gh auth token 2>/dev/null || true)}
-    if [ -n "$token" ]; then
-        export GITHUB_TOKEN=$token
-        flags+=(--secret id=github_token,env=GITHUB_TOKEN)
-    fi
+    [ -n "$token" ] && export GITHUB_TOKEN=$token
     start=$(date +%s)
+    base/prebuild-apps.sh "$demo"
+    flags=()
+    while IFS= read -r pin; do
+        flags+=(--build-arg "$pin")
+    done < "out/apps/$demo.refs"
+    [ -n "$token" ] && flags+=(--secret id=github_token,env=GITHUB_TOKEN)
     BUILD_FLAGS="${flags[*]}" base/snapshot.sh "$demo"
     image=ghcr.io/conductionnl/workspace-demo-$demo
     docker build -f base/Dockerfile --build-arg DEMO="$demo" --target db -t "$image-db:latest" .
