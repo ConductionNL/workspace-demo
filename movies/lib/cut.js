@@ -8,7 +8,7 @@
 // is 1600 x 900 at 25 fps. Writes <out>.mp4 (H.264 + AAC, under 16 MB where
 // possible) and <out>.png, the poster.
 //
-//   node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--poster <s>]
+//   node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--poster <s>] [--no-tighten]
 //
 // --lang     the closing's language; default: the language marks.json was
 //            recorded in
@@ -18,11 +18,16 @@
 // --poster   the poster frame, in seconds from the start of the movie;
 //            default: the moment movie.js marked with movie.poster(), or
 //            three seconds after the opening
+// --no-tighten  keeps every still stretch; by default each stretch of a
+//            second or more in which nothing moves is cut down to a quarter
+//            of a second, except while a card is read or the script asked
+//            the viewer to look (tighten.js)
 const { execFileSync, spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const ffmpeg = require('ffmpeg-static');
+const tighten = require('./tighten');
 
 const W = 1600;
 const H = 900;
@@ -37,13 +42,15 @@ const ASSETS = path.join(__dirname, '..', 'assets');
 const argv = process.argv.slice(2);
 const opts = {};
 const files = [];
+const FLAGS = ['no-tighten'];
 for (let i = 0; i < argv.length; i++) {
-  if (argv[i].startsWith('--')) opts[argv[i].slice(2)] = argv[++i];
+  if (FLAGS.includes(argv[i].slice(2))) opts[argv[i].slice(2)] = true;
+  else if (argv[i].startsWith('--')) opts[argv[i].slice(2)] = argv[++i];
   else files.push(argv[i]);
 }
 const [marksFile, out] = files;
 if (!marksFile || !out) {
-  console.error('usage: node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--poster <s>]');
+  console.error('usage: node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--poster <s>] [--no-tighten]');
   process.exit(2);
 }
 
@@ -74,16 +81,36 @@ for (const f of [opening, closing, click]) {
 const clips = Object.entries(recording.clips).filter(([, f]) => f);
 for (const [, f] of clips) if (!fs.existsSync(f)) throw new Error(`missing clip ${f}`);
 
-// Each mark on whole frames, and where it starts in the body.
+// Each mark on whole frames.
+const laid = recording.marks.map((m) => ({ ...m, from: frames(m.from) / FPS, n: frames(m.to) - frames(m.from) }));
+
+// Tightening: per mark the frames of its still stretches to drop. A card
+// stays whole for its reading time (hold; 2.5 s in a recording from before
+// holds were logged), from a tenth before it is asked; keeps stay whole.
+const windows = {};
+for (const c of recording.cards || []) (windows[c.who] = windows[c.who] || []).push([c.t - 0.1, c.t + (c.hold || 2.5)]);
+for (const k of recording.keeps || []) (windows[k.who] = windows[k.who] || []).push([k.from, k.to]);
+const freezes = {};
+const plans = laid.map((k) => {
+  if (opts['no-tighten']) return [];
+  if (!freezes[k.who]) freezes[k.who] = tighten.stills(ffmpeg, recording.clips[k.who]);
+  return tighten.plan(k, freezes[k.who], windows[k.who] || []);
+});
+
+// Where each mark starts in the body, after tightening.
 let at = 0;
-const marks = recording.marks.map((m) => {
-  const from = frames(m.from) / FPS;
-  const n = frames(m.to) - frames(m.from);
-  const mark = { ...m, from, n, at };
-  at += n / FPS;
+const marks = laid.map((k, i) => {
+  const mark = { ...k, drops: plans[i], kept: k.n - tighten.dropped(plans[i]), at };
+  at += mark.kept / FPS;
   return mark;
 });
 const body = at;
+const before = laid.reduce((s, k) => s + k.n, 0) / FPS;
+console.error(opts['no-tighten']
+  ? `body ${before.toFixed(1)} s, not tightened`
+  : `tightened: body ${before.toFixed(1)} s -> ${body.toFixed(1)} s, ${(before - body).toFixed(1)} s of still screen removed in ${marks.reduce((s, k) => s + k.drops.length, 0)} cuts`);
+// Seconds into the body of clip time t in mark k: the frames dropped before it are gone.
+const bodyTime = (k, t) => k.at + tighten.mapFrame((t - k.from) * FPS, k.drops) / FPS;
 const nOpening = frames(duration(opening));
 const nClosing = frames(duration(closing));
 const start = nOpening / FPS;
@@ -93,7 +120,7 @@ const total = start + body + nClosing / FPS;
 const cards = [];
 for (const c of recording.cards || []) {
   const m = marks.find((k) => k.who === c.who && c.t >= k.from && c.t < k.from + k.n / FPS);
-  if (m) cards.push({ ...c, at: start + m.at + (c.t - m.from) });
+  if (m) cards.push({ ...c, at: start + bodyTime(m, c.t) });
   else console.error(`card ${c.key} (${c.who} at ${c.t} s) is outside every mark; no click`);
 }
 
@@ -138,7 +165,7 @@ try {
   const clipIndex = Object.fromEntries(clips.map(([who], i) => [who, i + 2]));
   const videoGraph = [
     `[0:v]fps=${FPS},${fit},${exact(nOpening)}[vo]`,
-    ...marks.map((k, i) => `[${clipIndex[k.who]}:v]trim=start=${k.from.toFixed(3)}:end=${(k.from + k.n / FPS + 0.5).toFixed(3)},setpts=PTS-STARTPTS,fps=${FPS},${fit},${exact(k.n)}[v${i}]`),
+    ...marks.map((k, i) => `[${clipIndex[k.who]}:v]trim=start=${k.from.toFixed(3)}:end=${(k.from + k.n / FPS + 0.5).toFixed(3)},setpts=PTS-STARTPTS,fps=${FPS},${k.drops.length ? `trim=end_frame=${k.n},${tighten.selectExpr(k.drops)},` : ''}${fit},${exact(k.kept)}[v${i}]`),
     `[1:v]fps=${FPS},${fit},${exact(nClosing)}[vc]`,
     `[vo]${marks.map((_, i) => `[v${i}]`).join('')}[vc]concat=n=${marks.length + 2}:v=1:a=0[v]`,
   ];
@@ -166,7 +193,7 @@ try {
   if (opts.poster === undefined && recording.poster) {
     const p = recording.poster;
     const k = marks.find((x) => x.who === p.who && p.t >= x.from && p.t < x.from + x.n / FPS);
-    if (k) posterAt = start + k.at + (p.t - k.from);
+    if (k) posterAt = start + bodyTime(k, p.t);
   }
   const poster = out.replace(/\.mp4$/, '') + '.png';
   run(['-ss', posterAt.toFixed(3), '-i', out, '-frames:v', '1', '-update', '1', poster]);
@@ -175,7 +202,7 @@ try {
   const truePeak = peakOf(out);
   console.log(JSON.stringify({
     out: path.resolve(out), poster: path.resolve(poster), lang, closing: path.basename(closing),
-    seconds: +total.toFixed(2), opening: start, body: +body.toFixed(2), shots: marks.length, clicks: cards.length,
+    seconds: +total.toFixed(2), opening: start, body: +body.toFixed(2), untightened_body: +before.toFixed(2), removed: +(before - body).toFixed(2), shots: marks.length, clicks: cards.length,
     mb: +(size / 1e6).toFixed(2), integrated_lufs: +loud.input_i, true_peak_db: truePeak,
   }));
 } finally {
