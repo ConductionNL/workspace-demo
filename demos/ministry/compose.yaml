@@ -31,6 +31,8 @@ services:
       # Euro-Office reaches Nextcloud by its service name.
       NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud}
       SNAPSHOT_LANGUAGE: nl
+      # The address in links that cron writes, such as a notification's Goedkeuren.
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8780}}
       DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
       # The demo's Keycloak stands in for the ministry's own staff accounts.
       OIDC_PROVIDER: Rijksaccount

@@ -9,7 +9,7 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Voorbeeldzaken-demo-2026!'
 
-enabled thematiq launchpad user_oidc openregister dossiq pipelinq portaliq eurooffice calendar mail
+enabled thematiq launchpad user_oidc openregister dossiq decidiq pipelinq portaliq eurooffice calendar mail deck tasks
 occ config:app:get thematiq token_set | grep -qx rijkshuisstijl || fail "token set rijkshuisstijl"; ok "token set rijkshuisstijl"
 occ config:app:get theming name | grep -qx 'Ministerie van Voorbeeldzaken' || fail "theming name"; ok "theming name"
 occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
@@ -29,3 +29,6 @@ cases=$(get admin:admin "$api/dossiq/case?_limit=1" | total)
 [ "$(get "femke.dewit:$pw" "$api/dossiq/case?_limit=1" | total)" -ge 1 ] || fail "femke reads cases"; ok "femke reads cases"
 [ "$(get "femke.dewit:$pw" "$api/pipelinq/client?_limit=1" | total)" -ge 1 ] || fail "femke reads relations"; ok "femke reads relations"
 get "" "$base/index.php/apps/portaliq/site?portal=mijnoverheid-voorbeeld" >/dev/null || fail "MijnOverheid (voorbeeld) answers"; ok "MijnOverheid (voorbeeld) answers"
+# The movie's project board, which the example set writes into Deck.
+get "wouter.dijkstra:$pw" "$base/index.php/apps/deck/api/v1.0/boards" | grep -q '"title":"Wet digitale toegang overheid"' \
+    || fail "wouter has the Wdto board in Deck"; ok "wouter has the Wdto board in Deck"
