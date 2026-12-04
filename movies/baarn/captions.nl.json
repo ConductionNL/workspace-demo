@@ -20,6 +20,10 @@
       "text": "Via Koppelingen maakt Lars van deze mail meteen een zaak",
       "icon": "link",
       "target": ".or-mail-sidebar"
+    },
+    "create": {
+      "text": "Met de + maakt hij vanuit de mail een nieuwe zaak",
+      "icon": "case"
     }
   },
   "caseForm": {
