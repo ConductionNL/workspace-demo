@@ -303,8 +303,9 @@ async function lifecycle(movie, page) {
   for (let attempt = 0; attempt < 2; attempt++) {
     await page.getByRole('button', { name: /^\s*(Meer|More)\s*$/ }).first().click();
     await movie.pause(page, 1000);
-    await page.getByRole('menuitem', { name: /^\s*(Levensloop|Lifecycle)\s*$/ })
-      .or(page.locator('[role=menu]').getByText(/^\s*Levensloop\s*$/))
+    // The item reads 'Levensloop: wat kan er met deze zaak'.
+    await page.getByRole('menuitem', { name: /^\s*(Levensloop|Lifecycle)\b/ })
+      .or(page.locator('[role=menu]').getByText(/^\s*(Levensloop|Lifecycle)\b/))
       .first().click();
     if (await movie.appears(dialog, 15000)) return;
     movie.log('no acts dialog, reloading the case');
