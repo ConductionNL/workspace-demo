@@ -7,10 +7,9 @@
  * One shape, two uses: a cobalt pointy-top hex on the left holding a white mark
  * (an icon that fits the caption, the Conduction C, an app glyph, an
  * organisation mark or a person's initials), and a smaller white card that sits
- * inside the hex's height and ends in a true hex end: its two cut edges run
- * parallel to the hex's right sides, so hex and card read as one elongated
- * hexagon. Both ends have softly rounded corners, the card's end a little more
- * than the hex, so the pair reads as one family. A caption may point at the thing on screen
+ * inside the hex's height, centred, with rounded corners on its free side (the
+ * design system's card radius); the hex's own corners take the small radius of
+ * the same scale, so the pair reads as one family. A caption may point at the thing on screen
  * it is about with one orange leader line ending in an arrow (the scene's one
  * orange).
  *
@@ -46,7 +45,7 @@
 	'use strict'
 	// Not in an iframe inside the page, except the demo's own tiles.
 	if (window !== window.top && window.name !== 'movie-card-demo') return
-	if (window.movieCard && window.movieCard.version === 3) return
+	if (window.movieCard && window.movieCard.version === 4) return
 
 	const ASSETS = /*__ASSETS__*/{}
 
@@ -69,15 +68,12 @@
 	const R = 44 // hex circumradius: height 88, width 76.2
 	const HEX_W = Math.sqrt(3) * R
 	const CARD_H = 72 // the card sits inside the hex's height, centred
-	const END_R = CARD_H / 2 // the card's right end is a hex end of this circumradius
-	const CUT_X = Math.sqrt(3) / 2 * END_R // its cut edges: dx = sqrt(3)/2 r, dy = r/2, the hex side's own slope
-	const CUT_Y = END_R / 2
-	const ROUND_HEX = 5 // corner radius of the cobalt hex
-	const ROUND_END = 8 // corner radius of the card's hex end
+	const ROUND_HEX = 4 // corner radius of the cobalt hex: --radius-sm
+	const ROUND_CARD = 10 // corner radius of the card's free corners: --radius-lg, the card radius
 	const ICON = 50 // a caption icon on the hex; filled marks (the C, app glyphs) take ICON_FILL
 	const ICON_FILL = 44
 	const PAD_L = 16
-	const PAD_R = 32
+	const PAD_R = 24
 	const MARGIN = 40
 	const MAX_TEXT = 640
 	const LINE_W = 3
@@ -229,13 +225,13 @@
 		ensureRoot()
 		const s = scaleFor()
 		const r = R * s, hexW = HEX_W * s, hexH = 2 * r
-		const cardH = CARD_H * s, cutX = CUT_X * s, cutY = CUT_Y * s
+		const cardH = CARD_H * s
 		const padL = PAD_L * s, padR = PAD_R * s
 
 		measure.innerHTML = textMarkup(state, s)
 		measure.style.maxWidth = Math.min(MAX_TEXT * s, window.innerWidth * 0.5) + 'px'
 		const textW = Math.ceil(measure.getBoundingClientRect().width) + 1
-		const w = Math.ceil(hexW + padL + textW + padR + cutX)
+		const w = Math.ceil(hexW + padL + textW + padR)
 		const cy = hexH / 2
 		const top = cy - cardH / 2
 
@@ -246,9 +242,9 @@
 		plate.setAttribute('width', w)
 		plate.setAttribute('height', hexH)
 		plate.setAttribute('viewBox', `0 0 ${w} ${hexH}`)
-		// The plate's left corners sit under the hex and stay sharp; its hex end is rounded.
-		const pr = ROUND_END * s
-		const d = roundedPath([[hexW / 2, top], [w - cutX, top], [w, top + cutY], [w, top + cardH - cutY], [w - cutX, top + cardH], [hexW / 2, top + cardH]], [0, pr, pr, pr, pr, 0])
+		// The plate: its left corners sit under the hex and stay sharp; its right corners are rounded.
+		const pr = ROUND_CARD * s
+		const d = roundedPath([[hexW / 2, top], [w, top], [w, top + cardH], [hexW / 2, top + cardH]], [0, pr, pr, 0])
 		plate.innerHTML = `<path d="${d}" fill="${C.white}"/>`
 
 		hexEl.setAttribute('width', hexW)
@@ -278,7 +274,7 @@
 		card.style.top = Math.round(pos.top) + 'px'
 		layout = {
 			left: Math.round(pos.left), top: Math.round(pos.top), width: w, height: hexH,
-			cardTop: Math.round(pos.top) + top, cardHeight: cardH, hexW, hexH, cutX, cutY, r, cy, s,
+			cardTop: Math.round(pos.top) + top, cardHeight: cardH, hexW, hexH, r, cy, s,
 		}
 		updateLead(t)
 	}
@@ -324,7 +320,7 @@
 		return corners['bottom-left']
 	}
 
-	// The leader: out of the card's hex end (or its top edge), one rounded turn,
+	// The leader: out of the card's end (or its top edge), one rounded turn,
 	// and an arrow landing just outside the target's edge. Hidden when the
 	// target is off screen.
 	function updateLead(t) {
@@ -340,7 +336,7 @@
 		const cardCy = L.top + L.cy
 		const route = state.route || 'elbow'
 		let start, tip, dir, d
-		const fromEnd = tcx > cardRight - L.cutX // the target is beyond the card's end: leave through the hex end
+		const fromEnd = tcx > cardRight // the target is beyond the card's end: leave through the end's middle
 		if (route === 'elbow') {
 			if (fromEnd) {
 				start = { x: cardRight, y: cardCy }
@@ -353,7 +349,7 @@
 			} else {
 				const above = tcy < cardCy
 				const dirY = above ? -1 : 1
-				const sx = Math.min(Math.max(tcx, L.left + L.hexW + 16 * s), cardRight - L.cutX - 8 * s)
+				const sx = Math.min(Math.max(tcx, L.left + L.hexW + 16 * s), cardRight - 16 * s)
 				start = { x: sx, y: above ? cardTop : cardBottom }
 				const dirX = tcx >= sx ? 1 : -1
 				dir = { x: dirX, y: 0 }
@@ -364,7 +360,7 @@
 			}
 		} else {
 			start = fromEnd ? { x: cardRight, y: cardCy }
-				: { x: Math.min(Math.max(tcx, L.left + L.hexW + 16 * s), cardRight - L.cutX - 8 * s), y: tcy < cardCy ? cardTop : cardBottom }
+				: { x: Math.min(Math.max(tcx, L.left + L.hexW + 16 * s), cardRight - 16 * s), y: tcy < cardCy ? cardTop : cardBottom }
 			// Aim at the centre; stop at the edge of the target's box, plus the gap.
 			const vx = tcx - start.x, vy = tcy - start.y
 			const len = Math.hypot(vx, vy) || 1
@@ -532,7 +528,7 @@
 	}
 
 	window.movieCard = {
-		version: 3,
+		version: 4,
 		show: (opts) => show(opts, false),
 		hide,
 		seek,
