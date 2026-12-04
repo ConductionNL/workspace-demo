@@ -387,14 +387,17 @@ class Movie {
     return locator.first().waitFor({ timeout }).then(() => true, () => false);
   }
 
-  // Types into the login form at viewer speed and waits until past /login.
+  // Types into the login form at viewer speed; the page after it loads off
+  // camera (see ready).
   async login(page, user, password) {
     await page.locator('#user').pressSequentially(user, { delay: 40 });
     await page.locator('#password').pressSequentially(password, { delay: 30 });
-    await Promise.all([
-      page.waitForURL((u) => !u.pathname.includes('/login'), { timeout: 60000 }),
-      page.click('button[type=submit]'),
-    ]);
+    await this.ready(page, {
+      go: () => Promise.all([
+        page.waitForURL((u) => !u.pathname.includes('/login'), { timeout: 60000 }),
+        page.click('button[type=submit]'),
+      ]),
+    });
   }
 
   // Marks this moment of the page's clip as the movie's poster frame.
