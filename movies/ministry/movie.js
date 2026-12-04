@@ -407,7 +407,7 @@ async function wouterOpensNota(page) {
     }
   });
   await movie.step('document-open', page, async () => {
-    const tab = page.getByRole('tab', { name: /^\s*(Documenten|Bestanden)/ }).or(page.getByRole('link', { name: /^\s*(Documenten|Bestanden)\s*$/ })).first();
+    const tab = page.locator('#app-content, #app-content-vue, main').getByRole('tab', { name: /^\s*(Documenten|Bestanden)/ }).first();
     // A new nota from the case type's template (beleidsnota 1.2.0).
     const make = page.getByRole('button', { name: /^\s*Nieuw document\s*$/ }).first();
     await movie.ready(page, {
@@ -489,7 +489,7 @@ async function wouterSendsDecision(page) {
     await row.waitFor({ timeout: 30000 });
     await movie.card(page, 'decision.list');
     const link = row.locator('a').first();
-    const tab = page.getByRole('tab', { name: /Route en stemming/ }).or(page.getByRole('link', { name: /Route en stemming/ })).first();
+    const tab = page.locator('#app-content, #app-content-vue, main').getByRole('tab', { name: /Route en stemming/ }).first();
     await movie.ready(page, {
       go: async () => {
         if (await link.count()) await link.click({ force: true });
@@ -525,7 +525,7 @@ async function wouterSendsDecision(page) {
 // Opens the decision on its Route en stemming tab.
 async function openRoute(page, url) {
   await page.goto(url);
-  const tab = page.getByRole('tab', { name: /Route en stemming/ }).or(page.getByRole('link', { name: /Route en stemming/ })).first();
+  const tab = page.locator('#app-content, #app-content-vue, main').getByRole('tab', { name: /Route en stemming/ }).first();
   if (await movie.appears(tab, 30000)) await tab.click();
   await movie.settle(page, 4000, 1000);
 }
