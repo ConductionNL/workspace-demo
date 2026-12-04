@@ -5,7 +5,8 @@
 // scenes; this file opens a browser window per actor, records each window as
 // its own clip, keeps the marks (the stretches of each clip the movie is cut
 // from) and the cards (every caption shown, with its clip time, so cut.js can
-// lay a click under it), and writes them to marks.json for cut.js.
+// lay a click under it and keep its reading time whole), the keeps (pauses
+// the cut must not shorten) and writes them to marks.json for cut.js.
 //
 //   const { Movie } = require('../lib/record');
 //   const movie = new Movie(__dirname);
@@ -94,6 +95,17 @@ const BROWSER_NOTIFICATION = `
 
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
+// The film bible's pacing without a voice: a line stays fully readable for
+// 1 s plus 0.35 s per word, at least 2 s, after its entrance.
+const readingMs = (text) => {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(2000, 1000 + 350 * words);
+};
+
+// What a page shows while it is still loading. Only what is in view counts:
+// a widget below the fold may keep its skeleton until it is scrolled to.
+const BUSY = '[class*=skeleton], .icon-loading, .icon-loading-small, .icon-loading-dark, .loading-icon, [aria-busy=true]';
+
 class Movie {
   constructor(dir) {
     this.dir = dir;
@@ -108,6 +120,9 @@ class Movie {
     this.marks = [];
     this.cards = [];
     this.posterAt = null;
+    this.keeps = [];
+    this.gaps = {};
+    this.readUntil = {};
     this.actors = {};
     this.log = log;
   }
@@ -127,7 +142,7 @@ class Movie {
     await context.addInitScript({ content: BROWSER_NOTIFICATION });
     const page = await context.newPage();
     page.movieWho = who;
-    this.actors[who] = { who, person, context, page, started: Date.now() };
+    this.actors[who] = { who, person, context, page, started: performance.now() };
     return page;
   }
 
@@ -136,7 +151,7 @@ class Movie {
   // title and text. Also used when the app sends a real Web Notification.
   async notify(page, { title, body = '' }) {
     await page.evaluate(([t, b]) => window.__movieNotify && window.__movieNotify(t, b), [title, body]);
-    await this.pause(page, 5500);
+    await this.look(page, readingMs(`${title} ${body}`) + 400);
   }
 
   // The newest Nextcloud notification of a user whose subject matches, from the
@@ -148,18 +163,27 @@ class Movie {
     return list.find((n) => match.test(`${n.subject} ${n.message}`)) || null;
   }
 
-  // Seconds into the clip of who.
+  // Seconds into the clip of who, on the monotonic clock.
   clock(who) {
-    return (Date.now() - this.actors[who].started) / 1000;
+    return (performance.now() - this.actors[who].started) / 1000;
   }
 
   // Records fn as one stretch of who's clip, with a little air on both sides.
+  // What ready() waited for off camera is left out, as a cut; a shot that
+  // starts by loading starts on the loaded page, not on a glimpse of the last.
   async shot(who, fn) {
     const from = this.clock(who);
+    this.gaps[who] = [];
     try {
       return await fn();
     } finally {
-      this.marks.push({ who, from: Math.max(0, from - 0.3), to: this.clock(who) + 0.5 });
+      let start = Math.max(0, from - 0.3);
+      for (const [g0, g1] of this.gaps[who]) {
+        if (g0 - from > 0.8 || start !== Math.max(0, from - 0.3)) this.marks.push({ who, from: start, to: g0 });
+        start = g1;
+      }
+      this.marks.push({ who, from: start, to: this.clock(who) + 0.5 });
+      delete this.gaps[who];
     }
   }
 
@@ -191,29 +215,86 @@ class Movie {
     return { place: 'bottom-left', route: 'elbow', ...card, icon };
   }
 
-  // Shows the card for key on page and holds it for hold ms. The click cue
-  // is logged at the moment the card is asked to appear.
-  async card(page, key, hold = 2500) {
+  // Shows the card for key on page and holds it for its reading time (see
+  // readingMs). A shorter hold lets the scene go on while the card stays; a
+  // longer number is cut back to the reading time. { hold: ms } holds longer
+  // on purpose, for an action on screen the viewer has to see.
+  // The click cue is logged at the moment the card is asked to appear, with
+  // the seconds it stays whole in the cut (hold), for cut.js.
+  async card(page, key, hold) {
     const card = this.caption(key);
-    const who = page.movieWho;
-    this.cards.push({ who, t: +this.clock(who).toFixed(3), key });
-    await page.evaluate((c) => window.movieCard && window.movieCard.show(c), card).catch(() => {});
-    await this.pause(page, hold);
+    await this.present(page, key, card, card.text, hold);
   }
 
   // A lower third that names an actor of movie.json: show({ name, role, icon }).
-  async introduce(page, hold = 3000) {
+  async introduce(page, hold) {
     const { name, role, icon } = this.config.actors[page.movieWho];
-    const who = page.movieWho;
-    this.cards.push({ who, t: +this.clock(who).toFixed(3), key: `actor.${who}` });
-    await page.evaluate((c) => window.movieCard && window.movieCard.show(c), { name, role, icon: icon || this.config.icon || 'conduction' }).catch(() => {});
-    await this.pause(page, hold);
+    await this.present(page, `actor.${page.movieWho}`, { name, role, icon: icon || this.config.icon || 'conduction' }, [name, role].filter(Boolean).join(' '), hold);
     await this.uncard(page);
   }
 
-  // Takes the card away, e.g. before a dialog button it would cover.
+  // Shows a card after the previous one has been read, and holds it.
+  async present(page, key, card, text, hold) {
+    const who = page.movieWho;
+    await this.read(page);
+    const entry = { who, t: +this.clock(who).toFixed(3), key };
+    this.cards.push(entry);
+    await page.evaluate((c) => window.movieCard && window.movieCard.show(c), card).catch(() => {});
+    const reading = readingMs(text);
+    const wanted = hold && typeof hold === 'object' ? Math.max(hold.hold, reading) : null;
+    const ms = wanted || (hold === undefined ? reading : Math.min(hold, reading));
+    // On the monotonic clock: the wall clock of a WSL box can step back a second.
+    this.readUntil[who] = performance.now() + (wanted || reading);
+    entry.hold = +(this.clock(who) + (wanted || reading) / 1000 - entry.t).toFixed(3);
+    await this.pause(page, ms);
+  }
+
+  // Waits until the card on page has had its reading time.
+  async read(page) {
+    const left = (this.readUntil[page.movieWho] || 0) - performance.now();
+    if (left > 0) await page.waitForTimeout(left);
+  }
+
+  // Takes the card away once it has been read, e.g. before a dialog button it would cover.
   async uncard(page) {
+    await this.read(page);
     await page.evaluate(() => window.movieCard && window.movieCard.hide()).catch(() => {});
+  }
+
+  // A pause the cut keeps whole: the viewer has to see what just happened.
+  async look(page, ms) {
+    const who = page.movieWho;
+    const from = this.clock(who);
+    await this.pause(page, ms);
+    this.keeps.push({ who, from: +from.toFixed(3), to: +this.clock(who).toFixed(3) });
+  }
+
+  // Waits off camera until the page is ready: go (a navigation or a click,
+  // optional) has run, until (a locator, or an async function) shows, the network is
+  // quiet and no skeleton or spinner is in view. Inside a shot the wait is
+  // cut out of the movie when it took longer than a moment, so the viewer
+  // goes from the click straight to the page.
+  async ready(page, { go, until, timeout = 30000 } = {}) {
+    const who = page.movieWho;
+    await this.read(page);
+    const t0 = this.clock(who);
+    if (go) await go();
+    if (until) await (typeof until === 'function' ? until() : this.appears(until, timeout));
+    await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+    await page.waitForFunction((sel) => ![...document.querySelectorAll(sel)].some((el) => {
+      const r = el.getBoundingClientRect();
+      const css = getComputedStyle(el);
+      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && css.visibility !== 'hidden' && css.display !== 'none' && +css.opacity > 0;
+    }), BUSY, { timeout: 15000, polling: 100 }).catch(() => log('still loading after 15 s:', page.url()));
+    // The last paint after the spinners went.
+    await page.waitForTimeout(300);
+    const t1 = this.clock(who);
+    if (this.gaps[who] && t1 - t0 > 0.8) this.gaps[who].push([t0 + 0.3, t1 - 0.1]);
+  }
+
+  // Opens url off camera (see ready).
+  async visit(page, url, opts = {}) {
+    await this.ready(page, { ...opts, go: () => page.goto(url) });
   }
 
   // A pause for the viewer, not for the app.
@@ -256,7 +337,7 @@ class Movie {
     if (this.browser) await this.browser.close();
     const file = path.join(this.out, 'marks.json');
     fs.writeFileSync(file, JSON.stringify({
-      movie: this.name, app: this.config.app, lang: this.lang, size: SIZE, clips, marks: this.marks, cards: this.cards, poster: this.posterAt,
+      movie: this.name, app: this.config.app, lang: this.lang, size: SIZE, clips, marks: this.marks, cards: this.cards, keeps: this.keeps, poster: this.posterAt,
     }, null, 1));
     log('marks', this.marks.length, 'cards', this.cards.length, 'written to', file);
     return file;
@@ -270,4 +351,4 @@ class Movie {
   }
 }
 
-module.exports = { Movie, SIZE, log };
+module.exports = { Movie, SIZE, log, readingMs };

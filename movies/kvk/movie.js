@@ -24,33 +24,33 @@ const field = (page, label) => page.locator('label.cn-form-field__label', { hasT
 async function sanneMailToCase(page) {
   const { user, password } = movie.config.actors.sanne;
   await movie.step('login', page, async () => {
-    await page.goto(base + '/login');
-    await movie.card(page, 'login.start', 3000);
+    await movie.visit(page, base + '/login', { until: page.locator('#user') });
+    await movie.card(page, 'login.start');
     await movie.login(page, user, password);
-    await movie.settle(page, 6000, 1500);
-    await movie.card(page, 'login.home', 4000);
+    await movie.ready(page);
+    await movie.card(page, 'login.home');
   });
   await movie.step('mail', page, async () => {
-    await page.click('a.thematiq-app-pins__pin:has-text("Mail")');
-    await movie.appears(page.getByText('Inschrijving eenmanszaak'));
-    await movie.settle(page, 4000, 1500);
+    await movie.ready(page, { go: () => page.click('a.thematiq-app-pins__pin:has-text("Mail")'), until: page.getByText('Inschrijving eenmanszaak') });
     await movie.card(page, 'mail.new', 2000);
-    await page.getByText('Inschrijving eenmanszaak').first().click();
-    await movie.settle(page, 5000, 1500);
-    await movie.card(page, 'mail.read', 3500);
+    await movie.ready(page, { go: () => page.getByText('Inschrijving eenmanszaak').first().click() });
+    await movie.card(page, 'mail.read');
   });
   await movie.step('link', page, async () => {
     await movie.card(page, 'link.search', 2000);
     // One 'Koppelen aan' field searches every kind at once (OpenRegister >= 7ee61dce).
     const panel = page.locator('.or-mail-sidebar');
-    if (!(await panel.isVisible().catch(() => false))) {
-      await page.locator('.or-mail-connections-button').first().click();
-    }
     const input = panel.locator('input[data-testid="or-connect-field"]')
       .or(panel.locator('[data-testid="or-connect-field"] input'))
       .first();
+    // The panel opens off camera.
+    await movie.ready(page, {
+      go: async () => {
+        if (!(await panel.isVisible().catch(() => false))) await page.locator('.or-mail-connections-button').first().click();
+      },
+      until: input,
+    });
     await input.waitFor({ timeout: 30000 });
-    await movie.settle(page, 3000, 800);
     await input.scrollIntoViewIfNeeded();
     await input.click();
     await input.pressSequentially('HR-2026-0412', { delay: 90 });
@@ -61,24 +61,21 @@ async function sanneMailToCase(page) {
       .first();
     await hit.waitFor({ timeout: 15000 });
     await movie.pause(page, 1000);
-    await hit.click();
-    await movie.settle(page, 6000, 1500);
-    await movie.card(page, 'link.done', 2500);
+    await movie.ready(page, { go: () => hit.click() });
+    await movie.card(page, 'link.done');
   });
 }
 
 async function sanneHandlesRegistration(page) {
   await movie.step('case', page, async () => {
-    await page.goto(`${base}/apps/dossiq/cases/${caseId}`);
-    await movie.appears(page.getByText('Adres in de BAG'));
-    await movie.settle(page, 4000, 1500);
-    await movie.card(page, 'case.open', 3000);
+    await movie.visit(page, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByText('Adres in de BAG') });
+    await movie.card(page, 'case.open');
     await page.getByText('Adres in de BAG').first().scrollIntoViewIfNeeded();
-    await movie.card(page, 'case.bag', 3000);
+    await movie.card(page, 'case.bag');
     await page.getByText('Andere inschrijvingen op dit adres').first().scrollIntoViewIfNeeded();
-    await movie.card(page, 'case.address', 3500);
+    await movie.card(page, 'case.address');
     await page.getByText('Aanvrager').first().scrollIntoViewIfNeeded().catch(() => {});
-    await movie.card(page, 'case.owner', 3000);
+    await movie.card(page, 'case.owner');
   });
   await movie.step('edit', page, async () => {
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -109,36 +106,36 @@ async function sanneHandlesRegistration(page) {
     await movie.settle(page, 4000, 1000);
   });
   await movie.step('document', page, async () => {
-    await page.goto(`${base}/apps/dossiq/cases/${caseId}?_tab=case-files`);
     const row = page.locator('tr', { hasText: 'Bevestiging inschrijving' }).first();
-    if (!(await movie.appears(row, 30000))) {
+    await movie.visit(page, `${base}/apps/dossiq/cases/${caseId}?_tab=case-files`, { until: row });
+    if (!(await row.isVisible().catch(() => false))) {
       log('no confirmation letter in the case; document step skipped');
       return;
     }
-    await movie.pause(page, 1500);
-    await movie.card(page, 'document.open', 2500);
+    await movie.card(page, 'document.open');
     await row.locator('button').last().click();
     await movie.pause(page, 1200);
-    await page.getByRole('menuitem', { name: 'Openen in editor' }).first().click();
-    // Wait for the editor's toolbar, not a fixed time: a cold Euro-Office takes longer.
+    // Wait for the editor's toolbar off camera, not a fixed time: a cold Euro-Office takes longer.
     let editor = null;
-    for (let i = 0; i < 60; i++) {
-      await movie.pause(page, 1000);
-      editor = page.frames().find((f) => f.name() === 'frameEditor');
-      const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full')).catch(() => false);
-      if (ready) break;
-    }
-    await movie.pause(page, 1500);
+    await movie.ready(page, {
+      go: () => page.getByRole('menuitem', { name: 'Openen in editor' }).first().click(),
+      until: async () => {
+        for (let i = 0; i < 60; i++) {
+          await movie.pause(page, 1000);
+          editor = page.frames().find((f) => f.name() === 'frameEditor');
+          const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full')).catch(() => false);
+          if (ready) break;
+        }
+      },
+    });
     if (editor) await editor.getByRole('button', { name: 'OK' }).click({ timeout: 2000 }).catch(() => {});
     await page.mouse.click(800, 400);
     await movie.pause(page, 600);
     await page.keyboard.press('Control+End');
     await page.keyboard.press('Enter');
     await page.keyboard.type('Extra handelsnaam: De Gouden Korst Banket', { delay: 55 });
-    await movie.card(page, 'document.typed', 3500);
-    await page.goto(`${base}/apps/dossiq/cases/${caseId}`);
-    await movie.appears(page.getByRole('button', { name: 'Inschrijving bevestigen' }));
-    await movie.settle(page, 4000, 1500);
+    await movie.card(page, 'document.typed');
+    await movie.visit(page, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByRole('button', { name: 'Inschrijving bevestigen' }) });
   });
   await movie.step('register', page, async () => {
     await movie.card(page, 'register.start', 2000);
@@ -154,8 +151,7 @@ async function sanneHandlesRegistration(page) {
       await page.getByRole('button', { name: 'Inschrijving bevestigen' }).first().click();
       if (await movie.appears(dialog, 15000)) break;
       log('no registration dialog, reloading the case');
-      await page.reload();
-      await movie.settle(page, 8000, 1500);
+      await movie.ready(page, { go: () => page.reload() });
     }
     const result = dialog.locator('input[type=search]').first();
     await result.click();
@@ -168,7 +164,7 @@ async function sanneHandlesRegistration(page) {
     await movie.uncard(page);
     await dialog.getByRole('button', { name: 'Inschrijving bevestigen' }).last().click();
     await movie.settle(page, 5000, 1500);
-    await movie.card(page, 'register.done', 3500);
+    await movie.card(page, 'register.done');
   });
 }
 
@@ -176,11 +172,10 @@ async function sanneHandlesRegistration(page) {
 async function sanneCreatesAccount(page) {
   let secret = '';
   await movie.step('account', page, async () => {
-    await page.goto(`${base}/apps/dossiq/organisations/${orgId}`);
     const more = page.getByRole('button', { name: 'Meer' }).first();
+    await movie.visit(page, `${base}/apps/dossiq/organisations/${orgId}`, { until: more });
     await more.waitFor({ timeout: 30000 });
-    await movie.settle(page, 4000, 1500);
-    await movie.card(page, 'account.open', 3000);
+    await movie.card(page, 'account.open');
     await more.click();
     await movie.pause(page, 1200);
     await page.getByText('Account aanmaken').first().click();
@@ -196,45 +191,39 @@ async function sanneCreatesAccount(page) {
     ]);
     const answer = await response.json().catch(() => ({}));
     secret = answer.initialPassword || '';
-    await movie.pause(page, 3000);
+    await movie.pause(page, 1000);
     if (!secret) {
       const text = await page.locator('[role=dialog]').last().innerText();
       const match = text.match(/Tijdelijk wachtwoord:\s*([A-Za-z0-9]+)/);
       secret = match ? match[1] : '';
     }
-    await movie.card(page, 'account.done', 3500);
+    await movie.card(page, 'account.done');
   });
   return secret;
 }
 
 async function fennaRequestsMove(page, secret) {
   await movie.step('portal', page, async () => {
-    await page.goto(`${base}/index.php/apps/portaliq/site?portal=mijn-kvk`);
     const login = page.getByRole('button', { name: 'Inloggen' }).or(page.getByRole('link', { name: 'Inloggen' })).first();
+    await movie.visit(page, `${base}/index.php/apps/portaliq/site?portal=mijn-kvk`, { until: login });
     await login.waitFor({ timeout: 30000 });
-    await movie.pause(page, 2000);
-    await movie.card(page, 'portal.login', 3000);
-    await login.click();
-    await movie.settle(page, 3000, 1000);
+    await movie.card(page, 'portal.login');
+    await movie.ready(page, { go: () => login.click() });
     const way = page.getByText(/KVK-account|met je account/i).first();
     if (await way.count()) {
-      await way.click();
-      await movie.settle(page, 3000, 1000);
+      await movie.ready(page, { go: () => way.click() });
     }
     await movie.login(page, movie.config.actors.fenna.user, secret);
-    await movie.settle(page, 6000, 1500);
+    await movie.ready(page);
     await movie.card(page, 'portal.home', 1500);
     movie.poster(page);
-    await movie.pause(page, 2000);
   });
   await movie.step('move', page, async () => {
-    await page.getByRole('link', { name: 'Home' }).first().click();
     const change = page.getByRole('link', { name: 'Wijziging doorgeven' }).first();
+    await movie.ready(page, { go: () => page.getByRole('link', { name: 'Home' }).first().click(), until: change });
     await change.waitFor({ timeout: 30000 });
-    await movie.pause(page, 1500);
-    await change.click();
+    await movie.ready(page, { go: () => change.click(), until: page.getByLabel('Postcode') });
     await page.getByLabel('Postcode').waitFor({ timeout: 30000 });
-    await movie.pause(page, 1500);
     await movie.card(page, 'move.start', 2000);
     const date = new Date(Date.now() + 14 * 864e5);
     const type = async (label, value) => { await page.getByLabel(label).pressSequentially(value, { delay: 60 }); };
@@ -245,11 +234,10 @@ async function fennaRequestsMove(page, secret) {
     await type('Dag', String(date.getDate()));
     await type('Maand', String(date.getMonth() + 1));
     await type('Jaar', String(date.getFullYear()));
-    await page.getByRole('button', { name: 'Volgende stap' }).first().click();
     const send = page.getByRole('button', { name: 'Versturen' }).first();
+    await movie.ready(page, { go: () => page.getByRole('button', { name: 'Volgende stap' }).first().click(), until: send });
     await send.waitFor({ timeout: 30000 });
-    await movie.pause(page, 1500);
-    await movie.card(page, 'move.check', 2500);
+    await movie.card(page, 'move.check');
     await send.click();
     await movie.settle(page, 4000, 1500);
   });
@@ -284,17 +272,14 @@ async function waitForMoveCase() {
 
 async function fennaSeesMoveCase(page) {
   await movie.step('move-case', page, async () => {
-    await page.goto(`${base}/index.php/apps/portaliq/site?portal=mijn-kvk&route=%2Fmijn%2Fdossiq%2FmijnZaken`);
-    await movie.appears(page.getByText('Verhuizing doorgeven'));
-    await movie.settle(page, 4000, 1500);
-    await movie.card(page, 'moveCase.list', 3000);
+    await movie.visit(page, `${base}/index.php/apps/portaliq/site?portal=mijn-kvk&route=%2Fmijn%2Fdossiq%2FmijnZaken`, { until: page.getByText('Verhuizing doorgeven') });
+    await movie.card(page, 'moveCase.list');
     // With one case, Mijn zaken may open it straight away.
     const link = page.getByRole('link', { name: 'Verhuizing doorgeven' });
     if (await link.count()) {
-      await link.first().click();
-      await movie.settle(page, 6000, 1500);
+      await movie.ready(page, { go: () => link.first().click() });
     }
-    await movie.card(page, 'moveCase.follow', 2500);
+    await movie.card(page, 'moveCase.follow');
   });
 }
 
@@ -322,11 +307,12 @@ async function act(page, choice, reason, card, outcome = '') {
   await movie.settle(page, 5000, 1500);
 }
 
-// Fenna's case page picks up the new status by itself; waits until it shows.
+// Fenna's case page picks up the new status by itself; waits until it shows
+// (the still wait is cut short) and keeps the new status in view.
 async function watchStatus(page, card, expect) {
   await movie.card(page, card, 500);
   await page.getByText(expect).first().waitFor({ timeout: 40000 }).catch(() => log('status not seen:', expect));
-  await movie.pause(page, 2500);
+  await movie.look(page, 2000);
 }
 
 (async () => {
@@ -343,10 +329,8 @@ async function watchStatus(page, card, expect) {
     log('move case', id);
     await movie.shot('fenna', () => fennaSeesMoveCase(fenna));
     await movie.shot('sanne', async () => {
-      await sanne.goto(`${base}/apps/dossiq/cases/${id}`);
-      await movie.appears(sanne.getByRole('button', { name: 'Volgende stap' }));
-      await movie.settle(sanne, 4000, 1500);
-      await movie.card(sanne, 'handle.queue', 3000);
+      await movie.visit(sanne, `${base}/apps/dossiq/cases/${id}`, { until: sanne.getByRole('button', { name: 'Volgende stap' }) });
+      await movie.card(sanne, 'handle.queue');
       await act(sanne, 'In behandeling nemen', 'Ik pak de verhuizing van Bakkerij De Gouden Korst op.', 'handle.take');
     });
     await movie.shot('fenna', () => watchStatus(fenna, 'follow.taken', 'In behandeling'));

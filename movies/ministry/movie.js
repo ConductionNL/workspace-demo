@@ -58,12 +58,12 @@ async function dismiss(page) {
   }
 }
 
+// Signs in: the typing on camera, the load and a first-visit dialog off camera.
 async function signIn(page, who) {
-  await page.goto(base + '/login');
+  await movie.visit(page, base + '/login', { until: page.locator('#user'), timeout: 60000 });
   await page.locator('#user').waitFor({ timeout: 60000 });
   await movie.login(page, movie.config.actors[who].user, password(who));
-  await movie.settle(page, 6000, 1000);
-  await dismiss(page);
+  await movie.ready(page, { go: () => dismiss(page) });
 }
 
 // Runs occ in the demo's Nextcloud; the output, or '' when it failed.
@@ -130,40 +130,45 @@ async function until(page, open, locator, tries = 10) {
 // Wouter logs in, opens the mail and links it to the Wdto case.
 async function wouterMail(page) {
   await movie.step('login', page, async () => {
-    await page.goto(base + '/login');
+    await movie.visit(page, base + '/login', { until: page.locator('#user'), timeout: 60000 });
     await page.locator('#user').waitFor({ timeout: 60000 });
-    await movie.card(page, 'login.start', 3500);
+    await movie.card(page, 'login.start');
     await movie.uncard(page);
     await movie.login(page, movie.config.actors.wouter.user, password('wouter'));
-    await movie.settle(page, 6000, 1000);
-    await dismiss(page);
+    await movie.ready(page, { go: () => dismiss(page) });
     await movie.introduce(page);
   });
   await movie.step('mail', page, async () => {
-    // /apps/mail/, not /index.php/apps/mail/: the latter shows an empty Mail.
-    await page.goto(base + '/apps/mail/');
+    // Off camera until the inbox shows the mail: Mail's empty reader pane
+    // ('Selecteer een gesprek') is no part of the story.
     const inbox = page.getByRole('link', { name: /^\s*Postvak in/ }).first();
-    if (await movie.appears(inbox, 15000)) await inbox.click();
     const mail = page.getByText(SUBJECT).first();
-    // The first start fetches the mail in the background.
-    if (!(await movie.appears(mail, 60000))) {
-      await page.reload();
-      await mail.waitFor({ timeout: 60000 });
-    }
-    await movie.settle(page, 4000, 1000);
-    await movie.card(page, 'mail.inbox', 3000);
-    await mail.click();
-    await movie.settle(page, 5000, 1500);
-    await movie.card(page, 'mail.read', 4500);
+    await movie.ready(page, {
+      go: async () => {
+        // /apps/mail/, not /index.php/apps/mail/: the latter shows an empty Mail.
+        await page.goto(base + '/apps/mail/');
+        if (await movie.appears(inbox, 15000)) await inbox.click();
+        // The first start fetches the mail in the background.
+        if (!(await movie.appears(mail, 60000))) {
+          await page.reload();
+          await mail.waitFor({ timeout: 60000 });
+        }
+      },
+    });
+    await movie.card(page, 'mail.inbox');
+    await movie.ready(page, { go: () => mail.click() });
+    await movie.card(page, 'mail.read');
   });
   await movie.step('link', page, async () => {
     const panel = page.locator('.or-mail-sidebar');
-    if (!(await panel.isVisible().catch(() => false))) {
-      await page.locator('.or-mail-connections-button').first().click();
-    }
+    await movie.ready(page, {
+      go: async () => {
+        if (!(await panel.isVisible().catch(() => false))) await page.locator('.or-mail-connections-button').first().click();
+      },
+      until: panel,
+    });
     await panel.waitFor({ timeout: 30000 });
-    await movie.settle(page, 3000, 1000);
-    await movie.card(page, 'link.panel', 3000);
+    await movie.card(page, 'link.panel');
     // One 'Koppelen aan' field searches every kind at once; the matches are
     // grouped per kind, the case group labelled in the reader's language.
     const input = panel.locator('input[data-testid="or-connect-field"]')
@@ -180,8 +185,7 @@ async function wouterMail(page) {
     await hit.waitFor({ timeout: 20000 });
     await movie.pause(page, 1200);
     await movie.uncard(page);
-    await hit.click();
-    await movie.settle(page, 6000, 1500);
+    await movie.ready(page, { go: () => hit.click() });
   });
 }
 
@@ -255,7 +259,7 @@ async function wouterWorksFromMail(page) {
   await movie.step('note', page, async () => {
     item = await linkedCase(page);
     await item.scrollIntoViewIfNeeded();
-    await movie.card(page, 'link.done', 3500);
+    await movie.card(page, 'link.done');
     await openAdd(page, item, 'note');
     await movie.card(page, 'note.add', 1500);
     await addField(page, 'or-add-to-item-text').pressSequentially(NOTE, { delay: 25 });
@@ -265,8 +269,9 @@ async function wouterWorksFromMail(page) {
   await movie.step('task', page, async () => {
     await openAdd(page, item, 'task');
     await movie.card(page, 'task.add', 1500);
-    await taskDefaults(page);
-    await movie.card(page, 'task.assign', 3000);
+    // The dialog picks its defaults off camera.
+    await movie.ready(page, { until: () => taskDefaults(page) });
+    await movie.card(page, 'task.assign');
     const title = addField(page, 'or-add-to-item-title');
     await title.click();
     await title.press('Control+A');
@@ -284,22 +289,25 @@ async function wouterWorksFromMail(page) {
     await addField(page, 'or-add-to-item-due').fill(day(7));
     await movie.pause(page, 1500);
     await saveAdd(page);
-    await movie.card(page, 'card.done', 3000);
+    await movie.card(page, 'card.done');
   });
 }
 
-// Opens the Wdto board in Deck and waits for its lists.
+// Opens the Wdto board in Deck, off camera until its lists show.
 async function openBoard(page) {
-  if (process.env.BOARD_ID) {
-    await page.goto(`${base}/apps/deck/board/${process.env.BOARD_ID}`);
-  } else {
-    await page.goto(`${base}/apps/deck/`);
-  }
-  if (!(await movie.appears(stack(page, 'Binnengekomen'), 30000))) {
-    await page.getByRole('link', { name: BOARD }).first().click();
-    await stack(page, 'Binnengekomen').waitFor({ timeout: 60000 });
-  }
-  await movie.settle(page, 5000, 1500);
+  await movie.ready(page, {
+    go: async () => {
+      if (process.env.BOARD_ID) {
+        await page.goto(`${base}/apps/deck/board/${process.env.BOARD_ID}`);
+      } else {
+        await page.goto(`${base}/apps/deck/`);
+      }
+      if (!(await movie.appears(stack(page, 'Binnengekomen'), 30000))) {
+        await page.getByRole('link', { name: BOARD }).first().click();
+        await stack(page, 'Binnengekomen').waitFor({ timeout: 60000 });
+      }
+    },
+  });
 }
 
 // Moves the card to another list over the Deck API, when the drag did not.
@@ -349,25 +357,24 @@ async function dragCard(page, from, to) {
   if (!(await movie.appears(deckCard(page, to), 5000))) {
     log(`the drag to ${to} did not land, moving over the Deck API`);
     await moveByApi(to);
-    await page.reload();
+    await movie.ready(page, { go: () => page.reload(), until: deckCard(page, to) });
     await deckCard(page, to).waitFor({ timeout: 30000 });
-    await movie.settle(page, 3000, 800);
   }
-  await movie.pause(page, 1200);
+  // The card in its new list.
+  await movie.look(page, 1200);
 }
 
 async function wouterDeck(page) {
   await movie.step('deck', page, async () => {
     await openBoard(page);
     await deckCard(page, 'Binnengekomen').waitFor({ timeout: 30000 });
-    await movie.card(page, 'deck.board', 3500);
+    await movie.card(page, 'deck.board');
     // The card's details show the mail it came from.
     try {
-      await deckCard(page, 'Binnengekomen').locator('.card-upper').first().click({ timeout: 5000 });
       const sidebar = page.locator('.app-sidebar');
-      if (await movie.appears(sidebar, 10000)) {
-        await movie.settle(page, 3000, 1000);
-        await movie.card(page, 'deck.card', 3500);
+      await movie.ready(page, { go: () => deckCard(page, 'Binnengekomen').locator('.card-upper').first().click({ timeout: 5000 }), until: sidebar, timeout: 10000 });
+      if (await sidebar.isVisible().catch(() => false)) {
+        await movie.card(page, 'deck.card');
         await movie.uncard(page);
         const close = page.locator('.app-sidebar__close').first();
         if (await close.count()) await close.click(); else await page.keyboard.press('Escape');
@@ -387,15 +394,13 @@ async function wouterDeck(page) {
 async function wouterOpensNota(page) {
   await movie.step('case', page, async () => {
     if (!caseId) throw new Error(`prep.sh found no case ${CASE}`);
-    await page.goto(`${base}/apps/dossiq/cases/${caseId}`);
-    await movie.appears(page.getByText(CASE));
-    await movie.settle(page, 5000, 1500);
-    await movie.card(page, 'case.open', 3000);
+    await movie.visit(page, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByText(CASE) });
+    await movie.card(page, 'case.open');
     // The mail's note is on the case: shown when the page has it in view.
     const note = page.getByText(NOTE.slice(0, 40)).first();
     if (await movie.appears(note, 5000)) {
       await note.scrollIntoViewIfNeeded().catch(() => {});
-      await movie.card(page, 'case.note', 3000);
+      await movie.card(page, 'case.note');
       await page.evaluate(() => window.scrollTo(0, 0));
     } else {
       log('the note is not on the case page');
@@ -403,16 +408,17 @@ async function wouterOpensNota(page) {
   });
   await movie.step('document-open', page, async () => {
     const tab = page.getByRole('tab', { name: /^\s*(Documenten|Bestanden)/ }).or(page.getByRole('link', { name: /^\s*(Documenten|Bestanden)\s*$/ })).first();
-    if (await movie.appears(tab, 10000)) {
-      await tab.click();
-    } else {
-      await page.goto(`${base}/apps/dossiq/cases/${caseId}?_tab=case-files`);
-    }
     // A new nota from the case type's template (beleidsnota 1.2.0).
     const make = page.getByRole('button', { name: /^\s*Nieuw document\s*$/ }).first();
+    await movie.ready(page, {
+      go: async () => {
+        if (await movie.appears(tab, 10000)) await tab.click();
+        else await page.goto(`${base}/apps/dossiq/cases/${caseId}?_tab=case-files`);
+      },
+      until: make,
+    });
     await make.waitFor({ timeout: 30000 });
-    await movie.settle(page, 3000, 1000);
-    await movie.card(page, 'document.open', 3000);
+    await movie.card(page, 'document.open');
     await movie.uncard(page);
     await make.click();
     const dialog = page.locator('[role=dialog]').last();
@@ -420,7 +426,7 @@ async function wouterOpensNota(page) {
     await type.waitFor({ timeout: 30000 });
     await type.click().catch(() => {});
     await movie.pause(page, 1000);
-    await movie.card(page, 'document.type', 3000);
+    await movie.card(page, 'document.type');
     await movie.uncard(page);
     await dialog.locator('[data-testid=starting-document-make]').click();
   });
@@ -447,7 +453,7 @@ async function wouterWritesNota(page, editor) {
     await movie.pause(page, 1500);
     // The editor's first-visit tips and notices.
     await editor.getByRole('button', { name: /^(OK|Sluiten|Close)$/ }).first().click({ timeout: 2000 }).catch(() => {});
-    await movie.card(page, 'document.editor', 3000);
+    await movie.card(page, 'document.editor');
     await movie.uncard(page);
     await page.mouse.click(800, 450);
     await movie.pause(page, 600);
@@ -455,7 +461,7 @@ async function wouterWritesNota(page, editor) {
     await page.keyboard.press('Enter');
     await page.keyboard.type(LINE, { delay: 50 });
     await movie.pause(page, 800);
-    await movie.card(page, 'document.typed', 3500);
+    await movie.card(page, 'document.typed');
   });
 }
 
@@ -464,36 +470,40 @@ async function wouterWritesNota(page, editor) {
 async function wouterSendsDecision(page) {
   let url = '';
   await movie.step('decision', page, async () => {
-    await page.goto(`${base}/apps/decidiq/`);
-    await movie.settle(page, 5000, 1000);
-    await dismiss(page);
     const nav = page.getByRole('link', { name: /^\s*Besluiten\s*$/ }).first();
-    if (await movie.appears(nav, 20000)) {
-      await nav.click();
-    } else {
-      await page.goto(`${base}/apps/decidiq/decisions`);
-    }
+    await movie.ready(page, {
+      go: async () => {
+        await page.goto(`${base}/apps/decidiq/`);
+        await dismiss(page);
+      },
+    });
     // The title cell is narrow and clips the title, so the row's link is clicked.
     const row = page.locator('tr, [role=row]').filter({ hasText: DECISION }).first();
+    await movie.ready(page, {
+      go: async () => {
+        if (await movie.appears(nav, 20000)) await nav.click();
+        else await page.goto(`${base}/apps/decidiq/decisions`);
+      },
+      until: row,
+    });
     await row.waitFor({ timeout: 30000 });
-    await movie.settle(page, 3000, 1000);
-    await movie.card(page, 'decision.list', 3000);
+    await movie.card(page, 'decision.list');
     const link = row.locator('a').first();
-    if (await link.count()) {
-      await link.click({ force: true });
-    } else {
-      await row.click({ position: { x: 120, y: 15 } });
-    }
     const tab = page.getByRole('tab', { name: /Route en stemming/ }).or(page.getByRole('link', { name: /Route en stemming/ })).first();
+    await movie.ready(page, {
+      go: async () => {
+        if (await link.count()) await link.click({ force: true });
+        else await row.click({ position: { x: 120, y: 15 } });
+      },
+      until: tab,
+    });
     await tab.waitFor({ timeout: 30000 });
-    await movie.settle(page, 4000, 1500);
     url = page.url();
-    await movie.card(page, 'decision.open', 3000);
-    await tab.click();
+    await movie.card(page, 'decision.open');
     const send = page.locator('[data-testid=decision-send-for-approval]').or(page.getByRole('button', { name: 'Ter goedkeuring aanbieden' })).first();
+    await movie.ready(page, { go: () => tab.click(), until: send });
     await send.waitFor({ timeout: 30000 });
-    await movie.settle(page, 3000, 1000);
-    await movie.card(page, 'decision.route', 3000);
+    await movie.card(page, 'decision.route');
     await movie.uncard(page);
     await send.click();
     const confirm = page.locator('[data-testid=send-for-approval-send]');
@@ -502,12 +512,12 @@ async function wouterSendsDecision(page) {
     await route.waitFor({ timeout: 20000 });
     await movie.pause(page, 1000);
     await route.click();
-    await movie.card(page, 'decision.send', 3000);
+    await movie.card(page, 'decision.send');
     await movie.uncard(page);
     await confirm.click();
     await confirm.waitFor({ state: 'hidden', timeout: 30000 }).catch(() => log('the send dialog stayed open'));
     await movie.settle(page, 5000, 1500);
-    await movie.card(page, 'decision.sent', 3500);
+    await movie.card(page, 'decision.sent');
   });
   return url;
 }
@@ -534,14 +544,14 @@ async function signsInFirst(page, who, scene) {
 async function notified(page, who, scene, found) {
   await movie.step(`${scene}-notified`, page, async () => {
     await movie.notify(page, { title: found.subject, body: found.message || '' });
-    await movie.card(page, `${scene}.notified`, 2500);
+    await movie.card(page, `${scene}.notified`);
     await movie.uncard(page);
-    await page.goto(`${base}/apps/launchpad/`);
-    await movie.settle(page, 6000, 1000);
+    // Vandaag loads its widgets off camera.
     const tasks = page.getByText('Mijn taken', { exact: true }).first();
-    if (await movie.appears(tasks, 15000)) {
+    await movie.visit(page, `${base}/apps/launchpad/`, { until: tasks, timeout: 15000 });
+    if (await tasks.isVisible().catch(() => false)) {
       await tasks.scrollIntoViewIfNeeded();
-      await movie.card(page, `${scene}.task`, 3000);
+      await movie.card(page, `${scene}.task`);
       await movie.uncard(page);
     }
   });
@@ -552,17 +562,16 @@ async function approve(page, who, scene, text, signedIn = false) {
   await movie.step(scene, page, async () => {
     const bell = page.getByRole('button', { name: /^\s*(Meldingen|Notifications)/ }).or(page.locator('.notifications-button')).first();
     await bell.waitFor({ timeout: 30000 });
-    await movie.card(page, `${scene}.bell`, 3000);
+    await movie.card(page, `${scene}.bell`);
     await movie.uncard(page);
-    await bell.click();
     const item = page.locator('.notification').filter({ hasText: text }).first();
+    await movie.ready(page, { go: () => bell.click(), until: item });
     await item.waitFor({ timeout: 30000 });
-    await movie.pause(page, 1500);
-    await movie.card(page, `${scene}.open`, 3000);
+    await movie.card(page, `${scene}.open`);
     await movie.uncard(page);
     await item.getByRole('button', { name: 'Goedkeuren' }).or(item.getByRole('link', { name: 'Goedkeuren' })).first().click();
     await movie.settle(page, 5000, 1500);
-    await movie.card(page, `${scene}.done`, 3000);
+    await movie.card(page, `${scene}.done`);
   });
 }
 
@@ -601,7 +610,7 @@ async function approve(page, who, scene, text, signedIn = false) {
     await until(wouter, () => openRoute(wouter, decisionUrl), wouter.getByText(/2 van 2 fasen besloten/));
     await movie.shot('wouter', async () => {
       await movie.step('decision-done', wouter, async () => {
-        await movie.card(wouter, 'decision.done', 4000);
+        await movie.card(wouter, 'decision.done');
       });
       await movie.step('deck-done', wouter, async () => {
         await openBoard(wouter);
@@ -615,9 +624,8 @@ async function approve(page, who, scene, text, signedIn = false) {
     await until(wouter, async () => { await wouter.goto(`${base}/apps/launchpad/`); await movie.settle(wouter, 6000, 500); },
       wouter.getByText('Vastgesteld'), 5);
     await movie.shot('wouter', () => movie.step('today', wouter, async () => {
-      await movie.settle(wouter, 3000, 1000);
-      await dismiss(wouter);
-      await movie.card(wouter, 'today.start', 3000);
+      await movie.ready(wouter, { go: () => dismiss(wouter) });
+      await movie.card(wouter, 'today.start');
       for (const [title, key] of [['Mijn taken', 'today.tasks'], ['Mijn notities', 'today.notes'], [BOARD, 'today.deck'], ['Mijn stukken in besluitvorming', 'today.decisions']]) {
         const widget = wouter.getByText(title, { exact: true }).first();
         if (await movie.appears(widget, 10000)) {
@@ -625,20 +633,23 @@ async function approve(page, who, scene, text, signedIn = false) {
         } else {
           log('widget not seen:', title);
         }
-        await movie.card(wouter, key, 3500);
+        await movie.card(wouter, key);
       }
     }));
 
     await until(hans, async () => { await hans.goto(`${base}/apps/launchpad/`); await movie.settle(hans, 6000, 500); },
       hans.getByText('Besluiten van de afdeling'), 3);
     await movie.shot('hans', () => movie.step('team', hans, async () => {
-      await dismiss(hans);
       const widget = hans.getByText('Besluiten van de afdeling', { exact: true }).first();
-      await widget.scrollIntoViewIfNeeded().catch(() => {});
-      await movie.settle(hans, 3000, 1000);
-      await movie.card(hans, 'team.decisions', 3500);
+      await movie.ready(hans, {
+        go: async () => {
+          await dismiss(hans);
+          await widget.scrollIntoViewIfNeeded().catch(() => {});
+        },
+      });
+      await movie.card(hans, 'team.decisions');
       movie.poster(hans);
-      await movie.card(hans, 'team.end', 5000);
+      await movie.card(hans, 'team.end');
     }));
   } catch (e) {
     failed = true;

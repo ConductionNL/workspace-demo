@@ -21,7 +21,7 @@
 #                                            compdiff against the boards; with
 #                                            --style (or STYLE=<set>) the boards
 #                                            of the style the demo wears
-#   ./demo movie <name> [--lang <code>] [--no-reset] [--cut-only]
+#   ./demo movie <name> [--lang <code>] [--no-reset] [--cut-only] [--no-tighten]
 #                                            reset the demo, record the movie in
 #                                            movies/<name> and cut it to
 #                                            out/movies/<name>.mp4, see docs/MOVIES.md
@@ -216,20 +216,22 @@ movie)
     # prints KEY=value lines for the scenes, movie.js records a clip per
     # actor, and movies/lib/cut.js joins them between the Conduction opening
     # and closing. --no-reset records on the running demo, --cut-only cuts
-    # the last recording again.
+    # the last recording again. --no-tighten keeps the still stretches the
+    # cut otherwise shortens.
     name=${1:-}
     if [ -z "$name" ] || [ ! -f "movies/$name/movie.json" ]; then
         echo "No movie '${name}'. The movies:" $(ls movies/*/movie.json 2>/dev/null | cut -d/ -f2) >&2
         exit 2
     fi
     shift
-    lang= reset=yes record=yes
+    lang= reset=yes record=yes cutflags=()
     while [ $# -gt 0 ]; do
         case "$1" in
         --lang) lang=${2:?--lang needs a language, e.g. --lang nl}; shift 2 ;;
         --lang=*) lang=${1#--lang=}; shift ;;
         --no-reset) reset=no; shift ;;
         --cut-only) record=no; shift ;;
+        --no-tighten) cutflags+=(--no-tighten); shift ;;
         *) echo "Unknown option $1" >&2; usage ;;
         esac
     done
@@ -269,7 +271,7 @@ movie)
     if [ ! -f "movies/assets/closing-$app.$lang.mp4" ]; then
         movies/assets/render.sh "${DESIGN_SYSTEM:-$HOME/ds-film}" "$app"
     fi
-    node movies/lib/cut.js "$out/marks.json" "$final" --lang "$lang" --app "$app"
+    node movies/lib/cut.js "$out/marks.json" "$final" --lang "$lang" --app "$app" "${cutflags[@]}"
     exit 0 ;;
 esac
 
