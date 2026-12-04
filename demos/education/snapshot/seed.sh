@@ -19,6 +19,8 @@ occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 occ app:enable thematiq
 occ app:enable openregister
 occ app:enable learniq
+# The school type (voortgezet onderwijs), stored in learniq's settings object.
+occ learniq:setup --segment vo
 occ app:enable launchpad
 occ app:enable user_oidc
 occ app:enable calendar
