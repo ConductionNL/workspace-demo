@@ -55,6 +55,53 @@ BEGIN
 END
 $$;
 
+-- Board Sidebar draws Werkvoorraad team 23: the open cases of Inês's team,
+-- whoever handles them (the example set's menu overlay counts assignedGroup
+-- @myTeam with the open filter above). Her team is the digital policy unit
+-- (group digital-policy); the example set gives it its own cases, Dossiq's
+-- seed cases have no team. So open seed cases without a team join the unit,
+-- first by deadline, until it has 23 open cases. Who handles a case does not
+-- change.
+DO $$
+DECLARE
+    cases text;
+    open_expr text;
+    team_open int;
+    needed int;
+BEGIN
+    SELECT format('oc_openregister_table_%s_%s', o.register, o.schema) INTO cases
+    FROM (
+        SELECT (regexp_match(tablename, '^oc_openregister_table_(\d+)_(\d+)$'))[1] AS register,
+               (regexp_match(tablename, '^oc_openregister_table_(\d+)_(\d+)$'))[2] AS schema
+        FROM pg_tables
+    ) o
+    JOIN oc_openregister_schemas s ON s.id::text = o.schema
+    WHERE s.slug = 'case' AND s.application = 'dossiq';
+
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                   WHERE table_name = cases AND column_name = 'assigned_group') THEN
+        RAISE EXCEPTION 'Dossiq case table % has no assigned_group column', cases;
+    END IF;
+
+    SELECT coalesce(string_agg(format('coalesce(%I, false) = false', column_name), ' AND '), 'true') INTO open_expr
+    FROM information_schema.columns
+    WHERE table_name = cases
+      AND column_name IN ('is_final_status', 'is_draft', 'is_template', 'status_hidden_in_lists')
+      AND data_type = 'boolean';
+
+    EXECUTE format('SELECT count(*) FROM %I WHERE assigned_group = %L AND %s', cases, 'digital-policy', open_expr)
+        INTO team_open;
+    needed := greatest(0, 23 - team_open);
+
+    EXECUTE format($sql$
+        UPDATE %1$I c SET assigned_group = 'digital-policy'
+        FROM (SELECT _id, row_number() OVER (ORDER BY deadline NULLS LAST, _id) AS rank
+              FROM %1$I WHERE coalesce(assigned_group, '') = '' AND %3$s) n
+        WHERE c._id = n._id AND n.rank <= %2$s
+    $sql$, cases, needed, open_expr);
+END
+$$;
+
 -- Pipelinq's demo seed leaves its customer questions unassigned or on admin.
 -- Inês gets the first four open ones by priority, as her Today board shows
 -- four; the rest go round Lukas, Aoife and Matteo. The tickets of the seed's
