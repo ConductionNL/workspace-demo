@@ -251,6 +251,22 @@ class Movie {
       const url = new URL(request.url());
       this.perf.slow.push({ who, step: this.currentStep, ms, method: request.method(), path: url.pathname + (url.search.length > 80 ? url.search.slice(0, 80) + '...' : url.search) });
     });
+    // Every app request that fails (status 400 or higher) goes into perf.json and
+    // the log, with the start of its answer: a click that "did not take" then
+    // says why in the run's own artifacts.
+    page.on('response', async (response) => {
+      if (response.status() < 400) return;
+      const url = new URL(response.url());
+      if (!/\/(apps|ocs|remote\.php)\//.test(url.pathname)) return;
+      const body = await response.text().catch(() => '');
+      const entry = { who, step: this.currentStep, status: response.status(), method: response.request().method(), path: url.pathname, body: body.slice(0, 400) };
+      (this.perf.failed ||= []).push(entry);
+      log(`request failed ${entry.status} ${entry.method} ${entry.path} ${entry.body.replace(/\s+/g, ' ').slice(0, 200)}`);
+    });
+    // Errors the page logs itself (an app's catch block), in the log too.
+    page.on('console', (message) => {
+      if (message.type() === 'error') log(`console error (${who}) ${message.text().replace(/\s+/g, ' ').slice(0, 300)}`);
+    });
     this.actors[who] = { who, person, context, page, started: performance.now() };
     return page;
   }
