@@ -234,6 +234,8 @@ A set that is another organisation's house style is refused until you add `--con
 
 Some sets leave the logo to the administrator, Baarn among them. The demo ships such logos in [styles/](../styles/README.md) and uploads the one for the set you pick.
 
+The documents a case starts from wear the style too. A new Collegeadvies takes the style's organisation name, colour and logo instead of Zuiddrecht's (dossiq's `starting_documents_follow_house_style`, switched on by every style switch).
+
 | Organisation | Set | How to bring it up | Own data |
 |---|---|---|---|
 | Gemeente Zuiddrecht | `zuiddrecht` | `./demo up municipality` | yes |
