@@ -559,11 +559,12 @@ class Movie {
         const more = toggleRow.filter({ hasText: /\b(More|Meer)\b/i }).or(toggleRow)
           .or(scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\b/i, visible: true }))
           .first();
-        if (await more.isVisible().catch(() => false)) await more.click();
+        // The menu animates open; a plain click can wait for it forever.
+        if (await more.isVisible().catch(() => false)) await more.click({ force: true, timeout: 5000 }).catch(() => log('apps menu: More did not take the click'));
         else log(`apps menu: no More toggle to unfold for ${list[0]}`);
       }
       const item = find();
-      if (await this.appears(item, 3000)) return this.ready(page, { ...opts, go: () => item.click() });
+      if (await this.appears(item, 3000)) return this.ready(page, { ...opts, go: () => item.click({ force: true, timeout: 5000 }) });
       const tiles = await page.locator('.app-menu__grid a.app-item').evaluateAll((els) => els
         .map((el) => `${(el.textContent || '').trim().split(/\s+/)[0]}=${el.getAttribute('href')}${el.offsetParent ? '' : ' (hidden)'}`)).catch(() => []);
       if (tiles.length) log(`apps menu has no ${list[0]} (${app}): ${tiles.join(', ')}`);
