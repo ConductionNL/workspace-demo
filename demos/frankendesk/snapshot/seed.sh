@@ -122,7 +122,7 @@ occ pipelinq:demo:seed
 # the beleidsnota case type with its Deck board, and decidiq's approval route
 # and draft decision). Ines, Anneli, Lukas and Matteo come from the Launchpad
 # seed, so the set adopts them; its dates follow the day the demo is viewed.
-occ dossiq:package:install organisatie-onboarding werkplek-beheer beleidsnota
+occ dossiq:package:install organisatie-onboarding werkplek-beheer beleidsnota burgerzaken woo-verzoek
 export OC_PASS="$password"
 occ openregister:example-set:install frankendesk --adopt ines --adopt anneli --adopt lukas --adopt matteo --password-from-env --daily
 unset OC_PASS
