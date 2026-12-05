@@ -675,12 +675,12 @@ class Movie {
       .or(note.locator('a[href]'))
       .first();
     const target = (await link.count()) ? link : note;
+    const before = page.url();
     await this.ready(page, { ...opts, go: () => target.click() });
-    // Arrived only when the bell is closed and the page itself shows the case.
-    if (await note.isVisible().catch(() => false)) {
-      await page.keyboard.press('Escape').catch(() => {});
-      return false;
-    }
+    // Arrived when the page moved on; the bell may stay open over it.
+    const moved = page.url() !== before;
+    if (await note.isVisible().catch(() => false)) await page.keyboard.press('Escape').catch(() => {});
+    if (!moved) return false;
     return !opts.until || (await opts.until.first().isVisible().catch(() => false));
   }
 
