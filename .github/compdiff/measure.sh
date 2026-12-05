@@ -119,4 +119,17 @@ if [ -n "${COMPDIFF_BUSINESS_USER:-}" ] && [ "$demo" = kvk ]; then
     ) || true
 fi
 
+# Browser probe (lane KPB): the same sign-in through the portal form in Chromium.
+if [ -n "${COMPDIFF_BUSINESS_USER:-}" ] && [ "$demo" = kvk ]; then
+    (
+        set +e
+        pw=$(mktemp -d)
+        npm install --prefix "$pw" --no-save --no-audit --no-fund playwright@1.63.0 >/dev/null 2>&1
+        CHROME=$(command -v google-chrome || command -v google-chrome-stable || true) \
+        PLAYWRIGHT_MODULE="$pw/node_modules/playwright" \
+            timeout 180 node "$here/signin-probe.mjs" "$base" "$COMPDIFF_BUSINESS_USER" "$COMPDIFF_BUSINESS_PASSWORD" "$out/signin-browser.txt" \
+            > "$out/signin-browser.log" 2>&1
+    ) || true
+fi
+
 "$here/run.sh" "$ds" "$specs" "$out" $baseline
