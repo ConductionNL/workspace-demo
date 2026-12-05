@@ -529,7 +529,9 @@ class Movie {
       const byText = scope.locator(`a${outsideNav}, button${outsideNav}, [role=menuitem]${outsideNav}`).filter({ hasText: start, visible: true });
       const find = () => (tile ? tile.filter({ visible: true }).or(byText) : byText).first();
       if (!(await this.appears(find(), 3000))) {
-        const more = scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\s*$/i, visible: true }).first();
+        const more = page.locator('.app-menu__grid [data-thematiq-row="toggle"] > button').filter({ visible: true })
+          .or(scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\s*$/i, visible: true }))
+          .first();
         if (await more.isVisible().catch(() => false)) await more.click();
       }
       const item = find();
