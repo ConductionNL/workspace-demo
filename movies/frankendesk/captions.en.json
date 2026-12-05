@@ -1,0 +1,219 @@
+{
+  "login": {
+    "start": {
+      "text": "La Frankendesk: working from the mailbox",
+      "icon": "government"
+    }
+  },
+  "mail": {
+    "inbox": {
+      "text": "Inês starts her day in the mailbox",
+      "icon": "inbox"
+    },
+    "read": {
+      "text": "Anneli sends the draft hot-desking policy and wants comments by Friday",
+      "icon": "read"
+    }
+  },
+  "link": {
+    "panel": {
+      "text": "Under Connections, Inês looks up the case for this mail",
+      "icon": "search",
+      "target": ".or-mail-sidebar"
+    },
+    "done": {
+      "text": "The mail is now on case 2026-0421, the hot-desking policy",
+      "icon": "link",
+      "target": ".or-mail-object-card"
+    }
+  },
+  "note": {
+    "add": {
+      "text": "From the mail, Inês puts a note on the case",
+      "icon": "note"
+    }
+  },
+  "task": {
+    "add": {
+      "text": "And a task with a deadline: Anneli wants the comments by Friday",
+      "icon": "deadline"
+    },
+    "assign": {
+      "text": "She assigns the task to herself, in her own task list",
+      "icon": "person",
+      "target": "[data-testid=or-add-to-item-assignee]"
+    }
+  },
+  "card": {
+    "add": {
+      "text": "The work itself goes on the Hot-desking policy board as a card",
+      "icon": "deck"
+    },
+    "done": {
+      "text": "Note, task and card, all from one mail",
+      "icon": "mail",
+      "target": ".or-mail-object-card"
+    }
+  },
+  "deck": {
+    "board": {
+      "text": "The Hot-desking policy board in Deck, with the new card under Incoming",
+      "icon": "deck",
+      "target": "[data-cy-stack=\"Incoming\"]"
+    },
+    "card": {
+      "text": "The card points back to the mail",
+      "icon": "link",
+      "target": ".app-sidebar"
+    },
+    "start": {
+      "text": "Inês picks up the card",
+      "icon": "take",
+      "target": "[data-cy-stack=\"In progress\"]"
+    },
+    "decision": {
+      "text": "The brief is written: the card moves to For decision",
+      "icon": "move",
+      "target": "[data-cy-stack=\"For decision\"]"
+    },
+    "done": {
+      "text": "The policy is adopted: the card moves to Done",
+      "icon": "done",
+      "target": "[data-cy-stack=\"Done\"]"
+    }
+  },
+  "case": {
+    "open": {
+      "text": "Case 2026-0421 in Dossiq: the hot-desking policy for the Joint Office",
+      "icon": "case"
+    },
+    "note": {
+      "text": "The note from the mail is on the case",
+      "icon": "note"
+    }
+  },
+  "document": {
+    "open": {
+      "text": "Inês writes a policy brief for this case",
+      "icon": "new-document"
+    },
+    "type": {
+      "text": "The case type gives the template: a brief with key points and approvals",
+      "icon": "template"
+    },
+    "editor": {
+      "text": "The brief in Euro-Office, right in the browser",
+      "icon": "document"
+    },
+    "typed": {
+      "text": "She writes the desk release rule into the brief; it is filed on the case at once",
+      "icon": "write"
+    }
+  },
+  "decision": {
+    "list": {
+      "text": "In Decidiq the decision on the policy is ready",
+      "icon": "decision"
+    },
+    "open": {
+      "text": "The decision belongs to the case and the brief",
+      "icon": "link"
+    },
+    "route": {
+      "text": "Inês sends the brief for approval",
+      "icon": "send",
+      "target": "[data-testid=decision-send-for-approval]"
+    },
+    "send": {
+      "text": "Along the route: legal advice first, then the head of unit signs it off",
+      "icon": "route"
+    },
+    "sent": {
+      "text": "The route is running, legal advice is up first",
+      "icon": "route"
+    },
+    "done": {
+      "text": "Two of two stages decided: the policy is adopted",
+      "icon": "done",
+      "target": "[data-testid=route-progress]"
+    }
+  },
+  "advice": {
+    "notified": {
+      "text": "Matteo gets a notification in his browser right away",
+      "icon": "bell"
+    },
+    "task": {
+      "text": "On his Today the task is already under My tasks",
+      "icon": "task"
+    },
+    "bell": {
+      "text": "The same notification waits under the bell",
+      "icon": "bell"
+    },
+    "open": {
+      "text": "The legal advice is assigned to him",
+      "icon": "person",
+      "target": ".notification"
+    },
+    "done": {
+      "text": "Matteo approves, straight from the notification",
+      "icon": "approve"
+    }
+  },
+  "decide": {
+    "notified": {
+      "text": "Then it is the head of unit's turn: Lukas is notified at once",
+      "icon": "bell"
+    },
+    "task": {
+      "text": "The sign-off is under his My tasks",
+      "icon": "task"
+    },
+    "bell": {
+      "text": "Lukas opens the bell",
+      "icon": "bell"
+    },
+    "open": {
+      "text": "The sign-off by the head of unit is his",
+      "icon": "sign",
+      "target": ".notification"
+    },
+    "done": {
+      "text": "Signed off, without opening another screen",
+      "icon": "done"
+    }
+  },
+  "today": {
+    "start": {
+      "text": "Back on Today, Inês sees it all together again",
+      "icon": "dashboard"
+    },
+    "tasks": {
+      "text": "Her task from the mail",
+      "icon": "task"
+    },
+    "notes": {
+      "text": "Her note on the mail, with its case",
+      "icon": "note"
+    },
+    "deck": {
+      "text": "The card on the Hot-desking policy board",
+      "icon": "deck"
+    },
+    "decisions": {
+      "text": "And her paper for decision: adopted",
+      "icon": "decision"
+    }
+  },
+  "team": {
+    "decisions": {
+      "text": "On the Digital policy unit page, Lukas sees his unit's decisions",
+      "icon": "team"
+    },
+    "end": {
+      "text": "Working from the mailbox: from mail to decision",
+      "icon": "mail"
+    }
+  }
+}

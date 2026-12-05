@@ -32,6 +32,7 @@ services:
     environment:
       # Euro-Office reaches Nextcloud by its service name.
       NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8700}}
       SNAPSHOT_LANGUAGE: en
       DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
       OFFICE_URL: ${OFFICE_URL:-http://localhost:8701/}
