@@ -61,7 +61,42 @@ occ config:app:set thematiq menu.externalApps --value='[{"id":"keycloak","title"
 occ config:app:set thematiq menu.showCreateRow --value=false
 occ config:app:set thematiq menu.showCreateButton --value=false
 occ config:app:set thematiq menu.showContactsMenu --value=false
-occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity"]'
+occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","mail"]'
+# Nextcloud 34 ends the apps menu with an "App store" tile for accounts
+# without admin rights; board AppMenu has none. Core's own switch hides it.
+occ config:app:set core appstore_link_shown --value=false --type=boolean
+# Board AppMenu's twelve apps fit above the fold, so the menu needs no "Meer"
+# toggle and its footer shows "Appmenu instellen" and "12 apps, 4 systemen".
+occ config:app:set thematiq menu.rowsAboveFold --value=3
+# Board AppMenu lists twelve apps in this order (Ruben, 5 Dec: install the
+# parts the boards show). Docs, Euro-Office, Element, OpenProject and XWiki
+# have no navigation entry of their own, so each is a link tile (a grouped
+# app with a local href): Nextcloud forwards /docs/, /element/, /openproject/
+# and /xwiki/ to the compose profiles of the same names (image/apache.conf);
+# Euro-Office opens documents from Files. The other texts and glyphs are the
+# frankendesk set's own; an administrator's groups replace the set's list.
+occ config:app:set thematiq app_menu_config --value='{
+  "groups": [{"title": {"nl": "Apps", "en": "Apps"}, "apps": [
+    {"id": "launchpad", "title": {"nl": "Vandaag", "en": "Today"}, "description": {"nl": "launchpad, de start van de dag", "en": "launchpad, the start of the day"}},
+    {"id": "dossiq", "description": {"nl": "zaken gedeelde werkplekken", "en": "shared workplace cases"}},
+    {"id": "pipelinq", "description": {"nl": "organisaties en contact", "en": "organisations and contact"}},
+    {"id": "files", "title": {"nl": "Bestanden", "en": "Files"}, "description": {"nl": "documenten en mappen", "en": "documents and folders"}},
+    {"id": "docs", "title": {"nl": "Docs", "en": "Docs"}, "description": {"nl": "samen schrijven", "en": "writing together"}, "href": "/docs/"},
+    {"id": "eurooffice", "title": {"nl": "Euro-Office", "en": "Euro-Office"}, "description": {"nl": "tekst, rekenblad, presentatie", "en": "text, spreadsheet, presentation"}, "href": "/apps/files/"},
+    {"id": "calendar", "title": {"nl": "Agenda", "en": "Calendar"}, "description": {"nl": "afspraken en zalen", "en": "appointments and rooms"}},
+    {"id": "element", "title": {"nl": "Element", "en": "Element"}, "description": {"nl": "gesprekken en kanalen", "en": "conversations and channels"}, "href": "/element/"},
+    {"id": "spreed", "title": {"nl": "Meet", "en": "Meet"}, "description": {"nl": "videogesprekken", "en": "video calls"}},
+    {"id": "openproject", "title": {"nl": "OpenProject", "en": "OpenProject"}, "description": {"nl": "projecten en planning", "en": "projects and planning"}, "href": "/openproject/"},
+    {"id": "xwiki", "title": {"nl": "XWiki", "en": "XWiki"}, "description": {"nl": "runbooks en kennis", "en": "runbooks and knowledge"}, "href": "/xwiki/"},
+    {"id": "contacts", "title": {"nl": "Contacten", "en": "Contacts"}, "description": {"nl": "collega'"'"'s van het bureau", "en": "colleagues at the office"}}
+  ]}],
+  "app_icons": {
+    "docs": {"path": "M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v6h6M8 13h8M8 17h5", "stroke": 1.6},
+    "element": {"path": "M4 5h16v11H9l-5 4zM8 9h8M8 12h5", "stroke": 1.6},
+    "openproject": {"path": "M4 5h16v2H4zM4 11h10v2H4zM4 17h13v2H4z", "stroke": 1.6},
+    "xwiki": {"path": "M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11", "stroke": 1.6}
+  }
+}'
 
 # Demo users, groups and boards, with their texts in English and Dutch.
 occ launchpad:demo:load --seed=frankendesk-boards --retire-showcases --password="$password"
@@ -96,13 +131,14 @@ done
 # team lead oversees the whole unit's cases, so she is a controller (the kvk set
 # does the same for Ruud).
 occ group:adduser controllers anneli
-# Board Header: Ines's top bar pins Today, Files, Dossiq and Calendar beside
+# Board Header: Ines's top bar pins Today, Files, Docs, Dossiq and Calendar beside
 # the apps button (thematiq's per-person pins, the same setting a drag onto the
 # bar saves), and her role reads under her name (the account's role property).
 # The names beside the pinned apps, as the board's links (thematiq's "Show
 # titles in the top bar").
 occ config:app:set thematiq menu.topBarTitles --value=true
-occ user:setting ines thematiq menu.pinned '["launchpad","files","dossiq","calendar"]'
+# Docs is a link tile; thematiq#2937 draws a pin for one.
+occ user:setting ines thematiq menu.pinned '["launchpad","files","docs","dossiq","calendar"]'
 occ user:profile ines role 'Adviseur gedeelde werkplekken'
 # Board Sidebar: Ines pinned two views of Dossiq's case list under My views
 # (Dossiq's frankendesk example set ships them as default views); the list is
