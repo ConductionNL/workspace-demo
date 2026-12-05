@@ -1,6 +1,6 @@
 {
   "title": "Baarn: van mail tot collegebesluit",
-  "description": "Lars makes a College-besluit case from the alderman's mail and writes the collegeadvies, Marleen initials it for the college agenda, and Karin records the college's decision, in Gemeente Baarn's house style. The house style belongs to Gemeente Baarn and is used with its permission (confirmed 3 December 2026); the people and data are Zuiddrecht's and made up",
+  "description": "Lars makes a College-besluit case from the alderman's mail and writes the collegeadvies, Marleen initials it for the college agenda, and Karin records the college's decision, in Gemeente Baarn's house style. The house style belongs to Gemeente Baarn and is used with its permission (confirmed 3 December 2026); the people and data are made up",
   "setup": "municipality",
   "demo": "zuiddrecht",
   "app": "dossiq",
@@ -36,19 +36,19 @@
   "actors": {
     "lars": {
       "name": "Lars de Koning",
-      "role": "Beleidsadviseur verkeer, Gemeente Zuiddrecht",
+      "role": "Beleidsadviseur verkeer, Gemeente Baarn",
       "user": "lars.dekoning",
       "password": "Zuiddrecht-demo-2026!"
     },
     "marleen": {
       "name": "Marleen Postma",
-      "role": "Teamleider, Gemeente Zuiddrecht",
+      "role": "Teamleider, Gemeente Baarn",
       "user": "marleen.postma",
       "password": "Zuiddrecht-demo-2026!"
     },
     "karin": {
       "name": "Karin Verbeek",
-      "role": "Wethouder verkeer en openbare ruimte, Gemeente Zuiddrecht",
+      "role": "Wethouder verkeer en openbare ruimte, Gemeente Baarn",
       "user": "karin.verbeek",
       "password": "Zuiddrecht-demo-2026!"
     }
