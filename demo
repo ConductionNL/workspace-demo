@@ -98,7 +98,35 @@ rename_texts() {
             echo "Could not rename $from to $to: launchpad:demo:rename needs launchpad#3428 or later." >&2
         fi
         rename_projects "$from" "$to"
+        rename_account_emails "$from" "$to"
     done < "$file"
+}
+
+# Replaces $1 by $2, both lowercased, in the domain of every account's email
+# address (pieter@zuiddrecht.example becomes pieter@baarn.example), so the
+# people widgets and profiles speak of the style's organisation too. The
+# local part stays; an address without the name is left alone.
+rename_account_emails() {
+    local from to uid email count=0
+    from=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
+    to=$(printf '%s' "$2" | tr '[:upper:]' '[:lower:]')
+    while IFS=$'\t' read -r uid email; do
+        [ -n "$uid" ] || continue
+        if occ user:setting "$uid" settings email "$email" < /dev/null > /dev/null; then
+            count=$((count + 1))
+        else
+            echo "Could not set the email address of $uid to $email." >&2
+        fi
+    done < <(occ user:list --info --output=json < /dev/null 2>/dev/null \
+        | dc exec -T nextcloud php -r '
+            [$from, $to] = [$argv[1], $argv[2]];
+            foreach (json_decode(stream_get_contents(STDIN), true) ?: [] as $uid => $info) {
+                $email = (string)($info["email"] ?? "");
+                $at = strrpos($email, "@");
+                if ($at === false || strpos(substr($email, $at), $from) === false) { continue; }
+                echo $uid, "\t", substr($email, 0, $at) . str_replace($from, $to, substr($email, $at)), "\n";
+            }' "$from" "$to")
+    echo "Renamed $from to $to in $count account email address(es)."
 }
 
 # Replaces $1 by $2 in the names of the demo's OpenProject projects (the
