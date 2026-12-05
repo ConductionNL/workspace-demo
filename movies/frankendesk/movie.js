@@ -192,6 +192,12 @@ async function inesMail(page) {
     await movie.uncard(page);
     await hit.click();
     await movie.settle(page, 6000, 1500);
+    // Linking is a slow request; a click that did not take is tried once more.
+    const linked = panel.locator('.or-mail-object-card').filter({ hasText: CASE }).first();
+    if (!(await movie.appears(linked, 10000)) && (await hit.isVisible().catch(() => false))) {
+      log('the link did not take; clicking the match again');
+      await movie.ready(page, { go: () => hit.click(), until: linked });
+    }
   });
 }
 
