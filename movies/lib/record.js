@@ -627,6 +627,15 @@ class Movie {
     if (await this.appears(list, 3000)) {
       await this.ready(page, { go: () => list.click() });
       if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+      // A preset filter (such as the viewer's own team) can hide the case: clear it.
+      const clear = page.locator('#app-content, #app-content-vue, main')
+        .getByRole('button', { name: /^\s*(Alles wissen|Filters wissen|Wis filters|Clear all|Clear filters)\s*$/i })
+        .or(page.locator('#app-content, #app-content-vue, main').getByRole('link', { name: /^\s*(Alles wissen|Filters wissen|Clear all)\s*$/i }))
+        .first();
+      if (await clear.isVisible().catch(() => false)) {
+        await this.ready(page, { go: () => clear.click() });
+        if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+      }
       // Not on the list's first page: the list's own search narrows it down.
       const search = page.locator('#app-content, #app-content-vue, main')
         .locator('input[type=search], input[placeholder*="oek" i], input[placeholder*="earch" i]').first();
