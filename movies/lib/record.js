@@ -529,7 +529,9 @@ class Movie {
       const byText = scope.locator(`a${outsideNav}, button${outsideNav}, [role=menuitem]${outsideNav}`).filter({ hasText: start, visible: true });
       const find = () => (tile ? tile.filter({ visible: true }).or(byText) : byText).first();
       if (!(await this.appears(find(), 3000))) {
-        const more = scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\s*$/i, visible: true }).first();
+        const more = page.locator('.app-menu__grid [data-thematiq-row="toggle"] > button').filter({ visible: true })
+          .or(scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\s*$/i, visible: true }))
+          .first();
         if (await more.isVisible().catch(() => false)) await more.click();
       }
       const item = find();
@@ -566,8 +568,14 @@ class Movie {
     if (await this.openItem(page, title, opts)) return;
     await this.openApp(page, ['Dossiq', 'Zaken', 'Cases'], `${this.base}/apps/dossiq/`);
     if (await this.openItem(page, title, opts)) return;
-    const list = page.getByRole('link', { name: /^\s*(Mijn zaken|Alle zaken|My cases|All cases)\s*$/i }).first();
-    if (await list.isVisible().catch(() => false)) {
+    // The list's entry may carry a count ('Alle zaken 12') and may sit in the
+    // collapsed 'Mijn werk' group, which only its chevron opens.
+    const list = page.getByRole('link', { name: /^\s*(Alle zaken|Mijn zaken|All cases|My cases)\b/i }).first();
+    if (!(await list.isVisible().catch(() => false))) {
+      const chevron = page.getByTestId('cn-nav-entry-WorkGroup').getByRole('button', { name: /^\s*(Open menu|Menu openen|Collapse menu)\s*$/i }).first();
+      if (await chevron.isVisible().catch(() => false)) await chevron.click();
+    }
+    if (await this.appears(list, 3000)) {
       await this.ready(page, { go: () => list.click() });
       if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
       // Not on the list's first page: the list's own search narrows it down.
