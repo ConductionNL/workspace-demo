@@ -534,7 +534,7 @@ class Movie {
     if (await pin.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => pin.click() });
     // A link on the page into the app, such as a Today widget's header ('Unread mail').
     if (app) {
-      const content = '#app-content, #app-content-vue, main';
+      const content = '#app-content, #app-content-vue, main, .or-mail-sidebar, #app-sidebar, #app-sidebar-vue, aside';
       const link = page.locator(content).locator(`a[href*="/apps/${app}/"], a[href$="/apps/${app}"]`).filter({ visible: true }).first();
       if (await link.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => link.click() });
     }
@@ -560,7 +560,11 @@ class Movie {
           .or(scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\b/i, visible: true }))
           .first();
         // The menu animates open; a plain click can wait for it forever.
-        if (await more.isVisible().catch(() => false)) await more.click({ force: true, timeout: 5000 }).catch(() => log('apps menu: More did not take the click'));
+        if (await more.isVisible().catch(() => false)) {
+          await more.click({ force: true, timeout: 5000 }).catch(() => log('apps menu: More did not take the click'));
+          const state = await more.evaluate((el) => `"${(el.textContent || '').trim()}" expanded=${el.getAttribute('aria-expanded')}`).catch(() => '');
+          log(`apps menu: clicked More ${state}`);
+        }
         else log(`apps menu: no More toggle to unfold for ${list[0]}`);
       }
       const item = find();
