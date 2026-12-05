@@ -15,6 +15,8 @@ const movie = new Movie(__dirname);
 const { base, log } = movie;
 const caseId = process.env.CASE_ID;
 const orgId = process.env.ORG_ID;
+// The registration case and the company, as Dossiq lists them.
+const CASE = 'Bakkerij De Gouden Korst';
 const repo = path.join(__dirname, '..', '..');
 
 // Finds the form field whose label starts with the given text (a pattern):
@@ -100,7 +102,7 @@ async function sanneMailToCase(page) {
 
 async function sanneHandlesRegistration(page) {
   await movie.step('case', page, async () => {
-    await movie.visit(page, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByText('Adres in de BAG') });
+    await movie.openCase(page, CASE, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByText('Adres in de BAG') });
     await movie.card(page, 'case.open');
     await page.getByText('Adres in de BAG').first().scrollIntoViewIfNeeded();
     await movie.card(page, 'case.bag');
@@ -133,7 +135,9 @@ async function sanneHandlesRegistration(page) {
   });
   await movie.step('document', page, async () => {
     const row = page.locator('tr', { hasText: 'Bevestiging inschrijving' }).first();
-    await movie.visit(page, `${base}/apps/dossiq/cases/${caseId}?_tab=case-files`, { until: row });
+    const files = page.locator('#app-content, #app-content-vue, main').getByRole('tab', { name: /^\s*(Documenten|Bestanden|Files|Documents)\b/ }).first();
+    if (await files.isVisible().catch(() => false)) await movie.ready(page, { go: () => files.click(), until: row });
+    else await movie.visit(page, `${base}/apps/dossiq/cases/${caseId}?_tab=case-files`, { until: row });
     if (!(await row.isVisible().catch(() => false))) {
       log('no confirmation letter in the case; document step skipped');
       return;
@@ -154,14 +158,14 @@ async function sanneHandlesRegistration(page) {
         }
       },
     });
-    if (editor) await editor.getByRole('button', { name: 'OK' }).click({ timeout: 2000 }).catch(() => {});
+    await movie.hideEditorTips(editor);
     await page.mouse.click(800, 400);
     await movie.pause(page, 600);
     await page.keyboard.press('Control+End');
     await page.keyboard.press('Enter');
     await page.keyboard.type('Extra handelsnaam: De Gouden Korst Banket', { delay: 55 });
     await movie.card(page, 'document.typed');
-    await movie.visit(page, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByRole('button', { name: 'Inschrijving bevestigen' }) });
+    await movie.openCase(page, CASE, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByRole('button', { name: 'Inschrijving bevestigen' }) });
   });
   await movie.step('register', page, async () => {
     await movie.card(page, 'register.start', 2000);
@@ -199,7 +203,13 @@ async function sanneCreatesAccount(page) {
   let secret = '';
   await movie.step('account', page, async () => {
     const more = page.getByRole('button', { name: 'Meer' }).first();
-    await movie.visit(page, `${base}/apps/dossiq/organisations/${orgId}`, { until: more });
+    // From the case to the company: Ondernemingen in Dossiq's navigation, then its row.
+    const companies = page.getByRole('link', { name: /^\s*(Ondernemingen|Organisaties)\s*$/ }).first();
+    if (await companies.isVisible().catch(() => false)) await movie.ready(page, { go: () => companies.click() });
+    if (!(await movie.openItem(page, CASE, { until: more, wait: 8000 }))) {
+      log('company not listed; opened by url');
+      await movie.visit(page, `${base}/apps/dossiq/organisations/${orgId}`, { until: more });
+    }
     await more.waitFor({ timeout: 30000 });
     await movie.card(page, 'account.open');
     await more.click();
@@ -298,7 +308,9 @@ async function waitForMoveCase() {
 
 async function fennaSeesMoveCase(page) {
   await movie.step('move-case', page, async () => {
-    await movie.visit(page, `${base}/index.php/apps/portaliq/site?portal=mijn-kvk&route=%2Fmijn%2Fdossiq%2FmijnZaken`, { until: page.getByText('Verhuizing doorgeven') });
+    const mine = page.getByRole('link', { name: /^\s*Mijn zaken\s*$/ }).first();
+    if (await movie.appears(mine, 8000)) await movie.ready(page, { go: () => mine.click(), until: page.getByText('Verhuizing doorgeven') });
+    else await movie.visit(page, `${base}/index.php/apps/portaliq/site?portal=mijn-kvk&route=%2Fmijn%2Fdossiq%2FmijnZaken`, { until: page.getByText('Verhuizing doorgeven') });
     await movie.card(page, 'moveCase.list');
     // With one case, Mijn zaken may open it straight away.
     const link = page.getByRole('link', { name: 'Verhuizing doorgeven' });
@@ -355,7 +367,9 @@ async function watchStatus(page, card, expect) {
     log('move case', id);
     await movie.shot('fenna', () => fennaSeesMoveCase(fenna));
     await movie.shot('sanne', async () => {
-      await movie.visit(sanne, `${base}/apps/dossiq/cases/${id}`, { until: sanne.getByRole('button', { name: 'Volgende stap' }) });
+      // Sanne finds the move on her start page, as her work comes in.
+      await movie.openApp(sanne, ['Intranet', 'Vandaag', 'Start'], `${base}/apps/launchpad/`);
+      await movie.openCase(sanne, 'Verhuizing doorgeven', `${base}/apps/dossiq/cases/${id}`, { until: sanne.getByRole('button', { name: 'Volgende stap' }) });
       await movie.card(sanne, 'handle.queue');
       await act(sanne, 'In behandeling nemen', 'Ik pak de verhuizing van Bakkerij De Gouden Korst op.', 'handle.take');
     });

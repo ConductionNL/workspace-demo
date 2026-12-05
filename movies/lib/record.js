@@ -140,6 +140,9 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // The film bible's pacing without a voice: a line stays fully readable for
 // 1 s plus 0.35 s per word, at least 2 s, after its entrance.
+// Escapes text for use inside a regular expression.
+const escapeRe = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const readingMs = (text) => {
   const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
   return Math.max(2000, 1000 + 350 * words);
@@ -243,6 +246,12 @@ class Movie {
     page.movieWho = who;
     page.movieMouse = { x: SIZE.width / 2, y: SIZE.height / 2 };
     this.glideClicks(page);
+    // A refused API call is logged with its status, so a step that silently did nothing shows why.
+    page.on('response', (response) => {
+      if (response.status() < 400 || !/\/(api|ocs)\//.test(response.url())) return;
+      const url = new URL(response.url());
+      log(`${who}: ${response.status()} ${response.request().method()} ${url.pathname}`);
+    });
     // Every request slower than half a second goes into perf.json, with the step it fell in.
     page.on('requestfinished', (request) => {
       const t = request.timing();
@@ -471,16 +480,134 @@ class Movie {
     // The last paint after the spinners went.
     await page.waitForTimeout(300);
     const t1 = this.clock(who);
-    // The cut starts after the click inside go was seen, never on it.
+    // The cut starts once the click and the start of the page change were seen.
     // Nor before the card has had its full reading time on screen.
     const readEnd = ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
-    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.35, readEnd);
+    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.6, readEnd);
     if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
+    // The new screen has a moment before the next card or action.
+    if (go) await this.look(page, 600);
   }
 
   // Opens url off camera (see ready).
   async visit(page, url, opts = {}) {
     await this.ready(page, { ...opts, go: () => page.goto(url) });
+  }
+
+  // Opens an app the way a person does: its pin in the top bar, else the apps
+  // menu. The url is the last resort, and is logged, because the viewer then
+  // sees a jump instead of a step.
+  async openApp(page, names, url, opts = {}) {
+    const list = [].concat(names);
+    const name = new RegExp(`^\\s*(${list.map(escapeRe).join('|')})\\s*$`, 'i');
+    await this.linger(page);
+    // thematiq's top bar: a pin per app id, the apps menu behind the waffle, a tile per app.
+    const app = (String(url).match(/\/apps\/([^/?#]+)/) || [])[1] || '';
+    const byId = app ? page.locator(`#header nav.thematiq-app-pins a[data-thematiq-pin="${app}"]`) : null;
+    const byName = page.locator('a.thematiq-app-pins__pin, #header nav a, header nav a').filter({ hasText: name });
+    const pin = (byId ? byId.or(byName) : byName).first();
+    // An editor or viewer over the page hides the top bar: close it first.
+    const close = page.locator('#viewer, .viewer, [class*="viewer"], [class*="editor"]').getByRole('button', { name: /^\s*(Sluiten|Close)\s*$/ }).first();
+    if (!(await pin.isVisible().catch(() => false)) && (await close.isVisible().catch(() => false))) {
+      await this.ready(page, { go: () => close.click() });
+    }
+    if (await pin.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => pin.click() });
+    const header = page.locator('#header, header');
+    const menu = page.locator('.app-menu__waffle')
+      .or(header.getByRole('button', { name: /\b(apps?|menu|applicaties|toepassingen)\b/i }))
+      .or(header.locator('button[aria-haspopup], [role=button][aria-haspopup]'))
+      .first();
+    if (await menu.isVisible().catch(() => false)) {
+      await menu.click();
+      // A tile's name starts with the app's name and goes on with its description.
+      const start = new RegExp(`^\\s*(${list.map(escapeRe).join('|')})(\\s|$)`, 'i');
+      const panelId = await menu.getAttribute('aria-controls').catch(() => null);
+      const scope = panelId ? page.locator(`[id="${panelId}"]`) : page.locator('body');
+      // Tiles and buttons of the menu, never the app's own navigation ('Mail settings').
+      const outsideNav = ':not(#app-navigation *):not(#app-navigation-vue *):not(.app-navigation *)';
+      const tile = app ? page.locator(`.app-menu__grid a.app-item[href*="/apps/${app}/"]`) : null;
+      const byText = scope.locator(`a${outsideNav}, button${outsideNav}, [role=menuitem]${outsideNav}`).filter({ hasText: start, visible: true });
+      const find = () => (tile ? tile.filter({ visible: true }).or(byText) : byText).first();
+      if (!(await this.appears(find(), 3000))) {
+        const more = scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\s*$/i, visible: true }).first();
+        if (await more.isVisible().catch(() => false)) await more.click();
+      }
+      const item = find();
+      if (await this.appears(item, 3000)) return this.ready(page, { ...opts, go: () => item.click() });
+      // Close the menu before the fallback: Escape, its button, then a click beside it.
+      await page.keyboard.press('Escape').catch(() => {});
+      if ((await menu.getAttribute('aria-expanded').catch(() => null)) === 'true') await menu.click().catch(() => {});
+      await page.mouse.click(SIZE.width - 20, SIZE.height - 20).catch(() => {});
+    }
+    log(`no visible way to ${list[0]}; opened by url`);
+    return this.visit(page, url, opts);
+  }
+
+  // Opens what is listed under text on the current page (a dashboard widget,
+  // an app's list, a linked card) by clicking it. False when it is not shown.
+  async openItem(page, text, opts = {}) {
+    const scope = page.locator('#app-content, #app-content-vue, #app-navigation-vue, main, #content, .or-mail-sidebar');
+    const item = scope.getByRole('link', { name: text, exact: true })
+      .or(scope.getByRole('row', { name: text }))
+      .or(scope.getByText(text, { exact: true }))
+      .first();
+    if (!(await this.appears(item, opts.wait || 4000))) return false;
+    await this.linger(page);
+    await this.ready(page, { ...opts, go: () => item.click() });
+    // A title that is only a heading does not open anything.
+    if (opts.until && !(await opts.until.first().isVisible().catch(() => false))) return false;
+    return true;
+  }
+
+  // Opens a case as a person does: from where it is listed on the current
+  // page (a dashboard widget, a linked card), else from the cases app's own
+  // list. The url is the last resort, and is logged.
+  async openCase(page, title, url, opts = {}) {
+    if (await this.openItem(page, title, opts)) return;
+    await this.openApp(page, ['Dossiq', 'Zaken', 'Cases'], `${this.base}/apps/dossiq/`);
+    if (await this.openItem(page, title, opts)) return;
+    const list = page.getByRole('link', { name: /^\s*(Mijn zaken|Alle zaken|My cases|All cases)\s*$/i }).first();
+    if (await list.isVisible().catch(() => false)) {
+      await this.ready(page, { go: () => list.click() });
+      if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+      // Not on the list's first page: the list's own search narrows it down.
+      const search = page.locator('#app-content, #app-content-vue, main')
+        .locator('input[type=search], input[placeholder*="oek" i], input[placeholder*="earch" i]').first();
+      if (await search.isVisible().catch(() => false)) {
+        await search.pressSequentially(title, { delay: 45 });
+        await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+        if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+      }
+    }
+    log(`case ${title} not listed; opened by url`);
+    await this.visit(page, url, opts);
+  }
+
+  // Takes Euro-Office's first-visit tips ('Nieuw: Meerpaginaweergave') and
+  // notices out of the editor frame, so no shot shows them.
+  async hideEditorTips(editor) {
+    if (!editor) return;
+    await editor.getByRole('button', { name: /^\s*(OK|Sluiten|Close|Begrepen|Got it)\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
+    await editor.evaluate(() => {
+      const hide = (el) => el && el.style.setProperty('display', 'none', 'important');
+      document.querySelectorAll('[class*="tooltip"], [class*="tip-"], [class*="-tip"], [class*="balloon"], [class*="hint"]').forEach((el) => {
+        const pos = getComputedStyle(el).position;
+        if (pos === 'absolute' || pos === 'fixed') hide(el);
+      });
+      for (const el of document.querySelectorAll('div, span, label')) {
+        if (!/^\s*(Nieuw|New)\b/.test(el.textContent || '') || el.children.length > 3) continue;
+        let box = el;
+        while (box && box !== document.body && !['absolute', 'fixed'].includes(getComputedStyle(box).position)) box = box.parentElement;
+        if (box && box !== document.body && box.getBoundingClientRect().width < 500) hide(box);
+      }
+    }).catch(() => {});
+  }
+
+  // Gives the screen the viewer is on a moment before the pointer leaves it,
+  // after the card on it has been read.
+  async linger(page, ms = 800) {
+    await this.read(page);
+    await this.look(page, ms);
   }
 
   // A pause for the viewer, not for the app.
