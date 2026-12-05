@@ -136,3 +136,15 @@ BEGIN
     $sql$, tickets);
 END
 $$;
+
+-- Board Header: the bell in Inês's top bar carries 2. seed.sh makes those two
+-- last; every earlier notification of hers (the example set, the Launchpad
+-- seed) is cleared, as she would with "Dismiss all".
+DELETE FROM oc_notifications
+WHERE "user" = 'ines'
+  AND notification_id NOT IN (
+      SELECT notification_id FROM oc_notifications
+      WHERE "user" = 'ines'
+      ORDER BY notification_id DESC
+      LIMIT 2
+  );
