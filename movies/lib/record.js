@@ -217,6 +217,7 @@ class Movie {
     this.gaps = {};
     this.readUntil = {};
     this.clickedAt = {};
+    this.readFrom = {};
     this.actors = {};
     this.log = log;
     this.perf = { steps: [], slow: [] };
@@ -406,14 +407,18 @@ class Movie {
     const wanted = hold && typeof hold === 'object' ? Math.max(hold.hold, reading) : null;
     const ms = wanted || (hold === undefined ? reading : Math.min(hold, reading));
     // On the monotonic clock: the wall clock of a WSL box can step back a second.
-    this.readUntil[who] = performance.now() + (wanted || reading);
+    this.readFrom[who] = performance.now();
+    this.readUntil[who] = this.readFrom[who] + (wanted || reading);
     entry.hold = +(this.clock(who) + (wanted || reading) / 1000 - entry.t).toFixed(3);
     await this.pause(page, ms);
   }
 
-  // Waits until the card on page has had its reading time.
-  async read(page) {
-    const left = (this.readUntil[page.movieWho] || 0) - performance.now();
+  // Waits until the card on page has had share of its reading time.
+  async read(page, share = 1) {
+    const who = page.movieWho;
+    const from = this.readFrom[who] || 0;
+    const until = from + share * ((this.readUntil[who] || 0) - from);
+    const left = until - performance.now();
     if (left > 0) await page.waitForTimeout(left);
   }
 
@@ -438,7 +443,8 @@ class Movie {
   // goes from the click straight to the page.
   async ready(page, { go, until, timeout = 30000 } = {}) {
     const who = page.movieWho;
-    await this.read(page);
+    // The action starts while the card is still read; the card stays up.
+    await this.read(page, go ? 0.6 : 1);
     const t0 = this.clock(who);
     if (go) await go();
     if (until) await (typeof until === 'function' ? until() : this.appears(until, timeout));
@@ -461,7 +467,9 @@ class Movie {
     await page.waitForTimeout(300);
     const t1 = this.clock(who);
     // The cut starts after the click inside go was seen, never on it.
-    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.35);
+    // Nor before the card has had its full reading time on screen.
+    const readEnd = ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
+    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.35, readEnd);
     if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
   }
 
