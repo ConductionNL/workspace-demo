@@ -555,6 +555,14 @@ class Movie {
     if (await list.isVisible().catch(() => false)) {
       await this.ready(page, { go: () => list.click() });
       if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+      // Not on the list's first page: the list's own search narrows it down.
+      const search = page.locator('#app-content, #app-content-vue, main')
+        .locator('input[type=search], input[placeholder*="oek" i], input[placeholder*="earch" i]').first();
+      if (await search.isVisible().catch(() => false)) {
+        await search.pressSequentially(title, { delay: 45 });
+        await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+        if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+      }
     }
     log(`case ${title} not listed; opened by url`);
     await this.visit(page, url, opts);
