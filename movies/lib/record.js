@@ -260,6 +260,22 @@ class Movie {
       const url = new URL(request.url());
       this.perf.slow.push({ who, step: this.currentStep, ms, method: request.method(), path: url.pathname + (url.search.length > 80 ? url.search.slice(0, 80) + '...' : url.search) });
     });
+    // Every app request that fails (status 400 or higher) goes into perf.json and
+    // the log, with the start of its answer: a click that "did not take" then
+    // says why in the run's own artifacts.
+    page.on('response', async (response) => {
+      if (response.status() < 400) return;
+      const url = new URL(response.url());
+      if (!/\/(apps|ocs|remote\.php)\//.test(url.pathname)) return;
+      const body = await response.text().catch(() => '');
+      const entry = { who, step: this.currentStep, status: response.status(), method: response.request().method(), path: url.pathname, body: body.slice(0, 400) };
+      (this.perf.failed ||= []).push(entry);
+      log(`request failed ${entry.status} ${entry.method} ${entry.path} ${entry.body.replace(/\s+/g, ' ').slice(0, 200)}`);
+    });
+    // Errors the page logs itself (an app's catch block), in the log too.
+    page.on('console', (message) => {
+      if (message.type() === 'error') log(`console error (${who}) ${message.text().replace(/\s+/g, ' ').slice(0, 300)}`);
+    });
     this.actors[who] = { who, person, context, page, started: performance.now() };
     return page;
   }
@@ -535,10 +551,11 @@ class Movie {
       const byText = scope.locator(`a${outsideNav}, button${outsideNav}, [role=menuitem]${outsideNav}`).filter({ hasText: start, visible: true });
       const find = () => (tile ? tile.filter({ visible: true }).or(byText) : byText).first();
       if (!(await this.appears(find(), 3000))) {
-        const more = page.locator('.app-menu__grid [data-thematiq-row="toggle"] > button').filter({ visible: true })
-          .or(scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\s*$/i, visible: true }))
+        const more = page.locator('.app-menu__grid [data-thematiq-row="toggle"] button').filter({ visible: true })
+          .or(scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\b/i, visible: true }))
           .first();
         if (await more.isVisible().catch(() => false)) await more.click();
+        else log(`apps menu: no More toggle to unfold for ${list[0]}`);
       }
       const item = find();
       if (await this.appears(item, 3000)) return this.ready(page, { ...opts, go: () => item.click() });
@@ -574,7 +591,15 @@ class Movie {
   // page (a dashboard widget, a linked card), else from the cases app's own
   // list. The url is the last resort, and is logged.
   async openCase(page, title, url, opts = {}) {
+    // A full-page editor shows no top bar: back, as a person would, often lands on the case.
+    const header = page.locator('#header, header').first();
+    if (!(await header.isVisible().catch(() => false))) {
+      await this.linger(page);
+      await this.ready(page, { go: () => page.goBack().catch(() => {}) });
+      if (opts.until && (await opts.until.first().isVisible().catch(() => false))) return;
+    }
     if (await this.openItem(page, title, opts)) return;
+    if (await this.openFromBell(page, title, opts)) return;
     await this.openApp(page, ['Dossiq', 'Zaken', 'Cases'], `${this.base}/apps/dossiq/`);
     if (await this.openItem(page, title, opts)) return;
     // The list's entry may carry a count ('Alle zaken 12') and may sit in the
@@ -618,6 +643,23 @@ class Movie {
         if (box && box !== document.body && box.getBoundingClientRect().width < 500) hide(box);
       }
     }).catch(() => {});
+  }
+
+  // Opens what a notification in the bell is about, by clicking it. False
+  // (with the bell closed again) when no notification mentions text.
+  async openFromBell(page, text, opts = {}) {
+    const bell = page.getByRole('button', { name: /^\s*(Meldingen|Notifications)/i }).or(page.locator('.notifications-button')).first();
+    if (!(await bell.isVisible().catch(() => false))) return false;
+    await this.linger(page);
+    await bell.click();
+    const note = page.locator('.notification').filter({ hasText: text }).first();
+    if (!(await this.appears(note, 4000))) {
+      await page.keyboard.press('Escape').catch(() => {});
+      return false;
+    }
+    const link = note.locator('a').filter({ hasText: text }).or(note.locator('.notification-subject, .notification-heading, a')).first();
+    await this.ready(page, { ...opts, go: () => link.click() });
+    return !opts.until || (await opts.until.first().isVisible().catch(() => false));
   }
 
   // Gives the screen the viewer is on a moment before the pointer leaves it,
