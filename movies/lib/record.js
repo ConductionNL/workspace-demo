@@ -678,6 +678,7 @@ class Movie {
     await bell.click();
     const note = page.locator('.notification').filter({ hasText: text }).first();
     if (!(await this.appears(note, 4000))) {
+      log(`bell: no notification about ${text}`);
       await page.keyboard.press('Escape').catch(() => {});
       return false;
     }
@@ -693,8 +694,9 @@ class Movie {
     // Arrived when the page moved on; the bell may stay open over it.
     const moved = page.url() !== before;
     if (await note.isVisible().catch(() => false)) await page.keyboard.press('Escape').catch(() => {});
-    if (!moved) return false;
-    return !opts.until || (await opts.until.first().isVisible().catch(() => false));
+    const arrived = !opts.until || (await opts.until.first().isVisible().catch(() => false));
+    log(`bell: clicked ${(await link.count()) ? 'its link' : 'the notification'}; moved=${moved} (${new URL(page.url()).pathname}) arrived=${arrived}`);
+    return moved && arrived;
   }
 
   // Gives the screen the viewer is on a moment before the pointer leaves it,
