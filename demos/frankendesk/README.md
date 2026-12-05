@@ -13,12 +13,13 @@ Open <http://localhost:8700> and log in as `ines` with password `Frankendesk-dem
 
 | Part | What it does | Where it comes from |
 |---|---|---|
-| [Nextcloud](https://nextcloud.com) 34 | Files, calendar, contacts, Deck, Talk and the workspace itself | openDesk, MijnBureau |
+| [Nextcloud](https://nextcloud.com) 34 | Files, calendar, contacts, Deck, Tasks, Talk and the workspace itself | openDesk, MijnBureau |
 | [thematiq](https://github.com/ConductionNL/thematiq) | Draws La Suite's design language over every Nextcloud page, with the `frankendesk` token set | Conduction |
 | [Launchpad](https://github.com/ConductionNL/launchpad) | The start page. Every user lands on their own dashboard. | Conduction |
 | [OpenRegister](https://github.com/ConductionNL/openregister) | Registers and objects | Conduction |
 | [dossiq](https://github.com/ConductionNL/dossiq) | Case handling: cases, tasks and deadlines | Conduction |
 | [pipelinq](https://github.com/ConductionNL/pipelinq) | Customer contact: clients, contacts and leads | Conduction |
+| [decidiq](https://github.com/ConductionNL/decidiq) | Decisions and their approval routes | Conduction |
 | [Keycloak](https://www.keycloak.org) | Holds the demo users. Nextcloud, Element, XWiki and Docs log in through it. | MijnBureau |
 
 The `frankendesk` token set uses La Suite's colours, type and shapes, with its own layout and the La Frankendesk logo. It carries no government logos.
