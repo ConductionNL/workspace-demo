@@ -52,8 +52,9 @@ occ theming:config name "La Frankendesk"
 occ theming:config slogan "Joint Office for Shared Workplaces"
 # Board AppMenu: the office's own systems under "Systemen van het bureau",
 # each opening in a new tab (thematiq's external apps, the list an
-# administrator keeps in Menu settings). The portals are fictional.
-occ config:app:set thematiq menu.externalApps --value='[{"id":"keycloak","title":"Keycloak","payoff":"accounts en realms","url":"http://localhost:8702/admin/","icon":{"library":"shield"},"order":0},{"id":"personeel","title":"Personeelsportaal","payoff":"verlof en declaraties","url":"https://personeel.frankendesk.example/","icon":{"library":"people"},"order":1},{"id":"uren","title":"Urenregistratie","payoff":"uren per werkplek","url":"https://uren.frankendesk.example/","icon":{"library":"chart"},"order":2},{"id":"status","title":"Statuspagina","payoff":"storing en onderhoud","url":"http://localhost:8700/status.php","icon":{"library":"support"},"order":3}]'
+# administrator keeps in Menu settings). The portals are fictional. Keycloak
+# and the staff portal take the line icons the board draws (thematiq#2959).
+occ config:app:set thematiq menu.externalApps --value='[{"id":"keycloak","title":"Keycloak","payoff":"accounts en realms","url":"http://localhost:8702/admin/","icon":{"library":"shield-line"},"order":0},{"id":"personeel","title":"Personeelsportaal","payoff":"verlof en declaraties","url":"https://personeel.frankendesk.example/","icon":{"library":"person-line"},"order":1},{"id":"uren","title":"Urenregistratie","payoff":"uren per werkplek","url":"https://uren.frankendesk.example/","icon":{"library":"chart"},"order":2},{"id":"status","title":"Statuspagina","payoff":"storing en onderhoud","url":"http://localhost:8700/status.php","icon":{"library":"support"},"order":3}]'
 
 # Boards AppMenu and Header draw no Create row, no quick add button and no
 # contacts button, and the Dashboard, Photos and Activity apps are not part of the menu (thematiq's
@@ -156,3 +157,15 @@ occ config:app:set pipelinq setup_dismissed_version --value=1
 # day the demo starts and gives every person a Mail account on the demo's
 # mail server.
 setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json
+
+# Board Header: the bell in Ines's top bar carries 2. These are the two;
+# snapshot/demo.sql clears the notifications earlier steps gave her (the
+# example set and the Launchpad seed), as she would with "Dismiss all". A
+# release without the notifications app's admin command leaves the bell
+# empty; the seed goes on.
+for msg in \
+    "Stadt Freiburg heeft de documenten voor 2026-0412 aangeleverd" \
+    "Anneli vraagt je de beleidsnota 2026-0421 vandaag te lezen"; do
+    occ notification:generate ines "$msg" </dev/null \
+        || echo "Could not notify ines; the bell stays empty." >&2
+done
