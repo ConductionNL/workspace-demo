@@ -335,6 +335,23 @@ curl -sS -o /dev/null --fail-with-body -u "ruud.hofstede:$password" -H 'OCS-APIR
     -X POST "$base/apps/launchpad/api/announcements/3f6b2d84-7c1e-4a09-b5d2-6e8f0a1c0e02/confirm" -d '{"via": "x"}' \
     || echo "Could not close the IT news item for ruud.hofstede; his team page shows it." >&2
 
+# A business account on Mijn KVK for measuring the signed-in portal boards
+# (kvk/PtHome, PtStatus, PtMessages, PtCompany; compdiff --login business).
+# It is made the way "Account aanmaken" makes one, for Bakkerij De Gouden
+# Korst, under its own address: the movie's own account for Fenna
+# (fenna@degoudenkorst.example) is still made live by Sanne. Any failure
+# leaves the portal boards unmeasured; the seed goes on.
+korst=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany?_search=Gouden%20Korst&_limit=5" 2>/dev/null \
+    | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { $n = (string) ($o["name"] ?? ($o["@self"]["name"] ?? "")); if (stripos($n, "Gouden Korst") !== false) { echo $o["@self"]["id"] ?? ($o["id"] ?? ($o["uuid"] ?? "")); break; } }' || true)
+if [ -n "$korst" ] \
+    && api -o /dev/null -X POST "$base/apps/portaliq/api/accounts/for-object" \
+        -d "{\"register\": \"dossiq\", \"schema\": \"kvkCompany\", \"objectId\": \"$korst\", \"email\": \"fenna.roelofs@degoudenkorst.example\", \"displayName\": \"Fenna Roelofs\", \"claimFields\": {\"kvkNumber\": \"kvkNumber\", \"legalForm\": \"legalForm\", \"address\": \"{address.streetName} {address.houseNumber}, {address.postcode} {address.place}\", \"activity\": \"{activityCodes.0.code} {activityCodes.0.description}\"}}"; then
+    OC_PASS="$password" occ user:resetpassword --password-from-env fenna.roelofs@degoudenkorst.example </dev/null \
+        || echo "Could not set the password of the measuring business account." >&2
+else
+    echo "Could not make the measuring business account on Mijn KVK; the signed-in portal boards stay unmeasured." >&2
+fi
+
 # The bell in the top bar (boards kvk/Header, kvk/Dashboard, kvk/LpStart and
 # kvk/LpTeamLead) carries 3 for Sanne and 3 for Ruud. Earlier steps notify them
 # too (a shared start page, a closed news item), so their notifications are
