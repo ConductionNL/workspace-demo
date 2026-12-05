@@ -63,7 +63,7 @@ restyle_mail() {
         foreach (json_decode(stream_get_contents(STDIN), true) ?: [] as $a) {
             if (strcasecmp($a["email"] ?? "", $argv[1]) === 0) { echo $a["id"]; break; }
         }' "$mailbox")
-    [ -z "$account" ] || occ mail:account:sync "$account" > /dev/null
+    [ -z "$account" ] || occ mail:account:sync --force "$account" > /dev/null
     echo "Karin's mail to Lars speaks of Gemeente Baarn" >&2
 }
 restyle_mail || echo "warning: Karin's mail could not be restyled; it still says Zuiddrecht" >&2
