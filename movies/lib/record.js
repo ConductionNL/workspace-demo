@@ -543,7 +543,8 @@ class Movie {
       .or(header.getByRole('button', { name: /\b(apps?|menu|applicaties|toepassingen)\b/i }))
       .or(header.locator('button[aria-haspopup], [role=button][aria-haspopup]'))
       .first();
-    if (await menu.isVisible().catch(() => false)) {
+    // Back from a full-page editor the bar draws a moment later: wait for it.
+    if (await this.appears(menu, 3000)) {
       await menu.click();
       // A tile's name starts with the app's name and goes on with its description.
       const start = new RegExp(`^\\s*(${list.map(escapeRe).join('|')})(\\s|$)`, 'i');
@@ -555,10 +556,12 @@ class Movie {
       const byText = scope.locator(`a${outsideNav}, button${outsideNav}, [role=menuitem]${outsideNav}`).filter({ hasText: start, visible: true });
       const find = () => (tile ? tile.filter({ visible: true }).or(byText) : byText).first();
       if (!(await this.appears(find(), 3000))) {
-        const toggleRow = page.locator('.app-menu__grid [data-thematiq-row="toggle"] button').filter({ visible: true });
-        const more = toggleRow.filter({ hasText: /\b(More|Meer)\b/i }).or(toggleRow)
-          .or(scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\b/i, visible: true }))
-          .first();
+        // The menu's own toggle row first: a page can have a "Meer" button of its
+        // own (Decidiq's actions), and .or() takes the first in DOM order.
+        const toggleRow = page.locator('.app-menu__grid [data-thematiq-row="toggle"] button').filter({ visible: true }).first();
+        const more = (await toggleRow.isVisible().catch(() => false))
+          ? toggleRow
+          : scope.locator(`.app-menu__grid button, [role=menu] button`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\b/i, visible: true }).first();
         // The menu animates open; a plain click can wait for it forever.
         if (await more.isVisible().catch(() => false)) await more.click({ force: true, timeout: 5000 }).catch(() => log('apps menu: More did not take the click'));
         else log(`apps menu: no More toggle to unfold for ${list[0]}`);
