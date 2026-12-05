@@ -590,6 +590,13 @@ class Movie {
   // page (a dashboard widget, a linked card), else from the cases app's own
   // list. The url is the last resort, and is logged.
   async openCase(page, title, url, opts = {}) {
+    // A full-page editor shows no top bar: back, as a person would, often lands on the case.
+    const header = page.locator('#header, header').first();
+    if (!(await header.isVisible().catch(() => false))) {
+      await this.linger(page);
+      await this.ready(page, { go: () => page.goBack().catch(() => {}) });
+      if (opts.until && (await opts.until.first().isVisible().catch(() => false))) return;
+    }
     if (await this.openItem(page, title, opts)) return;
     if (await this.openFromBell(page, title, opts)) return;
     await this.openApp(page, ['Dossiq', 'Zaken', 'Cases'], `${this.base}/apps/dossiq/`);
