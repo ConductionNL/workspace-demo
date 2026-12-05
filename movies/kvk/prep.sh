@@ -31,33 +31,8 @@ case_id=$(curl -fs -u "$sanne" "$api/dossiq/case?identifier=HR-2026-0412" | firs
 org_id=$(curl -fs -u "$sanne" "$api/dossiq/kvkCompany?_search=Gouden&_limit=1" | first_id)
 echo "case $case_id, organisation $org_id" >&2
 
-# The kvk set attaches a plain confirmation letter to HR-2026-0412; the movie
-# shows the designed one (build-letter.py). The set's copy is removed, and
-# Sanne uploads the designed letter the normal way (scanned by ClamAV).
-files=$(curl -fs -u admin:admin -H 'OCS-APIRequest: true' "$api/dossiq/case/$case_id/files" || true)
-for file_id in $(printf '%s' "$files" | python3 -c '
-import json, sys
-try:
-    data = json.load(sys.stdin)
-except ValueError:
-    sys.exit()
-for f in data.get("results", data) if isinstance(data, dict) else data:
-    name = " ".join(str(f.get(k, "")) for k in ("name", "title", "path", "filename"))
-    if "Bevestiging inschrijving" in name and f.get("id"):
-        print(f["id"])
-'); do
-    curl -fs -o /dev/null -u admin:admin -H 'OCS-APIRequest: true' -X DELETE "$api/dossiq/case/$case_id/files/$file_id" \
-        && echo "removed the set's letter $file_id" >&2 || echo "could not remove letter $file_id" >&2
-done
-# ClamAV needs a minute after the start; until then the upload is refused (503).
-code=none
-for _ in $(seq 60); do
-    code=$(curl -s -o /dev/null -w '%{http_code}' -u "$sanne" -H 'OCS-APIRequest: true' -X POST \
-        -F "files[]=@$here/Bevestiging inschrijving Bakkerij De Gouden Korst.docx" "$api/dossiq/case/$case_id/filesMultipart" || true)
-    [ "$code" = 200 ] && break
-    sleep 5
-done
-echo "letter upload: $code" >&2
+# The kvk example set attaches the designed confirmation letter to HR-2026-0412
+# itself (dossiq#8287; built from build-letter.py).
 
 # Euro-Office starts cold after a reset; one opening off camera warms it up.
 CASE_ID=$case_id node "$here/warm-office.js" >&2 || echo "office warm-up failed" >&2
