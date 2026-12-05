@@ -501,7 +501,11 @@ class Movie {
     const list = [].concat(names);
     const name = new RegExp(`^\\s*(${list.map(escapeRe).join('|')})\\s*$`, 'i');
     await this.linger(page);
-    const pin = page.locator('a.thematiq-app-pins__pin, #header nav a, header nav a').filter({ hasText: name }).first();
+    // thematiq's top bar: a pin per app id, the apps menu behind the waffle, a tile per app.
+    const app = (String(url).match(/\/apps\/([^/?#]+)/) || [])[1] || '';
+    const byId = app ? page.locator(`#header nav.thematiq-app-pins a[data-thematiq-pin="${app}"]`) : null;
+    const byName = page.locator('a.thematiq-app-pins__pin, #header nav a, header nav a').filter({ hasText: name });
+    const pin = (byId ? byId.or(byName) : byName).first();
     // An editor or viewer over the page hides the top bar: close it first.
     const close = page.locator('#viewer, .viewer, [class*="viewer"], [class*="editor"]').getByRole('button', { name: /^\s*(Sluiten|Close)\s*$/ }).first();
     if (!(await pin.isVisible().catch(() => false)) && (await close.isVisible().catch(() => false))) {
@@ -509,7 +513,8 @@ class Movie {
     }
     if (await pin.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => pin.click() });
     const header = page.locator('#header, header');
-    const menu = header.getByRole('button', { name: /\b(apps?|menu|applicaties|toepassingen)\b/i })
+    const menu = page.locator('.app-menu__waffle')
+      .or(header.getByRole('button', { name: /\b(apps?|menu|applicaties|toepassingen)\b/i }))
       .or(header.locator('button[aria-haspopup], [role=button][aria-haspopup]'))
       .first();
     if (await menu.isVisible().catch(() => false)) {
@@ -520,7 +525,9 @@ class Movie {
       const scope = panelId ? page.locator(`[id="${panelId}"]`) : page.locator('body');
       // Tiles and buttons of the menu, never the app's own navigation ('Mail settings').
       const outsideNav = ':not(#app-navigation *):not(#app-navigation-vue *):not(.app-navigation *)';
-      const find = () => scope.locator(`a${outsideNav}, button${outsideNav}, [role=menuitem]${outsideNav}`).filter({ hasText: start, visible: true }).first();
+      const tile = app ? page.locator(`.app-menu__grid a.app-item[href*="/apps/${app}/"]`) : null;
+      const byText = scope.locator(`a${outsideNav}, button${outsideNav}, [role=menuitem]${outsideNav}`).filter({ hasText: start, visible: true });
+      const find = () => (tile ? tile.filter({ visible: true }).or(byText) : byText).first();
       if (!(await this.appears(find(), 3000))) {
         const more = scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\s*$/i, visible: true }).first();
         if (await more.isVisible().catch(() => false)) await more.click();
