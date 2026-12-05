@@ -20,7 +20,7 @@ Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, 
 |---|---|---|---|
 | Municipality | [Gemeente Zuiddrecht](demos/zuiddrecht/README.md), a municipality that does not exist, linked to OpenProject | `zuiddrecht` | `./demo up municipality` |
 | Ministry | Ministerie van Voorbeeldzaken, a ministry that does not exist, with its own people and cases (policy notes, Kamervragen, subsidies) and the parts of openDesk as options: office, chat, wiki, projects and docs. | `rijkshuisstijl` | `./demo up ministry` |
-| Education | Zuiddrecht College, a secondary school, with a portal for pupils and parents. | `vaartveld` | `./demo up education` |
+| Education | Zuiddrecht College, a secondary school. | `vaartveld` | `./demo up education` |
 | Public body | [KVK](demos/kvk/README.md), a mock-up workplace for the Business Register | `kvk` | `./demo up public-body` |
 | Business | Zuidwaard Installatietechniek, an installer of heat pumps and solar panels, with Mijn Zuidwaard for its customers. | `zuidwaard` | `./demo up business` |
 | Example: [La Frankendesk](demos/frankendesk/README.md) | The ministry in the design language of La Suite numérique | `frankendesk` | `./demo up frankendesk` |

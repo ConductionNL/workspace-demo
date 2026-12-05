@@ -93,6 +93,49 @@ const BROWSER_NOTIFICATION = `
 })();
 `;
 
+// The viewer's mouse pointer. Headless Chrome draws none, so the page draws
+// one; the recorder moves it (window.__movieCursor) before every click, also
+// over iframes such as Euro-Office, which see no mousemove of the top page.
+const CURSOR = `
+(() => {
+  const KEY = 'movie-cursor';
+  let at = null;
+  try { at = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+  const el = () => {
+    let c = document.getElementById(KEY);
+    if (!c && document.body) {
+      c = document.createElement('div');
+      c.id = KEY;
+      c.style.cssText = 'position:fixed;left:0;top:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;will-change:transform;display:none';
+      c.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28"><path d="M5 3 L5 22 L10 17.5 L13.5 25 L17 23.5 L13.5 16 L20 16 Z" fill="#fff" stroke="#1d1d1b" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+        + '<span style="position:absolute;left:-13px;top:-13px;width:36px;height:36px;border-radius:50%;background:rgba(245,130,32,.45);transform:scale(0);opacity:0;transition:transform .25s ease-out,opacity .35s ease-out"></span>';
+      document.body.appendChild(c);
+    }
+    return c;
+  };
+  window.__movieCursor = (x, y, press) => {
+    const c = el();
+    if (!c) return;
+    at = { x, y };
+    try { sessionStorage.setItem(KEY, JSON.stringify(at)); } catch (e) {}
+    c.style.display = 'block';
+    c.style.transform = 'translate(' + (x - 5) + 'px,' + (y - 3) + 'px)';
+    if (press) {
+      const ring = c.querySelector('span');
+      ring.style.transition = 'none';
+      ring.style.transform = 'scale(.3)';
+      ring.style.opacity = '1';
+      ring.getBoundingClientRect();
+      ring.style.transition = '';
+      ring.style.transform = 'scale(1)';
+      ring.style.opacity = '0';
+    }
+  };
+  const restore = () => { if (at) window.__movieCursor(at.x, at.y); };
+  if (document.body) restore(); else document.addEventListener('DOMContentLoaded', restore);
+})();
+`;
+
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // The film bible's pacing without a voice: a line stays fully readable for
@@ -104,7 +147,57 @@ const readingMs = (text) => {
 
 // What a page shows while it is still loading. Only what is in view counts:
 // a widget below the fold may keep its skeleton until it is scrolled to.
-const BUSY = '[class*=skeleton], .icon-loading, .icon-loading-small, .icon-loading-dark, .loading-icon, [aria-busy=true]';
+//   Nextcloud: the loading icons.
+//   nextcloud-vue: CnWidgetPlaceholder (.cn-widget-placeholder, aria-hidden,
+//     so no aria-busy when a list waits in it: CnDataTable's
+//     .cn-table-loading--placeholder), CnWidgetWrapper's aria-busy card,
+//     CnDetailGridCell's aria-busy cell, the BEM __loading / --loading states
+//     and CnObjectDataWidget's __skeleton bar.
+//   LaunchPad: the server's first-paint shell #launchpad-first-paint (grey
+//     frames under "Loading widgets"), gone once the grid has laid out.
+//   Anything else: an indeterminate progress bar (no aria-valuenow).
+const BUSY = [
+  '[class*=skeleton]', '[class*=shimmer]', '.cn-widget-placeholder', '.cn-table-loading', '.cn-app-loading',
+  '[class*="__loading"]', '[class*="--loading"]',
+  '.icon-loading', '.icon-loading-small', '.icon-loading-dark', '.loading-icon',
+  '#launchpad-first-paint', '[aria-busy=true]', '[role=progressbar]:not([aria-valuenow])',
+].join(', ');
+// A status line that says the page is loading (LaunchPad's "Widgets worden
+// geladen" / "Nog 3 widgets worden geladen", "Loading widgets" / "Still
+// loading 3 widgets"); "could not be loaded" is an error, not a wait.
+const BUSY_STATUS = '[role=status], [aria-live=polite], [aria-live=assertive]';
+const BUSY_TEXT = '\\b(loading|laden|wordt geladen|worden geladen)\\b';
+const NOT_BUSY_TEXT = '\\b(niet|not|failed|mislukt)\\b';
+// How long the page has to stay without a loading sign, so a panel that
+// starts its request just after the network went quiet is still waited for.
+const CALM_MS = 600;
+// The longest ready() waits for the loading signs to go.
+const BUSY_CAP_MS = 20000;
+
+// In the page (window.movieBusy): the first loading sign in view, described
+// for the log, or '' when there is none.
+function loadingSign(b) {
+  const shown = (el) => {
+    const r = el.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight)) return false;
+    if (el.checkVisibility) return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    const css = getComputedStyle(el);
+    return css.visibility !== 'hidden' && css.display !== 'none' && +css.opacity > 0;
+  };
+  const name = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '');
+  const mark = [...document.querySelectorAll(b.sel)].find(shown);
+  if (mark) return name(mark);
+  const busy = new RegExp(b.text, 'i');
+  const not = new RegExp(b.not, 'i');
+  const line = [...document.querySelectorAll(b.status)].find((el) => {
+    const text = el.textContent || '';
+    const r = el.getBoundingClientRect();
+    // A visually hidden announcer (1 px) is for screen readers, not the camera.
+    return r.width > 2 && r.height > 2 && busy.test(text) && !not.test(text) && shown(el);
+  });
+  return line ? `${name(line)} "${line.textContent.trim().slice(0, 60)}"` : '';
+}
+const LOADING_SIGN = `window.movieBusy = ${loadingSign.toString()};`;
 
 class Movie {
   constructor(dir) {
@@ -123,8 +216,12 @@ class Movie {
     this.keeps = [];
     this.gaps = {};
     this.readUntil = {};
+    this.clickedAt = {};
+    this.readFrom = {};
     this.actors = {};
     this.log = log;
+    this.perf = { steps: [], slow: [] };
+    this.currentStep = '';
   }
 
   // Opens a window for one of movie.json's actors and starts its clip.
@@ -140,8 +237,20 @@ class Movie {
     });
     await context.addInitScript(fs.existsSync(CARD) ? { path: CARD } : { content: FALLBACK_CARD });
     await context.addInitScript({ content: BROWSER_NOTIFICATION });
+    await context.addInitScript({ content: LOADING_SIGN });
+    await context.addInitScript({ content: CURSOR });
     const page = await context.newPage();
     page.movieWho = who;
+    page.movieMouse = { x: SIZE.width / 2, y: SIZE.height / 2 };
+    this.glideClicks(page);
+    // Every request slower than half a second goes into perf.json, with the step it fell in.
+    page.on('requestfinished', (request) => {
+      const t = request.timing();
+      const ms = Math.round(t.responseEnd);
+      if (ms < 500) return;
+      const url = new URL(request.url());
+      this.perf.slow.push({ who, step: this.currentStep, ms, method: request.method(), path: url.pathname + (url.search.length > 80 ? url.search.slice(0, 80) + '...' : url.search) });
+    });
     this.actors[who] = { who, person, context, page, started: performance.now() };
     return page;
   }
@@ -161,6 +270,62 @@ class Movie {
     const res = await fetch(`${this.base}/ocs/v2.php/apps/notifications/api/v2/notifications?format=json`, { headers: { Authorization: auth, 'OCS-APIRequest': 'true' } });
     const list = (await res.json()).ocs?.data || [];
     return list.find((n) => match.test(`${n.subject} ${n.message}`)) || null;
+  }
+
+  // Makes every click on page visible, and every typed field: the pointer
+  // glides to the target, rests a moment, presses with a pulse, and the cut
+  // after a click (see ready) starts only once the press has been seen.
+  glideClicks(page) {
+    page.movie = this;
+    page.click = (selector, opts) => page.locator(selector).first().click(opts);
+    const proto = Object.getPrototypeOf(page.locator('body'));
+    if (proto.movieGlides) return;
+    proto.movieGlides = true;
+    // Glides to the locator's centre and presses there; false when it has no box.
+    const approach = async (locator, top) => {
+      await locator.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
+      const box = await locator.boundingBox({ timeout: 1000 }).catch(() => null);
+      if (!box) return false;
+      const to = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      await top.movie.glide(top, to);
+      await top.waitForTimeout(150);
+      await top.evaluate(([x, y]) => window.__movieCursor && window.__movieCursor(x, y, true), [to.x, to.y]).catch(() => {});
+      return true;
+    };
+    for (const name of ['click', 'fill', 'pressSequentially']) {
+      const original = proto[name];
+      proto[name] = async function (...args) {
+        const top = this.page();
+        const opts = (name === 'click' ? args[0] : args[1]) || {};
+        if (!top.movie || opts.trial || !(await this.count().catch(() => 0))) return original.apply(this, args);
+        const seen = await approach(this, top);
+        const result = await original.apply(this, args);
+        if (seen && name === 'click') {
+          top.movie.clickedAt[top.movieWho] = top.movie.clock(top.movieWho);
+          await top.waitForTimeout(200);
+        }
+        return result;
+      };
+    }
+  }
+
+  // Moves the drawn pointer (and the real mouse, for hover states) to `to` in
+  // 0.6 to 0.9 s, eased, slow enough for the viewer to follow.
+  async glide(page, to) {
+    const from = page.movieMouse;
+    const distance = Math.hypot(to.x - from.x, to.y - from.y);
+    if (distance < 2) return;
+    const ms = Math.min(900, 600 + distance / 4);
+    const begun = performance.now();
+    for (let t = 0; t < 1;) {
+      t = Math.min(1, (performance.now() - begun) / ms);
+      const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      const x = from.x + (to.x - from.x) * e;
+      const y = from.y + (to.y - from.y) * e;
+      await page.mouse.move(x, y);
+      await page.evaluate(([cx, cy]) => window.__movieCursor && window.__movieCursor(cx, cy), [x, y]).catch(() => {});
+    }
+    page.movieMouse = to;
   }
 
   // Seconds into the clip of who, on the monotonic clock.
@@ -190,8 +355,11 @@ class Movie {
   // Runs one scene step; on failure keeps a screenshot next to the clips.
   async step(name, page, fn) {
     log('step', name);
+    this.currentStep = name;
+    const begun = Date.now();
     try {
       await fn();
+      this.perf.steps.push({ step: name, who: page.movieWho, seconds: (Date.now() - begun) / 1000 });
     } catch (e) {
       log('FAILED', name, e.message.split('\n')[0]);
       await page.screenshot({ path: path.join(this.out, `failed-${name}.png`) }).catch(() => {});
@@ -244,14 +412,18 @@ class Movie {
     const wanted = hold && typeof hold === 'object' ? Math.max(hold.hold, reading) : null;
     const ms = wanted || (hold === undefined ? reading : Math.min(hold, reading));
     // On the monotonic clock: the wall clock of a WSL box can step back a second.
-    this.readUntil[who] = performance.now() + (wanted || reading);
+    this.readFrom[who] = performance.now();
+    this.readUntil[who] = this.readFrom[who] + (wanted || reading);
     entry.hold = +(this.clock(who) + (wanted || reading) / 1000 - entry.t).toFixed(3);
     await this.pause(page, ms);
   }
 
-  // Waits until the card on page has had its reading time.
-  async read(page) {
-    const left = (this.readUntil[page.movieWho] || 0) - performance.now();
+  // Waits until the card on page has had share of its reading time.
+  async read(page, share = 1) {
+    const who = page.movieWho;
+    const from = this.readFrom[who] || 0;
+    const until = from + share * ((this.readUntil[who] || 0) - from);
+    const left = until - performance.now();
     if (left > 0) await page.waitForTimeout(left);
   }
 
@@ -276,20 +448,34 @@ class Movie {
   // goes from the click straight to the page.
   async ready(page, { go, until, timeout = 30000 } = {}) {
     const who = page.movieWho;
-    await this.read(page);
+    // The action starts while the card is still read; the card stays up.
+    await this.read(page, go ? 0.6 : 1);
     const t0 = this.clock(who);
     if (go) await go();
     if (until) await (typeof until === 'function' ? until() : this.appears(until, timeout));
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-    await page.waitForFunction((sel) => ![...document.querySelectorAll(sel)].some((el) => {
-      const r = el.getBoundingClientRect();
-      const css = getComputedStyle(el);
-      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && css.visibility !== 'hidden' && css.display !== 'none' && +css.opacity > 0;
-    }), BUSY, { timeout: 15000, polling: 100 }).catch(() => log('still loading after 15 s:', page.url()));
+    await page.evaluate(() => { delete window.movieCalmFrom; }).catch(() => {});
+    const busy = { sel: BUSY, status: BUSY_STATUS, text: BUSY_TEXT, not: NOT_BUSY_TEXT, calm: CALM_MS };
+    await page.waitForFunction((b) => {
+      const now = performance.now();
+      if (window.movieBusy(b)) {
+        delete window.movieCalmFrom;
+        return false;
+      }
+      if (window.movieCalmFrom === undefined) window.movieCalmFrom = now;
+      return now - window.movieCalmFrom >= b.calm;
+    }, busy, { timeout: BUSY_CAP_MS, polling: 100 }).catch(async () => {
+      const what = await page.evaluate((b) => window.movieBusy(b), busy).catch(() => '');
+      log(`still loading after ${BUSY_CAP_MS / 1000} s:`, page.url(), what || '');
+    });
     // The last paint after the spinners went.
     await page.waitForTimeout(300);
     const t1 = this.clock(who);
-    if (this.gaps[who] && t1 - t0 > 0.8) this.gaps[who].push([t0 + 0.3, t1 - 0.1]);
+    // The cut starts after the click inside go was seen, never on it.
+    // Nor before the card has had its full reading time on screen.
+    const readEnd = ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
+    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.35, readEnd);
+    if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
   }
 
   // Opens url off camera (see ready).
@@ -314,14 +500,17 @@ class Movie {
     return locator.first().waitFor({ timeout }).then(() => true, () => false);
   }
 
-  // Types into the login form at viewer speed and waits until past /login.
+  // Types into the login form at viewer speed; the page after it loads off
+  // camera (see ready).
   async login(page, user, password) {
     await page.locator('#user').pressSequentially(user, { delay: 40 });
     await page.locator('#password').pressSequentially(password, { delay: 30 });
-    await Promise.all([
-      page.waitForURL((u) => !u.pathname.includes('/login'), { timeout: 60000 }),
-      page.click('button[type=submit]'),
-    ]);
+    await this.ready(page, {
+      go: () => Promise.all([
+        page.waitForURL((u) => !u.pathname.includes('/login'), { timeout: 60000 }),
+        page.click('button[type=submit]'),
+      ]),
+    });
   }
 
   // Marks this moment of the page's clip as the movie's poster frame.
@@ -340,6 +529,9 @@ class Movie {
       movie: this.name, app: this.config.app, lang: this.lang, size: SIZE, clips, marks: this.marks, cards: this.cards, keeps: this.keeps, poster: this.posterAt,
     }, null, 1));
     log('marks', this.marks.length, 'cards', this.cards.length, 'written to', file);
+    this.perf.slow.sort((a, b) => b.ms - a.ms);
+    fs.writeFileSync(path.join(this.out, 'perf.json'), JSON.stringify(this.perf, null, 1));
+    log('perf', this.perf.slow.length, 'requests over 500 ms; slowest', this.perf.slow.slice(0, 5).map((r) => `${r.ms} ms ${r.method} ${r.path}`).join(' | '));
     return file;
   }
 

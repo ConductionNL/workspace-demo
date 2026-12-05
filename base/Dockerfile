@@ -120,6 +120,12 @@ LABEL org.opencontainers.image.source="https://github.com/ConductionNL/workspace
 
 FROM apps AS nextcloud
 
+# Nextcloud with twenty apps (OpenRegister's vendor tree among them) holds far
+# more than the image's 10000 opcache slots and 128 MB, so PHP kept compiling.
+ENV PHP_OPCACHE_MEMORY_CONSUMPTION=512 PHP_MEMORY_LIMIT=1G
+RUN { echo 'opcache.max_accelerated_files=60000'; echo 'opcache.interned_strings_buffer=64'; } \
+    > /usr/local/etc/php/conf.d/zz-demo-opcache.ini
+
 ARG DEMO
 COPY --chown=www-data:www-data out/${DEMO}/config.php /usr/src/nextcloud/config/config.php
 COPY --chown=www-data:www-data out/${DEMO}/data/ /usr/src/nextcloud/data/
