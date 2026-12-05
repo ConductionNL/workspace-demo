@@ -668,8 +668,19 @@ class Movie {
       await page.keyboard.press('Escape').catch(() => {});
       return false;
     }
-    const link = note.locator('a').filter({ hasText: text }).or(note.locator('.notification-subject, .notification-heading, a')).first();
-    await this.ready(page, { ...opts, go: () => link.click() });
+    // The notification's link (its subject, or an 'Open' action), not its text.
+    const link = note.locator('a[href]').filter({ hasText: text })
+      .or(note.locator('a[href].notification-subject, a[href].full-subject-link'))
+      .or(note.getByRole('link', { name: /^\s*(Openen|Open|Bekijken|View)\s*$/i }))
+      .or(note.locator('a[href]'))
+      .first();
+    const target = (await link.count()) ? link : note;
+    await this.ready(page, { ...opts, go: () => target.click() });
+    // Arrived only when the bell is closed and the page itself shows the case.
+    if (await note.isVisible().catch(() => false)) {
+      await page.keyboard.press('Escape').catch(() => {});
+      return false;
+    }
     return !opts.until || (await opts.until.first().isVisible().catch(() => false));
   }
 
