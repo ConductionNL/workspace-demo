@@ -6,4 +6,6 @@ kvk-Dashboard	/apps/launchpad/demo-kcc	--ds	kvk	--chrome	header
 kvk-LpStart	/apps/launchpad/	--ds	kvk	--chrome	header	--steps	[{"waitFor":"text=Team registratie Utrecht"}]
 kvk-LpTeamLead	/apps/launchpad/	--ds	kvk	--chrome	header	--login	teamlead	--steps	[{"waitFor":"text=Termijnen in gevaar"}]
 kvk-CreateMenu	/apps/dossiq/cases	--ds	kvk	--chrome	header	--ignore	#app-content|#app-content-vue	--steps	[{"click":"#header .thematiq-quick-add__button"},{"waitFor":"#header .thematiq-quick-add__menu [role=menuitem]"},{"wait":600}]
+kvk-PtStart	/apps/portaliq/site?portal=mijn-kvk	--ds	kvk	--chrome	--login	none	--steps	[{"waitFor":"text=Wil je iets regelen zonder in te loggen?"},{"wait":800}]
+kvk-PtSignIn	/apps/portaliq/site?portal=mijn-kvk&route=%2Fmijn	--ds	kvk	--chrome	--login	none	--steps	[{"waitFor":"text=Inloggen bij Mijn KVK"},{"wait":800}]
 kvk-DqCaseSoleProprietorship	/apps/dossiq/cases?savedView=default:werkvoorraad	--ds	kvk	--chrome	--steps	[{"clickIf":".cn-walkthrough__close"},{"click":"text=Bakkerij De Gouden Korst"},{"waitFor":"text=Wat nu?"},{"click":"[role=tab]:has-text(\"Bestanden\")"},{"wait":2000}]
