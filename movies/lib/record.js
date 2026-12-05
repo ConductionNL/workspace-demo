@@ -140,6 +140,9 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // The film bible's pacing without a voice: a line stays fully readable for
 // 1 s plus 0.35 s per word, at least 2 s, after its entrance.
+// Escapes text for use inside a regular expression.
+const escapeRe = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const readingMs = (text) => {
   const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
   return Math.max(2000, 1000 + 350 * words);
@@ -471,16 +474,75 @@ class Movie {
     // The last paint after the spinners went.
     await page.waitForTimeout(300);
     const t1 = this.clock(who);
-    // The cut starts after the click inside go was seen, never on it.
+    // The cut starts once the click and the start of the page change were seen.
     // Nor before the card has had its full reading time on screen.
     const readEnd = ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
-    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.35, readEnd);
+    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.6, readEnd);
     if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
+    // The new screen has a moment before the next card or action.
+    if (go) await this.look(page, 600);
   }
 
   // Opens url off camera (see ready).
   async visit(page, url, opts = {}) {
     await this.ready(page, { ...opts, go: () => page.goto(url) });
+  }
+
+  // Opens an app the way a person does: its pin in the top bar, else the apps
+  // menu. The url is the last resort, and is logged, because the viewer then
+  // sees a jump instead of a step.
+  async openApp(page, names, url, opts = {}) {
+    const list = [].concat(names);
+    const name = new RegExp(`^\\s*(${list.map(escapeRe).join('|')})\\s*$`, 'i');
+    await this.linger(page);
+    const pin = page.locator('a.thematiq-app-pins__pin, #header nav a, header nav a').filter({ hasText: name }).first();
+    if (await pin.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => pin.click() });
+    const menu = page.locator('#header, header').getByRole('button', { name: /^\s*(apps|alle apps|applicaties|app menu|apps menu|menu)\s*$/i }).first();
+    if (await menu.isVisible().catch(() => false)) {
+      await menu.click();
+      const item = page.getByRole('link', { name }).or(page.getByRole('menuitem', { name })).first();
+      if (await this.appears(item, 4000)) return this.ready(page, { ...opts, go: () => item.click() });
+      await page.keyboard.press('Escape').catch(() => {});
+    }
+    log(`no visible way to ${list[0]}; opened by url`);
+    return this.visit(page, url, opts);
+  }
+
+  // Opens what is listed under text on the current page (a dashboard widget,
+  // an app's list, a linked card) by clicking it. False when it is not shown.
+  async openItem(page, text, opts = {}) {
+    const scope = page.locator('#app-content, #app-content-vue, #app-navigation-vue, main, #content, .or-mail-sidebar');
+    const item = scope.getByRole('link', { name: text, exact: true })
+      .or(scope.getByRole('row', { name: text }))
+      .or(scope.getByText(text, { exact: true }))
+      .first();
+    if (!(await this.appears(item, opts.wait || 4000))) return false;
+    await this.linger(page);
+    await this.ready(page, { ...opts, go: () => item.click() });
+    return true;
+  }
+
+  // Opens a case as a person does: from where it is listed on the current
+  // page (a dashboard widget, a linked card), else from the cases app's own
+  // list. The url is the last resort, and is logged.
+  async openCase(page, title, url, opts = {}) {
+    if (await this.openItem(page, title, opts)) return;
+    await this.openApp(page, ['Dossiq', 'Zaken', 'Cases'], `${this.base}/apps/dossiq/`);
+    if (await this.openItem(page, title, opts)) return;
+    const list = page.getByRole('link', { name: /^\s*(Mijn zaken|Alle zaken|My cases|All cases)\s*$/i }).first();
+    if (await list.isVisible().catch(() => false)) {
+      await this.ready(page, { go: () => list.click() });
+      if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+    }
+    log(`case ${title} not listed; opened by url`);
+    await this.visit(page, url, opts);
+  }
+
+  // Gives the screen the viewer is on a moment before the pointer leaves it,
+  // after the card on it has been read.
+  async linger(page, ms = 800) {
+    await this.read(page);
+    await this.look(page, ms);
   }
 
   // A pause for the viewer, not for the app.
