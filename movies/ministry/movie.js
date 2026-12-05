@@ -186,6 +186,12 @@ async function wouterMail(page) {
     await movie.pause(page, 1200);
     await movie.uncard(page);
     await movie.ready(page, { go: () => hit.click() });
+    // Linking is a slow request; a click that did not take is tried once more.
+    const linked = panel.locator('.or-mail-object-card').filter({ hasText: CASE }).first();
+    if (!(await movie.appears(linked, 10000)) && (await hit.isVisible().catch(() => false))) {
+      log('the link did not take; clicking the match again');
+      await movie.ready(page, { go: () => hit.click(), until: linked });
+    }
   });
 }
 

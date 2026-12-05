@@ -497,12 +497,15 @@ class Movie {
     await this.linger(page);
     const pin = page.locator('a.thematiq-app-pins__pin, #header nav a, header nav a').filter({ hasText: name }).first();
     // An editor or viewer over the page hides the top bar: close it first.
-    const close = page.getByRole('button', { name: /^\s*(Sluiten|Close)\s*$/ }).first();
+    const close = page.locator('#viewer, .viewer, [class*="viewer"], [class*="editor"]').getByRole('button', { name: /^\s*(Sluiten|Close)\s*$/ }).first();
     if (!(await pin.isVisible().catch(() => false)) && (await close.isVisible().catch(() => false))) {
       await this.ready(page, { go: () => close.click() });
     }
     if (await pin.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => pin.click() });
-    const menu = page.locator('#header, header').getByRole('button', { name: /^\s*(apps|alle apps|applicaties|app menu|apps menu|menu)\s*$/i }).first();
+    const header = page.locator('#header, header');
+    const menu = header.getByRole('button', { name: /\b(apps?|menu|applicaties|toepassingen)\b/i })
+      .or(header.locator('button[aria-haspopup], [role=button][aria-haspopup]'))
+      .first();
     if (await menu.isVisible().catch(() => false)) {
       await menu.click();
       const item = page.getByRole('link', { name }).or(page.getByRole('menuitem', { name })).first();
