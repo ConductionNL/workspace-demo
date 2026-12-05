@@ -78,4 +78,45 @@ mkdir -p "$out"
 } > "$out/refs.txt"
 cat "$out/refs.txt"
 
+# Probe (lane KPB): replays the portal's in-page sign-in with curl as a
+# browser would (site page, the platform's /login for its request token, then
+# the post) and writes each answer and the platform's login messages to
+# signin-probe.txt next to the report. Diagnostic only; never fails the run.
+if [ -n "${COMPDIFF_BUSINESS_USER:-}" ] && [ "$demo" = kvk ]; then
+    (
+        set +e
+        jar=$(mktemp); p=$out/signin-probe.txt
+        site="$base/apps/portaliq/site?portal=mijn-kvk&route=%2Fmijn"
+        ret='/apps/portaliq/portal/api/session/nextcloud?portal=mijn-kvk&returnTo=%2Fmijn'
+        {
+            echo "== GET site"; curl -s -o /dev/null -D - -c "$jar" -b "$jar" "$site" | grep -iE '^(HTTP|set-cookie|location)'
+            echo "== GET /login"; page=$(curl -s -D "$jar.h" -c "$jar" -b "$jar" -H 'Accept: text/html' "$base/login"); grep -iE '^(HTTP|set-cookie|location)' "$jar.h"
+            tok=$(printf '%s' "$page" | grep -o 'data-requesttoken="[^"]*"' | head -1 | sed 's/data-requesttoken="//; s/"$//; s/&#0\?43;/+/g; s/&#0\?61;/=/g; s/&#0\?47;/\//g')
+            echo "token length ${#tok}"
+            echo "== cookies"; grep -v '^#' "$jar" | awk 'NF { print $1, $3, $4, $6 }'
+            for who in "$COMPDIFF_BUSINESS_USER" "$COMPDIFF_USER"; do
+                echo "== POST /login as $who"
+                curl -s -o /dev/null -D "$jar.p" -c "$jar" -b "$jar" -H "Origin: $base" -H "Referer: $site" \
+                    --data-urlencode "user=$who" --data-urlencode "password=$COMPDIFF_BUSINESS_PASSWORD" \
+                    --data-urlencode "requesttoken=$tok" --data-urlencode "redirect_url=$ret" \
+                    --data-urlencode "timezone=Europe/Amsterdam" --data-urlencode "timezone_offset=1" "$base/login"
+                grep -iE '^(HTTP|location)' "$jar.p"
+                loc=$(grep -i '^location:' "$jar.p" | tail -1 | tr -d '\r' | sed 's/^[Ll]ocation: *//')
+                case "$loc" in /*) loc=$base$loc ;; esac
+                if [ -n "$loc" ]; then
+                    echo "== GET $loc"; body=$(curl -s -D "$jar.g" -c "$jar" -b "$jar" "$loc"); grep -iE '^(HTTP|location)' "$jar.g"
+                    for id in core-loginErrors core-loginMessages; do
+                        v=$(printf '%s' "$body" | grep -o "id=\"initial-state-$id\" value=\"[^\"]*\"" | sed 's/.*value="//; s/"$//')
+                        [ -n "$v" ] && echo "$id: $(printf '%s' "$v" | base64 -d 2>/dev/null)"
+                    done
+                fi
+                tok=$(curl -s -c "$jar" -b "$jar" "$base/login" | grep -o 'data-requesttoken="[^"]*"' | head -1 | sed 's/data-requesttoken="//; s/"$//')
+            done
+            echo "== occ user:info"; dc exec -T -u www-data nextcloud php occ user:info "$COMPDIFF_BUSINESS_USER" 2>&1 | head -20
+            echo "== log tail"; dc exec -T -u www-data nextcloud sh -c 'tail -n 15 "$(php occ config:system:get datadirectory)/nextcloud.log"' 2>&1 | cut -c1-600
+        } > "$p" 2>&1
+        rm -f "$jar" "$jar".*
+    ) || true
+fi
+
 "$here/run.sh" "$ds" "$specs" "$out" $baseline
