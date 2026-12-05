@@ -511,18 +511,20 @@ class Movie {
       // A tile's name starts with the app's name and goes on with its description.
       const start = new RegExp(`^\\s*(${list.map(escapeRe).join('|')})(\\s|$)`, 'i');
       const panelId = await menu.getAttribute('aria-controls').catch(() => null);
-      const panel = panelId ? page.locator(`[id="${panelId}"]`) : page.locator('[role=dialog], [role=menu], [class*="popover"], [class*="menu"]').filter({ visible: true });
-      const find = () => panel.getByRole('link', { name: start }).or(panel.getByRole('menuitem', { name: start })).or(panel.getByRole('button', { name: start })).first();
+      const scope = panelId ? page.locator(`[id="${panelId}"]`) : page.locator('body');
+      // Tiles and buttons of the menu, never the app's own navigation ('Mail settings').
+      const outsideNav = ':not(#app-navigation *):not(#app-navigation-vue *):not(.app-navigation *)';
+      const find = () => scope.locator(`a${outsideNav}, button${outsideNav}, [role=menuitem]${outsideNav}`).filter({ hasText: start, visible: true }).first();
       if (!(await this.appears(find(), 3000))) {
-        const more = panel.getByRole('button', { name: /^\s*(More|Meer|Alle apps|All apps)\s*$/i }).first();
+        const more = scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\s*$/i, visible: true }).first();
         if (await more.isVisible().catch(() => false)) await more.click();
       }
       const item = find();
       if (await this.appears(item, 3000)) return this.ready(page, { ...opts, go: () => item.click() });
+      // Close the menu before the fallback: Escape, its button, then a click beside it.
       await page.keyboard.press('Escape').catch(() => {});
-      if (await item.isVisible().catch(() => false) || (await menu.getAttribute('aria-expanded').catch(() => null)) === 'true') {
-        await menu.click().catch(() => {});
-      }
+      if ((await menu.getAttribute('aria-expanded').catch(() => null)) === 'true') await menu.click().catch(() => {});
+      await page.mouse.click(SIZE.width - 20, SIZE.height - 20).catch(() => {});
     }
     log(`no visible way to ${list[0]}; opened by url`);
     return this.visit(page, url, opts);
