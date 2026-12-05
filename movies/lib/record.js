@@ -93,6 +93,49 @@ const BROWSER_NOTIFICATION = `
 })();
 `;
 
+// The viewer's mouse pointer. Headless Chrome draws none, so the page draws
+// one; the recorder moves it (window.__movieCursor) before every click, also
+// over iframes such as Euro-Office, which see no mousemove of the top page.
+const CURSOR = `
+(() => {
+  const KEY = 'movie-cursor';
+  let at = null;
+  try { at = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+  const el = () => {
+    let c = document.getElementById(KEY);
+    if (!c && document.body) {
+      c = document.createElement('div');
+      c.id = KEY;
+      c.style.cssText = 'position:fixed;left:0;top:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;will-change:transform;display:none';
+      c.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28"><path d="M5 3 L5 22 L10 17.5 L13.5 25 L17 23.5 L13.5 16 L20 16 Z" fill="#fff" stroke="#1d1d1b" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+        + '<span style="position:absolute;left:-13px;top:-13px;width:36px;height:36px;border-radius:50%;background:rgba(245,130,32,.45);transform:scale(0);opacity:0;transition:transform .25s ease-out,opacity .35s ease-out"></span>';
+      document.body.appendChild(c);
+    }
+    return c;
+  };
+  window.__movieCursor = (x, y, press) => {
+    const c = el();
+    if (!c) return;
+    at = { x, y };
+    try { sessionStorage.setItem(KEY, JSON.stringify(at)); } catch (e) {}
+    c.style.display = 'block';
+    c.style.transform = 'translate(' + (x - 5) + 'px,' + (y - 3) + 'px)';
+    if (press) {
+      const ring = c.querySelector('span');
+      ring.style.transition = 'none';
+      ring.style.transform = 'scale(.3)';
+      ring.style.opacity = '1';
+      ring.getBoundingClientRect();
+      ring.style.transition = '';
+      ring.style.transform = 'scale(1)';
+      ring.style.opacity = '0';
+    }
+  };
+  const restore = () => { if (at) window.__movieCursor(at.x, at.y); };
+  if (document.body) restore(); else document.addEventListener('DOMContentLoaded', restore);
+})();
+`;
+
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // The film bible's pacing without a voice: a line stays fully readable for
@@ -173,6 +216,7 @@ class Movie {
     this.keeps = [];
     this.gaps = {};
     this.readUntil = {};
+    this.clickedAt = {};
     this.actors = {};
     this.log = log;
     this.perf = { steps: [], slow: [] };
@@ -193,8 +237,11 @@ class Movie {
     await context.addInitScript(fs.existsSync(CARD) ? { path: CARD } : { content: FALLBACK_CARD });
     await context.addInitScript({ content: BROWSER_NOTIFICATION });
     await context.addInitScript({ content: LOADING_SIGN });
+    await context.addInitScript({ content: CURSOR });
     const page = await context.newPage();
     page.movieWho = who;
+    page.movieMouse = { x: SIZE.width / 2, y: SIZE.height / 2 };
+    this.glideClicks(page);
     // Every request slower than half a second goes into perf.json, with the step it fell in.
     page.on('requestfinished', (request) => {
       const t = request.timing();
@@ -222,6 +269,57 @@ class Movie {
     const res = await fetch(`${this.base}/ocs/v2.php/apps/notifications/api/v2/notifications?format=json`, { headers: { Authorization: auth, 'OCS-APIRequest': 'true' } });
     const list = (await res.json()).ocs?.data || [];
     return list.find((n) => match.test(`${n.subject} ${n.message}`)) || null;
+  }
+
+  // Makes every click on page visible: the pointer glides to the target,
+  // rests a moment, presses with a pulse, and the cut after a click (see
+  // ready) starts only once the press has been seen.
+  glideClicks(page) {
+    page.movie = this;
+    page.click = (selector, opts) => page.locator(selector).first().click(opts);
+    const proto = Object.getPrototypeOf(page.locator('body'));
+    if (proto.movieGlides) return;
+    proto.movieGlides = true;
+    const click = proto.click;
+    proto.click = async function (opts = {}) {
+      const top = this.page();
+      const movie = top.movie;
+      if (!movie || opts.trial || !(await this.count().catch(() => 0))) return click.call(this, opts);
+      await this.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
+      const box = await this.boundingBox({ timeout: 1000 }).catch(() => null);
+      if (box) {
+        const to = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        await movie.glide(top, to);
+        await top.waitForTimeout(120);
+        await top.evaluate(([x, y]) => window.__movieCursor && window.__movieCursor(x, y, true), [to.x, to.y]).catch(() => {});
+      }
+      const result = await click.call(this, opts);
+      if (box) {
+        movie.clickedAt[top.movieWho] = movie.clock(top.movieWho);
+        await top.waitForTimeout(200);
+      }
+      return result;
+    };
+  }
+
+  // Moves the drawn pointer (and the real mouse, for hover states) to `to` in
+  // a quarter to half a second, eased.
+  async glide(page, to) {
+    const from = page.movieMouse;
+    const distance = Math.hypot(to.x - from.x, to.y - from.y);
+    if (distance < 2) return;
+    const ms = Math.min(450, 250 + distance / 6);
+    const steps = Math.max(8, Math.round(ms / 16));
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      const x = from.x + (to.x - from.x) * e;
+      const y = from.y + (to.y - from.y) * e;
+      await page.mouse.move(x, y);
+      await page.evaluate(([cx, cy]) => window.__movieCursor && window.__movieCursor(cx, cy), [x, y]).catch(() => {});
+      await page.waitForTimeout(16);
+    }
+    page.movieMouse = to;
   }
 
   // Seconds into the clip of who, on the monotonic clock.
@@ -362,7 +460,9 @@ class Movie {
     // The last paint after the spinners went.
     await page.waitForTimeout(300);
     const t1 = this.clock(who);
-    if (this.gaps[who] && t1 - t0 > 0.8) this.gaps[who].push([t0 + 0.3, t1 - 0.1]);
+    // The cut starts after the click inside go was seen, never on it.
+    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.35);
+    if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
   }
 
   // Opens url off camera (see ready).
