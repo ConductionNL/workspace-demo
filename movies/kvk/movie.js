@@ -158,7 +158,7 @@ async function sanneHandlesRegistration(page) {
         }
       },
     });
-    if (editor) await editor.getByRole('button', { name: 'OK' }).click({ timeout: 2000 }).catch(() => {});
+    await movie.hideEditorTips(editor);
     await page.mouse.click(800, 400);
     await movie.pause(page, 600);
     await page.keyboard.press('Control+End');

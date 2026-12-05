@@ -568,6 +568,26 @@ class Movie {
     await this.visit(page, url, opts);
   }
 
+  // Takes Euro-Office's first-visit tips ('Nieuw: Meerpaginaweergave') and
+  // notices out of the editor frame, so no shot shows them.
+  async hideEditorTips(editor) {
+    if (!editor) return;
+    await editor.getByRole('button', { name: /^\s*(OK|Sluiten|Close|Begrepen|Got it)\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
+    await editor.evaluate(() => {
+      const hide = (el) => el && el.style.setProperty('display', 'none', 'important');
+      document.querySelectorAll('[class*="tooltip"], [class*="tip-"], [class*="-tip"], [class*="balloon"], [class*="hint"]').forEach((el) => {
+        const pos = getComputedStyle(el).position;
+        if (pos === 'absolute' || pos === 'fixed') hide(el);
+      });
+      for (const el of document.querySelectorAll('div, span, label')) {
+        if (!/^\s*(Nieuw|New)\b/.test(el.textContent || '') || el.children.length > 3) continue;
+        let box = el;
+        while (box && box !== document.body && !['absolute', 'fixed'].includes(getComputedStyle(box).position)) box = box.parentElement;
+        if (box && box !== document.body && box.getBoundingClientRect().width < 500) hide(box);
+      }
+    }).catch(() => {});
+  }
+
   // Gives the screen the viewer is on a moment before the pointer leaves it,
   // after the card on it has been read.
   async linger(page, ms = 800) {

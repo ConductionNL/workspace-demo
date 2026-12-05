@@ -250,8 +250,7 @@ async function larsWritesAdvice(movie, page, editor, caseUrl) {
   await movie.step('document', page, async () => {
     await movie.pause(page, 1500);
     // The editor's first-visit tips ('Nieuw') and notices.
-    await editor.getByRole('button', { name: /^(OK|Sluiten|Close)$/ }).first().click({ timeout: 2000 }).catch(() => {});
-    await editor.locator('.asc-tooltip .close, .tooltip .close, .tip-arrow + .close, [class*="tip"] [class*="close"]').first().click({ timeout: 2000 }).catch(() => {});
+    await movie.hideEditorTips(editor);
     await movie.card(page, 'document.open');
     await movie.uncard(page);
     await page.mouse.click(800, 450);
