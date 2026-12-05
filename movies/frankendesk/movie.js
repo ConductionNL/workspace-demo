@@ -151,7 +151,7 @@ async function inesMail(page) {
   });
   await movie.step('mail', page, async () => {
     // /apps/mail/, not /index.php/apps/mail/: the latter shows an empty Mail.
-    await page.goto(base + '/apps/mail/');
+    await movie.openApp(page, ['Mail', 'E-mail'], base + '/apps/mail/');
     const inbox = page.getByRole('link', { name: /^\s*Inbox/ }).first();
     if (await movie.appears(inbox, 15000)) await inbox.click();
     const mail = page.getByText(SUBJECT).first();
@@ -298,14 +298,11 @@ async function inesWorksFromMail(page) {
   });
 }
 
-// Opens the Hot-desking policy board in Deck and waits for its lists.
+// Opens the Hot-desking policy board: Deck from the top bar, then the board by its name.
 async function openBoard(page) {
-  if (process.env.BOARD_ID) {
-    await page.goto(`${base}/apps/deck/board/${process.env.BOARD_ID}`);
-  } else {
-    await page.goto(`${base}/apps/deck/`);
-  }
-  if (!(await movie.appears(stack(page, INCOMING), 30000))) {
+  const url = process.env.BOARD_ID ? `${base}/apps/deck/board/${process.env.BOARD_ID}` : `${base}/apps/deck/`;
+  if (!(await stack(page, INCOMING).isVisible().catch(() => false))) await movie.openApp(page, ['Deck', 'Projects'], url);
+  if (!(await movie.appears(stack(page, INCOMING), 10000))) {
     await page.getByRole('link', { name: BOARD }).first().click();
     await stack(page, INCOMING).waitFor({ timeout: 60000 });
   }
@@ -397,8 +394,7 @@ async function inesDeck(page) {
 async function inesOpensBrief(page) {
   await movie.step('case', page, async () => {
     if (!caseId) throw new Error(`prep.sh found no case ${CASE}`);
-    await page.goto(`${base}/apps/dossiq/cases/${caseId}`);
-    await movie.appears(page.getByText(CASE));
+    await movie.openCase(page, CASE, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByText(CASE) });
     await movie.settle(page, 5000, 1500);
     await movie.card(page, 'case.open', 3000);
     // The mail's note is on the case: shown when the page has it in view.
@@ -486,8 +482,7 @@ async function inesWritesBrief(page, editor) {
 async function inesSendsDecision(page) {
   let url = '';
   await movie.step('decision', page, async () => {
-    await page.goto(`${base}/apps/decidiq/`);
-    await movie.settle(page, 5000, 1000);
+    await movie.openApp(page, ['Decidiq', 'Decision-making'], `${base}/apps/decidiq/`);
     await dismiss(page);
     const nav = page.getByRole('link', { name: /^\s*Decisions\s*$/ }).first();
     if (await movie.appears(nav, 20000)) {
@@ -559,9 +554,8 @@ async function notified(page, who, scene, found) {
     await movie.notify(page, { title: found.subject, body: found.message || '' });
     await movie.card(page, `${scene}.notified`, 2500);
     await movie.uncard(page);
-    await page.goto(`${base}/apps/launchpad/`);
-    await movie.settle(page, 6000, 1000);
     const tasks = page.getByText('My tasks', { exact: true }).first();
+    await movie.openApp(page, ['Today', 'Launchpad', 'Home'], `${base}/apps/launchpad/`, { until: tasks, timeout: 15000 });
     if (await movie.appears(tasks, 15000)) {
       await tasks.scrollIntoViewIfNeeded();
       await movie.card(page, `${scene}.task`, 3000);
