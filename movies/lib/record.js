@@ -601,7 +601,7 @@ class Movie {
     await this.linger(page);
     await this.ready(page, { ...opts, go: () => item.click() });
     // A title that is only a heading does not open anything.
-    if (opts.until && !(await opts.until.first().isVisible().catch(() => false))) return false;
+    if (opts.until && !(await opts.until.filter({ visible: true }).first().isVisible().catch(() => false))) return false;
     return true;
   }
 
@@ -614,7 +614,7 @@ class Movie {
     if (!(await header.isVisible().catch(() => false))) {
       await this.linger(page);
       await this.ready(page, { go: () => page.goBack().catch(() => {}) });
-      if (opts.until && (await opts.until.first().isVisible().catch(() => false))) return;
+      if (opts.until && (await opts.until.filter({ visible: true }).first().isVisible().catch(() => false))) return;
     }
     if (await this.openItem(page, title, opts)) return;
     if (await this.openFromBell(page, title, opts)) return;
@@ -697,7 +697,7 @@ class Movie {
     // Arrived when the page moved on; the bell may stay open over it.
     const moved = page.url() !== before;
     if (await note.isVisible().catch(() => false)) await page.keyboard.press('Escape').catch(() => {});
-    const arrived = !opts.until || (await opts.until.first().isVisible().catch(() => false));
+    const arrived = !opts.until || (await opts.until.filter({ visible: true }).first().isVisible().catch(() => false));
     log(`bell: clicked ${(await link.count()) ? 'its link' : 'the notification'}; moved=${moved} (${new URL(page.url()).pathname}) arrived=${arrived}`);
     return moved && arrived;
   }
