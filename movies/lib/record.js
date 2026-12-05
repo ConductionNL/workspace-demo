@@ -508,9 +508,21 @@ class Movie {
       .first();
     if (await menu.isVisible().catch(() => false)) {
       await menu.click();
-      const item = page.getByRole('link', { name }).or(page.getByRole('menuitem', { name })).first();
-      if (await this.appears(item, 4000)) return this.ready(page, { ...opts, go: () => item.click() });
+      // A tile's name starts with the app's name and goes on with its description.
+      const start = new RegExp(`^\\s*(${list.map(escapeRe).join('|')})(\\s|$)`, 'i');
+      const panelId = await menu.getAttribute('aria-controls').catch(() => null);
+      const panel = panelId ? page.locator(`[id="${panelId}"]`) : page.locator('[role=dialog], [role=menu], [class*="popover"], [class*="menu"]').filter({ visible: true });
+      const find = () => panel.getByRole('link', { name: start }).or(panel.getByRole('menuitem', { name: start })).or(panel.getByRole('button', { name: start })).first();
+      if (!(await this.appears(find(), 3000))) {
+        const more = panel.getByRole('button', { name: /^\s*(More|Meer|Alle apps|All apps)\s*$/i }).first();
+        if (await more.isVisible().catch(() => false)) await more.click();
+      }
+      const item = find();
+      if (await this.appears(item, 3000)) return this.ready(page, { ...opts, go: () => item.click() });
       await page.keyboard.press('Escape').catch(() => {});
+      if (await item.isVisible().catch(() => false) || (await menu.getAttribute('aria-expanded').catch(() => null)) === 'true') {
+        await menu.click().catch(() => {});
+      }
     }
     log(`no visible way to ${list[0]}; opened by url`);
     return this.visit(page, url, opts);
