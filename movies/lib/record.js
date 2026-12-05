@@ -272,53 +272,58 @@ class Movie {
     return list.find((n) => match.test(`${n.subject} ${n.message}`)) || null;
   }
 
-  // Makes every click on page visible: the pointer glides to the target,
-  // rests a moment, presses with a pulse, and the cut after a click (see
-  // ready) starts only once the press has been seen.
+  // Makes every click on page visible, and every typed field: the pointer
+  // glides to the target, rests a moment, presses with a pulse, and the cut
+  // after a click (see ready) starts only once the press has been seen.
   glideClicks(page) {
     page.movie = this;
     page.click = (selector, opts) => page.locator(selector).first().click(opts);
     const proto = Object.getPrototypeOf(page.locator('body'));
     if (proto.movieGlides) return;
     proto.movieGlides = true;
-    const click = proto.click;
-    proto.click = async function (opts = {}) {
-      const top = this.page();
-      const movie = top.movie;
-      if (!movie || opts.trial || !(await this.count().catch(() => 0))) return click.call(this, opts);
-      await this.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
-      const box = await this.boundingBox({ timeout: 1000 }).catch(() => null);
-      if (box) {
-        const to = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-        await movie.glide(top, to);
-        await top.waitForTimeout(120);
-        await top.evaluate(([x, y]) => window.__movieCursor && window.__movieCursor(x, y, true), [to.x, to.y]).catch(() => {});
-      }
-      const result = await click.call(this, opts);
-      if (box) {
-        movie.clickedAt[top.movieWho] = movie.clock(top.movieWho);
-        await top.waitForTimeout(200);
-      }
-      return result;
+    // Glides to the locator's centre and presses there; false when it has no box.
+    const approach = async (locator, top) => {
+      await locator.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
+      const box = await locator.boundingBox({ timeout: 1000 }).catch(() => null);
+      if (!box) return false;
+      const to = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      await top.movie.glide(top, to);
+      await top.waitForTimeout(150);
+      await top.evaluate(([x, y]) => window.__movieCursor && window.__movieCursor(x, y, true), [to.x, to.y]).catch(() => {});
+      return true;
     };
+    for (const name of ['click', 'fill', 'pressSequentially']) {
+      const original = proto[name];
+      proto[name] = async function (...args) {
+        const top = this.page();
+        const opts = (name === 'click' ? args[0] : args[1]) || {};
+        if (!top.movie || opts.trial || !(await this.count().catch(() => 0))) return original.apply(this, args);
+        const seen = await approach(this, top);
+        const result = await original.apply(this, args);
+        if (seen && name === 'click') {
+          top.movie.clickedAt[top.movieWho] = top.movie.clock(top.movieWho);
+          await top.waitForTimeout(200);
+        }
+        return result;
+      };
+    }
   }
 
   // Moves the drawn pointer (and the real mouse, for hover states) to `to` in
-  // a quarter to half a second, eased.
+  // 0.6 to 0.9 s, eased, slow enough for the viewer to follow.
   async glide(page, to) {
     const from = page.movieMouse;
     const distance = Math.hypot(to.x - from.x, to.y - from.y);
     if (distance < 2) return;
-    const ms = Math.min(450, 250 + distance / 6);
-    const steps = Math.max(8, Math.round(ms / 16));
-    for (let i = 1; i <= steps; i++) {
-      const t = i / steps;
+    const ms = Math.min(900, 600 + distance / 4);
+    const begun = performance.now();
+    for (let t = 0; t < 1;) {
+      t = Math.min(1, (performance.now() - begun) / ms);
       const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
       const x = from.x + (to.x - from.x) * e;
       const y = from.y + (to.y - from.y) * e;
       await page.mouse.move(x, y);
       await page.evaluate(([cx, cy]) => window.__movieCursor && window.__movieCursor(cx, cy), [x, y]).catch(() => {});
-      await page.waitForTimeout(16);
     }
     page.movieMouse = to;
   }
