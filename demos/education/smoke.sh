@@ -9,7 +9,7 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Zuiddrecht-demo-2026!'
 
-enabled thematiq launchpad user_oidc openregister learniq portaliq calendar mail
+enabled thematiq launchpad user_oidc openregister learniq calendar mail
 occ config:app:get thematiq token_set | grep -qx vaartveld || fail "token set vaartveld"; ok "token set vaartveld"
 occ config:app:get theming name | grep -qx 'Zuiddrecht College' || fail "theming name"; ok "theming name"
 occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
@@ -26,5 +26,4 @@ get "" "$kc/realms/education/.well-known/openid-configuration" | grep -q '"issue
 api=$base/index.php/apps/openregister/api/objects
 cohorts=$(get admin:admin "$api/learniq/cohort?_limit=1" | total)
 [ "${cohorts:-0}" -ge 1 ] || fail "classes: $cohorts"; ok "classes: $cohorts"
-get "" "$base/index.php/apps/portaliq/site?portal=vaartveld" >/dev/null || fail "Mijn Zuiddrecht answers"; ok "Mijn Zuiddrecht answers"
 occ dav:list-subscriptions vo-leerling-121 2>/dev/null | grep -q Lesrooster || fail "Fenna's Lesrooster subscription"; ok "Fenna's Lesrooster subscription"

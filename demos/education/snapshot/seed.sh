@@ -13,13 +13,14 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-# thematiq and portaliq go in before the school's example set: the set binds
-# its portal (Mijn Zuiddrecht) to them.
+# thematiq goes in before the school's example set. No pupils' portal: only
+# portals with designed boards are in the workspace demos (Ruben, 4 Dec), and
+# the set skips its portal when PortalIQ is not installed.
 occ app:enable thematiq
 occ app:enable openregister
-occ app:enable portaliq
-occ app:enable buildiq
 occ app:enable learniq
+# The school type (voortgezet onderwijs), stored in learniq's settings object.
+occ learniq:setup --segment vo
 occ app:enable launchpad
 occ app:enable user_oidc
 occ app:enable calendar
@@ -41,7 +42,7 @@ occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
 occ theming:config url "https://github.com/ConductionNL/workspace-demo"
 
 # The school: staff, pupils and a parent, classes, courses, the timetable and
-# assignments in learniq, and the pupils' portal Mijn Zuiddrecht. One load.
+# assignments in learniq. One load.
 occ learniq:example-set:load vo
 
 # Every account of the set signs in with the demo password, here and through

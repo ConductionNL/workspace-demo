@@ -44,6 +44,10 @@ on:
         description: 'Movies to record on the built demo (folders in movies/, separated by spaces), empty for none'
         required: false
         default: ''
+      loading:
+        description: 'House styles to take the start page loading state in (thematiq sets separated by spaces, e.g. "zuiddrecht baarn kvk rijkshuisstijl"), empty for none'
+        required: false
+        default: ''
       screenshots:
         description: 'Retake the README screenshots (login and start page, by their boards); on main with push, open a pull request with them'
         required: false
@@ -204,6 +208,25 @@ jobs:
           fi
           echo "Screenshots of $NAME on branch $branch" >> "$GITHUB_STEP_SUMMARY"
 
+      # The start page while it loads, beside the loaded page, in each named
+      # house style (.github/loading/take.sh). Runs after the measure and the
+      # screenshots, since it switches the demo's style.
+      - name: Loading state
+        if: inputs.loading != ''
+        continue-on-error: true
+        env:
+          STYLES: ${{ inputs.loading }}
+        run: |
+          # shellcheck disable=SC2086
+          .github/loading/take.sh "$DEMO" design-system loading-out $STYLES
+      - name: Upload the loading state
+        if: always() && inputs.loading != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: loading-${{ inputs.demo }}
+          path: loading-out/
+          if-no-files-found: ignore
+
       # One movie or several, separated by spaces; each resets the demo first.
       - name: Movie
         if: inputs.movie != ''
@@ -220,6 +243,33 @@ jobs:
           name: movies-${{ inputs.demo }}
           path: out/movies/
           if-no-files-found: ignore
+
+      # A recorded movie arrives as a pull request with docs/movies/<name>-movie.mp4
+      # and its poster, for review; nothing is merged here.
+      - name: Movie pull request
+        if: inputs.movie != '' && inputs.push && steps.smoke.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MOVIES: ${{ inputs.movie }}
+        run: |
+          built=$(git rev-parse HEAD)
+          branch="movies/$DEMO-$(git rev-parse --short HEAD)-${{ github.run_id }}"
+          git config user.name 'Ruben van der Linde'
+          git config user.email 'ruben@conduction.nl'
+          git switch -c "$branch"
+          for m in $MOVIES; do
+              [ -f "out/movies/$m.mp4" ] || continue
+              cp "out/movies/$m.mp4" "docs/movies/$m-movie.mp4"
+              [ -f "out/movies/$m.png" ] && cp "out/movies/$m.png" "docs/movies/$m-movie.png"
+          done
+          git add docs/movies
+          if git diff --cached --quiet; then git switch --detach "$built"; exit 0; fi
+          git commit -q -m "docs(movies): $MOVIES from run ${{ github.run_id }} [skip ci]" -m "Assisted-by: ClaudeCode:claude-opus-5-5"
+          git push -q origin "$branch"
+          gh pr create --base main --head "$branch" --title "docs(movies): $MOVIES recorded in run ${{ github.run_id }} [skip ci]" \
+            --body "Recorded by the Image workflow (run ${{ github.run_id }} on ${{ github.ref_name }}). Review the movie before merging."
+          git switch --detach "$built"
 
       - name: Logs
         if: failure()

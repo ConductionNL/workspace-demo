@@ -17,9 +17,41 @@ const caseId = process.env.CASE_ID;
 const orgId = process.env.ORG_ID;
 const repo = path.join(__dirname, '..', '..');
 
-// Finds the form field whose label starts with the given text.
-const field = (page, label) => page.locator('label.cn-form-field__label', { hasText: new RegExp('^' + label) }).first()
-  .locator('xpath=ancestor::div[contains(@class,"cn-form-dialog__field")][1]');
+// Finds the form field whose label starts with the given text (a pattern):
+// the board look's label above the control, or the select's own label.
+const field = (scope, label) => scope.locator('div.cn-form-dialog__field')
+  .filter({ has: scope.page().locator('label', { hasText: new RegExp('^\\s*' + label) }) }).first();
+
+// Opens the case's Zaak bewerken form: Meer > Bewerken, or a header Bewerken
+// button where a case type keeps Edit out of the menu.
+async function openEditForm(page) {
+  const button = page.getByTestId('cn-detail-page-edit');
+  if (await button.isVisible().catch(() => false)) {
+    await button.click();
+    return;
+  }
+  await page.locator('#app-content, #app-content-vue, main').getByRole('button', { name: /^\s*(Meer|More)\s*$/ }).first().click();
+  await movie.pause(page, 1000);
+  await page.getByRole('menuitem', { name: /^\s*(Bewerken|Edit)\s*$/ })
+    .or(page.locator('[role=menu]').getByText(/^\s*(Bewerken|Edit)\s*$/))
+    .first().click();
+}
+
+// Types each value into a multiselect field and takes it with Enter, at viewer
+// speed; a value the field already holds is left alone (its chips sit on one
+// line, the overflow behind an ellipsis, so the chip text is read from the DOM).
+async function pick(page, box, values, delay, wait) {
+  const search = box.locator('input[type=search]');
+  for (const value of values) {
+    const held = await box.locator('.vs__selected').allTextContents().catch(() => []);
+    if (held.some((text) => text.trim().startsWith(value))) continue;
+    await search.click();
+    await search.pressSequentially(value, { delay });
+    await movie.pause(page, wait);
+    await search.press('Enter');
+    await movie.pause(page, 600);
+  }
+}
 
 async function sanneMailToCase(page) {
   const { user, password } = movie.config.actors.sanne;
@@ -79,30 +111,24 @@ async function sanneHandlesRegistration(page) {
   });
   await movie.step('edit', page, async () => {
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.getByRole('button', { name: 'Bewerken' }).first().click();
-    const names = field(page, 'Handelsnamen').locator('input[type=search]');
-    await names.waitFor({ timeout: 15000 });
+    // On a KVK case Bewerken sits in the Meer menu (dossiq kvk set: CaseDetail
+    // editInMenu); the case fields themselves edit inline, one at a time, so
+    // the trade names and SBI codes are reached through the Zaak bewerken form.
+    const dialog = page.locator('[role=dialog]').filter({ has: page.locator('.cn-form-dialog__field') }).last();
+    const names = field(dialog, 'Handelsnamen').locator('input[type=search]');
+    await openEditForm(page);
+    await movie.ready(page, { until: names });
     await movie.pause(page, 1000);
     await names.scrollIntoViewIfNeeded();
     await movie.card(page, 'edit.names', 1500);
-    for (const n of ['Bakkerij De Gouden Korst', 'De Gouden Korst Banket']) {
-      await names.click();
-      await names.pressSequentially(n, { delay: 45 });
-      await movie.pause(page, 500);
-      await names.press('Enter');
-      await movie.pause(page, 600);
-    }
+    await pick(page, field(dialog, 'Handelsnamen'), ['Bakkerij De Gouden Korst', 'De Gouden Korst Banket'], 45, 500);
     await movie.card(page, 'edit.sbi', 1500);
-    const sbi = field(page, 'Sbi activiteiten').locator('input[type=search]');
-    for (const code of ['10711', '47241', '47819']) {
-      await sbi.click();
-      await sbi.pressSequentially(code, { delay: 70 });
-      await movie.pause(page, 700);
-      await sbi.press('Enter');
-      await movie.pause(page, 600);
-    }
+    const sbi = field(dialog, '(Sbi activiteiten|Activiteiten \\(SBI\\))');
+    await sbi.scrollIntoViewIfNeeded();
+    await pick(page, sbi, ['10711', '47241', '47819'], 70, 700);
     await movie.pause(page, 1500);
-    await page.getByRole('button', { name: 'Opslaan' }).last().click();
+    await dialog.getByRole('button', { name: 'Opslaan' }).last().click();
+    await dialog.waitFor({ state: 'hidden', timeout: 15000 }).catch(() => log('the edit form stayed open after Opslaan'));
     await movie.settle(page, 4000, 1000);
   });
   await movie.step('document', page, async () => {
