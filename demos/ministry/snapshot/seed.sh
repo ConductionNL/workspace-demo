@@ -58,13 +58,15 @@ occ config:app:set thematiq login_copy --value="$(cat /snapshot/login-copy.json)
 # panel titled "Apps van de werkplek" with the ministry beside it, each app's
 # purpose and outline icon, the Rijk's systems in their own open section, the
 # footer's "Appmenu instellen" and count (Deck and Decidiq are not on the
-# board, so they stay out of the menu), and no create row (the board draws the create button in the
+# board, so they sit behind "More" (menu.folded): out of first sight, but the
+# movie unfolds More and opens them visibly), and no create row (the board draws the create button in the
 # bar). Apps the board names that this setup does not install (Talk, learniq,
 # Contacten) are left out.
 occ config:app:set thematiq menu.pinned --value='["launchpad","dossiq","pipelinq","calendar","mail"]'
 occ config:app:set thematiq menu.showCreateRow --value=false
 occ config:app:set thematiq menu.topBarTitles --value=true
-occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister","richdocuments","buildiq","portaliq","deck","decidiq"]'
+occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister","richdocuments","buildiq","portaliq"]'
+occ config:app:set thematiq menu.folded --value='["deck","decidiq"]'
 occ config:app:set core appstore_link_shown --value=false --type=boolean
 occ config:app:set thematiq menu.rowsAboveFold --value=3
 occ config:app:set thematiq menu.personalPolicy --value='{"pinned":"additive","hidden":"additive"}'
