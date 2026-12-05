@@ -143,10 +143,10 @@ async function wouterMail(page) {
     // ('Selecteer een gesprek') is no part of the story.
     const inbox = page.getByRole('link', { name: /^\s*Postvak in/ }).first();
     const mail = page.getByText(SUBJECT).first();
+    // /apps/mail/, not /index.php/apps/mail/: the latter shows an empty Mail.
+    await movie.openApp(page, ['Mail', 'E-mail'], base + '/apps/mail/');
     await movie.ready(page, {
       go: async () => {
-        // /apps/mail/, not /index.php/apps/mail/: the latter shows an empty Mail.
-        await page.goto(base + '/apps/mail/');
         if (await movie.appears(inbox, 15000)) await inbox.click();
         // The first start fetches the mail in the background.
         if (!(await movie.appears(mail, 60000))) {
@@ -293,16 +293,13 @@ async function wouterWorksFromMail(page) {
   });
 }
 
-// Opens the Wdto board in Deck, off camera until its lists show.
+// Opens the Wdto board: Deck from the top bar, then the board by its name.
 async function openBoard(page) {
+  const url = process.env.BOARD_ID ? `${base}/apps/deck/board/${process.env.BOARD_ID}` : `${base}/apps/deck/`;
+  if (!(await stack(page, 'Binnengekomen').isVisible().catch(() => false))) await movie.openApp(page, ['Deck', 'Projecten'], url);
   await movie.ready(page, {
     go: async () => {
-      if (process.env.BOARD_ID) {
-        await page.goto(`${base}/apps/deck/board/${process.env.BOARD_ID}`);
-      } else {
-        await page.goto(`${base}/apps/deck/`);
-      }
-      if (!(await movie.appears(stack(page, 'Binnengekomen'), 30000))) {
+      if (!(await movie.appears(stack(page, 'Binnengekomen'), 10000))) {
         await page.getByRole('link', { name: BOARD }).first().click();
         await stack(page, 'Binnengekomen').waitFor({ timeout: 60000 });
       }
@@ -394,7 +391,7 @@ async function wouterDeck(page) {
 async function wouterOpensNota(page) {
   await movie.step('case', page, async () => {
     if (!caseId) throw new Error(`prep.sh found no case ${CASE}`);
-    await movie.visit(page, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByText(CASE) });
+    await movie.openCase(page, CASE, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByText(CASE) });
     await movie.card(page, 'case.open');
     // The mail's note is on the case: shown when the page has it in view.
     const note = page.getByText(NOTE.slice(0, 40)).first();
@@ -471,12 +468,8 @@ async function wouterSendsDecision(page) {
   let url = '';
   await movie.step('decision', page, async () => {
     const nav = page.getByRole('link', { name: /^\s*Besluiten\s*$/ }).first();
-    await movie.ready(page, {
-      go: async () => {
-        await page.goto(`${base}/apps/decidiq/`);
-        await dismiss(page);
-      },
-    });
+    await movie.openApp(page, ['Decidiq', 'Besluitvorming'], `${base}/apps/decidiq/`);
+    await movie.ready(page, { go: () => dismiss(page) });
     // The title cell is narrow and clips the title, so the row's link is clicked.
     const row = page.locator('tr, [role=row]').filter({ hasText: DECISION }).first();
     await movie.ready(page, {
@@ -548,7 +541,7 @@ async function notified(page, who, scene, found) {
     await movie.uncard(page);
     // Vandaag loads its widgets off camera.
     const tasks = page.getByText('Mijn taken', { exact: true }).first();
-    await movie.visit(page, `${base}/apps/launchpad/`, { until: tasks, timeout: 15000 });
+    await movie.openApp(page, ['Vandaag', 'Intranet', 'Start'], `${base}/apps/launchpad/`, { until: tasks, timeout: 15000 });
     if (await tasks.isVisible().catch(() => false)) {
       await tasks.scrollIntoViewIfNeeded();
       await movie.card(page, `${scene}.task`);

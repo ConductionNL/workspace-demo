@@ -75,7 +75,7 @@ async function larsMailToCase(movie, page) {
   await movie.step('mail', page, async () => {
     // /apps/mail/, not /index.php/apps/mail/: the latter shows an empty Mail.
     const mail = page.getByText(SUBJECT).first();
-    await movie.visit(page, movie.base + '/apps/mail/', { until: mail, timeout: 60000 });
+    await movie.openApp(page, ['E-mail', 'Mail'], movie.base + '/apps/mail/', { until: mail, timeout: 60000 });
     await mail.waitFor({ timeout: 60000 });
     await movie.card(page, 'mail.new');
     await movie.ready(page, { go: () => mail.click() });
@@ -196,7 +196,7 @@ async function fillRequired(movie, page, dialog) {
 // Lars opens the case and makes the collegeadvies from its document type.
 async function larsMakesAdvice(movie, page, caseUrl) {
   await movie.step('case', page, async () => {
-    await movie.visit(page, caseUrl, { until: page.getByText(TITLE) });
+    await movie.openCase(page, TITLE, caseUrl, { until: page.getByText(TITLE) });
     await movie.card(page, 'case.open');
   });
   await movie.step('new-document', page, async () => {
@@ -254,7 +254,7 @@ async function larsWritesAdvice(movie, page, editor, caseUrl) {
     await page.keyboard.type(ADVICE, { delay: 50 });
     await movie.pause(page, 800);
     await movie.card(page, 'document.typed');
-    await movie.visit(page, caseUrl, { until: page.getByRole('button', { name: 'Volgende stap' }) });
+    await movie.openCase(page, TITLE, caseUrl, { until: page.getByRole('button', { name: 'Volgende stap' }) });
   });
 }
 
@@ -334,7 +334,7 @@ async function larsOffers(movie, page) {
 async function openCase(movie, page, who, caseUrl) {
   await movie.step(`${who}-login`, page, async () => {
     await signIn(movie, page, who);
-    await movie.visit(page, caseUrl, { until: page.getByText(TITLE) });
+    await movie.openCase(page, TITLE, caseUrl, { until: page.getByText(TITLE) });
     await movie.introduce(page);
   });
 }
