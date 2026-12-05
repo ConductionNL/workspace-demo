@@ -79,6 +79,13 @@ async function larsMailToCase(movie, page) {
     await mail.waitFor({ timeout: 60000 });
     await movie.card(page, 'mail.new');
     await movie.ready(page, { go: () => mail.click() });
+    // A list left from an earlier reset can point at a mail that is gone: refresh once.
+    const gone = page.getByText(/^\s*(Niet gevonden|Not found)\s*$/).first();
+    if (await gone.isVisible().catch(() => false)) {
+      movie.log('the mail was not found; Mail refreshed');
+      await movie.ready(page, { go: () => page.reload(), until: mail });
+      await movie.ready(page, { go: () => mail.click() });
+    }
     await movie.card(page, 'mail.read');
   });
   await movie.step('link', page, async () => {
@@ -243,8 +250,7 @@ async function larsWritesAdvice(movie, page, editor, caseUrl) {
   await movie.step('document', page, async () => {
     await movie.pause(page, 1500);
     // The editor's first-visit tips ('Nieuw') and notices.
-    await editor.getByRole('button', { name: /^(OK|Sluiten|Close)$/ }).first().click({ timeout: 2000 }).catch(() => {});
-    await editor.locator('.asc-tooltip .close, .tooltip .close, .tip-arrow + .close, [class*="tip"] [class*="close"]').first().click({ timeout: 2000 }).catch(() => {});
+    await movie.hideEditorTips(editor);
     await movie.card(page, 'document.open');
     await movie.uncard(page);
     await page.mouse.click(800, 450);
