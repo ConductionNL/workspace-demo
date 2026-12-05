@@ -512,6 +512,12 @@ class Movie {
       await this.ready(page, { go: () => close.click() });
     }
     if (await pin.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => pin.click() });
+    // A link on the page into the app, such as a Today widget's header ('Unread mail').
+    if (app) {
+      const content = '#app-content, #app-content-vue, main';
+      const link = page.locator(content).locator(`a[href*="/apps/${app}/"], a[href$="/apps/${app}"]`).filter({ visible: true }).first();
+      if (await link.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => link.click() });
+    }
     const header = page.locator('#header, header');
     const menu = page.locator('.app-menu__waffle')
       .or(header.getByRole('button', { name: /\b(apps?|menu|applicaties|toepassingen)\b/i }))
