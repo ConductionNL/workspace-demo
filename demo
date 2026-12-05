@@ -201,6 +201,13 @@ apply_style() {
         occ config:app:set portaliq theme_follows_house_style --value=1 > /dev/null
         echo "The portals follow $set."
     fi
+    # Starting documents wear it too: a new Collegeadvies takes theming's name,
+    # primary colour and PNG logo in place of the ones it ships with (dossiq's
+    # starting_documents_follow_house_style, for types that declare them).
+    if occ config:app:get dossiq installed_version > /dev/null 2>&1; then
+        occ config:app:set dossiq starting_documents_follow_house_style --value=1 > /dev/null
+        echo "New starting documents follow $set."
+    fi
 }
 
 # Checks that every PortalIQ portal of the running demo wears the active set.
