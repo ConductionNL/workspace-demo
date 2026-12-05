@@ -244,13 +244,13 @@ async function fennaRequestsMove(page, secret) {
     await movie.visit(page, `${base}/index.php/apps/portaliq/site?portal=mijn-kvk`, { until: login });
     await login.waitFor({ timeout: 30000 });
     await movie.card(page, 'portal.login');
-    await movie.ready(page, { go: () => login.click() });
-    const way = page.getByText(/KVK-account|met je account/i).first();
-    if (await way.count()) {
-      await movie.ready(page, { go: () => way.click() });
-    }
-    await movie.login(page, movie.config.actors.fenna.user, secret);
-    await movie.ready(page);
+    // Mijn KVK's own sign-in page, inside the portal: 'Met je KVK-account'.
+    const email = page.getByLabel('E-mailadres');
+    await movie.ready(page, { go: () => login.click(), until: email });
+    await email.pressSequentially(movie.config.actors.fenna.email || movie.config.actors.fenna.user, { delay: 40 });
+    await page.getByLabel('Wachtwoord').pressSequentially(secret, { delay: 30 });
+    const submit = page.locator('form').filter({ has: page.getByLabel('Wachtwoord') }).getByRole('button', { name: 'Inloggen' }).first();
+    await movie.ready(page, { go: () => submit.click() });
     await movie.card(page, 'portal.home', 1500);
     movie.poster(page);
   });
