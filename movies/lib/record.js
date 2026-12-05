@@ -571,7 +571,12 @@ class Movie {
       // Close the menu before the fallback: Escape, its button, then a click beside it.
       await page.keyboard.press('Escape').catch(() => {});
       if ((await menu.getAttribute('aria-expanded').catch(() => null)) === 'true') await menu.click().catch(() => {});
-      await page.mouse.click(SIZE.width - 20, SIZE.height - 20).catch(() => {});
+      // The pointer glides there, so the next glide starts beside the page and not
+      // on the waffle: the apps menu opens on hover and would cover what comes next.
+      const aside = { x: SIZE.width - 20, y: SIZE.height - 20 };
+      await this.glide(page, aside).catch(() => {});
+      await page.mouse.click(aside.x, aside.y).catch(() => {});
+      page.movieMouse = aside;
     }
     log(`no visible way to ${list[0]}; opened by url`);
     return this.visit(page, url, opts);
