@@ -158,18 +158,11 @@ occ config:app:set pipelinq setup_dismissed_version --value=1
 # mail server.
 setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json
 
-# Board Header: the bell in Ines's top bar carries 2. Earlier steps notify her
-# too (the example set and the Launchpad seed), so her notifications are
-# cleared first, as she would with "Dismiss all", then two are made through
-# the notifications app's admin command. A release without that command
-# leaves the bell empty; the seed goes on.
-setpriv --reuid=www-data --regid=www-data --init-groups php -r '
-require "lib/base.php";
-$manager = \OCP\Server::get(\OCP\Notification\IManager::class);
-$notification = $manager->createNotification();
-$notification->setUser("ines");
-$manager->markProcessed($notification);
-' || echo "Could not clear the notifications of ines; the bell may count more than 2." >&2
+# Board Header: the bell in Ines's top bar carries 2. These are the two;
+# snapshot/demo.sql clears the notifications earlier steps gave her (the
+# example set and the Launchpad seed), as she would with "Dismiss all". A
+# release without the notifications app's admin command leaves the bell
+# empty; the seed goes on.
 for msg in \
     "Stadt Freiburg heeft de documenten voor 2026-0412 aangeleverd" \
     "Anneli vraagt je de beleidsnota 2026-0421 vandaag te lezen"; do
