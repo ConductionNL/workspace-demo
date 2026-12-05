@@ -97,7 +97,25 @@ rename_texts() {
         else
             echo "Could not rename $from to $to: launchpad:demo:rename needs launchpad#3428 or later." >&2
         fi
+        rename_projects "$from" "$to"
     done < "$file"
+}
+
+# Replaces $1 by $2 in the names of the demo's OpenProject projects (the
+# work packages widget shows a work package's project under its title). Only
+# for a demo that runs OpenProject; the names go in as psql variables.
+rename_projects() {
+    local from=$1 to=$2 count
+    [ -n "$(dc ps -q openproject 2>/dev/null < /dev/null)" ] || return 0
+    count=$(dc exec -T db psql -qtA -U openproject -d openproject -v ON_ERROR_STOP=1 \
+        -v from="$from" -v to="$to" <<'SQL'
+WITH changed AS (
+    UPDATE projects SET name = replace(name, :'from', :'to'), updated_at = now()
+    WHERE strpos(name, :'from') > 0 RETURNING 1
+) SELECT count(*) FROM changed;
+SQL
+    ) || { echo "Could not rename $from to $to in the OpenProject projects." >&2; return 0; }
+    echo "Renamed $from to $to in ${count:-0} OpenProject project name(s)."
 }
 
 apply_style() {
