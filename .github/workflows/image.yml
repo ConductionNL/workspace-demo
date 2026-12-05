@@ -48,6 +48,11 @@ on:
         description: 'House styles to take the start page loading state in (thematiq sets separated by spaces, e.g. "zuiddrecht baarn kvk rijkshuisstijl"), empty for none'
         required: false
         default: ''
+      rebuild:
+        description: 'Build and seed again even when images of the same inputs are on ghcr.io'
+        required: false
+        type: boolean
+        default: false
       screenshots:
         description: 'Retake the README screenshots (login and start page, by their boards); on main with push, open a pull request with them'
         required: false
@@ -108,13 +113,85 @@ jobs:
               echo EOF
           } >> "$GITHUB_OUTPUT"
 
+      # The key of every build input (base/build-key.sh): the resolved pins,
+      # base/, demos/<demo>/ and ./demo. Images pushed under it are reused, so
+      # a run whose inputs did not change neither builds nor seeds.
+      - name: Input key
+        id: key
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          key=$(base/build-key.sh "$DEMO")
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          hit=no
+          if [ "${{ inputs.rebuild }}" != true ] && [ "${{ inputs.arm64 }}" != true ] \
+              && docker manifest inspect "$IMAGE:$key" > /dev/null 2>&1 \
+              && docker manifest inspect "$IMAGE-db:$key" > /dev/null 2>&1; then
+              hit=yes
+          fi
+          echo "hit=$hit" >> "$GITHUB_OUTPUT"
+          echo "Input key $key: images on ghcr.io: $hit" >> "$GITHUB_STEP_SUMMARY"
+
+      # The service images (and those of the movies' profiles) download while
+      # the demo builds, instead of at the start or the reset.
+      - name: Pull the service images
+        env:
+          MOVIES: ${{ inputs.movie }}
+        run: |
+          profiles=()
+          for movie in $MOVIES; do
+              for p in $(python3 -c 'import json,sys; r=json.load(open(sys.argv[1])).get("reset",[]); print(" ".join(r[i+1] for i,a in enumerate(r) if a=="--with"))' "movies/$movie/movie.json" | tr , ' '); do
+                  profiles+=(--profile "$p")
+              done
+          done
+          images=$(DEMO=$DEMO docker compose "${profiles[@]}" config --images | grep -v "workspace-demo-$DEMO" | sort -u)
+          echo "Pulling in the background:" $images
+          nohup sh -c "for i in $(echo $images); do docker pull -q \$i; done" > "$RUNNER_TEMP/pull.log" 2>&1 &
+
+      - name: Pull the images of the key
+        if: steps.key.outputs.hit == 'yes'
+        env:
+          KEY: ${{ steps.key.outputs.key }}
+        run: |
+          for image in "$IMAGE" "$IMAGE-db"; do
+              docker pull -q "$image:$KEY" &
+          done
+          wait
+          for image in "$IMAGE" "$IMAGE-db"; do
+              docker tag "$image:$KEY" "$image:latest"
+          done
+          echo "Reused the images of $KEY: no build, no seed." >> "$GITHUB_STEP_SUMMARY"
+
+      # The npm and composer downloads of the app builds; only apps missing
+      # from the per-app cache on ghcr.io (base/prebuild-apps.sh) build.
+      - name: Restore the download caches
+        if: steps.key.outputs.hit != 'yes'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/downloads
+          key: app-downloads-${{ github.run_id }}
+          restore-keys: app-downloads-
+
       # Installs the demo once, natively, and builds both images for the smoke
       # test. The snapshot is independent of the CPU architecture, so the
       # multi-platform push below reuses it.
       - name: Build
+        if: steps.key.outputs.hit != 'yes'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./demo build "$DEMO"
+          APP_CACHE_PUSH: 1
+          DOWNLOAD_CACHE: ${{ runner.temp }}/downloads
+        run: |
+          ./demo build "$DEMO"
+          echo "Apps built from source in this run: $(cat "out/apps/$DEMO.built")" >> "$GITHUB_STEP_SUMMARY"
+          echo "built=$(cat "out/apps/$DEMO.built")" >> "$GITHUB_OUTPUT"
+        id: build
+
+      - name: Save the download caches
+        if: steps.build.outputs.built != '' && steps.build.outputs.built != '0'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/downloads
+          key: app-downloads-${{ github.run_id }}
 
       - name: Start the demo
         run: |
@@ -281,10 +358,13 @@ jobs:
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           sha=sha-$(git rev-parse --short HEAD)
+          key=${{ steps.key.outputs.key }}
           for image in "$IMAGE" "$IMAGE-db"; do
               docker tag "$image:latest" "$image:$sha"
+              docker tag "$image:latest" "$image:$key"
               docker push "$image:latest"
               docker push "$image:$sha"
+              docker push "$image:$key"
           done
 
       - if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success'

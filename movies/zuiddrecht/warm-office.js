@@ -20,17 +20,22 @@ const base = (process.env.MOVIE_BASE || url).replace(/\/$/, '');
     await Promise.all([page.waitForURL((u) => !u.pathname.includes('/login'), { timeout: 60000 }), page.press('#password', 'Enter')]);
     await page.goto(`${base}/index.php/apps/files/files/${process.env.FILE_ID}?dir=/&openfile=true`);
     const t0 = Date.now();
-    // A cold editor has taken up to two minutes to show its toolbar.
-    for (let i = 0; i < 180; i++) {
+    // The document editor's frame (named frameEditor, or served from the
+    // document server's web-apps) with its toolbar or canvas in place. The
+    // document server is warm once it has loaded the document; the wait stops
+    // after a minute, since a longer one only delays the recording.
+    const isEditor = (f) => f.name() === 'frameEditor' || /\/web-apps\/apps\/documenteditor\//.test(f.url());
+    for (let i = 0; i < 60; i++) {
       await page.waitForTimeout(1000);
-      const editor = page.frames().find((f) => f.name() === 'frameEditor');
-      const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full')).catch(() => false);
-      if (ready) {
-        console.log(`office warm after ${Math.round((Date.now() - t0) / 1000)} s`);
-        return;
+      for (const editor of page.frames().filter(isEditor)) {
+        const ready = await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full, #editor_sdk canvas, #id_viewer')).catch(() => false);
+        if (ready) {
+          console.log(`office warm after ${Math.round((Date.now() - t0) / 1000)} s`);
+          return;
+        }
       }
     }
-    throw new Error('the editor did not open within three minutes');
+    throw new Error('the editor did not show within a minute; going on');
   } finally {
     await browser.close();
   }

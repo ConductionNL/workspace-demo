@@ -23,6 +23,13 @@ v*)
     curl -fsSL --retry 3 "https://github.com/ConductionNL/$app/releases/download/$ref/$app-${ref#v}.tar.gz" | tar -xz
     ;;
 *)
+    # Built ahead by base/prebuild-apps.sh from this very commit.
+    if [ "$(cat "/prebuilt/$app/.built-from-commit" 2>/dev/null)" = "$ref" ]; then
+        cp -a "/prebuilt/$app" "/usr/src/nextcloud/custom_apps/$app"
+        echo "$app $ref: prebuilt"
+        test -f "/usr/src/nextcloud/custom_apps/$app/appinfo/info.xml"
+        exit 0
+    fi
     src=/build/$app
     mkdir -p "$src"
     curl -fsSL --retry 3 "https://codeload.github.com/ConductionNL/$app/tar.gz/$ref" \
