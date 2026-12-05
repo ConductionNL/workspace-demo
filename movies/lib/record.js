@@ -591,6 +591,7 @@ class Movie {
   // list. The url is the last resort, and is logged.
   async openCase(page, title, url, opts = {}) {
     if (await this.openItem(page, title, opts)) return;
+    if (await this.openFromBell(page, title, opts)) return;
     await this.openApp(page, ['Dossiq', 'Zaken', 'Cases'], `${this.base}/apps/dossiq/`);
     if (await this.openItem(page, title, opts)) return;
     // The list's entry may carry a count ('Alle zaken 12') and may sit in the
@@ -634,6 +635,23 @@ class Movie {
         if (box && box !== document.body && box.getBoundingClientRect().width < 500) hide(box);
       }
     }).catch(() => {});
+  }
+
+  // Opens what a notification in the bell is about, by clicking it. False
+  // (with the bell closed again) when no notification mentions text.
+  async openFromBell(page, text, opts = {}) {
+    const bell = page.getByRole('button', { name: /^\s*(Meldingen|Notifications)/i }).or(page.locator('.notifications-button')).first();
+    if (!(await bell.isVisible().catch(() => false))) return false;
+    await this.linger(page);
+    await bell.click();
+    const note = page.locator('.notification').filter({ hasText: text }).first();
+    if (!(await this.appears(note, 4000))) {
+      await page.keyboard.press('Escape').catch(() => {});
+      return false;
+    }
+    const link = note.locator('a').filter({ hasText: text }).or(note.locator('.notification-subject, .notification-heading, a')).first();
+    await this.ready(page, { ...opts, go: () => link.click() });
+    return !opts.until || (await opts.until.first().isVisible().catch(() => false));
   }
 
   // Gives the screen the viewer is on a moment before the pointer leaves it,
