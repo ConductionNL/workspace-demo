@@ -246,6 +246,12 @@ class Movie {
     page.movieWho = who;
     page.movieMouse = { x: SIZE.width / 2, y: SIZE.height / 2 };
     this.glideClicks(page);
+    // A refused API call is logged with its status, so a step that silently did nothing shows why.
+    page.on('response', (response) => {
+      if (response.status() < 400 || !/\/(api|ocs)\//.test(response.url())) return;
+      const url = new URL(response.url());
+      log(`${who}: ${response.status()} ${response.request().method()} ${url.pathname}`);
+    });
     // Every request slower than half a second goes into perf.json, with the step it fell in.
     page.on('requestfinished', (request) => {
       const t = request.timing();
