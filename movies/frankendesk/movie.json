@@ -1,0 +1,34 @@
+{
+  "title": "La Frankendesk: working from the mailbox",
+  "description": "Inês puts a note, a task and a Deck card on a mail, writes the policy brief in Euro-Office and sends it along an approval route; Matteo advises, Lukas signs off, and Today shows it all back",
+  "setup": "frankendesk",
+  "demo": "frankendesk",
+  "app": "dossiq",
+  "icon": "conduction",
+  "icons": {
+    "login": "conduction",
+    "mail": "mail",
+    "link": "mail",
+    "note": "mail",
+    "task": "mail",
+    "card": "mail",
+    "deck": "conduction",
+    "case": "dossiq",
+    "document": "conduction",
+    "decision": "decidiq",
+    "advice": "decidiq",
+    "decide": "decidiq",
+    "today": "launchpad",
+    "team": "launchpad"
+  },
+  "reset": ["--with", "office", "--lang", "en"],
+  "url": "http://localhost:8700",
+  "language": "en",
+  "languages": ["en"],
+  "locale": "en-GB",
+  "actors": {
+    "ines": { "name": "Inês Carvalho", "role": "Adviser on shared workplaces, Digital policy unit", "user": "ines", "password": "Frankendesk-demo-2026!" },
+    "matteo": { "name": "Matteo Ferrante", "role": "Legal adviser, Digital policy unit", "user": "matteo", "password": "Frankendesk-demo-2026!" },
+    "lukas": { "name": "Lukas Novák", "role": "Head of the Digital policy unit", "user": "lukas", "password": "Frankendesk-demo-2026!" }
+  }
+}
