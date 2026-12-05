@@ -517,6 +517,10 @@ class Movie {
     const list = [].concat(names);
     const name = new RegExp(`^\\s*(${list.map(escapeRe).join('|')})\\s*$`, 'i');
     await this.linger(page);
+    // A full-page editor shows no top bar: back first, as a person would.
+    if (!(await page.locator('#header, header').first().isVisible().catch(() => false))) {
+      await this.ready(page, { go: () => page.goBack().catch(() => {}) });
+    }
     // thematiq's top bar: a pin per app id, the apps menu behind the waffle, a tile per app.
     const app = (String(url).match(/\/apps\/([^/?#]+)/) || [])[1] || '';
     const byId = app ? page.locator(`#header nav.thematiq-app-pins a[data-thematiq-pin="${app}"]`) : null;
@@ -551,7 +555,8 @@ class Movie {
       const byText = scope.locator(`a${outsideNav}, button${outsideNav}, [role=menuitem]${outsideNav}`).filter({ hasText: start, visible: true });
       const find = () => (tile ? tile.filter({ visible: true }).or(byText) : byText).first();
       if (!(await this.appears(find(), 3000))) {
-        const more = page.locator('.app-menu__grid [data-thematiq-row="toggle"] button').filter({ visible: true })
+        const toggleRow = page.locator('.app-menu__grid [data-thematiq-row="toggle"] button').filter({ visible: true });
+        const more = toggleRow.filter({ hasText: /\b(More|Meer)\b/i }).or(toggleRow)
           .or(scope.locator(`button${outsideNav}`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\b/i, visible: true }))
           .first();
         if (await more.isVisible().catch(() => false)) await more.click();
