@@ -26,6 +26,25 @@ password=${demo_password:-Voorbeeldzaken-demo-2026!}
 wouter="wouter.dijkstra:$password"
 
 occ() { DEMO=ministry docker compose exec -T -u www-data nextcloud php occ "$@"; }
+
+# Euro-Office starts cold after a reset; one opening off camera warms it up,
+# alongside the settings below (it is waited for before the movie starts).
+warm_office() {
+    # A copy of the KVK movie's letter in the administrator's files, removed after.
+    dav=$base/remote.php/dav/files/admin/movie-warm-up.docx
+    if curl -fs -o /dev/null -u "admin:$admin_password" -T "$repo/movies/kvk/Bevestiging inschrijving Bakkerij De Gouden Korst.docx" "$dav"; then
+        file_id=$(curl -fs -u "admin:$admin_password" -X PROPFIND -H 'Depth: 0' \
+            --data '<?xml version="1.0"?><d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns"><d:prop><oc:fileid/></d:prop></d:propfind>' \
+            "$dav" | sed -n 's:.*<oc\:fileid>\([0-9]*\)</oc\:fileid>.*:\1:p' || true)
+        FILE_ID=$file_id ADMIN_PASSWORD=$admin_password node "$here/warm-office.js" >&2 || echo "office warm-up failed" >&2
+        curl -fs -o /dev/null -u "admin:$admin_password" -X DELETE "$dav" || true
+    else
+        echo "office warm-up skipped: the upload failed" >&2
+    fi
+}
+warm_office &
+warm=$!
+
 # The id of the first result of an OpenRegister list.
 first_id() {
     python3 -c 'import json,sys;r=json.load(sys.stdin)["results"][0];print(r.get("id") or r["@self"]["id"])'
@@ -47,18 +66,7 @@ board_id=$(curl -fs -u "$wouter" -H 'OCS-APIRequest: true' "$base/index.php/apps
     | python3 -c 'import json,sys;print(next((b["id"] for b in json.load(sys.stdin) if b.get("title")=="Wet digitale toegang overheid"),""))' || true)
 echo "Wdto board: ${board_id:-not found}" >&2
 
-# Euro-Office starts cold after a reset; one opening off camera warms it up.
-# A copy of the KVK movie's letter in the administrator's files, removed after.
-dav=$base/remote.php/dav/files/admin/movie-warm-up.docx
-if curl -fs -o /dev/null -u "admin:$admin_password" -T "$repo/movies/kvk/Bevestiging inschrijving Bakkerij De Gouden Korst.docx" "$dav"; then
-    file_id=$(curl -fs -u "admin:$admin_password" -X PROPFIND -H 'Depth: 0' \
-        --data '<?xml version="1.0"?><d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns"><d:prop><oc:fileid/></d:prop></d:propfind>' \
-        "$dav" | sed -n 's:.*<oc\:fileid>\([0-9]*\)</oc\:fileid>.*:\1:p' || true)
-    FILE_ID=$file_id ADMIN_PASSWORD=$admin_password node "$here/warm-office.js" >&2 || echo "office warm-up failed" >&2
-    curl -fs -o /dev/null -u "admin:$admin_password" -X DELETE "$dav" || true
-else
-    echo "office warm-up skipped: the upload failed" >&2
-fi
+wait "$warm" || true
 
 # The voorbeeldzaken set's Nota is refused while the image is built (no virus
 # scanner runs then), so Wouter uploads the set's own file the normal way,

@@ -34,20 +34,17 @@ after_seed() { :; }
 
 pg=
 nc=
+av=
 cleanup() {
     status=$?
     if [ $status -ne 0 ] && [ "${KEEP:-}" = 1 ]; then
-        echo "Kept: pg=$pg nc=$nc ${EXTRA_CONTAINERS:-}" >&2
+        echo "Kept: pg=$pg nc=$nc av=$av ${EXTRA_CONTAINERS:-}" >&2
         return
     fi
     # shellcheck disable=SC2086
-    docker rm -f $pg $nc ${EXTRA_CONTAINERS:-} >/dev/null 2>&1 || true
+    docker rm -f $pg $nc $av ${EXTRA_CONTAINERS:-} >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
-
-# shellcheck disable=SC2086
-docker build -f base/Dockerfile --build-arg DEMO="$demo" --target apps ${BUILD_FLAGS:-} \
-    -t "workspace-demo-$demo-apps" .
 
 occ() { docker exec -u www-data "$nc" php occ "$@"; }
 psql_nc() { docker exec -i "$pg" psql -q -v ON_ERROR_STOP=1 -U nextcloud -d nextcloud "$@"; }
@@ -56,9 +53,23 @@ psql_nc() { docker exec -i "$pg" psql -q -v ON_ERROR_STOP=1 -U nextcloud -d next
 # PostgreSQL's default of 64 locks per transaction aborts them.
 pg=$(docker run -d -e POSTGRES_DB=nextcloud -e POSTGRES_USER=nextcloud \
     -e POSTGRES_PASSWORD="$demo" postgres:17-alpine -c max_locks_per_transaction=1024)
+# OpenRegister refuses every file until a virus scanner answers, so the
+# example sets' documents need one during the seed: a ClamAV next to the
+# build's Nextcloud (same network, localhost), started now so it loads its
+# signatures while the image builds. The stack's own ClamAV
+# (base/compose.yaml) takes over after the seed.
+if grep -q files_antivirus "$dir/apps.env"; then
+    av=$(docker run -d --network "container:$pg" clamav/clamav:1.4.7)
+fi
 until docker exec "$pg" pg_isready -q -h localhost -U nextcloud -d nextcloud; do sleep 1; done
 
 before_seed
+
+# The database, the scanner and before_seed's services start while this builds.
+mkdir -p out/apps
+# shellcheck disable=SC2086
+docker build -f base/Dockerfile --build-arg DEMO="$demo" --target apps ${BUILD_FLAGS:-} \
+    -t "workspace-demo-$demo-apps" .
 
 nc=$(docker create --network "container:$pg" --entrypoint sleep "workspace-demo-$demo-apps" infinity)
 docker cp "$dir/snapshot/." "$nc":/snapshot/
@@ -68,14 +79,9 @@ docker exec -u www-data "$nc" php occ maintenance:install -n \
     --database-user=nextcloud --database-pass="$demo" \
     --admin-user=admin --admin-pass=admin \
     --data-dir=/usr/src/nextcloud/data
-# OpenRegister refuses every file until a virus scanner answers, so the
-# example sets' documents need one during the seed: a ClamAV next to the
-# build's Nextcloud (same network, localhost). The stack's own ClamAV
-# (base/compose.yaml) takes over after the seed.
 scanner=no
 if docker exec "$nc" test -d /usr/src/nextcloud/custom_apps/files_antivirus; then
-    av=$(docker run -d --network "container:$pg" clamav/clamav:1.4.7)
-    EXTRA_CONTAINERS="${EXTRA_CONTAINERS:-} $av"
+    [ -n "$av" ] || av=$(docker run -d --network "container:$pg" clamav/clamav:1.4.7)
     for _ in $(seq 120); do
         docker exec "$av" clamdcheck.sh > /dev/null 2>&1 && scanner=yes && break
         sleep 5
