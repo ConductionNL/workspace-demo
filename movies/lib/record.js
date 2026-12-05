@@ -536,6 +536,9 @@ class Movie {
       }
       const item = find();
       if (await this.appears(item, 3000)) return this.ready(page, { ...opts, go: () => item.click() });
+      const tiles = await page.locator('.app-menu__grid a.app-item').evaluateAll((els) => els
+        .map((el) => `${(el.textContent || '').trim().split(/\s+/)[0]}=${el.getAttribute('href')}${el.offsetParent ? '' : ' (hidden)'}`)).catch(() => []);
+      if (tiles.length) log(`apps menu has no ${list[0]} (${app}): ${tiles.join(', ')}`);
       // Close the menu before the fallback: Escape, its button, then a click beside it.
       await page.keyboard.press('Escape').catch(() => {});
       if ((await menu.getAttribute('aria-expanded').catch(() => null)) === 'true') await menu.click().catch(() => {});
