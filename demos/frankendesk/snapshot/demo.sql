@@ -8,13 +8,20 @@
 -- Inês's Today board comes from Launchpad's frankendesk-boards seed, in English
 -- and Dutch.
 
--- Dossiq seeds its cases on admin. Inês gets the first eight by deadline: with
--- Stadt Freiburg's onboarding from the frankendesk example set she has the nine
--- open cases board DqCases shows; the rest go round Lukas, Aoife and
--- Matteo, so each case handler has cases of their own in My work.
+-- Dossiq seeds its cases on admin. Inês has five open cases, as boards
+-- DqCases (tab Open 5, "5 open zaken") and Sidebar (My cases 5) draw them:
+-- the example set already gives her Stadt Freiburg's onboarding and the cases
+-- of the movie, so she is topped up to five with the open seed cases first by
+-- deadline. Every other seed case goes round Lukas, Aoife and Matteo, so each
+-- case handler has cases of their own in My work. Open means what Dossiq's My
+-- cases count asks for (isFinalStatus, isDraft, isTemplate and
+-- statusHiddenInLists all false), for the columns the table has.
 DO $$
 DECLARE
     cases text;
+    open_expr text;
+    mine int;
+    quota int;
 BEGIN
     SELECT format('oc_openregister_table_%s_%s', o.register, o.schema) INTO cases
     FROM (
@@ -29,13 +36,22 @@ BEGIN
         RAISE EXCEPTION 'Dossiq case table not found';
     END IF;
 
+    SELECT coalesce(string_agg(format('coalesce(%I, false) = false', column_name), ' AND '), 'true') INTO open_expr
+    FROM information_schema.columns
+    WHERE table_name = cases
+      AND column_name IN ('is_final_status', 'is_draft', 'is_template', 'status_hidden_in_lists')
+      AND data_type = 'boolean';
+
+    EXECUTE format('SELECT count(*) FROM %I WHERE assignee = %L AND %s', cases, 'ines', open_expr) INTO mine;
+    quota := greatest(0, 5 - mine);
+
     EXECUTE format($sql$
-        UPDATE %1$I c SET assignee = CASE WHEN n.rank < 8 THEN 'ines'
-                                          ELSE (ARRAY['lukas', 'aoife', 'matteo'])[1 + ((n.rank - 8) %% 3)] END
-        FROM (SELECT _id, row_number() OVER (ORDER BY deadline NULLS LAST, _id) - 1 AS rank
+        UPDATE %1$I c SET assignee = CASE WHEN n.rank < %2$s THEN 'ines'
+                                          ELSE (ARRAY['lukas', 'aoife', 'matteo'])[1 + ((n.rank - %2$s) %% 3)] END
+        FROM (SELECT _id, row_number() OVER (ORDER BY (%3$s) DESC, deadline NULLS LAST, _id) - 1 AS rank
               FROM %1$I WHERE assignee = 'admin') n
         WHERE c._id = n._id
-    $sql$, cases);
+    $sql$, cases, quota, open_expr);
 END
 $$;
 
