@@ -21,6 +21,7 @@ on:
       openregister_ref: {description: 'OpenRegister commit or branch', required: false, default: ''}
       dossiq_ref: {description: 'dossiq commit or branch', required: false, default: ''}
       pipelinq_ref: {description: 'pipelinq commit or branch', required: false, default: ''}
+      portaliq_ref: {description: 'portaliq commit or branch', required: false, default: ''}
       design_system_ref: {description: 'design-system ref for the boards and compdiff', required: false, default: 'main'}
       push:
         description: 'Publish the images to ghcr.io'
@@ -93,11 +94,12 @@ jobs:
           OPENREGISTER: ${{ inputs.openregister_ref }}
           DOSSIQ: ${{ inputs.dossiq_ref }}
           PIPELINQ: ${{ inputs.pipelinq_ref }}
+          PORTALIQ: ${{ inputs.portaliq_ref }}
         run: |
           {
               echo 'args<<EOF'
               echo "DEMO=$DEMO"
-              for var in THEMATIQ LAUNCHPAD OPENREGISTER DOSSIQ PIPELINQ; do
+              for var in THEMATIQ LAUNCHPAD OPENREGISTER DOSSIQ PIPELINQ PORTALIQ; do
                   ref=${!var}
                   [ -n "$ref" ] || continue
                   app=$(echo "$var" | tr A-Z a-z)
