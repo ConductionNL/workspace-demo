@@ -496,6 +496,11 @@ class Movie {
     const name = new RegExp(`^\\s*(${list.map(escapeRe).join('|')})\\s*$`, 'i');
     await this.linger(page);
     const pin = page.locator('a.thematiq-app-pins__pin, #header nav a, header nav a').filter({ hasText: name }).first();
+    // An editor or viewer over the page hides the top bar: close it first.
+    const close = page.getByRole('button', { name: /^\s*(Sluiten|Close)\s*$/ }).first();
+    if (!(await pin.isVisible().catch(() => false)) && (await close.isVisible().catch(() => false))) {
+      await this.ready(page, { go: () => close.click() });
+    }
     if (await pin.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => pin.click() });
     const menu = page.locator('#header, header').getByRole('button', { name: /^\s*(apps|alle apps|applicaties|app menu|apps menu|menu)\s*$/i }).first();
     if (await menu.isVisible().catch(() => false)) {
@@ -519,6 +524,8 @@ class Movie {
     if (!(await this.appears(item, opts.wait || 4000))) return false;
     await this.linger(page);
     await this.ready(page, { ...opts, go: () => item.click() });
+    // A title that is only a heading does not open anything.
+    if (opts.until && !(await opts.until.first().isVisible().catch(() => false))) return false;
     return true;
   }
 
