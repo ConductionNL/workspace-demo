@@ -234,6 +234,9 @@ async function sanneCreatesAccount(page) {
       secret = match ? match[1] : '';
     }
     await movie.card(page, 'account.done');
+    // Sanne closes the dialog, so her next screen is not behind it.
+    const close = page.locator('[role=dialog]').last().getByRole('button', { name: /^\s*(Sluiten|Close)\s*$/ }).first();
+    if (await close.isVisible().catch(() => false)) await close.click();
   });
   return secret;
 }
