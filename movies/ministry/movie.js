@@ -24,6 +24,8 @@ const caseId = process.env.CASE_ID;
 // The case, the mail in Wouter's inbox (demos/ministry/mail) and the example
 // set's Deck board, document, decision and approval route.
 const CASE = 'MVZ-2026-4021';
+// Its title, as Dossiq's Mijn werk lists it under Verder werken (no number there).
+const CASE_TITLE = 'Nota hoofdlijnen Wetsvoorstel digitale toegang overheidsdiensten (Wdto)';
 const SUBJECT = 'Gemeenten die de Wdto eerder kunnen invoeren';
 const BOARD = 'Wet digitale toegang overheid';
 const NOTA = 'Nota hoofdlijnen Wdto v3';
@@ -397,7 +399,7 @@ async function wouterDeck(page) {
 async function wouterOpensNota(page) {
   await movie.step('case', page, async () => {
     if (!caseId) throw new Error(`prep.sh found no case ${CASE}`);
-    await movie.openCase(page, CASE, `${base}/apps/dossiq/cases/${caseId}`, { until: page.getByText(CASE) });
+    await movie.openCase(page, CASE, `${base}/apps/dossiq/cases/${caseId}`, { names: [CASE_TITLE], until: page.getByText(CASE) });
     await movie.card(page, 'case.open');
     // The mail's note is on the case: shown when the page has it in view.
     const note = page.getByText(NOTE.slice(0, 40)).first();
