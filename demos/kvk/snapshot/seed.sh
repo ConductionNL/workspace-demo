@@ -561,6 +561,8 @@ if [ -n "$fenna" ]; then
             if ($record !== null) { $row["recordLink"] = $record; }
             // The confirmation carries its letter (portaliq own-message-files).
             if ($subject === "Bevestiging van je inschrijving") { $row["withFiles"] = true; }
+            // KVK waits for her lease (portaliq inbox-waits-for-you: "Wacht op jou").
+            if ($subject === "We hebben nog een document nodig voor Marktplein 4") { $row["waitsForYou"] = true; }
             echo json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";
         }
     ' | while IFS= read -r message; do
