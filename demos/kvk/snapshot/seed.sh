@@ -343,13 +343,165 @@ curl -sS -o /dev/null --fail-with-body -u "ruud.hofstede:$password" -H 'OCS-APIR
 # leaves the portal boards unmeasured; the seed goes on.
 korst=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany?_search=Gouden%20Korst&_limit=5" 2>/dev/null \
     | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { $n = (string) ($o["name"] ?? ($o["@self"]["name"] ?? "")); if (stripos($n, "Gouden Korst") !== false) { echo $o["@self"]["id"] ?? ($o["id"] ?? ($o["uuid"] ?? "")); break; } }' || true)
+# What Fenna's Mijn gegevens shows of her company, written before her
+# account so its claims can name registeredOn (board kvk/PtCompany; portaliq
+# details-from-linked-record draws the account's linked record with the
+# mijn-kvk site's detailsRecord). The fields the board shows beyond the
+# example set's, written on Bakkerij De Gouden Korst's company record; dates
+# are offsets from the seed day, every name and number fictional. The officers
+# stay as the example set gives them (the desk boards read them).
+if [ -n "$korst" ]; then
+    started=$(date -u -d '-5 days' +%F)
+    api -o /dev/null -X PATCH "$base/apps/openregister/api/objects/dossiq/kvkCompany/$korst" -d "{
+        \"tradeNames\": [\"Bakkerij De Gouden Korst\", \"De Gouden Korst Banket\"],
+        \"startedOn\": \"$started\",
+        \"registeredOn\": \"$(date -u -d '-3 days' +%F)\",
+        \"workingPersons\": \"3 (jijzelf en 2 medewerkers)\",
+        \"firstRegistration\": \"Online via Mijn KVK, afgerond op KVK-kantoor Utrecht\",
+        \"mainBranch\": {
+            \"kind\": \"Hoofdvestiging\",
+            \"number\": \"990000412701\",
+            \"visitingAddress\": \"Broodmarkt 12\\n3811 KX Amersfoort\",
+            \"postalAddress\": \"Zelfde als het bezoekadres\",
+            \"startedOn\": \"$started\",
+            \"tradeNames\": [\"Bakkerij De Gouden Korst\", \"De Gouden Korst Banket\"],
+            \"workingPersons\": \"3\",
+            \"addressShielded\": \"Nee, dit is ook je winkeladres\"
+        },
+        \"pendingBranch\": {
+            \"title\": \"Nevenvestiging Marktplein 4, 3811 LP Amersfoort\",
+            \"reportedOn\": \"$started\",
+            \"caseNumber\": \"HR-2026-0431\"
+        },
+        \"ownDescription\": \"het bakken en verkopen van brood, banket en taarten op bestelling, in de winkel en op de markt.\",
+        \"activities\": [
+            {\"code\": \"10.71\", \"title\": \"Vervaardiging van brood en vers banketbakkerswerk\", \"text\": \"Hoofdactiviteit\", \"kind\": \"Hoofdactiviteit\", \"main\": true},
+            {\"code\": \"47.24\", \"title\": \"Winkels in brood en banket\", \"text\": \"De winkel aan de Broodmarkt\", \"kind\": \"Nevenactiviteit\", \"main\": false},
+            {\"code\": \"47.81\", \"title\": \"Markthandel in voedings- en genotmiddelen\", \"text\": \"De kraam op de zaterdagmarkt\", \"kind\": \"Nevenactiviteit\", \"main\": false}
+        ],
+        \"proxiesNote\": \"Er zijn geen gevolmachtigden ingeschreven. Wil je dat iemand anders namens je bakkerij mag tekenen, bijvoorbeeld als je ziek bent of op vakantie? Schrijf die persoon in als gevolmachtigde en leg vast wat hij of zij mag.\",
+        \"contact\": {
+            \"phone\": \"033 123 45 67 (voorbeeldnummer)\",
+            \"email\": \"info@degoudenkorst.example\",
+            \"website\": \"www.degoudenkorst.example\",
+            \"messageBox\": \"Bakkerij De Gouden Korst\"
+        }
+    }" || echo "Could not write the company details Fenna's Mijn gegevens shows; board PtCompany shows fewer rows." >&2
+fi
+
 if [ -n "$korst" ] \
-    && api -o /dev/null -X POST "$base/apps/portaliq/api/accounts/for-object" \
-        -d "{\"register\": \"dossiq\", \"schema\": \"kvkCompany\", \"objectId\": \"$korst\", \"email\": \"fenna.roelofs@degoudenkorst.example\", \"displayName\": \"Fenna Roelofs\", \"claimFields\": {\"kvkNumber\": \"kvkNumber\", \"legalForm\": \"legalForm\", \"address\": \"{address.streetName} {address.houseNumber}, {address.postcode} {address.place}\", \"activity\": \"{activityCodes.0.code} {activityCodes.0.description}\"}}"; then
+    && api -o /tmp/fenna-account.json -X POST "$base/apps/portaliq/api/accounts/for-object" \
+        -d "{\"register\": \"dossiq\", \"schema\": \"kvkCompany\", \"objectId\": \"$korst\", \"email\": \"fenna.roelofs@degoudenkorst.example\", \"displayName\": \"Fenna Roelofs\", \"claimFields\": {\"kvkNumber\": \"kvkNumber\", \"legalForm\": \"legalForm\", \"address\": \"{address.streetName} {address.houseNumber}, {address.postcode} {address.place}\", \"activity\": \"{activityCodes.0.code} {activityCodes.0.description}\", \"registeredOn\": \"registeredOn\"}}"; then
     OC_PASS="$password" occ user:resetpassword --password-from-env fenna.roelofs@degoudenkorst.example </dev/null \
         || echo "Could not set the password of the measuring business account." >&2
 else
     echo "Could not make the measuring business account on Mijn KVK; the signed-in portal boards stay unmeasured." >&2
+fi
+
+# What Fenna's Mijn KVK overview lists (board kvk/PtHome: "Wat moet je regelen"
+# and "Waar staan je zaken"). Dossiq scopes both by the case's and the
+# request's portalSubject, which only this account's subjectRef matches. Her
+# registration HR-2026-0412 stays as the desk boards and the movie need it (the
+# movie's own Fenna account is made live); the overview gets its own case, the
+# branch office of board PtHome, unassigned so no desk queue counts it, and two
+# open requests on it. Any failure leaves the overview empty; the seed goes on.
+fenna=$(php -r '$a = json_decode((string) @file_get_contents("/tmp/fenna-account.json"), true) ?: []; echo $a["subjectRef"] ?? "";')
+if [ -n "$fenna" ]; then
+    branch_case_body=$(api -X POST "$base/apps/openregister/api/objects/dossiq/case" -d "{
+        \"identifier\": \"HR-2026-0431\",
+        \"title\": \"Nevenvestiging Marktplein 4, Amersfoort\",
+        \"description\": \"Bakkerij De Gouden Korst opent een tweede winkel aan het Marktplein 4 in Amersfoort.\",
+        \"caseType\": \"85ea9c49-9b50-5431-958e-ccc7aa8a7eeb\",
+        \"status\": \"76586f51-184b-5da5-865a-2d1a43a0d00a\",
+        \"requester\": \"$korst\",
+        \"initiatorType\": \"company\",
+        \"initiatorDisplayName\": \"Bakkerij De Gouden Korst\",
+        \"intakeChannel\": \"website\",
+        \"communicationChannel\": \"email\",
+        \"confidentiality\": \"zaakvertrouwelijk\",
+        \"portalSubject\": \"$fenna\",
+        \"startDate\": \"$(date -u -d '-3 days' +%F)\",
+        \"receivedAt\": \"$(date -u -d '-3 days' +%FT09:12:00Z)\",
+        \"currentStatusEnteredAt\": \"$(date -u -d '-3 days' +%FT09:12:00Z)\"
+    }" 2>&1 || true)
+    # The case schema keeps statusHistory as a JSON-encoded string (the example
+    # sets mark it jsonFields); a 400 body is echoed so the next run can read it.
+    branch_case=$(printf %s "$branch_case_body" | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; echo $a["@self"]["id"] ?? ($a["id"] ?? ($a["uuid"] ?? ""));' || true)
+    [ -n "$branch_case" ] || printf 'Branch office case refused: %.600s\n' "$branch_case_body" >&2
+    if [ -n "$branch_case" ]; then
+        # A new case starts in the case type's first status (the lifecycle refuses
+        # any other on create); the board's "stap 2 van 4" is the move after it.
+        api -o /dev/null -X PATCH "$base/apps/openregister/api/objects/dossiq/case/$branch_case" -d "{
+            \"status\": \"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\",
+            \"currentStatusEnteredAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\",
+            \"statusHistory\": \"[{\\\"status\\\": \\\"76586f51-184b-5da5-865a-2d1a43a0d00a\\\", \\\"enteredAt\\\": \\\"$(date -u -d '-3 days' +%FT09:12:00Z)\\\"}, {\\\"status\\\": \\\"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\\\", \\\"enteredAt\\\": \\\"$(date -u -d '-2 days' +%FT10:30:00Z)\\\"}]\"
+        }" || echo "Could not move HR-2026-0431 to its second status; Fenna's overview shows it at the first." >&2
+        api -o /dev/null -X POST "$base/apps/openregister/api/objects/dossiq/aanvullingsverzoek" -d "{
+            \"case\": \"$branch_case\",
+            \"caseTitle\": \"Nevenvestiging\",
+            \"caseIdentifier\": \"HR-2026-0431\",
+            \"portalSubject\": \"$fenna\",
+            \"summary\": \"Stuur het huurcontract van Marktplein 4 mee\",
+            \"missingItems\": [{\"item\": \"Voor je nevenvestiging hebben we een bewijs van het adres nodig. Een huurcontract of een koopakte is genoeg; een foto of scan mag.\", \"received\": false}],
+            \"kind\": \"aanvulling\",
+            \"actionLabel\": \"Document toevoegen\",
+            \"requestedAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\",
+            \"hersteltermijn\": \"$(date -u -d '+4 days' +%F)\",
+            \"state\": \"open\"
+        }" || echo "Could not ask Fenna for the lease of Marktplein 4; her overview lists no task." >&2
+        api -o /dev/null -X POST "$base/apps/openregister/api/objects/dossiq/aanvullingsverzoek" -d "{
+            \"case\": \"$branch_case\",
+            \"caseTitle\": \"Instelling van je account\",
+            \"portalSubject\": \"$fenna\",
+            \"summary\": \"Kies hoe je post van KVK wilt ontvangen\",
+            \"missingItems\": [{\"item\": \"Nu krijg je brieven per post \u00e9n als bericht in Mijn KVK. Kies je voor digitaal, dan krijg je alleen nog een e-mail als er een nieuw bericht is.\", \"received\": false}],
+            \"kind\": \"verduidelijking\",
+            \"actionLabel\": \"Voorkeur kiezen\",
+            \"requestedAt\": \"$(date -u -d '-1 days' +%FT08:00:00Z)\",
+            \"hersteltermijn\": \"$(date -u -d '+30 days' +%F)\",
+            \"state\": \"open\"
+        }" || echo "Could not ask Fenna how she wants her post; her overview lists one task." >&2
+    else
+        echo "Could not make the branch office case of Bakkerij De Gouden Korst; Fenna's overview stays empty." >&2
+    fi
+fi
+
+# Fenna's Berichten (board kvk/PtMessages): six messages from KVK, the newest
+# first, two of them unread. They are portaliq's own messages, scoped on her
+# account's subjectRef, so only she reads them. The registration's messages
+# link HR-2026-0412, the request for the lease links the branch office case.
+# Any failure leaves her inbox shorter; the seed goes on.
+if [ -n "$fenna" ]; then
+    registration=$(api "$base/apps/openregister/api/objects/dossiq/case?identifier=HR-2026-0412&_limit=5" 2>/dev/null \
+        | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { if (($o["identifier"] ?? "") === "HR-2026-0412") { echo $o["@self"]["id"] ?? ($o["id"] ?? ""); break; } }' || true)
+    # portalMessage is scoped by organisation: the inbox drops a row whose
+    # organisation is not the session's, so each message carries her account's.
+    fenna_org=$(api "$base/apps/openregister/api/objects/portaliq/portalAccount?subjectRef=$fenna&_limit=5" 2>/dev/null \
+        | FENNA="$fenna" php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { if (($o["subjectRef"] ?? "") === getenv("FENNA")) { echo $o["organisation"] ?? ""; break; } }' || true)
+    [ -n "$fenna_org" ] || echo "Fenna's account has no organisation; her Berichten may stay empty." >&2
+    FENNA="$fenna" FENNA_ORG="$fenna_org" REGISTRATION="$registration" BRANCH="${branch_case:-}" \
+    T0="$(date -u +%FT08:40:00Z)" T1="$(date -u +%FT08:14:00Z)" T2="$(date -u -d '-1 days' +%FT15:40:00Z)" \
+    T3="$(date -u -d '-7 days' +%FT10:05:00Z)" T4="$(date -u -d '-8 days' +%FT14:20:00Z)" T5="$(date -u -d '-8 days' +%FT14:02:00Z)" \
+    php -r '
+        $link = static function (string $id): ?array { return $id === "" ? null : ["app" => "dossiq", "collection" => "mijnZaken", "id" => $id]; };
+        $team = "KVK, team Registratie, kantoor Utrecht";
+        $rows = [
+            ["Je uittreksel staat klaar", "Je uittreksel van Bakkerij De Gouden Korst staat klaar (bestelling B-2026-88102). Het is digitaal gewaarmerkt en tien dagen te downloaden.", true, getenv("T0"), null, "KVK, Uittreksels"],
+            ["Bevestiging van je inschrijving", "Beste Fenna,\n\nVandaag hebben we Bakkerij De Gouden Korst ingeschreven in het Handelsregister. Je KVK-nummer en je vestigingsnummer staan in de brief.\n\nOp jouw verzoek hebben we naast Bakkerij De Gouden Korst ook de handelsnaam De Gouden Korst Banket vastgelegd, voor de taarten en het banket op bestelling. Beide namen horen bij dezelfde onderneming op hetzelfde adres.\n\nIn de brief staan alle gegevens die we hebben vastgelegd. Bewaar de brief: hij is het bewijs van je inschrijving. Klopt er iets niet? Geef het dan binnen een week door via Wijziging doorgeven.\n\nWe wensen je veel succes met je bakkerij.\n\nSanne Verhoeven\nteam Registratie, KVK-kantoor Utrecht", false, getenv("T1"), $link((string) getenv("REGISTRATION")), $team],
+            ["We hebben nog een document nodig voor Marktplein 4", "Voor je nevenvestiging aan het Marktplein 4 hebben we een bewijs van het adres nodig. Een huurcontract of een koopakte is genoeg; een foto of scan mag. Voeg het toe bij de zaak.", false, getenv("T2"), $link((string) getenv("BRANCH")), $team],
+            ["Je afspraak op 30 november is bevestigd", "Je afspraak bij het KVK-kantoor Utrecht staat vast. Neem je identiteitsbewijs mee.", true, getenv("T3"), $link((string) getenv("REGISTRATION")), $team],
+            ["We hebben je opgave ontvangen", "We hebben je opgave voor de inschrijving van Bakkerij De Gouden Korst ontvangen. We nemen hem binnen vijf werkdagen in behandeling.", true, getenv("T4"), $link((string) getenv("REGISTRATION")), $team],
+            ["Welkom bij Mijn KVK", "Welkom bij Mijn KVK. Hier vind je je zaken, je berichten en de gegevens van je onderneming.", true, getenv("T5"), null, "KVK"],
+        ];
+        foreach ($rows as [$subject, $body, $read, $at, $record, $sender]) {
+            $row = ["subjectRef" => getenv("FENNA"), "organisation" => (string) getenv("FENNA_ORG"), "subject" => $subject, "body" => $body, "read" => $read, "receivedAt" => $at, "senderRole" => $sender];
+            if ($record !== null) { $row["recordLink"] = $record; }
+            echo json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";
+        }
+    ' | while IFS= read -r message; do
+        api -o /dev/null -X POST "$base/apps/openregister/api/objects/portaliq/portalMessage" -d "$message" \
+            || echo "Could not give Fenna a message; her Berichten lists fewer than six." >&2
+    done
 fi
 
 # The bell in the top bar (boards kvk/Header, kvk/Dashboard, kvk/LpStart and
