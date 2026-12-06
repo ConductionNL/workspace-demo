@@ -153,7 +153,7 @@ async function sanneHandlesRegistration(page) {
         for (let i = 0; i < 60; i++) {
           await movie.pause(page, 1000);
           editor = page.frames().find((f) => f.name() === 'frameEditor');
-          const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full')).catch(() => false);
+          const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full') && ![...document.querySelectorAll('.asc-loadmask, .asc-loadmask-body, #loadmask, .loadmask')].some((el) => el.offsetParent !== null)).catch(() => false);
           if (ready) break;
         }
       },
@@ -256,12 +256,20 @@ async function fennaRequestsMove(page, secret) {
     await page.getByLabel('Wachtwoord').pressSequentially(secret, { delay: 30 });
     const submit = page.locator('form').filter({ has: page.getByLabel('Wachtwoord') }).getByRole('button', { name: 'Inloggen' }).first();
     await movie.ready(page, { go: () => submit.click() });
-    await movie.card(page, 'portal.home', 1500);
+    // Her new Mijn KVK overview gets its full reading time and a look.
+    await movie.card(page, 'portal.home');
+    await movie.look(page, 1500);
     movie.poster(page);
   });
   await movie.step('move', page, async () => {
-    const change = page.getByRole('link', { name: 'Wijziging doorgeven' }).first();
-    await movie.ready(page, { go: () => page.getByRole('link', { name: 'Home' }).first().click(), until: change });
+    // From her Mijn KVK overview, where 'Wijziging doorgeven' is a button of its own.
+    const change = page.getByRole('link', { name: /^\s*Wijziging doorgeven\s*$/ })
+      .or(page.getByRole('button', { name: /^\s*Wijziging doorgeven\s*$/ }))
+      .filter({ visible: true }).first();
+    if (!(await movie.appears(change, 8000))) {
+      const overview = page.getByRole('link', { name: /^\s*(Overzicht|Mijn KVK)\s*$/ }).filter({ visible: true }).first();
+      await movie.ready(page, { go: () => overview.click(), until: change });
+    }
     await change.waitFor({ timeout: 30000 });
     await movie.ready(page, { go: () => change.click(), until: page.getByLabel('Postcode') });
     await page.getByLabel('Postcode').waitFor({ timeout: 30000 });
@@ -372,8 +380,10 @@ async function watchStatus(page, card, expect) {
     log('move case', id);
     await movie.shot('fenna', () => fennaSeesMoveCase(fenna));
     await movie.shot('sanne', async () => {
-      // Sanne finds the move on her start page, as her work comes in.
-      await movie.openApp(sanne, ['Intranet', 'Vandaag', 'Start'], `${base}/apps/launchpad/`);
+      // Sanne finds the move in her team's work queue in Dossiq, as the caption says.
+      await movie.openApp(sanne, ['Dossiq', 'Zaken'], `${base}/apps/dossiq/`);
+      const queue = sanne.getByRole('link', { name: /^\s*Werkvoorraad\b/ }).filter({ visible: true }).first();
+      if (await movie.appears(queue, 8000)) await movie.ready(sanne, { go: () => queue.click() });
       await movie.openCase(sanne, 'Verhuizing doorgeven', `${base}/apps/dossiq/cases/${id}`, { until: sanne.getByRole('button', { name: 'Volgende stap' }) });
       await movie.card(sanne, 'handle.queue');
       await act(sanne, 'In behandeling nemen', 'Ik pak de verhuizing van Bakkerij De Gouden Korst op.', 'handle.take');

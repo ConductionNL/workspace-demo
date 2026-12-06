@@ -236,7 +236,7 @@ async function waitForEditor(movie, page) {
     for (let i = 0; i < 180; i++) {
       await movie.pause(page, 1000);
       const editor = page.frames().find((f) => f.name() === 'frameEditor');
-      const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full')).catch(() => false);
+      const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full') && ![...document.querySelectorAll('.asc-loadmask, .asc-loadmask-body, #loadmask, .loadmask')].some((el) => el.offsetParent !== null)).catch(() => false);
       if (ready) return editor;
     }
     movie.log('the editor did not show its toolbar, reloading');
