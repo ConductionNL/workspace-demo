@@ -329,6 +329,10 @@
 		const vw = window.innerWidth, vh = window.innerHeight
 		const onScreen = t.x + t.width > 0 && t.x < vw && t.y + t.height > 0 && t.y < vh
 		if (!onScreen) return setLine(false)
+		// Aim at the part of the target the viewer sees: a sidebar taller than
+		// the screen would otherwise put its centre below the frame.
+		const tx0 = Math.max(t.x, 0), ty0 = Math.max(t.y, 0)
+		t = { x: tx0, y: ty0, width: Math.min(t.x + t.width, vw) - tx0, height: Math.min(t.y + t.height, vh) - ty0 }
 		const L = layout, s = L.s
 		const lw = LINE_W * s, aL = ARROW_L * s, aW = ARROW_W * s, gap = GAP * s
 		const tcx = t.x + t.width / 2, tcy = t.y + t.height / 2
@@ -338,7 +342,13 @@
 		let start, tip, dir, d
 		const fromEnd = tcx > cardRight // the target is beyond the card's end: leave through the end's middle
 		if (route === 'elbow') {
-			if (fromEnd) {
+			if (fromEnd && cardCy >= t.y && cardCy <= t.y + t.height) {
+				// The target spans the card's height: straight across into its side.
+				start = { x: cardRight, y: cardCy }
+				dir = { x: 1, y: 0 }
+				tip = { x: t.x - gap, y: cardCy }
+				d = `M${start.x},${start.y} H${tip.x - aL}`
+			} else if (fromEnd) {
 				start = { x: cardRight, y: cardCy }
 				const dirY = tcy < cardCy ? -1 : 1
 				dir = { x: 0, y: dirY }
