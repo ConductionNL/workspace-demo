@@ -343,16 +343,8 @@ curl -sS -o /dev/null --fail-with-body -u "ruud.hofstede:$password" -H 'OCS-APIR
 # leaves the portal boards unmeasured; the seed goes on.
 korst=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany?_search=Gouden%20Korst&_limit=5" 2>/dev/null \
     | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { $n = (string) ($o["name"] ?? ($o["@self"]["name"] ?? "")); if (stripos($n, "Gouden Korst") !== false) { echo $o["@self"]["id"] ?? ($o["id"] ?? ($o["uuid"] ?? "")); break; } }' || true)
-if [ -n "$korst" ] \
-    && api -o /tmp/fenna-account.json -X POST "$base/apps/portaliq/api/accounts/for-object" \
-        -d "{\"register\": \"dossiq\", \"schema\": \"kvkCompany\", \"objectId\": \"$korst\", \"email\": \"fenna.roelofs@degoudenkorst.example\", \"displayName\": \"Fenna Roelofs\", \"claimFields\": {\"kvkNumber\": \"kvkNumber\", \"legalForm\": \"legalForm\", \"address\": \"{address.streetName} {address.houseNumber}, {address.postcode} {address.place}\", \"activity\": \"{activityCodes.0.code} {activityCodes.0.description}\"}}"; then
-    OC_PASS="$password" occ user:resetpassword --password-from-env fenna.roelofs@degoudenkorst.example </dev/null \
-        || echo "Could not set the password of the measuring business account." >&2
-else
-    echo "Could not make the measuring business account on Mijn KVK; the signed-in portal boards stay unmeasured." >&2
-fi
-
-# What Fenna's Mijn gegevens shows of her company (board kvk/PtCompany; portaliq
+# What Fenna's Mijn gegevens shows of her company, written before her
+# account so its claims can name registeredOn (board kvk/PtCompany; portaliq
 # details-from-linked-record draws the account's linked record with the
 # mijn-kvk site's detailsRecord). The fields the board shows beyond the
 # example set's, written on Bakkerij De Gouden Korst's company record; dates
@@ -395,6 +387,15 @@ if [ -n "$korst" ]; then
             \"messageBox\": \"Bakkerij De Gouden Korst\"
         }
     }" || echo "Could not write the company details Fenna's Mijn gegevens shows; board PtCompany shows fewer rows." >&2
+fi
+
+if [ -n "$korst" ] \
+    && api -o /tmp/fenna-account.json -X POST "$base/apps/portaliq/api/accounts/for-object" \
+        -d "{\"register\": \"dossiq\", \"schema\": \"kvkCompany\", \"objectId\": \"$korst\", \"email\": \"fenna.roelofs@degoudenkorst.example\", \"displayName\": \"Fenna Roelofs\", \"claimFields\": {\"kvkNumber\": \"kvkNumber\", \"legalForm\": \"legalForm\", \"address\": \"{address.streetName} {address.houseNumber}, {address.postcode} {address.place}\", \"activity\": \"{activityCodes.0.code} {activityCodes.0.description}\", \"registeredOn\": \"registeredOn\"}}"; then
+    OC_PASS="$password" occ user:resetpassword --password-from-env fenna.roelofs@degoudenkorst.example </dev/null \
+        || echo "Could not set the password of the measuring business account." >&2
+else
+    echo "Could not make the measuring business account on Mijn KVK; the signed-in portal boards stay unmeasured." >&2
 fi
 
 # What Fenna's Mijn KVK overview lists (board kvk/PtHome: "Wat moet je regelen"
