@@ -12,8 +12,12 @@
 // workday.json:
 //   {"timezone": "Europe/Amsterdam", "calendarName": "Personal",
 //    "weather": {"address": "...", "lat": 51.8, "lon": 4.7, "altitude": 1},
+//    "calendars": {"<uri>": "<display name>"},
 //    "events": {"<uid>": [{"day": 0, "start": "09:00", "end": "09:15",
-//                          "title": "...", "location": "...", "description": "..."}]}}
+//                          "title": "...", "location": "...", "description": "...",
+//                          "calendar": "<uri>"}]}}
+// An event goes into the person's calendar "calendar" (default "personal", named
+// "calendarName"); another uri is created with its name from "calendars".
 // "day" counts from the day of the snapshot; the first start moves every
 // event by the days since then, so "day": 0 is the day the demo starts.
 
@@ -37,6 +41,25 @@ function people(): array {
 	return $people;
 }
 
+/**
+ * The id of the person's calendar at $uri, created with $name when missing, and
+ * emptied of the demo's earlier events and Nextcloud's example event.
+ */
+function calendarOf(CalDavBackend $caldav, string $principal, string $uri, string $name): int {
+	$calendar = $caldav->getCalendarByUri($principal, $uri);
+	$id = $calendar === null
+		? $caldav->createCalendar($principal, $uri, ['{DAV:}displayname' => $name])
+		: (int)$calendar['id'];
+	// Nextcloud's example event sits a week after the snapshot; it is not part of the story.
+	foreach ($caldav->getCalendarObjects($id) as $object) {
+		$data = (string)($caldav->getCalendarObject($id, $object['uri'])['calendardata'] ?? '');
+		if (str_contains($data, 'UID:' . UID_PREFIX) || str_contains($data, 'SUMMARY:Example event')) {
+			$caldav->deleteCalendarObject($id, $object['uri'], CalDavBackend::CALENDAR_TYPE_CALENDAR, true);
+		}
+	}
+	return $id;
+}
+
 function seed(string $file): void {
 	$spec = json_decode((string)file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
 	$zone = new DateTimeZone($spec['timezone'] ?? 'Europe/Amsterdam');
@@ -45,18 +68,14 @@ function seed(string $file): void {
 
 	foreach ($spec['events'] ?? [] as $uid => $events) {
 		$principal = "principals/users/$uid";
-		$calendar = $caldav->getCalendarByUri($principal, 'personal');
-		$id = $calendar === null
-			? $caldav->createCalendar($principal, 'personal', ['{DAV:}displayname' => $spec['calendarName'] ?? 'Personal'])
-			: (int)$calendar['id'];
-		// Nextcloud's example event sits a week after the snapshot; it is not part of the story.
-		foreach ($caldav->getCalendarObjects($id) as $object) {
-			$data = (string)($caldav->getCalendarObject($id, $object['uri'])['calendardata'] ?? '');
-			if (str_contains($data, 'UID:' . UID_PREFIX) || str_contains($data, 'SUMMARY:Example event')) {
-				$caldav->deleteCalendarObject($id, $object['uri'], CalDavBackend::CALENDAR_TYPE_CALENDAR, true);
-			}
-		}
+		$ids = [];
 		foreach ($events as $n => $event) {
+			$uri = (string)($event['calendar'] ?? 'personal');
+			if (isset($ids[$uri]) === false) {
+				$ids[$uri] = calendarOf($caldav, $principal, $uri, $uri === 'personal'
+					? (string)($spec['calendarName'] ?? 'Personal')
+					: (string)($spec['calendars'][$uri] ?? $uri));
+			}
 			$day = $today->modify(sprintf('%+d days', (int)$event['day']));
 			$vcalendar = new VCalendar(['PRODID' => '-//Conduction//workspace-demo//EN']);
 			$vevent = $vcalendar->add('VEVENT', [
@@ -71,9 +90,9 @@ function seed(string $file): void {
 				}
 			}
 			$vevent->add(BAKED, $today->format('Y-m-d'));
-			$caldav->createCalendarObject($id, UID_PREFIX . "$uid-$n.ics", $vcalendar->serialize());
+			$caldav->createCalendarObject($ids[$uri], UID_PREFIX . "$uid-$n.ics", $vcalendar->serialize());
 		}
-		echo count($events) . " events in the calendar of $uid.\n";
+		echo count($events) . " events in the calendars of $uid.\n";
 	}
 
 	// The weather widget reads the viewer's location from the weather_status app.
