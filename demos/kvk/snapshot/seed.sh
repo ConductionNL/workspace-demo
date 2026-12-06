@@ -366,7 +366,7 @@ if [ -n "$fenna" ]; then
         \"title\": \"Nevenvestiging Marktplein 4, Amersfoort\",
         \"description\": \"Bakkerij De Gouden Korst opent een tweede winkel aan het Marktplein 4 in Amersfoort.\",
         \"caseType\": \"85ea9c49-9b50-5431-958e-ccc7aa8a7eeb\",
-        \"status\": \"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\",
+        \"status\": \"76586f51-184b-5da5-865a-2d1a43a0d00a\",
         \"requester\": \"$korst\",
         \"initiatorType\": \"company\",
         \"initiatorDisplayName\": \"Bakkerij De Gouden Korst\",
@@ -376,14 +376,20 @@ if [ -n "$fenna" ]; then
         \"portalSubject\": \"$fenna\",
         \"startDate\": \"$(date -u -d '-3 days' +%F)\",
         \"receivedAt\": \"$(date -u -d '-3 days' +%FT09:12:00Z)\",
-        \"currentStatusEnteredAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\",
-        \"statusHistory\": \"[{\\\"status\\\": \\\"76586f51-184b-5da5-865a-2d1a43a0d00a\\\", \\\"enteredAt\\\": \\\"$(date -u -d '-3 days' +%FT09:12:00Z)\\\"}, {\\\"status\\\": \\\"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\\\", \\\"enteredAt\\\": \\\"$(date -u -d '-2 days' +%FT10:30:00Z)\\\"}]\"
+        \"currentStatusEnteredAt\": \"$(date -u -d '-3 days' +%FT09:12:00Z)\"
     }" 2>&1 || true)
     # The case schema keeps statusHistory as a JSON-encoded string (the example
     # sets mark it jsonFields); a 400 body is echoed so the next run can read it.
     branch_case=$(printf %s "$branch_case_body" | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; echo $a["@self"]["id"] ?? ($a["id"] ?? ($a["uuid"] ?? ""));' || true)
     [ -n "$branch_case" ] || printf 'Branch office case refused: %.600s\n' "$branch_case_body" >&2
     if [ -n "$branch_case" ]; then
+        # A new case starts in the case type's first status (the lifecycle refuses
+        # any other on create); the board's "stap 2 van 4" is the move after it.
+        api -o /dev/null -X PATCH "$base/apps/openregister/api/objects/dossiq/case/$branch_case" -d "{
+            \"status\": \"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\",
+            \"currentStatusEnteredAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\",
+            \"statusHistory\": \"[{\\\"status\\\": \\\"76586f51-184b-5da5-865a-2d1a43a0d00a\\\", \\\"enteredAt\\\": \\\"$(date -u -d '-3 days' +%FT09:12:00Z)\\\"}, {\\\"status\\\": \\\"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\\\", \\\"enteredAt\\\": \\\"$(date -u -d '-2 days' +%FT10:30:00Z)\\\"}]\"
+        }" || echo "Could not move HR-2026-0431 to its second status; Fenna's overview shows it at the first." >&2
         api -o /dev/null -X POST "$base/apps/openregister/api/objects/dossiq/aanvullingsverzoek" -d "{
             \"case\": \"$branch_case\",
             \"caseTitle\": \"Nevenvestiging\",
