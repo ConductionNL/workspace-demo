@@ -361,7 +361,7 @@ fi
 # open requests on it. Any failure leaves the overview empty; the seed goes on.
 fenna=$(php -r '$a = json_decode((string) @file_get_contents("/tmp/fenna-account.json"), true) ?: []; echo $a["subjectRef"] ?? "";')
 if [ -n "$fenna" ]; then
-    branch_case=$(api -X POST "$base/apps/openregister/api/objects/dossiq/case" -d "{
+    branch_case_body=$(api -X POST "$base/apps/openregister/api/objects/dossiq/case" -d "{
         \"identifier\": \"HR-2026-0431\",
         \"title\": \"Nevenvestiging Marktplein 4, Amersfoort\",
         \"description\": \"Bakkerij De Gouden Korst opent een tweede winkel aan het Marktplein 4 in Amersfoort.\",
@@ -377,11 +377,12 @@ if [ -n "$fenna" ]; then
         \"startDate\": \"$(date -u -d '-3 days' +%F)\",
         \"receivedAt\": \"$(date -u -d '-3 days' +%FT09:12:00Z)\",
         \"currentStatusEnteredAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\",
-        \"statusHistory\": [
-            {\"status\": \"76586f51-184b-5da5-865a-2d1a43a0d00a\", \"enteredAt\": \"$(date -u -d '-3 days' +%FT09:12:00Z)\"},
-            {\"status\": \"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\", \"enteredAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\"}
-        ]
-    }" | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; echo $a["@self"]["id"] ?? ($a["id"] ?? ($a["uuid"] ?? ""));' || true)
+        \"statusHistory\": \"[{\\\"status\\\": \\\"76586f51-184b-5da5-865a-2d1a43a0d00a\\\", \\\"enteredAt\\\": \\\"$(date -u -d '-3 days' +%FT09:12:00Z)\\\"}, {\\\"status\\\": \\\"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\\\", \\\"enteredAt\\\": \\\"$(date -u -d '-2 days' +%FT10:30:00Z)\\\"}]\"
+    }" 2>&1 || true)
+    # The case schema keeps statusHistory as a JSON-encoded string (the example
+    # sets mark it jsonFields); a 400 body is echoed so the next run can read it.
+    branch_case=$(printf %s "$branch_case_body" | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; echo $a["@self"]["id"] ?? ($a["id"] ?? ($a["uuid"] ?? ""));' || true)
+    [ -n "$branch_case" ] || printf 'Branch office case refused: %.600s\n' "$branch_case_body" >&2
     if [ -n "$branch_case" ]; then
         api -o /dev/null -X POST "$base/apps/openregister/api/objects/dossiq/aanvullingsverzoek" -d "{
             \"case\": \"$branch_case\",
@@ -389,7 +390,7 @@ if [ -n "$fenna" ]; then
             \"caseIdentifier\": \"HR-2026-0431\",
             \"portalSubject\": \"$fenna\",
             \"summary\": \"Stuur het huurcontract van Marktplein 4 mee\",
-            \"missingItems\": [\"Voor je nevenvestiging hebben we een bewijs van het adres nodig. Een huurcontract of een koopakte is genoeg; een foto of scan mag.\"],
+            \"missingItems\": [{\"item\": \"Voor je nevenvestiging hebben we een bewijs van het adres nodig. Een huurcontract of een koopakte is genoeg; een foto of scan mag.\", \"received\": false}],
             \"kind\": \"aanvulling\",
             \"actionLabel\": \"Document toevoegen\",
             \"requestedAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\",
@@ -401,7 +402,7 @@ if [ -n "$fenna" ]; then
             \"caseTitle\": \"Instelling van je account\",
             \"portalSubject\": \"$fenna\",
             \"summary\": \"Kies hoe je post van KVK wilt ontvangen\",
-            \"missingItems\": [\"Nu krijg je brieven per post \u00e9n als bericht in Mijn KVK. Kies je voor digitaal, dan krijg je alleen nog een e-mail als er een nieuw bericht is.\"],
+            \"missingItems\": [{\"item\": \"Nu krijg je brieven per post \u00e9n als bericht in Mijn KVK. Kies je voor digitaal, dan krijg je alleen nog een e-mail als er een nieuw bericht is.\", \"received\": false}],
             \"kind\": \"verduidelijking\",
             \"actionLabel\": \"Voorkeur kiezen\",
             \"requestedAt\": \"$(date -u -d '-1 days' +%FT08:00:00Z)\",
