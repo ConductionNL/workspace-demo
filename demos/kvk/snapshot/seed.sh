@@ -352,6 +352,51 @@ else
     echo "Could not make the measuring business account on Mijn KVK; the signed-in portal boards stay unmeasured." >&2
 fi
 
+# What Fenna's Mijn gegevens shows of her company (board kvk/PtCompany; portaliq
+# details-from-linked-record draws the account's linked record with the
+# mijn-kvk site's detailsRecord). The fields the board shows beyond the
+# example set's, written on Bakkerij De Gouden Korst's company record; dates
+# are offsets from the seed day, every name and number fictional. The officers
+# stay as the example set gives them (the desk boards read them).
+if [ -n "$korst" ]; then
+    started=$(date -u -d '-5 days' +%F)
+    api -o /dev/null -X PATCH "$base/apps/openregister/api/objects/dossiq/kvkCompany/$korst" -d "{
+        \"tradeNames\": [\"Bakkerij De Gouden Korst\", \"De Gouden Korst Banket\"],
+        \"startedOn\": \"$started\",
+        \"registeredOn\": \"$(date -u -d '-3 days' +%F)\",
+        \"workingPersons\": \"3 (jijzelf en 2 medewerkers)\",
+        \"firstRegistration\": \"Online via Mijn KVK, afgerond op KVK-kantoor Utrecht\",
+        \"mainBranch\": {
+            \"kind\": \"Hoofdvestiging\",
+            \"number\": \"990000412701\",
+            \"visitingAddress\": \"Broodmarkt 12\\n3811 KX Amersfoort\",
+            \"postalAddress\": \"Zelfde als het bezoekadres\",
+            \"startedOn\": \"$started\",
+            \"tradeNames\": [\"Bakkerij De Gouden Korst\", \"De Gouden Korst Banket\"],
+            \"workingPersons\": \"3\",
+            \"addressShielded\": \"Nee, dit is ook je winkeladres\"
+        },
+        \"pendingBranch\": {
+            \"title\": \"Nevenvestiging Marktplein 4, 3811 LP Amersfoort\",
+            \"reportedOn\": \"$started\",
+            \"caseNumber\": \"HR-2026-0431\"
+        },
+        \"ownDescription\": \"het bakken en verkopen van brood, banket en taarten op bestelling, in de winkel en op de markt.\",
+        \"activities\": [
+            {\"code\": \"10.71\", \"title\": \"Vervaardiging van brood en vers banketbakkerswerk\", \"text\": \"Hoofdactiviteit\", \"kind\": \"Hoofdactiviteit\", \"main\": true},
+            {\"code\": \"47.24\", \"title\": \"Winkels in brood en banket\", \"text\": \"De winkel aan de Broodmarkt\", \"kind\": \"Nevenactiviteit\", \"main\": false},
+            {\"code\": \"47.81\", \"title\": \"Markthandel in voedings- en genotmiddelen\", \"text\": \"De kraam op de zaterdagmarkt\", \"kind\": \"Nevenactiviteit\", \"main\": false}
+        ],
+        \"proxiesNote\": \"Er zijn geen gevolmachtigden ingeschreven. Wil je dat iemand anders namens je bakkerij mag tekenen, bijvoorbeeld als je ziek bent of op vakantie? Schrijf die persoon in als gevolmachtigde en leg vast wat hij of zij mag.\",
+        \"contact\": {
+            \"phone\": \"033 123 45 67 (voorbeeldnummer)\",
+            \"email\": \"info@degoudenkorst.example\",
+            \"website\": \"www.degoudenkorst.example\",
+            \"messageBox\": \"Bakkerij De Gouden Korst\"
+        }
+    }" || echo "Could not write the company details Fenna's Mijn gegevens shows; board PtCompany shows fewer rows." >&2
+fi
+
 # What Fenna's Mijn KVK overview lists (board kvk/PtHome: "Wat moet je regelen"
 # and "Waar staan je zaken"). Dossiq scopes both by the case's and the
 # request's portalSubject, which only this account's subjectRef matches. Her
