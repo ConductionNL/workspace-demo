@@ -571,6 +571,13 @@ if [ -n "$fenna" ]; then
         foreach ($rows as [$subject, $body, $read, $at, $record, $sender]) {
             $row = ["subjectRef" => getenv("FENNA"), "organisation" => (string) getenv("FENNA_ORG"), "subject" => $subject, "body" => $body, "read" => $read, "receivedAt" => $at, "senderRole" => $sender];
             if ($record !== null) { $row["recordLink"] = $record; }
+            // What each message is about, as the list line shows it (portaliq inbox-message-details).
+            $about = ["Je uittreksel staat klaar" => "Bestelling B-2026-88102", "We hebben nog een document nodig voor Marktplein 4" => "HR-2026-0431", "Welkom bij Mijn KVK" => "Je account"];
+            $row["about"] = $about[$subject] ?? "HR-2026-0412";
+            if ($subject === "Bevestiging van je inschrijving") {
+                $row["details"] = [["label" => "Ook per post", "value" => "Ja, naar Broodmarkt 12, 3811 KX Amersfoort"]];
+                $row["fileNote"] = "Brief van vandaag · 1 pagina · ons kenmerk HR-2026-0412";
+            }
             // The confirmation carries its letter (portaliq own-message-files).
             if ($subject === "Bevestiging van je inschrijving") { $row["withFiles"] = true; }
             // KVK waits for her lease (portaliq inbox-waits-for-you: "Wacht op jou").
