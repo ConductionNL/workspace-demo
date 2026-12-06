@@ -234,6 +234,9 @@ async function sanneCreatesAccount(page) {
       secret = match ? match[1] : '';
     }
     await movie.card(page, 'account.done');
+    // Sanne closes the dialog, so her next screen is not behind it.
+    const close = page.locator('[role=dialog]').last().getByRole('button', { name: /^\s*(Sluiten|Close)\s*$/ }).first();
+    if (await close.isVisible().catch(() => false)) await close.click();
   });
   return secret;
 }
@@ -313,9 +316,9 @@ async function fennaSeesMoveCase(page) {
     else await movie.visit(page, `${base}/index.php/apps/portaliq/site?portal=mijn-kvk&route=%2Fmijn%2Fdossiq%2FmijnZaken`, { until: page.getByText('Verhuizing doorgeven') });
     await movie.card(page, 'moveCase.list');
     // With one case, Mijn zaken may open it straight away.
-    const link = page.getByRole('link', { name: 'Verhuizing doorgeven' });
-    if (await link.count()) {
-      await movie.ready(page, { go: () => link.first().click() });
+    const link = page.getByRole('link', { name: 'Verhuizing doorgeven' }).filter({ visible: true }).first();
+    if (await link.isVisible().catch(() => false)) {
+      await movie.ready(page, { go: () => link.click() });
     }
     await movie.card(page, 'moveCase.follow');
   });
