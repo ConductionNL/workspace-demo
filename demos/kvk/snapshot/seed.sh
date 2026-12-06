@@ -344,12 +344,74 @@ curl -sS -o /dev/null --fail-with-body -u "ruud.hofstede:$password" -H 'OCS-APIR
 korst=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany?_search=Gouden%20Korst&_limit=5" 2>/dev/null \
     | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { $n = (string) ($o["name"] ?? ($o["@self"]["name"] ?? "")); if (stripos($n, "Gouden Korst") !== false) { echo $o["@self"]["id"] ?? ($o["id"] ?? ($o["uuid"] ?? "")); break; } }' || true)
 if [ -n "$korst" ] \
-    && api -o /dev/null -X POST "$base/apps/portaliq/api/accounts/for-object" \
+    && api -o /tmp/fenna-account.json -X POST "$base/apps/portaliq/api/accounts/for-object" \
         -d "{\"register\": \"dossiq\", \"schema\": \"kvkCompany\", \"objectId\": \"$korst\", \"email\": \"fenna.roelofs@degoudenkorst.example\", \"displayName\": \"Fenna Roelofs\", \"claimFields\": {\"kvkNumber\": \"kvkNumber\", \"legalForm\": \"legalForm\", \"address\": \"{address.streetName} {address.houseNumber}, {address.postcode} {address.place}\", \"activity\": \"{activityCodes.0.code} {activityCodes.0.description}\"}}"; then
     OC_PASS="$password" occ user:resetpassword --password-from-env fenna.roelofs@degoudenkorst.example </dev/null \
         || echo "Could not set the password of the measuring business account." >&2
 else
     echo "Could not make the measuring business account on Mijn KVK; the signed-in portal boards stay unmeasured." >&2
+fi
+
+# What Fenna's Mijn KVK overview lists (board kvk/PtHome: "Wat moet je regelen"
+# and "Waar staan je zaken"). Dossiq scopes both by the case's and the
+# request's portalSubject, which only this account's subjectRef matches. Her
+# registration HR-2026-0412 stays as the desk boards and the movie need it (the
+# movie's own Fenna account is made live); the overview gets its own case, the
+# branch office of board PtHome, unassigned so no desk queue counts it, and two
+# open requests on it. Any failure leaves the overview empty; the seed goes on.
+fenna=$(php -r '$a = json_decode((string) @file_get_contents("/tmp/fenna-account.json"), true) ?: []; echo $a["subjectRef"] ?? "";')
+if [ -n "$fenna" ]; then
+    branch_case=$(api -X POST "$base/apps/openregister/api/objects/dossiq/case" -d "{
+        \"identifier\": \"HR-2026-0431\",
+        \"title\": \"Nevenvestiging Marktplein 4, Amersfoort\",
+        \"description\": \"Bakkerij De Gouden Korst opent een tweede winkel aan het Marktplein 4 in Amersfoort.\",
+        \"caseType\": \"85ea9c49-9b50-5431-958e-ccc7aa8a7eeb\",
+        \"status\": \"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\",
+        \"requester\": \"$korst\",
+        \"initiatorType\": \"company\",
+        \"initiatorDisplayName\": \"Bakkerij De Gouden Korst\",
+        \"intakeChannel\": \"website\",
+        \"communicationChannel\": \"email\",
+        \"confidentiality\": \"zaakvertrouwelijk\",
+        \"portalSubject\": \"$fenna\",
+        \"startDate\": \"$(date -u -d '-3 days' +%F)\",
+        \"receivedAt\": \"$(date -u -d '-3 days' +%FT09:12:00Z)\",
+        \"currentStatusEnteredAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\",
+        \"statusHistory\": [
+            {\"status\": \"76586f51-184b-5da5-865a-2d1a43a0d00a\", \"enteredAt\": \"$(date -u -d '-3 days' +%FT09:12:00Z)\"},
+            {\"status\": \"f57484b3-92a0-5cac-9bff-b4ec3f7f8a12\", \"enteredAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\"}
+        ]
+    }" | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; echo $a["@self"]["id"] ?? ($a["id"] ?? ($a["uuid"] ?? ""));' || true)
+    if [ -n "$branch_case" ]; then
+        api -o /dev/null -X POST "$base/apps/openregister/api/objects/dossiq/aanvullingsverzoek" -d "{
+            \"case\": \"$branch_case\",
+            \"caseTitle\": \"Nevenvestiging\",
+            \"caseIdentifier\": \"HR-2026-0431\",
+            \"portalSubject\": \"$fenna\",
+            \"summary\": \"Stuur het huurcontract van Marktplein 4 mee\",
+            \"missingItems\": [\"Voor je nevenvestiging hebben we een bewijs van het adres nodig. Een huurcontract of een koopakte is genoeg; een foto of scan mag.\"],
+            \"kind\": \"aanvulling\",
+            \"actionLabel\": \"Document toevoegen\",
+            \"requestedAt\": \"$(date -u -d '-2 days' +%FT10:30:00Z)\",
+            \"hersteltermijn\": \"$(date -u -d '+4 days' +%F)\",
+            \"state\": \"open\"
+        }" || echo "Could not ask Fenna for the lease of Marktplein 4; her overview lists no task." >&2
+        api -o /dev/null -X POST "$base/apps/openregister/api/objects/dossiq/aanvullingsverzoek" -d "{
+            \"case\": \"$branch_case\",
+            \"caseTitle\": \"Instelling van je account\",
+            \"caseIdentifier\": \"HR-2026-0431\",
+            \"portalSubject\": \"$fenna\",
+            \"summary\": \"Kies hoe je post van KVK wilt ontvangen\",
+            \"missingItems\": [\"Nu krijg je brieven per post \u00e9n als bericht in Mijn KVK. Kies je voor digitaal, dan krijg je alleen nog een e-mail als er een nieuw bericht is.\"],
+            \"kind\": \"verduidelijking\",
+            \"actionLabel\": \"Voorkeur kiezen\",
+            \"requestedAt\": \"$(date -u -d '-1 days' +%FT08:00:00Z)\",
+            \"hersteltermijn\": \"$(date -u -d '+30 days' +%F)\",
+            \"state\": \"open\"
+        }" || echo "Could not ask Fenna how she wants her post; her overview lists one task." >&2
+    else
+        echo "Could not make the branch office case of Bakkerij De Gouden Korst; Fenna's overview stays empty." >&2
+    fi
 fi
 
 # The bell in the top bar (boards kvk/Header, kvk/Dashboard, kvk/LpStart and
