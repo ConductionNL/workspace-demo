@@ -343,9 +343,55 @@ curl -sS -o /dev/null --fail-with-body -u "ruud.hofstede:$password" -H 'OCS-APIR
 # leaves the portal boards unmeasured; the seed goes on.
 korst=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany?_search=Gouden%20Korst&_limit=5" 2>/dev/null \
     | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { $n = (string) ($o["name"] ?? ($o["@self"]["name"] ?? "")); if (stripos($n, "Gouden Korst") !== false) { echo $o["@self"]["id"] ?? ($o["id"] ?? ($o["uuid"] ?? "")); break; } }' || true)
+# What Fenna's Mijn gegevens shows of her company, written before her
+# account so its claims can name registeredOn (board kvk/PtCompany; portaliq
+# details-from-linked-record draws the account's linked record with the
+# mijn-kvk site's detailsRecord). The fields the board shows beyond the
+# example set's, written on Bakkerij De Gouden Korst's company record; dates
+# are offsets from the seed day, every name and number fictional. The officers
+# stay as the example set gives them (the desk boards read them).
+if [ -n "$korst" ]; then
+    started=$(date -u -d '-5 days' +%F)
+    api -o /dev/null -X PATCH "$base/apps/openregister/api/objects/dossiq/kvkCompany/$korst" -d "{
+        \"tradeNames\": [\"Bakkerij De Gouden Korst\", \"De Gouden Korst Banket\"],
+        \"startedOn\": \"$started\",
+        \"registeredOn\": \"$(date -u -d '-3 days' +%F)\",
+        \"workingPersons\": \"3 (jijzelf en 2 medewerkers)\",
+        \"firstRegistration\": \"Online via Mijn KVK, afgerond op KVK-kantoor Utrecht\",
+        \"mainBranch\": {
+            \"kind\": \"Hoofdvestiging\",
+            \"number\": \"990000412701\",
+            \"visitingAddress\": \"Broodmarkt 12\\n3811 KX Amersfoort\",
+            \"postalAddress\": \"Zelfde als het bezoekadres\",
+            \"startedOn\": \"$started\",
+            \"tradeNames\": [\"Bakkerij De Gouden Korst\", \"De Gouden Korst Banket\"],
+            \"workingPersons\": \"3\",
+            \"addressShielded\": \"Nee, dit is ook je winkeladres\"
+        },
+        \"pendingBranch\": {
+            \"title\": \"Nevenvestiging Marktplein 4, 3811 LP Amersfoort\",
+            \"reportedOn\": \"$started\",
+            \"caseNumber\": \"HR-2026-0431\"
+        },
+        \"ownDescription\": \"het bakken en verkopen van brood, banket en taarten op bestelling, in de winkel en op de markt.\",
+        \"activities\": [
+            {\"code\": \"10.71\", \"title\": \"Vervaardiging van brood en vers banketbakkerswerk\", \"text\": \"Hoofdactiviteit\", \"kind\": \"Hoofdactiviteit\", \"main\": true},
+            {\"code\": \"47.24\", \"title\": \"Winkels in brood en banket\", \"text\": \"De winkel aan de Broodmarkt\", \"kind\": \"Nevenactiviteit\", \"main\": false},
+            {\"code\": \"47.81\", \"title\": \"Markthandel in voedings- en genotmiddelen\", \"text\": \"De kraam op de zaterdagmarkt\", \"kind\": \"Nevenactiviteit\", \"main\": false}
+        ],
+        \"proxiesNote\": \"Er zijn geen gevolmachtigden ingeschreven. Wil je dat iemand anders namens je bakkerij mag tekenen, bijvoorbeeld als je ziek bent of op vakantie? Schrijf die persoon in als gevolmachtigde en leg vast wat hij of zij mag.\",
+        \"contact\": {
+            \"phone\": \"033 123 45 67 (voorbeeldnummer)\",
+            \"email\": \"info@degoudenkorst.example\",
+            \"website\": \"www.degoudenkorst.example\",
+            \"messageBox\": \"Bakkerij De Gouden Korst\"
+        }
+    }" || echo "Could not write the company details Fenna's Mijn gegevens shows; board PtCompany shows fewer rows." >&2
+fi
+
 if [ -n "$korst" ] \
     && api -o /tmp/fenna-account.json -X POST "$base/apps/portaliq/api/accounts/for-object" \
-        -d "{\"register\": \"dossiq\", \"schema\": \"kvkCompany\", \"objectId\": \"$korst\", \"email\": \"fenna.roelofs@degoudenkorst.example\", \"displayName\": \"Fenna Roelofs\", \"claimFields\": {\"kvkNumber\": \"kvkNumber\", \"legalForm\": \"legalForm\", \"address\": \"{address.streetName} {address.houseNumber}, {address.postcode} {address.place}\", \"activity\": \"{activityCodes.0.code} {activityCodes.0.description}\"}}"; then
+        -d "{\"register\": \"dossiq\", \"schema\": \"kvkCompany\", \"objectId\": \"$korst\", \"email\": \"fenna.roelofs@degoudenkorst.example\", \"displayName\": \"Fenna Roelofs\", \"claimFields\": {\"kvkNumber\": \"kvkNumber\", \"legalForm\": \"legalForm\", \"address\": \"{address.streetName} {address.houseNumber}, {address.postcode} {address.place}\", \"activity\": \"{activityCodes.0.code} {activityCodes.0.description}\", \"registeredOn\": \"registeredOn\"}}"; then
     OC_PASS="$password" occ user:resetpassword --password-from-env fenna.roelofs@degoudenkorst.example </dev/null \
         || echo "Could not set the password of the measuring business account." >&2
 else
