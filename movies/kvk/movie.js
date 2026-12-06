@@ -153,7 +153,7 @@ async function sanneHandlesRegistration(page) {
         for (let i = 0; i < 60; i++) {
           await movie.pause(page, 1000);
           editor = page.frames().find((f) => f.name() === 'frameEditor');
-          const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full')).catch(() => false);
+          const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full') && ![...document.querySelectorAll('.asc-loadmask, .asc-loadmask-body, #loadmask, .loadmask')].some((el) => el.offsetParent !== null)).catch(() => false);
           if (ready) break;
         }
       },
@@ -378,8 +378,10 @@ async function watchStatus(page, card, expect) {
     log('move case', id);
     await movie.shot('fenna', () => fennaSeesMoveCase(fenna));
     await movie.shot('sanne', async () => {
-      // Sanne finds the move on her start page, as her work comes in.
-      await movie.openApp(sanne, ['Intranet', 'Vandaag', 'Start'], `${base}/apps/launchpad/`);
+      // Sanne finds the move in her team's work queue in Dossiq, as the caption says.
+      await movie.openApp(sanne, ['Dossiq', 'Zaken'], `${base}/apps/dossiq/`);
+      const queue = sanne.getByRole('link', { name: /^\s*Werkvoorraad\b/ }).filter({ visible: true }).first();
+      if (await movie.appears(queue, 8000)) await movie.ready(sanne, { go: () => queue.click() });
       await movie.openCase(sanne, 'Verhuizing doorgeven', `${base}/apps/dossiq/cases/${id}`, { until: sanne.getByRole('button', { name: 'Volgende stap' }) });
       await movie.card(sanne, 'handle.queue');
       await act(sanne, 'In behandeling nemen', 'Ik pak de verhuizing van Bakkerij De Gouden Korst op.', 'handle.take');
