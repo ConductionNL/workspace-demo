@@ -477,6 +477,58 @@ if [ -n "$fenna" ]; then
     fi
 fi
 
+# The letter that confirms Fenna's registration, as a one-page PDF (Helvetica,
+# no fonts embedded, plain ASCII text). The date is the seed day; every name and number is
+# fictional.
+cat > /tmp/kvk-letter.php <<'LETTER'
+<?php
+$day = $argv[1] ?? date('Y-m-d');
+$months = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+[$y, $m, $d] = array_map('intval', explode('-', $day));
+$date = $d . ' ' . $months[$m - 1] . ' ' . $y;
+$lines = [
+    [16, 'KVK, team Registratie, kantoor Utrecht'], [11, ''],
+    [11, 'Fenna Roelofs'], [11, 'Bakkerij De Gouden Korst'], [11, 'Broodmarkt 12'], [11, '3811 KX Amersfoort'], [11, ''],
+    [11, 'Utrecht, ' . $date], [11, 'Ons kenmerk: HR-2026-0412'], [11, ''],
+    [14, 'Bevestiging van je inschrijving'], [11, ''],
+    [11, 'Beste Fenna,'], [11, ''],
+    [11, 'Op ' . $date . ' hebben we Bakkerij De Gouden Korst ingeschreven in het Handelsregister.'],
+    [11, 'KVK-nummer: 90412736. Vestigingsnummer: 990000412701.'],
+    [11, 'Handelsnamen: Bakkerij De Gouden Korst, De Gouden Korst Banket.'],
+    [11, 'Rechtsvorm: eenmanszaak. Eigenaar: Fenna Roelofs.'], [11, ''],
+    [11, 'Bewaar deze brief: hij is het bewijs van je inschrijving.'],
+    [11, 'Klopt er iets niet? Geef het binnen een week door via Wijziging doorgeven.'], [11, ''],
+    [11, 'Sanne Verhoeven'], [11, 'team Registratie, KVK-kantoor Utrecht'], [11, ''],
+    [8, 'Voorbeeldbrief in een demo. Alle gegevens zijn verzonnen.'],
+];
+$text = "BT\n";
+$yPos = 780;
+foreach ($lines as [$size, $line]) {
+    $esc = strtr($line, ['\\' => '\\\\', '(' => '\\(', ')' => '\\)']);
+    $text .= sprintf("/F1 %d Tf 1 0 0 1 72 %d Tm (%s) Tj\n", $size, $yPos, $esc);
+    $yPos -= ($size + 7);
+}
+$text .= "ET";
+$objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    "<< /Length " . strlen($text) . " >>\nstream\n" . $text . "\nendstream",
+];
+$pdf = "%PDF-1.4\n";
+$offsets = [];
+foreach ($objects as $i => $body) {
+    $offsets[] = strlen($pdf);
+    $pdf .= ($i + 1) . " 0 obj\n" . $body . "\nendobj\n";
+}
+$xref = strlen($pdf);
+$pdf .= "xref\n0 " . (count($objects) + 1) . "\n0000000000 65535 f \n";
+foreach ($offsets as $o) { $pdf .= sprintf("%010d 00000 n \n", $o); }
+$pdf .= "trailer\n<< /Size " . (count($objects) + 1) . " /Root 1 0 R >>\nstartxref\n" . $xref . "\n%%EOF\n";
+echo $pdf;
+LETTER
+
 # Fenna's Berichten (board kvk/PtMessages): six messages from KVK, the newest
 # first, two of them unread. They are portaliq's own messages, scoped on her
 # account's subjectRef, so only she reads them. The registration's messages
@@ -507,11 +559,27 @@ if [ -n "$fenna" ]; then
         foreach ($rows as [$subject, $body, $read, $at, $record, $sender]) {
             $row = ["subjectRef" => getenv("FENNA"), "organisation" => (string) getenv("FENNA_ORG"), "subject" => $subject, "body" => $body, "read" => $read, "receivedAt" => $at, "senderRole" => $sender];
             if ($record !== null) { $row["recordLink"] = $record; }
+            // The confirmation carries its letter (portaliq own-message-files).
+            if ($subject === "Bevestiging van je inschrijving") { $row["withFiles"] = true; }
             echo json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";
         }
     ' | while IFS= read -r message; do
-        api -o /dev/null -X POST "$base/apps/openregister/api/objects/portaliq/portalMessage" -d "$message" \
-            || echo "Could not give Fenna a message; her Berichten lists fewer than six." >&2
+        api -o /tmp/fenna-message.json -X POST "$base/apps/openregister/api/objects/portaliq/portalMessage" -d "$message" \
+            || { echo "Could not give Fenna a message; her Berichten lists fewer than six." >&2; continue; }
+        # The registration confirmation's letter (board kvk/PtMessages: the
+        # Bijlage card, "Brief downloaden (pdf)"): a one-page PDF on the
+        # message object, fictional data only.
+        case "$message" in *'"withFiles":true'*)
+            letter_id=$(php -r '$o = json_decode((string) @file_get_contents("/tmp/fenna-message.json"), true) ?: []; echo $o["@self"]["id"] ?? ($o["id"] ?? ($o["uuid"] ?? ""));')
+            if [ -n "$letter_id" ] && php /tmp/kvk-letter.php "$(date -u +%F)" > /tmp/kvk-letter.pdf; then
+                curl -sS -o /dev/null --fail-with-body -u admin:admin -H 'OCS-APIRequest: true' \
+                    -F 'file=@/tmp/kvk-letter.pdf;type=application/pdf;filename="Bevestiging inschrijving Bakkerij De Gouden Korst.pdf"' \
+                    "$base/apps/openregister/api/objects/portaliq/portalMessage/$letter_id/files-multipart" \
+                    || echo "Could not attach the letter to Fenna's confirmation; it shows no attachment." >&2
+            else
+                echo "Could not make the letter of Fenna's confirmation; it shows no attachment." >&2
+            fi
+        ;; esac
     done
 fi
 
