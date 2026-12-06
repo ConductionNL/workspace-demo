@@ -256,7 +256,9 @@ async function fennaRequestsMove(page, secret) {
     await page.getByLabel('Wachtwoord').pressSequentially(secret, { delay: 30 });
     const submit = page.locator('form').filter({ has: page.getByLabel('Wachtwoord') }).getByRole('button', { name: 'Inloggen' }).first();
     await movie.ready(page, { go: () => submit.click() });
-    await movie.card(page, 'portal.home', 1500);
+    // Her new Mijn KVK overview gets its full reading time and a look.
+    await movie.card(page, 'portal.home');
+    await movie.look(page, 1500);
     movie.poster(page);
   });
   await movie.step('move', page, async () => {
