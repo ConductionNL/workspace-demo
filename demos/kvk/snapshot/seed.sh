@@ -347,7 +347,8 @@ korst=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany?_search=Goude
 # account so its claims can name registeredOn (board kvk/PtCompany; portaliq
 # details-from-linked-record draws the account's linked record with the
 # mijn-kvk site's detailsRecord). Every field is one dossiq's kvkCompany
-# schema declares (1.9.0, company-record-details): OpenRegister drops an
+# schema declares (1.10.0, company-record-details and
+# company-record-last-changed): OpenRegister drops an
 # undeclared property on save without an error. The main establishment and
 # the main activity keep what the example set gives them, its dates and
 # numbers included (the desk boards and the movie read them), and gain the board's extra facts; the two secondary activities
@@ -356,7 +357,7 @@ korst=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany?_search=Goude
 if [ -n "$korst" ]; then
     started=$(date -u -d '-5 days' +%F)
     korst_body=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany/$korst" 2>/dev/null \
-        | STARTED="$started" REGISTERED="$(date -u -d '-3 days' +%F)" php -r '
+        | STARTED="$started" REGISTERED="$(date -u -d '-3 days' +%F)" CHANGED="$(TZ=Europe/Amsterdam date +%FT09:14:00%:z)" php -r '
             $o = json_decode(stream_get_contents(STDIN), true) ?: [];
             $names = ["Bakkerij De Gouden Korst", "De Gouden Korst Banket"];
             $est = is_array($o["establishments"] ?? null) ? $o["establishments"] : [];
@@ -375,6 +376,7 @@ if [ -n "$korst" ]; then
                 "tradeNames" => $names,
                 "incorporatedOn" => getenv("STARTED"),
                 "registeredOn" => getenv("REGISTERED"),
+                "lastChangedAt" => getenv("CHANGED"),
                 "employees" => 3,
                 "registrationChannel" => "Online via Mijn KVK, afgerond op KVK-kantoor Utrecht",
                 "establishments" => array_values($est),
