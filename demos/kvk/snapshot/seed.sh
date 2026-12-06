@@ -486,6 +486,7 @@ $day = $argv[1] ?? date('Y-m-d');
 $months = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 [$y, $m, $d] = array_map('intval', explode('-', $day));
 $date = $d . ' ' . $months[$m - 1] . ' ' . $y;
+$kind = $argv[2] ?? 'confirmation';
 $lines = [
     [16, 'KVK, team Registratie, kantoor Utrecht'], [11, ''],
     [11, 'Fenna Roelofs'], [11, 'Bakkerij De Gouden Korst'], [11, 'Broodmarkt 12'], [11, '3811 KX Amersfoort'], [11, ''],
@@ -501,6 +502,28 @@ $lines = [
     [11, 'Sanne Verhoeven'], [11, 'team Registratie, KVK-kantoor Utrecht'], [11, ''],
     [8, 'Voorbeeldbrief in een demo. Alle gegevens zijn verzonnen.'],
 ];
+// The extract and the appointment confirmation hang on two other messages
+// (board kvk/PtMessages: three messages with an attachment).
+if ($kind === 'extract') {
+    $lines = [
+        [16, 'KVK Handelsregister'], [11, ''],
+        [14, 'Uittreksel Handelsregister'], [11, 'Bestelling B-2026-88102, ' . $date], [11, ''],
+        [11, 'Handelsnaam: Bakkerij De Gouden Korst'], [11, 'Ook: De Gouden Korst Banket'],
+        [11, 'KVK-nummer: 90412736'], [11, 'Vestigingsnummer: 990000412701'],
+        [11, 'Rechtsvorm: eenmanszaak'], [11, 'Adres: Broodmarkt 12, 3811 KX Amersfoort'],
+        [11, 'Eigenaar: Fenna Roelofs'], [11, 'Werkzame personen: 3'], [11, ''],
+        [8, 'Voorbeelduittreksel in een demo. Alle gegevens zijn verzonnen.'],
+    ];
+} elseif ($kind === 'appointment') {
+    $lines = [
+        [16, 'KVK, kantoor Utrecht'], [11, ''],
+        [11, 'Fenna Roelofs'], [11, 'Bakkerij De Gouden Korst'], [11, ''],
+        [14, 'Bevestiging van je afspraak'], [11, ''],
+        [11, 'Je afspraak bij het KVK-kantoor Utrecht staat vast.'],
+        [11, 'Neem je identiteitsbewijs mee.'], [11, 'Ons kenmerk: HR-2026-0412'], [11, ''],
+        [8, 'Voorbeeldbrief in een demo. Alle gegevens zijn verzonnen.'],
+    ];
+}
 $text = "BT\n";
 $yPos = 780;
 foreach ($lines as [$size, $line]) {
@@ -579,7 +602,7 @@ if [ -n "$fenna" ]; then
                 $row["fileNote"] = "Brief van vandaag · 1 pagina · ons kenmerk HR-2026-0412";
             }
             // The confirmation carries its letter (portaliq own-message-files).
-            if ($subject === "Bevestiging van je inschrijving") { $row["withFiles"] = true; }
+            if (in_array($subject, ["Bevestiging van je inschrijving", "Je uittreksel staat klaar", "Je afspraak op 30 november is bevestigd"], true)) { $row["withFiles"] = true; }
             // KVK waits for her lease (portaliq inbox-waits-for-you: "Wacht op jou").
             if ($subject === "We hebben nog een document nodig voor Marktplein 4") { $row["waitsForYou"] = true; }
             echo json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";
@@ -591,14 +614,19 @@ if [ -n "$fenna" ]; then
         # Bijlage card, "Brief downloaden (pdf)"): a one-page PDF on the
         # message object, fictional data only.
         case "$message" in *'"withFiles":true'*)
+            case "$message" in
+                *'"subject":"Je uittreksel staat klaar"'*) kind=extract; file="Uittreksel Bakkerij De Gouden Korst.pdf" ;;
+                *'"subject":"Je afspraak op 30 november is bevestigd"'*) kind=appointment; file="Bevestiging afspraak 30 november.pdf" ;;
+                *) kind=confirmation; file="Bevestiging inschrijving Bakkerij De Gouden Korst.pdf" ;;
+            esac
             letter_id=$(php -r '$o = json_decode((string) @file_get_contents("/tmp/fenna-message.json"), true) ?: []; echo $o["@self"]["id"] ?? ($o["id"] ?? ($o["uuid"] ?? ""));')
-            if [ -n "$letter_id" ] && php /tmp/kvk-letter.php "$(date -u +%F)" > /tmp/kvk-letter.pdf; then
+            if [ -n "$letter_id" ] && php /tmp/kvk-letter.php "$(date -u +%F)" "$kind" > /tmp/kvk-letter.pdf; then
                 curl -sS -o /dev/null --fail-with-body -u admin:admin -H 'OCS-APIRequest: true' \
-                    -F 'file=@/tmp/kvk-letter.pdf;type=application/pdf;filename="Bevestiging inschrijving Bakkerij De Gouden Korst.pdf"' \
+                    -F "file=@/tmp/kvk-letter.pdf;type=application/pdf;filename=\"$file\"" \
                     "$base/apps/openregister/api/objects/portaliq/portalMessage/$letter_id/files-multipart" \
-                    || echo "Could not attach the letter to Fenna's confirmation; it shows no attachment." >&2
+                    || echo "Could not attach $file to Fenna's message; it shows no attachment." >&2
             else
-                echo "Could not make the letter of Fenna's confirmation; it shows no attachment." >&2
+                echo "Could not make $file for Fenna's message; it shows no attachment." >&2
             fi
         ;; esac
     done
