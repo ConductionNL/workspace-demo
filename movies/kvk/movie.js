@@ -160,7 +160,9 @@ async function sanneHandlesRegistration(page) {
     });
     await movie.hideEditorTips(editor);
     await page.mouse.click(800, 400);
-    await movie.pause(page, 600);
+    // The viewer first sees the letter as KVK sends it: the letterhead on top.
+    await page.keyboard.press('Control+Home');
+    await movie.look(page, 2500);
     await page.keyboard.press('Control+End');
     await page.keyboard.press('Enter');
     await page.keyboard.type('Extra handelsnaam: De Gouden Korst Banket', { delay: 55 });
