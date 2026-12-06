@@ -537,6 +537,18 @@ LETTER
 if [ -n "$fenna" ]; then
     registration=$(api "$base/apps/openregister/api/objects/dossiq/case?identifier=HR-2026-0412&_limit=5" 2>/dev/null \
         | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { if (($o["identifier"] ?? "") === "HR-2026-0412") { echo $o["@self"]["id"] ?? ($o["id"] ?? ""); break; } }' || true)
+    # Board kvk/PtStatus is Fenna's own finished registration HR-2026-0412:
+    # Mijn zaken lists it under Afgerond once its portalSubject is hers. Only
+    # when nobody owns it yet; the overview lists running cases only, so board
+    # kvk/PtHome does not change.
+    if [ -n "$registration" ]; then
+        owner=$(api "$base/apps/openregister/api/objects/dossiq/case/$registration" 2>/dev/null \
+            | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; echo $a["portalSubject"] ?? "";' || true)
+        if [ -z "$owner" ]; then
+            api -o /dev/null -X PATCH "$base/apps/openregister/api/objects/dossiq/case/$registration" -d "{\"portalSubject\": \"$fenna\"}" \
+                || echo "Could not give HR-2026-0412 to Fenna's account; board kvk/PtStatus measures the branch office case." >&2
+        fi
+    fi
     # portalMessage is scoped by organisation: the inbox drops a row whose
     # organisation is not the session's, so each message carries her account's.
     fenna_org=$(api "$base/apps/openregister/api/objects/portaliq/portalAccount?subjectRef=$fenna&_limit=5" 2>/dev/null \
