@@ -626,7 +626,16 @@ class Movie {
       .or(scope.getByRole('row', { name: text }))
       .or(scope.getByText(text, { exact: true }))
       .first();
-    if (!(await this.appears(item, opts.wait || 4000))) return false;
+    // A list that is still filling is waited for off camera, and the wait is cut.
+    if (!(await item.isVisible().catch(() => false))) {
+      this.inReady = true;
+      try {
+        await this.readyInner(page, { until: item, timeout: opts.wait || 4000, settling: true }, page.movieWho);
+      } finally {
+        this.inReady = false;
+      }
+    }
+    if (!(await item.isVisible().catch(() => false))) return false;
     await this.linger(page);
     await this.ready(page, { ...opts, go: () => item.click() });
     // A title that is only a heading does not open anything.
