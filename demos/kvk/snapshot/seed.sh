@@ -428,7 +428,12 @@ fi
 if [ -n "$fenna" ]; then
     registration=$(api "$base/apps/openregister/api/objects/dossiq/case?identifier=HR-2026-0412&_limit=5" 2>/dev/null \
         | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { if (($o["identifier"] ?? "") === "HR-2026-0412") { echo $o["@self"]["id"] ?? ($o["id"] ?? ""); break; } }' || true)
-    FENNA="$fenna" REGISTRATION="$registration" BRANCH="${branch_case:-}" \
+    # portalMessage is scoped by organisation: the inbox drops a row whose
+    # organisation is not the session's, so each message carries her account's.
+    fenna_org=$(api "$base/apps/openregister/api/objects/portaliq/portalAccount?subjectRef=$fenna&_limit=5" 2>/dev/null \
+        | FENNA="$fenna" php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { if (($o["subjectRef"] ?? "") === getenv("FENNA")) { echo $o["organisation"] ?? ""; break; } }' || true)
+    [ -n "$fenna_org" ] || echo "Fenna's account has no organisation; her Berichten may stay empty." >&2
+    FENNA="$fenna" FENNA_ORG="$fenna_org" REGISTRATION="$registration" BRANCH="${branch_case:-}" \
     T0="$(date -u +%FT08:40:00Z)" T1="$(date -u +%FT08:14:00Z)" T2="$(date -u -d '-1 days' +%FT15:40:00Z)" \
     T3="$(date -u -d '-7 days' +%FT10:05:00Z)" T4="$(date -u -d '-8 days' +%FT14:20:00Z)" T5="$(date -u -d '-8 days' +%FT14:02:00Z)" \
     php -r '
@@ -443,7 +448,7 @@ if [ -n "$fenna" ]; then
             ["Welkom bij Mijn KVK", "Welkom bij Mijn KVK. Hier vind je je zaken, je berichten en de gegevens van je onderneming.", true, getenv("T5"), null, "KVK"],
         ];
         foreach ($rows as [$subject, $body, $read, $at, $record, $sender]) {
-            $row = ["subjectRef" => getenv("FENNA"), "subject" => $subject, "body" => $body, "read" => $read, "receivedAt" => $at, "senderRole" => $sender];
+            $row = ["subjectRef" => getenv("FENNA"), "organisation" => (string) getenv("FENNA_ORG"), "subject" => $subject, "body" => $body, "read" => $read, "receivedAt" => $at, "senderRole" => $sender];
             if ($record !== null) { $row["recordLink"] = $record; }
             echo json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";
         }
