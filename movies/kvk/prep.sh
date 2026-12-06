@@ -31,19 +31,8 @@ case_id=$(curl -fs -u "$sanne" "$api/dossiq/case?identifier=HR-2026-0412" | firs
 org_id=$(curl -fs -u "$sanne" "$api/dossiq/kvkCompany?_search=Gouden&_limit=1" | first_id)
 echo "case $case_id, organisation $org_id" >&2
 
-# Until the kvk set attaches the confirmation letter to HR-2026-0412 itself,
-# Sanne uploads it the normal way (scanned by ClamAV) so the document step has it.
-if ! curl -fs -u admin:admin -H 'OCS-APIRequest: true' "$api/dossiq/case/$case_id/files" | grep -q 'Bevestiging inschrijving'; then
-    # ClamAV needs a minute after the start; until then the upload is refused (503).
-    code=none
-    for _ in $(seq 60); do
-        code=$(curl -s -o /dev/null -w '%{http_code}' -u "$sanne" -H 'OCS-APIRequest: true' -X POST \
-            -F "files[]=@$here/Bevestiging inschrijving Bakkerij De Gouden Korst.docx" "$api/dossiq/case/$case_id/filesMultipart" || true)
-        [ "$code" = 200 ] && break
-        sleep 5
-    done
-    echo "letter upload: $code" >&2
-fi
+# The kvk example set attaches the designed confirmation letter to HR-2026-0412
+# itself (dossiq#8287; built from build-letter.py).
 
 # Euro-Office starts cold after a reset; one opening off camera warms it up.
 CASE_ID=$case_id node "$here/warm-office.js" >&2 || echo "office warm-up failed" >&2
