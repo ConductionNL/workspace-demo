@@ -399,7 +399,6 @@ if [ -n "$fenna" ]; then
         api -o /dev/null -X POST "$base/apps/openregister/api/objects/dossiq/aanvullingsverzoek" -d "{
             \"case\": \"$branch_case\",
             \"caseTitle\": \"Instelling van je account\",
-            \"caseIdentifier\": \"HR-2026-0431\",
             \"portalSubject\": \"$fenna\",
             \"summary\": \"Kies hoe je post van KVK wilt ontvangen\",
             \"missingItems\": [\"Nu krijg je brieven per post \u00e9n als bericht in Mijn KVK. Kies je voor digitaal, dan krijg je alleen nog een e-mail als er een nieuw bericht is.\"],
