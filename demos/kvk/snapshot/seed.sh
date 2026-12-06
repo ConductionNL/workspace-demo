@@ -422,13 +422,18 @@ fi
 
 # Fenna's Berichten (board kvk/PtMessages): six messages from KVK, the newest
 # first, two of them unread. They are portaliq's own messages, scoped on her
-# account's subjectRef, so only she reads them. The registration's messages
+# account's subjectRef and on its organisation (portalMessage is an
+# organisation-scoped schema: a row without the tenant reaches no inbox), so
+# only she reads them. The registration's messages
 # link HR-2026-0412, the request for the lease links the branch office case.
 # Any failure leaves her inbox shorter; the seed goes on.
 if [ -n "$fenna" ]; then
     registration=$(api "$base/apps/openregister/api/objects/dossiq/case?identifier=HR-2026-0412&_limit=5" 2>/dev/null \
         | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { if (($o["identifier"] ?? "") === "HR-2026-0412") { echo $o["@self"]["id"] ?? ($o["id"] ?? ""); break; } }' || true)
-    FENNA="$fenna" REGISTRATION="$registration" BRANCH="${branch_case:-}" \
+    tenant=$(api "$base/apps/openregister/api/objects/portaliq/portalAccount?subjectRef=$fenna&_limit=5" 2>/dev/null \
+        | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { if (($o["subjectRef"] ?? "") === $argv[1]) { echo $o["organisation"] ?? ""; break; } }' "$fenna" || true)
+    [ -n "$tenant" ] || echo "Fenna's account names no organisation; her Berichten stay empty." >&2
+    FENNA="$fenna" TENANT="$tenant" REGISTRATION="$registration" BRANCH="${branch_case:-}" \
     T0="$(date -u +%FT08:40:00Z)" T1="$(date -u +%FT08:14:00Z)" T2="$(date -u -d '-1 days' +%FT15:40:00Z)" \
     T3="$(date -u -d '-7 days' +%FT10:05:00Z)" T4="$(date -u -d '-8 days' +%FT14:20:00Z)" T5="$(date -u -d '-8 days' +%FT14:02:00Z)" \
     php -r '
@@ -443,7 +448,7 @@ if [ -n "$fenna" ]; then
             ["Welkom bij Mijn KVK", "Welkom bij Mijn KVK. Hier vind je je zaken, je berichten en de gegevens van je onderneming.", true, getenv("T5"), null, "KVK"],
         ];
         foreach ($rows as [$subject, $body, $read, $at, $record, $sender]) {
-            $row = ["subjectRef" => getenv("FENNA"), "subject" => $subject, "body" => $body, "read" => $read, "receivedAt" => $at, "senderRole" => $sender];
+            $row = ["subjectRef" => getenv("FENNA"), "organisation" => getenv("TENANT"), "subject" => $subject, "body" => $body, "read" => $read, "receivedAt" => $at, "senderRole" => $sender];
             if ($record !== null) { $row["recordLink"] = $record; }
             echo json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";
         }
