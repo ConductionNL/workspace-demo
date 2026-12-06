@@ -538,7 +538,7 @@ if [ -n "$fenna" ]; then
     registration=$(api "$base/apps/openregister/api/objects/dossiq/case?identifier=HR-2026-0412&_limit=5" 2>/dev/null \
         | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { if (($o["identifier"] ?? "") === "HR-2026-0412") { echo $o["@self"]["id"] ?? ($o["id"] ?? ""); break; } }' || true)
     # Board kvk/PtStatus is Fenna's own finished registration HR-2026-0412:
-    # Mijn zaken lists it under Afgerond once its portalSubject is hers. Only
+    # Mijn zaken lists it (under Lopend while Sanne handles it) once its portalSubject is hers. Only
     # when nobody owns it yet; the overview lists running cases only, so board
     # kvk/PtHome does not change.
     if [ -n "$registration" ]; then
