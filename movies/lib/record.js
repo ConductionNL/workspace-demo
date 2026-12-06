@@ -534,7 +534,7 @@ class Movie {
     if (await pin.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => pin.click() });
     // A link on the page into the app, such as a Today widget's header ('Unread mail').
     if (app) {
-      const content = '#app-content, #app-content-vue, main';
+      const content = '#app-content, #app-content-vue, main, .or-mail-sidebar, #app-sidebar, #app-sidebar-vue, aside';
       const link = page.locator(content).locator(`a[href*="/apps/${app}/"], a[href$="/apps/${app}"]`).filter({ visible: true }).first();
       if (await link.isVisible().catch(() => false)) return this.ready(page, { ...opts, go: () => link.click() });
     }
@@ -563,7 +563,11 @@ class Movie {
           ? toggleRow
           : scope.locator(`.app-menu__grid button, [role=menu] button`).filter({ hasText: /^\s*(More|Meer|Alle apps|All apps)\b/i, visible: true }).first();
         // The menu animates open; a plain click can wait for it forever.
-        if (await more.isVisible().catch(() => false)) await more.click({ force: true, timeout: 5000 }).catch(() => log('apps menu: More did not take the click'));
+        if (await more.isVisible().catch(() => false)) {
+          await more.click({ force: true, timeout: 5000 }).catch(() => log('apps menu: More did not take the click'));
+          const state = await more.evaluate((el) => `"${(el.textContent || '').trim()}" expanded=${el.getAttribute('aria-expanded')}`).catch(() => '');
+          log(`apps menu: clicked More ${state}`);
+        }
         else log(`apps menu: no More toggle to unfold for ${list[0]}`);
       }
       const item = find();
@@ -597,7 +601,7 @@ class Movie {
     await this.linger(page);
     await this.ready(page, { ...opts, go: () => item.click() });
     // A title that is only a heading does not open anything.
-    if (opts.until && !(await opts.until.first().isVisible().catch(() => false))) return false;
+    if (opts.until && !(await opts.until.filter({ visible: true }).first().isVisible().catch(() => false))) return false;
     return true;
   }
 
@@ -610,7 +614,7 @@ class Movie {
     if (!(await header.isVisible().catch(() => false))) {
       await this.linger(page);
       await this.ready(page, { go: () => page.goBack().catch(() => {}) });
-      if (opts.until && (await opts.until.first().isVisible().catch(() => false))) return;
+      if (opts.until && (await opts.until.filter({ visible: true }).first().isVisible().catch(() => false))) return;
     }
     if (await this.openItem(page, title, opts)) return;
     if (await this.openFromBell(page, title, opts)) return;
@@ -626,6 +630,15 @@ class Movie {
     if (await this.appears(list, 3000)) {
       await this.ready(page, { go: () => list.click() });
       if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+      // A preset filter (such as the viewer's own team) can hide the case: clear it.
+      const clear = page.locator('#app-content, #app-content-vue, main')
+        .getByRole('button', { name: /^\s*(Alles wissen|Filters wissen|Wis filters|Clear all|Clear filters)\s*$/i })
+        .or(page.locator('#app-content, #app-content-vue, main').getByRole('link', { name: /^\s*(Alles wissen|Filters wissen|Clear all)\s*$/i }))
+        .first();
+      if (await clear.isVisible().catch(() => false)) {
+        await this.ready(page, { go: () => clear.click() });
+        if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+      }
       // Not on the list's first page: the list's own search narrows it down.
       const search = page.locator('#app-content, #app-content-vue, main')
         .locator('input[type=search], input[placeholder*="oek" i], input[placeholder*="earch" i]').first();
@@ -668,6 +681,7 @@ class Movie {
     await bell.click();
     const note = page.locator('.notification').filter({ hasText: text }).first();
     if (!(await this.appears(note, 4000))) {
+      log(`bell: no notification about ${text}`);
       await page.keyboard.press('Escape').catch(() => {});
       return false;
     }
@@ -678,13 +692,14 @@ class Movie {
       .or(note.locator('a[href]'))
       .first();
     const target = (await link.count()) ? link : note;
+    const before = page.url();
     await this.ready(page, { ...opts, go: () => target.click() });
-    // Arrived only when the bell is closed and the page itself shows the case.
-    if (await note.isVisible().catch(() => false)) {
-      await page.keyboard.press('Escape').catch(() => {});
-      return false;
-    }
-    return !opts.until || (await opts.until.first().isVisible().catch(() => false));
+    // Arrived when the page moved on; the bell may stay open over it.
+    const moved = page.url() !== before;
+    if (await note.isVisible().catch(() => false)) await page.keyboard.press('Escape').catch(() => {});
+    const arrived = !opts.until || (await opts.until.filter({ visible: true }).first().isVisible().catch(() => false));
+    log(`bell: clicked ${(await link.count()) ? 'its link' : 'the notification'}; moved=${moved} (${new URL(page.url()).pathname}) arrived=${arrived}`);
+    return moved && arrived;
   }
 
   // Gives the screen the viewer is on a moment before the pointer leaves it,
