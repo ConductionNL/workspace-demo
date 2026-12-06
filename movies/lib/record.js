@@ -328,6 +328,8 @@ class Movie {
         if (seen && name === 'click') {
           top.movie.clickedAt[top.movieWho] = top.movie.clock(top.movieWho);
           await top.waitForTimeout(200);
+          // Loading after a plain click (a tab, a row) is cut out as well.
+          if (!top.movie.inReady && await top.movie.loading(top)) await top.movie.settleLoading(top);
         }
         return result;
       };
@@ -471,10 +473,37 @@ class Movie {
   // quiet and no skeleton or spinner is in view. Inside a shot the wait is
   // cut out of the movie when it took longer than a moment, so the viewer
   // goes from the click straight to the page.
+  // What is still loading on page ('' when nothing is).
+  async loading(page) {
+    const busy = { sel: BUSY, status: BUSY_STATUS, text: BUSY_TEXT, not: NOT_BUSY_TEXT, calm: CALM_MS };
+    return page.evaluate((b) => (window.movieBusy ? window.movieBusy(b) : ''), busy).catch(() => '');
+  }
+
+  // Waits out loading that a click started outside ready(), and cuts it.
+  async settleLoading(page) {
+    this.inReady = true;
+    try {
+      await this.readyInner(page, { settling: true }, page.movieWho);
+    } finally {
+      this.inReady = false;
+    }
+  }
+
   async ready(page, { go, until, timeout = 30000 } = {}) {
     const who = page.movieWho;
+    const nested = this.inReady;
+    this.inReady = true;
+    try {
+      return await this.readyInner(page, { go, until, timeout }, who);
+    } finally {
+      this.inReady = nested;
+    }
+  }
+
+  async readyInner(page, { go, until, timeout = 30000, settling = false }, who) {
     // The action starts while the card is still read; the card stays up.
-    await this.read(page, go ? 0.6 : 1);
+    // Loading after a click is waited out at once, the card staying up.
+    if (!settling) await this.read(page, go ? 0.6 : 1);
     const t0 = this.clock(who);
     if (go) await go();
     if (until) await (typeof until === 'function' ? until() : this.appears(until, timeout));
@@ -498,7 +527,7 @@ class Movie {
     const t1 = this.clock(who);
     // The cut starts once the click and the start of the page change were seen.
     // Nor before the card has had its full reading time on screen.
-    const readEnd = ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
+    const readEnd = settling ? 0 : ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
     const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.6, readEnd);
     if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
     // The new screen has a moment before the next card or action.
