@@ -346,47 +346,56 @@ korst=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany?_search=Goude
 # What Fenna's Mijn gegevens shows of her company, written before her
 # account so its claims can name registeredOn (board kvk/PtCompany; portaliq
 # details-from-linked-record draws the account's linked record with the
-# mijn-kvk site's detailsRecord). The fields the board shows beyond the
-# example set's, written on Bakkerij De Gouden Korst's company record; dates
-# are offsets from the seed day, every name and number fictional. The officers
-# stay as the example set gives them (the desk boards read them).
+# mijn-kvk site's detailsRecord). Every field is one dossiq's kvkCompany
+# schema declares (1.9.0, company-record-details): OpenRegister drops an
+# undeclared property on save without an error. The main establishment and
+# the main activity keep what the example set gives them, its dates and
+# numbers included (the desk boards and the movie read them), and gain the board's extra facts; the two secondary activities
+# are added after it. Dates are offsets from the seed day, every name and
+# number fictional. The officers stay as the example set gives them.
 if [ -n "$korst" ]; then
     started=$(date -u -d '-5 days' +%F)
-    api -o /dev/null -X PATCH "$base/apps/openregister/api/objects/dossiq/kvkCompany/$korst" -d "{
-        \"tradeNames\": [\"Bakkerij De Gouden Korst\", \"De Gouden Korst Banket\"],
-        \"startedOn\": \"$started\",
-        \"registeredOn\": \"$(date -u -d '-3 days' +%F)\",
-        \"workingPersons\": \"3 (jijzelf en 2 medewerkers)\",
-        \"firstRegistration\": \"Online via Mijn KVK, afgerond op KVK-kantoor Utrecht\",
-        \"mainBranch\": {
-            \"kind\": \"Hoofdvestiging\",
-            \"number\": \"990000412701\",
-            \"visitingAddress\": \"Broodmarkt 12\\n3811 KX Amersfoort\",
-            \"postalAddress\": \"Zelfde als het bezoekadres\",
-            \"startedOn\": \"$started\",
-            \"tradeNames\": [\"Bakkerij De Gouden Korst\", \"De Gouden Korst Banket\"],
-            \"workingPersons\": \"3\",
-            \"addressShielded\": \"Nee, dit is ook je winkeladres\"
-        },
-        \"pendingBranch\": {
-            \"title\": \"Nevenvestiging Marktplein 4, 3811 LP Amersfoort\",
-            \"reportedOn\": \"$started\",
-            \"caseNumber\": \"HR-2026-0431\"
-        },
-        \"ownDescription\": \"het bakken en verkopen van brood, banket en taarten op bestelling, in de winkel en op de markt.\",
-        \"activities\": [
-            {\"code\": \"10.71\", \"title\": \"Vervaardiging van brood en vers banketbakkerswerk\", \"text\": \"Hoofdactiviteit\", \"kind\": \"Hoofdactiviteit\", \"main\": true},
-            {\"code\": \"47.24\", \"title\": \"Winkels in brood en banket\", \"text\": \"De winkel aan de Broodmarkt\", \"kind\": \"Nevenactiviteit\", \"main\": false},
-            {\"code\": \"47.81\", \"title\": \"Markthandel in voedings- en genotmiddelen\", \"text\": \"De kraam op de zaterdagmarkt\", \"kind\": \"Nevenactiviteit\", \"main\": false}
-        ],
-        \"proxiesNote\": \"Er zijn geen gevolmachtigden ingeschreven. Wil je dat iemand anders namens je bakkerij mag tekenen, bijvoorbeeld als je ziek bent of op vakantie? Schrijf die persoon in als gevolmachtigde en leg vast wat hij of zij mag.\",
-        \"contact\": {
-            \"phone\": \"033 123 45 67 (voorbeeldnummer)\",
-            \"email\": \"info@degoudenkorst.example\",
-            \"website\": \"www.degoudenkorst.example\",
-            \"messageBox\": \"Bakkerij De Gouden Korst\"
-        }
-    }" || echo "Could not write the company details Fenna's Mijn gegevens shows; board PtCompany shows fewer rows." >&2
+    korst_body=$(api "$base/apps/openregister/api/objects/dossiq/kvkCompany/$korst" 2>/dev/null \
+        | STARTED="$started" REGISTERED="$(date -u -d '-3 days' +%F)" php -r '
+            $o = json_decode(stream_get_contents(STDIN), true) ?: [];
+            $names = ["Bakkerij De Gouden Korst", "De Gouden Korst Banket"];
+            $est = is_array($o["establishments"] ?? null) ? $o["establishments"] : [];
+            $at = 0;
+            foreach ($est as $i => $e) { if (!empty($e["main"])) { $at = $i; break; } }
+            $est[$at] = array_merge(["employees" => 3, "startedOn" => getenv("STARTED")],
+                $est[$at] ?? ["identifier" => "990000412701", "main" => true, "commercial" => true],
+                ["tradeNames" => $names, "postalAddress" => "Zelfde als het bezoekadres", "addressShielding" => "Nee, dit is ook je winkeladres"]);
+            if (!isset($est[$at]["address"]) || !is_array($est[$at]["address"])) {
+                $est[$at]["address"] = ["street" => "Broodmarkt", "houseNumber" => "12", "postcode" => "3811 KX", "place" => "Amersfoort"];
+            }
+            $codes = is_array($o["activityCodes"] ?? null) ? array_values($o["activityCodes"]) : [];
+            $first = array_merge($codes[0] ?? ["code" => "10711", "description" => "Brood- en banketbakkerijen", "main" => true],
+                ["kind" => "Hoofdactiviteit", "note" => "Het bakken van brood, banket en taarten op bestelling"]);
+            $body = [
+                "tradeNames" => $names,
+                "incorporatedOn" => getenv("STARTED"),
+                "registeredOn" => getenv("REGISTERED"),
+                "employees" => 3,
+                "registrationChannel" => "Online via Mijn KVK, afgerond op KVK-kantoor Utrecht",
+                "establishments" => array_values($est),
+                "activityCodes" => [
+                    $first,
+                    ["code" => "4724", "description" => "Winkels in brood en banket", "main" => false, "kind" => "Nevenactiviteit", "note" => "De winkel aan de Broodmarkt"],
+                    ["code" => "4781", "description" => "Markthandel in voedings- en genotmiddelen", "main" => false, "kind" => "Nevenactiviteit", "note" => "De kraam op de zaterdagmarkt"],
+                ],
+                "activityDescription" => "het bakken en verkopen van brood, banket en taarten op bestelling, in de winkel en op de markt.",
+                "pendingChange" => ["title" => "Nevenvestiging Marktplein 4, 3811 LP Amersfoort", "reportedOn" => getenv("STARTED"), "caseReference" => "HR-2026-0431"],
+                "representationNote" => "Er zijn geen gevolmachtigden ingeschreven. Wil je dat iemand anders namens je bakkerij mag tekenen, bijvoorbeeld als je ziek bent of op vakantie? Schrijf die persoon in als gevolmachtigde en leg vast wat hij of zij mag.",
+                "contactDetails" => ["phone" => "033 123 45 67 (voorbeeldnummer)", "email" => "info@degoudenkorst.example", "website" => "www.degoudenkorst.example", "messageBox" => "Bakkerij De Gouden Korst"],
+            ];
+            echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        ' || true)
+    if [ -n "$korst_body" ]; then
+        api -o /dev/null -X PATCH "$base/apps/openregister/api/objects/dossiq/kvkCompany/$korst" -d "$korst_body" \
+            || echo "Could not write the company details Fenna's Mijn gegevens shows; board PtCompany shows fewer rows." >&2
+    else
+        echo "Could not read Bakkerij De Gouden Korst's record; board PtCompany shows fewer rows." >&2
+    fi
 fi
 
 if [ -n "$korst" ] \
