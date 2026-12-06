@@ -420,6 +420,39 @@ if [ -n "$fenna" ]; then
     fi
 fi
 
+# Fenna's Berichten (board kvk/PtMessages): six messages from KVK, the newest
+# first, two of them unread. They are portaliq's own messages, scoped on her
+# account's subjectRef, so only she reads them. The registration's messages
+# link HR-2026-0412, the request for the lease links the branch office case.
+# Any failure leaves her inbox shorter; the seed goes on.
+if [ -n "$fenna" ]; then
+    registration=$(api "$base/apps/openregister/api/objects/dossiq/case?identifier=HR-2026-0412&_limit=5" 2>/dev/null \
+        | php -r '$a = json_decode(stream_get_contents(STDIN), true) ?: []; foreach (($a["results"] ?? []) as $o) { if (($o["identifier"] ?? "") === "HR-2026-0412") { echo $o["@self"]["id"] ?? ($o["id"] ?? ""); break; } }' || true)
+    FENNA="$fenna" REGISTRATION="$registration" BRANCH="${branch_case:-}" \
+    T0="$(date -u +%FT08:40:00Z)" T1="$(date -u +%FT08:14:00Z)" T2="$(date -u -d '-1 days' +%FT15:40:00Z)" \
+    T3="$(date -u -d '-7 days' +%FT10:05:00Z)" T4="$(date -u -d '-8 days' +%FT14:20:00Z)" T5="$(date -u -d '-8 days' +%FT14:02:00Z)" \
+    php -r '
+        $link = static function (string $id): ?array { return $id === "" ? null : ["app" => "dossiq", "collection" => "mijnZaken", "id" => $id]; };
+        $team = "KVK, team Registratie, kantoor Utrecht";
+        $rows = [
+            ["Je uittreksel staat klaar", "Je uittreksel van Bakkerij De Gouden Korst staat klaar (bestelling B-2026-88102). Het is digitaal gewaarmerkt en tien dagen te downloaden.", true, getenv("T0"), null, "KVK, Uittreksels"],
+            ["Bevestiging van je inschrijving", "Beste Fenna,\n\nVandaag hebben we Bakkerij De Gouden Korst ingeschreven in het Handelsregister. Je KVK-nummer en je vestigingsnummer staan in de brief.\n\nOp jouw verzoek hebben we naast Bakkerij De Gouden Korst ook de handelsnaam De Gouden Korst Banket vastgelegd, voor de taarten en het banket op bestelling. Beide namen horen bij dezelfde onderneming op hetzelfde adres.\n\nIn de brief staan alle gegevens die we hebben vastgelegd. Bewaar de brief: hij is het bewijs van je inschrijving. Klopt er iets niet? Geef het dan binnen een week door via Wijziging doorgeven.\n\nWe wensen je veel succes met je bakkerij.\n\nSanne Verhoeven\nteam Registratie, KVK-kantoor Utrecht", false, getenv("T1"), $link((string) getenv("REGISTRATION")), $team],
+            ["We hebben nog een document nodig voor Marktplein 4", "Voor je nevenvestiging aan het Marktplein 4 hebben we een bewijs van het adres nodig. Een huurcontract of een koopakte is genoeg; een foto of scan mag. Voeg het toe bij de zaak.", false, getenv("T2"), $link((string) getenv("BRANCH")), $team],
+            ["Je afspraak op 30 november is bevestigd", "Je afspraak bij het KVK-kantoor Utrecht staat vast. Neem je identiteitsbewijs mee.", true, getenv("T3"), $link((string) getenv("REGISTRATION")), $team],
+            ["We hebben je opgave ontvangen", "We hebben je opgave voor de inschrijving van Bakkerij De Gouden Korst ontvangen. We nemen hem binnen vijf werkdagen in behandeling.", true, getenv("T4"), $link((string) getenv("REGISTRATION")), $team],
+            ["Welkom bij Mijn KVK", "Welkom bij Mijn KVK. Hier vind je je zaken, je berichten en de gegevens van je onderneming.", true, getenv("T5"), null, "KVK"],
+        ];
+        foreach ($rows as [$subject, $body, $read, $at, $record, $sender]) {
+            $row = ["subjectRef" => getenv("FENNA"), "subject" => $subject, "body" => $body, "read" => $read, "receivedAt" => $at, "senderRole" => $sender];
+            if ($record !== null) { $row["recordLink"] = $record; }
+            echo json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";
+        }
+    ' | while IFS= read -r message; do
+        api -o /dev/null -X POST "$base/apps/openregister/api/objects/portaliq/portalMessage" -d "$message" \
+            || echo "Could not give Fenna a message; her Berichten lists fewer than six." >&2
+    done
+fi
+
 # The bell in the top bar (boards kvk/Header, kvk/Dashboard, kvk/LpStart and
 # kvk/LpTeamLead) carries 3 for Sanne and 3 for Ruud. Earlier steps notify them
 # too (a shared start page, a closed news item), so their notifications are
