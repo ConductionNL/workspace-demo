@@ -260,8 +260,14 @@ async function fennaRequestsMove(page, secret) {
     movie.poster(page);
   });
   await movie.step('move', page, async () => {
-    const change = page.getByRole('link', { name: 'Wijziging doorgeven' }).first();
-    await movie.ready(page, { go: () => page.getByRole('link', { name: 'Home' }).first().click(), until: change });
+    // From her Mijn KVK overview, where 'Wijziging doorgeven' is a button of its own.
+    const change = page.getByRole('link', { name: /^\s*Wijziging doorgeven\s*$/ })
+      .or(page.getByRole('button', { name: /^\s*Wijziging doorgeven\s*$/ }))
+      .filter({ visible: true }).first();
+    if (!(await movie.appears(change, 8000))) {
+      const overview = page.getByRole('link', { name: /^\s*(Overzicht|Mijn KVK)\s*$/ }).filter({ visible: true }).first();
+      await movie.ready(page, { go: () => overview.click(), until: change });
+    }
     await change.waitFor({ timeout: 30000 });
     await movie.ready(page, { go: () => change.click(), until: page.getByLabel('Postcode') });
     await page.getByLabel('Postcode').waitFor({ timeout: 30000 });
