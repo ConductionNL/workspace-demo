@@ -1,6 +1,7 @@
 {
 	"timezone": "Europe/Amsterdam",
 	"calendarName": "Personal",
+	"calendars": {"vergunningen": "Team Permits"},
 	"weather": {"address": "Zuiddrecht", "lat": 51.8133, "lon": 4.6901, "altitude": 2},
 	"events": {
 		"pieter": [
@@ -17,7 +18,11 @@
 			{"day": 0, "start": "10:30", "end": "11:00", "title": "One-to-one with Sanne", "location": "Room 2.10"},
 			{"day": 0, "start": "13:30", "end": "15:00", "title": "Hearing objection parking permit Voorstraat", "location": "Council chamber"},
 			{"day": 1, "start": "11:00", "end": "12:00", "title": "One-to-one with Hanneke", "location": "Room 4.01"},
-			{"day": 2, "start": "09:30", "end": "11:00", "title": "Permits team meeting", "location": "Council chamber"}
+			{"day": 2, "start": "09:30", "end": "11:00", "title": "Permits team meeting", "location": "Council chamber"},
+			{"day": 1, "start": "09:00", "end": "10:00", "title": "Week start team Permits", "location": "City office, room 2.14", "calendar": "vergunningen"},
+			{"day": 2, "start": "09:30", "end": "10:30", "title": "Case meeting", "location": "Room 2.14 · agenda in the wiki", "calendar": "vergunningen"},
+			{"day": 3, "start": "14:00", "end": "15:30", "title": "Aesthetics committee", "location": "Council chamber · 6 files", "calendar": "vergunningen"},
+			{"day": 4, "start": "15:30", "end": "16:30", "title": "Cake: 1,000th environmental permit", "location": "Canteen", "calendar": "vergunningen"}
 		],
 		"sanne": [
 			{"day": 0, "start": "08:45", "end": "09:00", "title": "Stand-up permits team", "location": "Room 2.14"},
