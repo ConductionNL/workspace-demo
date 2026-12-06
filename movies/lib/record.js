@@ -607,8 +607,14 @@ class Movie {
 
   // Opens a case as a person does: from where it is listed on the current
   // page (a dashboard widget, a linked card), else from the cases app's own
-  // list. The url is the last resort, and is logged.
+  // list. The url is the last resort, and is logged. opts.names: other names
+  // the case is listed under (its title, where a widget shows no number).
   async openCase(page, title, url, opts = {}) {
+    const names = [title, ...(opts.names || [])];
+    const openAny = async (o) => {
+      for (const name of names) if (await this.openItem(page, name, o)) return true;
+      return false;
+    };
     // A full-page editor shows no top bar: back, as a person would, often lands on the case.
     const header = page.locator('#header, header').first();
     if (!(await header.isVisible().catch(() => false))) {
@@ -616,10 +622,10 @@ class Movie {
       await this.ready(page, { go: () => page.goBack().catch(() => {}) });
       if (opts.until && (await opts.until.filter({ visible: true }).first().isVisible().catch(() => false))) return;
     }
-    if (await this.openItem(page, title, opts)) return;
+    if (await openAny(opts)) return;
     if (await this.openFromBell(page, title, opts)) return;
     await this.openApp(page, ['Dossiq', 'Zaken', 'Cases'], `${this.base}/apps/dossiq/`);
-    if (await this.openItem(page, title, opts)) return;
+    if (await openAny(opts)) return;
     // The list's entry may carry a count ('Alle zaken 12') and may sit in the
     // collapsed 'Mijn werk' group, which only its chevron opens.
     const list = page.getByRole('link', { name: /^\s*(Alle zaken|Mijn zaken|All cases|My cases)\b/i }).first();
@@ -629,7 +635,7 @@ class Movie {
     }
     if (await this.appears(list, 3000)) {
       await this.ready(page, { go: () => list.click() });
-      if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+      if (await openAny({ ...opts, wait: 8000 })) return;
       // A preset filter (such as the viewer's own team) can hide the case: clear it.
       const clear = page.locator('#app-content, #app-content-vue, main')
         .getByRole('button', { name: /^\s*(Alles wissen|Filters wissen|Wis filters|Clear all|Clear filters)\s*$/i })
@@ -637,7 +643,7 @@ class Movie {
         .first();
       if (await clear.isVisible().catch(() => false)) {
         await this.ready(page, { go: () => clear.click() });
-        if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+        if (await openAny({ ...opts, wait: 8000 })) return;
       }
       // Not on the list's first page: the list's own search narrows it down.
       const search = page.locator('#app-content, #app-content-vue, main')
@@ -645,7 +651,7 @@ class Movie {
       if (await search.isVisible().catch(() => false)) {
         await search.pressSequentially(title, { delay: 45 });
         await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-        if (await this.openItem(page, title, { ...opts, wait: 8000 })) return;
+        if (await openAny({ ...opts, wait: 8000 })) return;
       }
     }
     log(`case ${title} not listed; opened by url`);
