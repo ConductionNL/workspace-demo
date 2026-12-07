@@ -149,3 +149,8 @@ if [ -n "$job" ]; then
 else
     echo "Pipelinq's register access job is not registered; cron applies the CRM groups on the first start." >&2
 fi
+
+# The Nextcloud and OpenProject film (movies/op-connect): Hans Koster's Deck
+# board for the Wdto implementation. Its mail thread is in Wouter's folder Wdto
+# (mail/), outside his inbox, so the ministry film's inbox stays as it was.
+setpriv --reuid=www-data --regid=www-data --init-groups php /snapshot/op-connect-deck.php
