@@ -15,7 +15,7 @@ on:
         description: 'The demo to build'
         required: true
         type: choice
-        options: [zuiddrecht, frankendesk, kvk, ministry, education, business, woo]
+        options: [zuiddrecht, frankendesk, kvk, ministry, education, business, northwind, woo]
       thematiq_ref: {description: 'thematiq commit or branch (empty: the pin in apps.env)', required: false, default: ''}
       launchpad_ref: {description: 'launchpad commit or branch', required: false, default: ''}
       openregister_ref: {description: 'OpenRegister commit or branch', required: false, default: ''}
@@ -45,6 +45,11 @@ on:
         description: 'Movies to record on the built demo (folders in movies/, separated by spaces), empty for none'
         required: false
         default: ''
+      review_branch:
+        description: 'Also push the recorded movies (out/movies/) to a branch review/movies-<demo>-<run id>, without a pull request, for reviewers who cannot download artifacts'
+        required: false
+        type: boolean
+        default: false
       loading:
         description: 'House styles to take the start page loading state in (thematiq sets separated by spaces, e.g. "zuiddrecht baarn kvk rijkshuisstijl"), empty for none'
         required: false
@@ -322,6 +327,26 @@ jobs:
           name: movies-${{ inputs.demo }}
           path: out/movies/
           if-no-files-found: ignore
+
+      # Opt-in: the recording on a plain branch, readable with git alone (a
+      # cloud box that cannot reach the artifact store can fetch it). No pull
+      # request, nothing merged, no image pushed.
+      - name: Movie review branch
+        if: always() && inputs.movie != '' && inputs.review_branch
+        continue-on-error: true
+        run: |
+          [ -d out/movies ] || exit 0
+          branch="review/movies-$DEMO-${{ github.run_id }}"
+          export GIT_AUTHOR_NAME='Ruben van der Linde' GIT_AUTHOR_EMAIL='ruben@conduction.nl'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          # A separate index: the checkout and HEAD stay as they are.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/review-index"
+          rm -f "$GIT_INDEX_FILE"
+          git add -f out/movies
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "review: movies of $DEMO from run ${{ github.run_id }} [skip ci]")
+          git push -q origin "$commit:refs/heads/$branch"
+          echo "Movies of $DEMO on branch $branch" >> "$GITHUB_STEP_SUMMARY"
 
       # A recorded movie arrives as a pull request with docs/movies/<name>-movie.mp4
       # and its poster, for review; nothing is merged here.

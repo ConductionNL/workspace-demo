@@ -1,0 +1,21 @@
+From: Olivia Brandt <olivia@northwind-projects.test>
+To: Bas Hendriks <bas.hendriks@minvoorbeeldzaken.example>
+Cc: Tom Achterberg <tom@northwind-projects.test>
+Subject: Re: Rollout plan phase 2, Voorbeeldzaken
+Date: 7 days ago 14:30
+Message-ID: <northwind-rollout-2@workspace-demo.example>
+In-Reply-To: <northwind-rollout-1@workspace-demo.example>
+References: <northwind-rollout-1@workspace-demo.example>
+X-Demo-Read: yes
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Thanks Bas. Two remarks on the folder structure, see below.
+
+1. One folder per work package, named after its id and subject, so a rename on either side keeps the link.
+2. The project members share the folder, read and write; the department head reads.
+
+Tom sends the OIDC client settings for the test instance this week.
+
+Olivia
