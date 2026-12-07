@@ -168,7 +168,7 @@ const BUSY = [
 // A status line that says the page is loading (LaunchPad's "Widgets worden
 // geladen" / "Nog 3 widgets worden geladen", "Loading widgets" / "Still
 // loading 3 widgets"); "could not be loaded" is an error, not a wait.
-const BUSY_STATUS = '[role=status], [aria-live=polite], [aria-live=assertive]';
+const BUSY_STATUS = '[role=status], [aria-live=polite], [aria-live=assertive], .empty-content, [class*=empty-content]';
 const BUSY_TEXT = '\\b(loading|laden|wordt geladen|worden geladen)\\b';
 const NOT_BUSY_TEXT = '\\b(niet|not|failed|mislukt)\\b';
 // How long the page has to stay without a loading sign, so a panel that
@@ -507,6 +507,14 @@ class Movie {
     const t0 = this.clock(who);
     if (go) await go();
     if (until) await (typeof until === 'function' ? until() : this.appears(until, timeout));
+    // A page that is still blank has no loading sign yet: wait for its frame.
+    await page.locator('#header, #body-public, #body-login, header, main, [role=main]').first()
+      .waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+    // A frame with an empty content area is still loading too.
+    await page.waitForFunction(() => {
+      const area = document.querySelector('#app-content, #content-vue, main, [role=main], #content');
+      return !area || (area.innerText || '').trim().length > 40;
+    }, null, { timeout: 5000, polling: 100 }).catch(() => {});
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await page.evaluate(() => { delete window.movieCalmFrom; }).catch(() => {});
     const busy = { sel: BUSY, status: BUSY_STATUS, text: BUSY_TEXT, not: NOT_BUSY_TEXT, calm: CALM_MS };
@@ -528,7 +536,7 @@ class Movie {
     // The cut starts once the click and the start of the page change were seen.
     // Nor before the card has had its full reading time on screen.
     const readEnd = settling ? 0 : ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
-    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.6, readEnd);
+    const from = Math.max(settling ? t0 : t0 + 0.3, (this.clickedAt[who] || 0) + 0.35, readEnd);
     if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
     // The new screen has a moment before the next card or action.
     if (go) await this.look(page, 600);
