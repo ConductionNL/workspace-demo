@@ -86,6 +86,10 @@ done
 thematiq_version=$(occ config:app:get thematiq installed_version)
 for user in $(occ user:list --output=json | php -r 'foreach (array_keys(json_decode(stream_get_contents(STDIN), true)) as $id) { echo $id, "\n"; }'); do
     occ user:setting "$user" thematiq apps_menu_walkthrough_seen_version "$thematiq_version"
+    # A demo shows no donation request, and no first-visit tour over the
+    # editor: PortalIQ's support note and walkthrough count as seen.
+    occ user:setting "$user" portaliq support-dialog-seen 1
+    occ user:setting "$user" portaliq walkthrough_completed_version 999.0.0
 done
 
 for group in dossiq-medewerkers behandelaars sales klantcontact; do
