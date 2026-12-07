@@ -1,0 +1,20 @@
+From: Tom Achterberg <tom@northwind-projects.test>
+To: Bas Hendriks <bas.hendriks@minvoorbeeldzaken.example>
+Cc: Olivia Brandt <olivia@northwind-projects.test>
+Subject: Re: Rollout plan phase 2, Voorbeeldzaken
+Date: 6 days ago 10:05
+Message-ID: <northwind-rollout-3@workspace-demo.example>
+In-Reply-To: <northwind-rollout-2@workspace-demo.example>
+References: <northwind-rollout-1@workspace-demo.example> <northwind-rollout-2@workspace-demo.example>
+X-Demo-Read: yes
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Hi Bas,
+
+Attached the OIDC client settings for the Voorbeeldzaken realm. The client id is nextcloud-voorbeeldzaken, the redirect URI points at your test instance, and the realm uses the Keycloak you already run for the intranet.
+
+Please check the two scopes on the second sheet before your team switches the test instance on, and send the sheet back if the group claim is named differently on your side.
+
+Tom

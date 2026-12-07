@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Northwind, the company of the Nextcloud and OpenProject film: ./demo up
+# northwind, then open http://localhost:8800 (the stage at /stage/). Keycloak
+# runs next to it on :8802. Settings go in demos/northwind/.env.
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down northwind` throws it away and the
+# next `up` starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-northwind-db:${TAG:-latest}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-northwind:${TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8800}:80"
+    environment:
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1}
+      SNAPSHOT_LANGUAGE: en
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
+      # The demo's Keycloak stands in for the company's own accounts.
+      OIDC_PROVIDER: Northwind-account
+      OIDC_DISCOVERY_URI: http://keycloak:8080/realms/northwind/.well-known/openid-configuration
+      OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-northwind-demo-nextcloud-secret}
+
+  # GreenMail, the demo's mail server (base/mail). Every person has a mailbox
+  # at their own address; the ones in demos/northwind/mail start with mail in
+  # them. Internal only: nothing is published, and no mail goes out.
+  mail:
+    extends: {file: ../../base/mail/compose.yaml, service: mail}
+    volumes:
+      - ./mail:/demo-mail/mailboxes:ro
+
+  keycloak:
+    extends: {file: ../../base/compose.yaml, service: keycloak}
+    ports:
+      - "${KEYCLOAK_PORT:-8802}:8080"
+    environment:
+      KC_HOSTNAME: ${KEYCLOAK_URL:-http://localhost:${KEYCLOAK_PORT:-8802}}
+      KEYCLOAK_DEMO_PASSWORD: ${DEMO_PASSWORD:-Northwind-demo-2026!}
+      KEYCLOAK_NEXTCLOUD_SECRET: ${KEYCLOAK_CLIENT_SECRET:-northwind-demo-nextcloud-secret}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8800}}
+    volumes:
+      - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}

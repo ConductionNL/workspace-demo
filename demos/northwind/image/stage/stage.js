@@ -113,7 +113,7 @@ function demoLook(doc) {
 	const st = doc.createElement('style');
 	st.textContent = 'html, body { overflow: hidden !important } .kit-lang { display: none !important }'
 		+ ' .stage-toast { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 12px;'
-		+ ' padding: 12px 18px; background: var(--sc-work-ink, #1b1c1d); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 8px 24px rgba(27,28,29,.24); border-radius: var(--sc-radius, 4px) }';
+		+ ' padding: 12px 18px; font-family: var(--sc-font, inherit); background: var(--sc-work-ink, #1b1c1d); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 8px 24px rgba(27,28,29,.24); border-radius: var(--sc-radius, 4px) }';
 	doc.head.appendChild(st);
 }
 function org(doc) {
@@ -124,6 +124,9 @@ function org(doc) {
 }
 /** The board's links go nowhere: the stage decides what a click shows. */
 function quietLinks(doc) {
+	// Nothing scrolls the screen, not even a click on a control near its foot.
+	doc.defaultView.addEventListener('scroll', () => { if (doc.defaultView.scrollY || doc.defaultView.scrollX) doc.defaultView.scrollTo(0, 0); });
+	for (const e of doc.querySelectorAll('*')) e.addEventListener('scroll', () => { if (e.scrollTop) e.scrollTop = 0; });
 	doc.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href]')) e.preventDefault(); }, true);
 }
 /** Tom's half: the bar's account block is Tom's. */
@@ -150,50 +153,56 @@ function threadText(doc) {
 	if (p) p.textContent = BODY;
 	badges(doc);
 }
+/** Where an opened menu goes: inside the board, so it takes the board's font and colours. */
+function layer(doc) {
+	const board = doc.querySelector('.sc-board') || doc.body;
+	if (getComputedStyle(board).position === 'static') board.style.position = 'relative';
+	return board;
+}
 /** A short confirmation at the bottom of the screen, as Nextcloud's toasts. */
 function toast(doc, text) {
 	const t = doc.createElement('div');
 	t.className = 'stage-toast';
 	t.textContent = text;
-	doc.body.appendChild(t);
+	layer(doc).appendChild(t);
 	setTimeout(() => t.remove(), 4000);
 }
 
+const APPS = [
+	['Nextcloud', [['Mail', 'Your mailbox'], ['Deck', 'Boards and cards'], ['Calendar', 'Meetings and dates'], ['Contacts', 'People and organisations'], ['Files', 'Project folders and documents']]],
+	['OpenProject', [['Work packages', 'All projects'], ['Boards', 'Agile boards'], ['Gantt', 'Timelines']]],
+];
 /**
- * The bar's All apps button opens the canon's apps panel (the one the OpHeader board draws pressed),
- * under this bar; its rows show another state. `go` maps an app name to a state.
+ * The bar's All apps button opens the apps menu under it, as the OpHeader board draws it pressed:
+ * Nextcloud's apps, then OpenProject's modules. `go` maps an app to the state its row shows.
  */
-function appsMenu(doc, go, src = doc) {
+function appsMenu(doc, go) {
 	const button = [...doc.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'All apps');
-	const demo = src.querySelector('.op-hd-demo');
-	if (!button || !demo) return;
-	const bar = button.closest('header') || button.parentElement.parentElement;
-	demo.style.display = 'block';
-	const files = leaves(demo, 'Files')[0];
-	let panel = files;
-	while (panel && !(panel.textContent.includes('Hours and budgets') && panel.textContent.includes('Files'))) panel = panel.parentElement;
-	if (!panel) { demo.style.display = ''; return; }
-	const pr = panel.getBoundingClientRect();
-	const demoBar = [...demo.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'All apps');
-	const dx = demoBar ? pr.left - demoBar.getBoundingClientRect().left : 0;
-	const copy = doc.importNode(panel, true);
-	demo.style.display = '';
-	setLeaf(copy, 'Tasks', 'Deck');
-	setLeaf(copy, 'Work packages as cards', 'Boards and cards');
+	if (!button) return;
 	const br = button.getBoundingClientRect();
-	const top = (bar ? bar.getBoundingClientRect().bottom : br.bottom) + doc.defaultView.scrollY;
-	Object.assign(copy.style, { position: 'absolute', left: (br.left + dx + doc.defaultView.scrollX) + 'px', top: top + 'px', zIndex: 40, display: 'none', width: pr.width + 'px' });
-	copy.dataset.stageMenu = 'apps';
-	copy.setAttribute('aria-label', 'All apps');
-	doc.body.appendChild(copy);
-	on(button, () => { copy.style.display = copy.style.display === 'none' ? '' : 'none'; button.setAttribute('aria-expanded', String(copy.style.display !== 'none')); });
-	doc.addEventListener('click', (e) => { if (!copy.contains(e.target) && !button.contains(e.target)) copy.style.display = 'none'; });
-	for (const row of copy.querySelectorAll('a, [role="menuitem"]')) {
-		const name = (row.querySelector('*') ? [...row.querySelectorAll('*')].find((e) => e.childElementCount === 0 && e.textContent.trim()) : row);
-		const app = name ? name.textContent.trim() : '';
-		row.dataset.app = app;
-		const target = go(app);
-		on(row, () => { copy.style.display = 'none'; if (target) show(target); });
+	const bar = barOf(doc);
+	const menu = doc.createElement('div');
+	menu.dataset.stageMenu = 'apps';
+	menu.setAttribute('role', 'menu');
+	menu.setAttribute('aria-label', 'All apps');
+	Object.assign(menu.style, {
+		position: 'absolute', left: (br.left + doc.defaultView.scrollX) + 'px', top: ((bar ? bar.getBoundingClientRect().bottom : br.bottom) + doc.defaultView.scrollY) + 'px',
+		zIndex: 40, display: 'none', width: '560px', boxSizing: 'border-box', padding: '16px', background: '#fff',
+		border: '1px solid var(--sc-work-line, #e4e6ea)', boxShadow: '0 8px 24px rgba(27,28,29,.14)', borderRadius: 'var(--sc-radius-dialog, 10px)',
+		fontFamily: 'var(--sc-font, inherit)', color: 'var(--sc-work-ink, #1b1c1d)',
+	});
+	menu.innerHTML = APPS.map(([group, apps]) => `<div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sc-work-muted, #5e6168); padding: 4px 10px 8px">${group}</div>`
+		+ `<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; margin-bottom: 8px">`
+		+ apps.map(([name, what]) => `<a href="#" role="menuitem" data-app="${name}" style="display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: 4px 10px; color: inherit; text-decoration: none; border-radius: var(--sc-radius, 4px)"><span style="font-size: 15px; font-weight: 600">${name}</span><span style="font-size: 13px; color: var(--sc-work-muted, #5e6168)">${what}</span></a>`).join('')
+		+ '</div>').join('');
+	layer(doc).appendChild(menu);
+	on(button, () => { menu.style.display = menu.style.display === 'none' ? '' : 'none'; button.setAttribute('aria-expanded', String(menu.style.display !== 'none')); });
+	doc.addEventListener('click', (e) => { if (!menu.contains(e.target) && !button.contains(e.target)) menu.style.display = 'none'; });
+	for (const row of menu.querySelectorAll('[data-app]')) {
+		row.addEventListener('mouseenter', () => { row.style.background = 'var(--sc-work-ground, #f5f6f8)'; });
+		row.addEventListener('mouseleave', () => { row.style.background = ''; });
+		const target = go(row.dataset.app);
+		on(row, () => { menu.style.display = 'none'; if (target) show(target); });
 	}
 }
 
@@ -288,33 +297,35 @@ const FILL = {
 		on(link, () => { if (picked) show('linked'); });
 	},
 	linked(doc) {
-		// The message menu of Bas's last message, as MlDeckCardFromMail draws it.
+		// The message menu of Bas's last message, with the items MlDeckCardFromMail draws in it.
 		const more = [...doc.querySelectorAll('button')].filter((b) => b.getAttribute('aria-label') === 'More actions for this message').pop();
-		const source = frames.deckcard && frames.deckcard.contentDocument;
-		const item = source && leaf(source, 'New event from this mail');
-		let menu = item;
-		while (menu && !/shadow/.test(menu.getAttribute('style') || '')) menu = menu.parentElement;
-		if (more && menu) {
-			const copy = doc.importNode(menu, true);
-			const mr = menu.getBoundingClientRect();
+		if (more) {
+			const items = [['Reply'], ['Forward'], null, ['New event from this mail'], ['New work package from this mail'], ['New Deck card from this mail'], null, ['Link this message only']];
+			const menu = doc.createElement('div');
+			menu.dataset.stageMenu = 'message';
+			menu.setAttribute('role', 'menu');
+			menu.innerHTML = items.map((i) => (i
+				? `<div role="menuitem" style="display: flex; align-items: center; min-height: 40px; padding: 0 12px; font-size: 15px; border-radius: var(--sc-radius, 4px); cursor: pointer">${i[0]}</div>`
+				: '<hr style="border: 0; border-top: 1px solid var(--sc-work-line, #e4e6ea); margin: 4px 0">')).join('');
 			const br = more.getBoundingClientRect();
+			Object.assign(menu.style, {
+				position: 'absolute', zIndex: 40, display: 'none', width: '300px', boxSizing: 'border-box', padding: '6px', background: '#fff',
+				border: '1px solid var(--sc-work-line, #e4e6ea)', boxShadow: '0 8px 24px rgba(27,28,29,.14)', borderRadius: 'var(--sc-radius-dialog, 10px)',
+				fontFamily: 'var(--sc-font, inherit)', color: 'var(--sc-work-ink, #1b1c1d)', left: (br.right - 300) + 'px',
+			});
+			layer(doc).appendChild(menu);
 			// It opens upwards: the message is at the foot of the screen.
-			Object.assign(copy.style, { position: 'absolute', left: (br.right - mr.width) + 'px', top: (br.top - mr.height - 6 + doc.defaultView.scrollY) + 'px', zIndex: 40, display: 'none', margin: 0, width: mr.width + 'px' });
-			copy.dataset.stageMenu = 'message';
-			copy.setAttribute('role', 'menu');
-			doc.body.appendChild(copy);
-			// No row is highlighted until the pointer is on it.
-			for (const row of copy.querySelectorAll('[role="menuitem"]')) {
-				row.style.background = '';
-				row.style.fontWeight = '';
-				row.addEventListener('mouseenter', () => { row.style.background = 'var(--sc-work-ground, #f5f6f8)'; });
+			menu.style.display = '';
+			menu.style.top = (br.top - menu.offsetHeight - 6) + 'px';
+			menu.style.display = 'none';
+			for (const row of menu.querySelectorAll('[role="menuitem"]')) {
+				row.addEventListener('mouseenter', () => { row.style.background = 'var(--sc-primary-light, #eaf0f7)'; });
 				row.addEventListener('mouseleave', () => { row.style.background = ''; });
 			}
-			const deck = [...copy.querySelectorAll('[role="menuitem"]')].find((r) => r.textContent.includes('New Deck card from this mail'));
-			for (const e of copy.querySelectorAll('*')) if (e.style && e.style.color && deck && deck.contains(e)) e.style.color = '';
-			on(more, () => { copy.style.display = copy.style.display === 'none' ? '' : 'none'; });
-			doc.addEventListener('click', (e) => { if (!copy.contains(e.target) && !more.contains(e.target)) copy.style.display = 'none'; });
-			on(deck, () => { copy.style.display = 'none'; show('deckcard'); });
+			const deck = [...menu.querySelectorAll('[role="menuitem"]')].find((r) => r.textContent === 'New Deck card from this mail');
+			on(more, () => { menu.style.display = menu.style.display === 'none' ? '' : 'none'; });
+			doc.addEventListener('click', (e) => { if (!menu.contains(e.target) && !more.contains(e.target)) menu.style.display = 'none'; });
+			on(deck, () => { menu.style.display = 'none'; show('deckcard'); });
 		}
 		appsMenu(doc, (app) => ({ Deck: 'deck', Mail: 'inbox' })[app]);
 	},
@@ -360,7 +371,7 @@ const FILL = {
 		const brand = copy.querySelector('[data-sc-org]');
 		if (brand && brand.parentElement) { setLeaf(brand.parentElement, 'Mail', 'Deck'); setLeaf(brand.parentElement, 'OpenProject', 'Deck'); }
 		for (const e of copy.querySelectorAll('input')) e.placeholder = 'Search cards, boards or #work package';
-		appsMenu(doc, (app) => (WHO === 'tom' ? { 'Work packages': 'reflected', Home: 'reflected' } : { Mail: 'linked' })[app], src);
+		appsMenu(doc, (app) => (WHO === 'tom' ? { 'Work packages': 'reflected' } : { Mail: 'linked' })[app]);
 	},
 	workpackages(doc) {
 		asTom(doc);
@@ -381,15 +392,16 @@ const FILL = {
 		asTom(doc);
 		nextcloudGroup(doc);
 		patchText(doc, [['Northwind rollout Voorbeeldzaken, To do', 'Northwind rollout Voorbeeldzaken, Done, by Tom Achterberg today']]);
-		const head = leaf(doc, 'Latest activity');
-		const list = head && head.parentElement.nextElementSibling;
-		const row = list && list.firstElementChild;
-		if (row) {
-			const r = row.cloneNode(true);
+		// The latest activity starts with the move: a copy of Tom's comment, reworded, above it.
+		const said = leaf(doc, 'commented and mentioned you');
+		const item = said && said.closest('li');
+		if (item) {
+			const r = item.cloneNode(true);
 			patchText(r, [['commented and mentioned you', 'moved the Deck card "Move kick-off to the afternoon" to Done'], ['10 Oct, 16:20', 'today, 09:12']]);
-			const quote = [...r.querySelectorAll('*')].find((e) => e.textContent.includes('Folder rename now keeps the link'));
+			let quote = [...r.querySelectorAll('*')].filter((e) => e.textContent.includes('Folder rename now keeps the link')).pop();
+			while (quote && quote.parentElement !== r && quote.parentElement.textContent.trim() === quote.textContent.trim()) quote = quote.parentElement;
 			if (quote) quote.remove();
-			list.prepend(r);
+			item.before(r);
 		}
 		appsMenu(doc, (app) => ({ Deck: 'deck' })[app]);
 	},
@@ -431,15 +443,15 @@ function barOf(doc) {
 
 /** Lays an inset board's frame out 1440 wide and crops the iframe to the screen inside it. */
 function crop(iframe, doc) {
-	const board = doc.querySelector('.sc-board');
-	if (board) board.style.width = '1490px';
 	const bar = barOf(doc);
 	if (!bar) return;
-	// The screen fills the frame to its foot; the board's next frame stays out of sight.
-	const screen = bar.parentElement;
-	screen.style.minHeight = '920px';
-	screen.style.background = getComputedStyle(screen).backgroundColor === 'rgba(0, 0, 0, 0)' ? 'var(--sc-work-ground, #f5f6f8)' : '';
-	const r = bar.getBoundingClientRect();
+	// The captioned frame round the screen: laid out 1440 wide, borderless, down to the screen's foot.
+	let frame = bar.parentElement;
+	while (frame && frame !== doc.body && !(parseFloat(getComputedStyle(frame).borderTopWidth) >= 1 && frame.getBoundingClientRect().width >= 1380)) frame = frame.parentElement;
+	if (frame && frame !== doc.body) Object.assign(frame.style, { width: '1440px', maxWidth: 'none', boxSizing: 'border-box', border: '0', minHeight: '900px' });
+	const board = doc.querySelector('.sc-board');
+	if (board) board.style.width = '1490px';
+	const r = barOf(doc).getBoundingClientRect();
 	iframe.style.left = -Math.round(r.left) + 'px';
 	iframe.style.top = -Math.round(r.top) + 'px';
 	iframe.style.height = Math.round(900 + r.top) + 'px';
