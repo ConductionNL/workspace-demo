@@ -118,6 +118,8 @@ Lessons from the KVK movie, built into it:
 ```bash
 node movies/lib/still.js docs/movies/*.mp4 --list   # still stretches of the published movies
 node movies/lib/tighten.test.js                     # the tightening on a synthetic clip
+node movies/lib/music.test.js                       # the music bed, and the cut without it unchanged
+node movies/lib/music.test.js                       # the music bed, and the cut without it unchanged
 ```
 
 The movies before tightening (December 2026, freezedetect at noise 0.003): ministry 7:27 with 147 still stretches over 1 s (354 s), KVK 5:16 with 116 (238 s), Zuiddrecht 6:47 with 136 (333 s), Baarn 6:51 with 119 (343 s). Card reading time counts as still too.
@@ -125,6 +127,26 @@ The movies before tightening (December 2026, freezedetect at noise 0.003): minis
 ## The opening and the closing
 
 `movies/assets/` holds the Conduction opening and the closing, rendered by the Conduction film engine in [ConductionNL/design-system](https://github.com/ConductionNL/design-system). `movies/assets/README.md` records the commit and the command that made them; `movies/assets/render.sh` makes them again.
+
+## A music bed under the body
+
+By default the body of a movie is the clicks over silence; only the opening and the closing have music. A movie can ask for a calm bed under its body in `movie.json`:
+
+```json
+"music": "connect-calm"
+```
+
+or a block of its own, on a preset or from scratch: `{ "preset": "connect-calm", "level": -32 }`, `{ "bpm": 128, "chords": [[55, 59, 62, 66], ...], "bass": [43, ...], "tonic": [...], "tonicBass": 43 }`. The fields are in `movies/lib/music.js`.
+
+- `connect-calm` is the Connect intro's tempo and key: 128 BPM in G (the intro's hum and impact sit on G). A pad and a soft bass, no drums: Gmaj7, Em7, Cmaj7, D, ending on G in the last bar so it resolves into the closing.
+- The bed is synthesised by design-system `scripts/films/score.mjs` (no licensed music, per the film bible). `cut.js` finds the checkout at `--design-system`, `$DESIGN_SYSTEM`, `./design-system` (where the Image workflow checks it out) or `~/ds-film`.
+- It plays at `level` LUFS (-30) in the finished movie, fades in over two bars after the opening and out over one bar into the closing, and dips by up to `duckDb` (9 dB) under every click.
+- The loudness pass runs on the movie without the bed, exactly as before; the bed goes in after it. So the opening, the clicks and the closing are as loud as in a movie without music, and the bed is not lifted to their level.
+- The demo movies have no voice track. `voiceDb` (15) is kept for when one is added: the bed then goes that far down under the voice, per the film bible.
+- `node movies/lib/cut.js ... --no-music` cuts without the bed; `--music <preset>` tries one.
+- A movie without `music` is cut byte for byte as before: `node movies/lib/music.test.js` checks that against the cut.js from before the bed.
+
+Only op-connect has the bed. The published films (KvK, ministry, Zuiddrecht, Baarn, La Frankendesk) stay as they are until a bed is asked for.
 
 ## Publish a movie
 
