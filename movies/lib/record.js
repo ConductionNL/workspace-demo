@@ -510,6 +510,11 @@ class Movie {
     // A page that is still blank has no loading sign yet: wait for its frame.
     await page.locator('#header, #body-public, #body-login, header, main, [role=main]').first()
       .waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+    // A frame with an empty content area is still loading too.
+    await page.waitForFunction(() => {
+      const area = document.querySelector('#app-content, #content-vue, main, [role=main], #content');
+      return !area || (area.innerText || '').trim().length > 40;
+    }, null, { timeout: 5000, polling: 100 }).catch(() => {});
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await page.evaluate(() => { delete window.movieCalmFrom; }).catch(() => {});
     const busy = { sel: BUSY, status: BUSY_STATUS, text: BUSY_TEXT, not: NOT_BUSY_TEXT, calm: CALM_MS };
