@@ -122,6 +122,10 @@
       "text": "Bij KVK staat de verhuizing in de werkvoorraad van team Registratie",
       "icon": "queue"
     },
+    "claim": {
+      "text": "Sanne pakt de verhuizing op en wordt de behandelaar",
+      "icon": "take"
+    },
     "take": {
       "text": "Sanne neemt de zaak in behandeling",
       "icon": "take"
