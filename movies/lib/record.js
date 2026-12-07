@@ -536,7 +536,7 @@ class Movie {
     // The cut starts once the click and the start of the page change were seen.
     // Nor before the card has had its full reading time on screen.
     const readEnd = settling ? 0 : ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
-    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.35, readEnd);
+    const from = Math.max(settling ? t0 : t0 + 0.3, (this.clickedAt[who] || 0) + 0.35, readEnd);
     if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
     // The new screen has a moment before the next card or action.
     if (go) await this.look(page, 600);
