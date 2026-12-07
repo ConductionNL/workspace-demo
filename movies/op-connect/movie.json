@@ -1,8 +1,8 @@
 {
   "title": "One mail, one work package, one card",
-  "description": "Olivia links Bas's mail to its OpenProject work package and makes a Deck card from it; Tom sees both in OpenProject and moves the card",
-  "setup": "northwind",
-  "demo": "northwind",
+  "description": "Wouter links Yasmin's mail to the work package of the Wdto implementation plan and makes a Deck card from it; Hans sees both in OpenProject and moves the card",
+  "setup": "ministry",
+  "demo": "ministry",
   "app": null,
   "opening": "opening-connect",
   "closing": "closing-connect",
@@ -16,13 +16,13 @@
     "op": "task"
   },
   "reset": ["--lang", "en"],
-  "url": "http://localhost:8800",
+  "url": "http://localhost:8780",
   "stage": "/stage/",
   "language": "en",
   "languages": ["en", "nl"],
   "locale": "en-GB",
   "actors": {
-    "olivia": { "name": "Olivia Brandt", "role": "Delivery lead, Northwind", "user": "olivia.brandt", "password": "Northwind-demo-2026!" },
-    "tom": { "name": "Tom Achterberg", "role": "Integration engineer, Northwind", "user": "tom.achterberg", "password": "Northwind-demo-2026!" }
+    "wouter": { "name": "Wouter Dijkstra", "role": "Beleidsmedewerker, Ministerie van Voorbeeldzaken", "user": "wouter.dijkstra", "password": "Voorbeeldzaken-demo-2026!" },
+    "hans": { "name": "Hans Koster", "role": "Projectleider implementatie Wdto, Ministerie van Voorbeeldzaken", "user": "hans.koster", "password": "Voorbeeldzaken-demo-2026!" }
   }
 }
