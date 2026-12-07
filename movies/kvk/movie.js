@@ -330,7 +330,9 @@ async function fennaSeesMoveCase(page) {
     if (await link.isVisible().catch(() => false)) {
       await movie.ready(page, { go: () => link.click() });
     }
+    // The case status page holds: its caption in full, then a long look at the steps.
     await movie.card(page, 'moveCase.follow');
+    await movie.look(page, 3000);
   });
 }
 

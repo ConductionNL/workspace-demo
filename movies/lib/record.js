@@ -168,7 +168,7 @@ const BUSY = [
 // A status line that says the page is loading (LaunchPad's "Widgets worden
 // geladen" / "Nog 3 widgets worden geladen", "Loading widgets" / "Still
 // loading 3 widgets"); "could not be loaded" is an error, not a wait.
-const BUSY_STATUS = '[role=status], [aria-live=polite], [aria-live=assertive]';
+const BUSY_STATUS = '[role=status], [aria-live=polite], [aria-live=assertive], .empty-content, [class*=empty-content]';
 const BUSY_TEXT = '\\b(loading|laden|wordt geladen|worden geladen)\\b';
 const NOT_BUSY_TEXT = '\\b(niet|not|failed|mislukt)\\b';
 // How long the page has to stay without a loading sign, so a panel that
@@ -511,6 +511,14 @@ class Movie {
     const t0 = this.clock(who);
     if (go) await go();
     if (until) await (typeof until === 'function' ? until() : this.appears(until, timeout));
+    // A page that is still blank has no loading sign yet: wait for its frame.
+    await Promise.resolve().then(() => page.locator('#header, #body-public, #body-login, header, main, [role=main]').first()
+      .waitFor({ state: 'visible', timeout: 5000 })).catch(() => {});
+    // A frame with an empty content area is still loading too.
+    await page.waitForFunction(() => {
+      const area = document.querySelector('#app-content, #content-vue, main, [role=main], #content');
+      return !area || (area.innerText || '').trim().length > 40;
+    }, null, { timeout: 5000, polling: 100 }).catch(() => {});
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await page.evaluate(() => { delete window.movieCalmFrom; }).catch(() => {});
     const busy = { sel: BUSY, status: BUSY_STATUS, text: BUSY_TEXT, not: NOT_BUSY_TEXT, calm: CALM_MS };
@@ -532,7 +540,7 @@ class Movie {
     // The cut starts once the click and the start of the page change were seen.
     // Nor before the card has had its full reading time on screen.
     const readEnd = settling ? 0 : ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
-    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.6, readEnd);
+    const from = Math.max(settling ? t0 : t0 + 0.3, (this.clickedAt[who] || 0) + 0.35, readEnd);
     if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
     // The new screen has a moment before the next card or action.
     if (go) await this.look(page, 600);
@@ -705,8 +713,19 @@ class Movie {
   async hideEditorTips(editor) {
     if (!editor) return;
     await editor.getByRole('button', { name: /^\s*(OK|Sluiten|Close|Begrepen|Got it)\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
-    await editor.evaluate(() => {
-      const hide = (el) => el && el.style.setProperty('display', 'none', 'important');
+    const hidden = await editor.evaluate(() => {
+      // Only small floating boxes go; the ribbon, menus and status bar stay.
+      const keep = '[id*="toolbar"], [class*="toolbar"], .ribtab, #left-menu, #right-menu, #statusbar, #editor_sdk, #app-title, #viewport';
+      const names = [];
+      const hide = (el) => {
+        if (!el || el.matches(keep) || el.querySelector(keep)) return;
+        // Inside the ribbon only a tip itself goes, never a panel or section.
+        if (el.closest(keep) && !/tip|balloon/i.test(String(el.className))) return;
+        const r = el.getBoundingClientRect();
+        if (r.width >= 500 || r.height >= 300) return;
+        el.style.setProperty('display', 'none', 'important');
+        names.push(`${el.tagName.toLowerCase()}.${String(el.className).trim().split(/\s+/).slice(0, 2).join('.')}`);
+      };
       document.querySelectorAll('[class*="tooltip"], [class*="tip-"], [class*="-tip"], [class*="balloon"], [class*="hint"]').forEach((el) => {
         const pos = getComputedStyle(el).position;
         if (pos === 'absolute' || pos === 'fixed') hide(el);
@@ -715,9 +734,11 @@ class Movie {
         if (!/^\s*(Nieuw|New)\b/.test(el.textContent || '') || el.children.length > 3) continue;
         let box = el;
         while (box && box !== document.body && !['absolute', 'fixed'].includes(getComputedStyle(box).position)) box = box.parentElement;
-        if (box && box !== document.body && box.getBoundingClientRect().width < 500) hide(box);
+        if (box && box !== document.body) hide(box);
       }
-    }).catch(() => {});
+      return names;
+    }).catch(() => []);
+    log(`editor tips hidden: ${hidden.length ? hidden.join(', ') : 'none'}`);
   }
 
   // Opens what a notification in the bell is about, by clicking it. False
