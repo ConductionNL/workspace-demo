@@ -1,0 +1,25 @@
+{
+  "login": {
+    "start": { "text": "Olivia Brandt, delivery lead bij Northwind, begint haar dag", "icon": "login" },
+    "home": { "text": "Haar OpenProject-werkpakketten staan op haar Nextcloud-dashboard", "icon": "dashboard" }
+  },
+  "mail": {
+    "new": { "text": "Een nieuwe mail van Bas Hendriks van het ministerie over de uitrol van fase 2", "icon": "mail" },
+    "read": { "text": "Fase 2 gaat door. Bas vraagt de kick-off naar de middag te verplaatsen", "icon": "read" }
+  },
+  "link": {
+    "open": { "text": "Olivia koppelt de mail aan het werkpakket", "icon": "link" },
+    "pick": { "text": "De kiezer vindt het werkpakket waar deze mail bij hoort: #58412", "icon": "link" },
+    "done": { "text": "De mail hoort nu bij #58412, en het werkpakket staat ernaast", "icon": "link" }
+  },
+  "deck": {
+    "create": { "text": "Vanuit het berichtmenu maakt Olivia een Deck-kaart van het verzoek van Bas", "icon": "deck" },
+    "card": { "text": "De kaart bewaart de mail en het werkpakket", "icon": "deck" },
+    "move": { "text": "Tom zet de kaart op Done", "icon": "move" }
+  },
+  "op": {
+    "open": { "text": "Tom Achterberg, integratie-engineer, opent het werkpakket in OpenProject", "icon": "task" },
+    "linked": { "text": "In OpenProject toont het werkpakket de mail en de kaart", "icon": "task" },
+    "reflect": { "text": "Het werkpakket ziet het meteen: de kaart is klaar", "icon": "done" }
+  }
+}
