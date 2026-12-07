@@ -339,6 +339,8 @@ async function act(page, choice, reason, card, outcome = '') {
   await page.getByRole('button', { name: 'Volgende stap' }).last().click();
   const dialog = page.locator('[data-testid=case-acts-dialog]');
   await dialog.getByText(choice, { exact: true }).first().waitFor({ timeout: 15000 });
+  const refusal = await dialog.getByText(/Claim this case first|Pak deze zaak eerst op|eerst op/i).count().catch(() => 0);
+  if (refusal) log(`act ${choice}: the dialog says to claim the case first`);
   await movie.pause(page, 800);
   await dialog.getByText(choice, { exact: true }).first().click();
   await movie.pause(page, 1000);
@@ -354,7 +356,10 @@ async function act(page, choice, reason, card, outcome = '') {
   }
   await movie.card(page, card, 2000);
   await movie.uncard(page);
+  const moved = page.waitForResponse((r) => r.request().method() === 'POST' && /\/apps\/(dossiq|openregister)\//.test(r.url()), { timeout: 20000 })
+    .then((r) => log(`act ${choice}: POST`, r.status(), new URL(r.url()).pathname), () => log(`act ${choice}: no POST within 20 s`));
   await dialog.getByRole('button', { name: choice }).last().click();
+  await moved;
   await movie.settle(page, 5000, 1500);
 }
 
@@ -362,19 +367,45 @@ async function act(page, choice, reason, card, outcome = '') {
 // she becomes its handler before she moves it (claim before acting). The
 // header shows it as a button, or under Meer when the header is full.
 async function claim(page) {
+  await headerReport(page, 'before claim');
+  const claimed = page.waitForResponse((r) => r.request().method() === 'POST' && /\/claim(\?|$)|\/actions\/claim(\?|$)/.test(new URL(r.url()).pathname), { timeout: 30000 })
+    .then((r) => log('claim: POST', r.status(), new URL(r.url()).pathname), () => log('claim: no claim request within 30 s'));
   const button = page.getByRole('button', { name: 'Oppakken', exact: true }).filter({ visible: true }).first();
   if (await movie.appears(button, 8000)) {
+    log('claim: Oppakken on the header');
     await movie.pause(page, 600);
     await button.click();
   } else {
-    await page.getByRole('button', { name: 'Meer', exact: true }).filter({ visible: true }).first().click();
-    await movie.pause(page, 600);
-    await page.getByRole('menuitem', { name: 'Oppakken' }).first().click();
+    const more = page.getByRole('button', { name: 'Meer', exact: true }).filter({ visible: true }).first();
+    if (await movie.appears(more, 5000)) {
+      await more.click();
+      await movie.pause(page, 600);
+      const items = await page.getByRole('menuitem').filter({ visible: true }).allInnerTexts().catch(() => []);
+      log('claim: Meer holds', JSON.stringify(items.map((t) => t.replace(/\s+/g, ' ').trim())));
+      const item = page.getByRole('menuitem', { name: 'Oppakken' }).first();
+      if (await movie.appears(item, 5000)) await item.click();
+      else log('claim: no Oppakken under Meer either');
+    } else {
+      log('claim: neither Oppakken nor Meer on the case header');
+    }
   }
   await movie.card(page, 'handle.claim', 1500);
+  await claimed;
   await button.waitFor({ state: 'hidden', timeout: 20000 }).catch(() => log('claim: Oppakken still shown'));
   await movie.uncard(page);
   await movie.settle(page, 4000, 1000);
+  await headerReport(page, 'after claim');
+}
+
+// Off camera, into the log: the case header's buttons and what is still loading.
+async function headerReport(page, when) {
+  const buttons = await page.locator('main, #app-content, #app-content-vue').first().getByRole('button').filter({ visible: true }).allInnerTexts().catch(() => []);
+  const loading = await page.locator('span.material-design-icon.loading-icon').filter({ visible: true }).count().catch(() => -1);
+  const parents = await page.locator('span.material-design-icon.loading-icon').filter({ visible: true }).evaluateAll((els) => els.slice(0, 4).map((e) => {
+    const p = e.closest('[class]:not(.loading-icon):not(.material-design-icon)');
+    return p ? `${p.tagName.toLowerCase()}.${String(p.className).split(/\s+/).slice(0, 3).join('.')}` : '?';
+  })).catch(() => []);
+  log(`header ${when}:`, JSON.stringify(buttons.map((t) => t.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 25)), 'loading icons', loading, JSON.stringify(parents));
 }
 
 // Fenna's case page picks up the new status by itself; waits until it shows
