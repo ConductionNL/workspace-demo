@@ -11,6 +11,9 @@ The pieces every demo movie shares, rendered by the Conduction film engine in [C
 | `opening.mp4` | The Conduction opening: the current runs through the honeycomb to the apps, turns them over and powers on the name. Never voiced. Rendered with its handover, so its last frame is the plain field and the cut to the demo is clean. | 5.64 s | electricity: crackle, arcs, hum, power-on, a click to end |
 | `closing-dossiq.nl.mp4` | Built on Nextcloud with Dossiq as the lead cell, then the install board, in Dutch ("Gebouwd op Nextcloud", "Installeer het, Gebruik het, Bezit het", "De code blijft open source, de data blijft van jou") | 13.12 s | pad and bass resolving on D, clicks and plucks on the cells |
 | `closing-dossiq.en.mp4` | The same in English | 13.12 s | the same |
+| `opening-connect.mp4` | The Connect intro (concept C1): the current runs from the Conduction cell to Nextcloud and OpenProject, they power on, the name under the cell; with its handover. For films about Nextcloud and OpenProject, picked by `"opening": "opening-connect"` in `movie.json`. Never voiced. | 5.64 s | electricity: crackle, arcs, hum, power-on |
+| `closing-connect.en.mp4` | The Connect closing: the bridge held, "Mail, Deck and OpenProject in one thread" and conduction.nl. Picked by `"closing": "closing-connect"`; it replaces Built on Nextcloud and the install board, since such a film has no Conduction app for a lead cell. | 7.52 s | the intro's electricity settling into the hum, a dry click on the url, the hum fading |
+| `closing-connect.nl.mp4` | The same in Dutch: "Mail, Deck en OpenProject in één draad" (`?nl`) | 7.52 s | the same |
 | `click.wav` | The house click (dry, 2.6 kHz, as on the install board), laid under every caption card | 0.25 s | unnormalised; `cut.js` normalises the whole movie |
 
 All at 1600 x 900, 25 fps, H.264 High and AAC 48 kHz, with a 4-sample motion blur.
@@ -29,6 +32,8 @@ The film bible (`preview/films/BIBLE.md`) has every product film close on two sh
 - pages: `preview/films/opening/index.html?handover`, `preview/films/closing-concepts/index.html?handoff&nl&app=<app>` and `?handoff&app=<app>`
 - sound: the engine's `score.mjs` at `--lufs -14 --tp -1.5`
 
+The Connect pieces: design-system commit `7e92ea022c228eb0b375a489ab077f49f6f53e52` (main, 2026-12-07), pages `preview/films/opening-connect/index.html?c=C1&handover`, `preview/films/closing-connect/index.html` and `?nl`, rendered with `render.sh <checkout> --connect`.
+
 Measured on the files in git (ffmpeg `ebur128=peak=true`):
 
 | File | Integrated | True peak |
@@ -36,6 +41,9 @@ Measured on the files in git (ffmpeg `ebur128=peak=true`):
 | `opening.mp4` | -14.2 LUFS | -2.2 dBTP |
 | `closing-dossiq.nl.mp4` | -14.0 LUFS | -3.0 dBTP |
 | `closing-dossiq.en.mp4` | -14.0 LUFS | -3.0 dBTP |
+| `opening-connect.mp4` | -14.2 LUFS | -1.9 dBTP |
+| `closing-connect.en.mp4` | -14.1 LUFS | -2.0 dBTP |
+| `closing-connect.nl.mp4` | -14.1 LUFS | -2.0 dBTP |
 
 `score.mjs` mixes each piece to -14 LUFS and -1.5 dBTP in its WAV, but the AAC encoder then pushes the opening's crackle up to -0.2 dBTP. So `render.sh` encodes the sound once more through a limiter at four times the sample rate, stepping gain and ceiling until the AAC itself measures -14 LUFS (within 0.3 LU) under -1.5 dBTP. The whole movie is normalised again when it is cut.
 
@@ -45,6 +53,7 @@ Measured on the files in git (ffmpeg `ebur128=peak=true`):
 git clone --depth 1 https://github.com/ConductionNL/design-system ~/ds-film
 movies/assets/render.sh ~/ds-film            # everything
 movies/assets/render.sh ~/ds-film dossiq     # only the closings of one app
+movies/assets/render.sh ~/ds-film --connect  # only the Connect intro and closings
 ```
 
 `render.sh` uses this repository's Playwright and ffmpeg (`movies/node_modules`) and the headless Chromium build 1243 the engine looks for. It serves a copy of the checkout made of links, with the kit's NL/EN switch (`preview/lang.js`) left out, because it would be drawn into every frame. It renders each piece with `film.mjs render --fps 25 --scale 0.83333334 --blur 4 --bitrate 3M`, then lays the sound under it as above. A render takes about four minutes.
