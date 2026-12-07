@@ -500,6 +500,7 @@ async function fill(state, iframe) {
 	FILL[state.name](doc);
 	iframe.dataset.filled = '1';
 	filled++;
+	if (filled === STATES.length) document.body.classList.add('filled');
 }
 
 window.stage = {
