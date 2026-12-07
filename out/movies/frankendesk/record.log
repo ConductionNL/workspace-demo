@@ -1,0 +1,64 @@
+17:51:22 step login
+17:51:54 step mail
+17:51:58 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+17:52:24 ines: 403 GET /apps/mail/api/messages
+17:52:24 console error (ines) Failed to load resource: the server responded with a status of 403 (Forbidden)
+17:52:24 console error (ines) AxiosError: Request failed with status code 403 at nt (http://localhost:8700/custom_apps/mail/js/mail.js?v=8a3027ec-6:2:672416) at XMLHttpRequest.v (http://localhost:8700/custom_apps/mail/js/mail.js?v=8a3027ec-6:2:679554) at Ht.request (http://localhost:8700/custom_apps/mail/js/mail.js?v=8a3027ec-6:
+17:52:24 request failed 403 GET /apps/mail/api/messages []
+17:52:31 step link
+17:52:52 step note
+17:53:13 step task
+17:53:39 step card
+17:53:59 step deck
+17:54:07 apps menu: clicked More "Fewer" expanded=true
+17:54:10 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+17:54:42 console error (ines) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+17:54:57 step case
+17:55:07 bell: clicked the notification; moved=false (/apps/deck/board/1) arrived=true
+17:56:09 step document-open
+17:56:37 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+17:56:40 console error (ines) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+17:56:43 step document
+17:56:46 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+17:57:01 step deck-decision
+17:57:24 apps menu: clicked More "Fewer" expanded=true
+17:57:27 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+17:57:59 step advice-login
+17:58:14 matteo: 503 GET /apps/openregister/api/v1/integrations/xwiki/search
+17:58:14 console error (matteo) Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+17:58:14 request failed 503 GET /apps/openregister/api/v1/integrations/xwiki/search {"type":"about:blank","title":"Service Unavailable","status":503,"detail":"xWiki source is not available","instance":"\/apps\/openregister\/api\/v1\/integrations\/xwiki\/search","error":"xWiki source 
+17:58:26 step decision
+17:58:33 apps menu: clicked More "Fewer" expanded=true
+17:58:36 ines: 403 GET /apps/decidiq/api/setup/status
+17:58:36 console error (ines) Failed to load resource: the server responded with a status of 403 (Forbidden)
+17:58:36 request failed 403 GET /apps/decidiq/api/setup/status {"message":"Logged in account must be an admin, a sub admin or gotten special right to access this setting"}
+17:59:32 notification for matteo: Assigned to you: Legal advice
+17:59:32 step advice-notified
+18:00:17 step advice
+18:00:35 step decide-login
+18:00:49 lukas: 503 GET /apps/openregister/api/v1/integrations/xwiki/search
+18:00:49 console error (lukas) Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+18:00:49 request failed 503 GET /apps/openregister/api/v1/integrations/xwiki/search {"type":"about:blank","title":"Service Unavailable","status":503,"detail":"xWiki source is not available","instance":"\/apps\/openregister\/api\/v1\/integrations\/xwiki\/search","error":"xWiki source 
+18:01:05 notification for lukas: Assigned to you: Sign-off by the head of unit
+18:01:05 step decide-notified
+18:01:52 step decide
+18:02:16 ines: 403 GET /apps/decidiq/api/setup/status
+18:02:16 console error (ines) Failed to load resource: the server responded with a status of 403 (Forbidden)
+18:02:16 request failed 403 GET /apps/decidiq/api/setup/status {"message":"Logged in account must be an admin, a sub admin or gotten special right to access this setting"}
+18:02:19 ines: 404 GET /ocs/v2.php/cloud/users/matteo
+18:02:19 console error (ines) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:02:19 ines: 404 GET /ocs/v2.php/cloud/users/lukas
+18:02:19 console error (ines) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:02:19 request failed 404 GET /ocs/v2.php/cloud/users/matteo {"ocs":{"meta":{"status":"failure","statuscode":998,"message":""},"data":[]}}
+18:02:19 request failed 404 GET /ocs/v2.php/cloud/users/lukas {"ocs":{"meta":{"status":"failure","statuscode":998,"message":""},"data":[]}}
+18:02:21 step decision-done
+18:02:26 step deck-done
+18:02:34 apps menu: clicked More "Fewer" expanded=true
+18:02:37 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+18:03:18 step today
+18:03:46 lukas: 503 GET /apps/openregister/api/v1/integrations/xwiki/search
+18:03:46 console error (lukas) Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+18:03:46 request failed 503 GET /apps/openregister/api/v1/integrations/xwiki/search {"type":"about:blank","title":"Service Unavailable","status":503,"detail":"xWiki source is not available","instance":"\/apps\/openregister\/api\/v1\/integrations\/xwiki\/search","error":"xWiki source 
+18:03:47 step team
+18:04:35 marks 42 cards 45 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/frankendesk/marks.json
+18:04:35 perf 152 requests over 500 ms; slowest 8826 ms GET /apps/openregister/api/v1/objects/notes/nc-note?_limit=1 | 6170 ms POST /login | 5915 ms GET /apps/openregister/api/v1/objects/notes/nc-note?_limit=3&_page=1&_lang=en-GB&_order%5Bcreated%5D=desc | 5773 ms POST /login | 5652 ms POST /apps/openregister/api/v1/objects/eecb3632-25fb-45d5-8604-c7ca021365d9/_linked/mail
