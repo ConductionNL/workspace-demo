@@ -55,7 +55,18 @@ async function signIn(page, who, card) {
       page.waitForURL((u) => u.pathname.startsWith(STAGE), { timeout: 60000 }),
       page.click('button[type=submit]'),
     ]),
-    until: () => page.waitForFunction(() => window.stage && window.stage.ready(), null, { timeout: 60000 }),
+    until: async () => {
+      await page.waitForFunction(() => window.stage && window.stage.ready(), null, { timeout: 60000 });
+      // ready() is true once the frames are filled, but the shown frame is painted later: on a
+      // runner about half a second, which the cut kept on camera as a blank page. Wait for two
+      // paints of the shown frame, plus a margin for the recorder, before the cut ends.
+      await page.evaluate(() => new Promise((done) => {
+        const f = document.querySelector('iframe.state.on');
+        const w = (f && f.contentWindow) || window;
+        w.requestAnimationFrame(() => w.requestAnimationFrame(() => done()));
+      }));
+      await page.waitForTimeout(800);
+    },
   });
 }
 
