@@ -33,6 +33,8 @@ occ thematiq:theme:set conduction-new --sync-core
 occ theming:config name "Northwind"
 occ theming:config slogan "Demo environment, all data is made up"
 occ theming:config url "https://github.com/ConductionNL/workspace-demo"
+# The login page in Northwind's words (the set's own copy says Conduction).
+occ config:app:set thematiq login_copy --value="$(cat /snapshot/login-copy.json)"
 
 # The cast. Bas Hendriks (the ministry) and Jana Köhler (Stadtwerke Kassel) are
 # outside contacts: they only write mail.

@@ -21,9 +21,11 @@
 	and every state's frame is iframe[data-state="<name>"], for the recorder's locators.
 -->
 <style>
-	html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; background: #fff }
+	html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; background: #f5f6f8 }
 	.state { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; visibility: hidden; background: #fff }
 	.state.on { visibility: visible }
+	/* Nothing shows until every frame is filled and cropped: no unfilled or uncropped board on camera. */
+	body:not(.filled) .state.on { visibility: hidden }
 </style>
 </head>
 <body>

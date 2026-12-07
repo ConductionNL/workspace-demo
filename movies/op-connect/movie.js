@@ -105,12 +105,14 @@ async function olivia(page) {
     movie.poster(page);
   });
   await movie.step('mail', page, async () => {
+    // A card goes before the click that changes the screen: its leader would point at nothing.
+    await movie.uncard(page);
     await frame(page, 'dashboard').getByText('Open the inbox', { exact: true }).first().click();
     await onStage(page, 'inbox');
     await movie.look(page, 600);
     const row = frame(page, 'inbox').locator('li[data-thread]');
     await cardAt(page, 'mail.new', row, 1500);
-    await movie.read(page, 0.6);
+    await movie.uncard(page);
     await row.locator('a').first().click();
     await onStage(page, 'thread');
     await movie.look(page, 600);
@@ -135,6 +137,7 @@ async function olivia(page) {
     await movie.read(page, 0.6);
     await hit.click();
     await movie.pause(page, 500);
+    await movie.uncard(page);
     await f.getByRole('button', { name: 'Link', exact: true }).click();
     await onStage(page, 'linked');
     await movie.look(page, 800);
@@ -148,10 +151,11 @@ async function olivia(page) {
     const item = f.locator('[data-stage-menu="message"] [role="menuitem"]').filter({ hasText: 'New Deck card from this mail' });
     await item.waitFor({ state: 'visible', timeout: 5000 });
     await cardAt(page, 'deck.create', item, 1500);
-    await movie.read(page, 0.6);
+    await movie.uncard(page);
     await item.click();
     await onStage(page, 'deckcard');
     // The panel with the title, the board and the two links: the viewer reads it before Create.
+    // The thread is the linked state's (stage.js), so nothing scrolls first.
     await movie.look(page, 2000);
     await frame(page, 'deckcard').getByRole('button', { name: 'Create card', exact: true }).click();
     await onStage(page, 'linked');
