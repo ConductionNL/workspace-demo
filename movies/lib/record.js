@@ -507,6 +507,9 @@ class Movie {
     const t0 = this.clock(who);
     if (go) await go();
     if (until) await (typeof until === 'function' ? until() : this.appears(until, timeout));
+    // A page that is still blank has no loading sign yet: wait for its frame.
+    await page.locator('#header, #body-public, #body-login, header, main, [role=main]').first()
+      .waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await page.evaluate(() => { delete window.movieCalmFrom; }).catch(() => {});
     const busy = { sel: BUSY, status: BUSY_STATUS, text: BUSY_TEXT, not: NOT_BUSY_TEXT, calm: CALM_MS };
