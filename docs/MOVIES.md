@@ -119,7 +119,6 @@ Lessons from the KVK movie, built into it:
 node movies/lib/still.js docs/movies/*.mp4 --list   # still stretches of the published movies
 node movies/lib/tighten.test.js                     # the tightening on a synthetic clip
 node movies/lib/music.test.js                       # the music bed, and the cut without it unchanged
-node movies/lib/music.test.js                       # the music bed, and the cut without it unchanged
 ```
 
 The movies before tightening (December 2026, freezedetect at noise 0.003): ministry 7:27 with 147 still stretches over 1 s (354 s), KVK 5:16 with 116 (238 s), Zuiddrecht 6:47 with 136 (333 s), Baarn 6:51 with 119 (343 s). Card reading time counts as still too.
