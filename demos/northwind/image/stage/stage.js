@@ -152,6 +152,8 @@ function threadText(doc) {
 	const p = [...doc.querySelectorAll('p')].find((e) => e.textContent.includes('last week of the plan'));
 	if (p) p.textContent = BODY;
 	badges(doc);
+	// The two collapsed messages above Bas's last one: dated as in the linked thread (MlThread).
+	setLeaf(doc, '9 Oct', '8 Oct');
 }
 /** Where an opened menu goes: inside the board, so it takes the board's font and colours. */
 function layer(doc) {
@@ -297,6 +299,17 @@ const FILL = {
 		on(link, () => { if (picked) show('linked'); });
 	},
 	linked(doc) {
+		// The same thread the viewer just linked: the two collapsed messages and Bas's last one
+		// open, as on the link state. MlThread draws three more in between; they go, so nothing
+		// jumps when the panel becomes the work package.
+		const tom = holding(doc, 'Attached the OIDC client settings');
+		const article = tom && tom.closest('article');
+		if (article) article.style.display = 'none';
+		for (const row of doc.querySelectorAll('main button')) {
+			if ([...row.querySelectorAll('span')].some((e) => own(e) === '10 Oct')) row.style.display = 'none';
+		}
+		// Olivia linked it a moment ago.
+		setLeaf(doc, 'Olivia Brandt, 8 Oct', 'Olivia Brandt, today');
 		// The message menu of Bas's last message, with the items MlDeckCardFromMail draws in it.
 		const more = [...doc.querySelectorAll('button')].filter((b) => b.getAttribute('aria-label') === 'More actions for this message').pop();
 		if (more) {
@@ -314,9 +327,10 @@ const FILL = {
 				fontFamily: 'var(--sc-font, inherit)', color: 'var(--sc-work-ink, #1b1c1d)', left: (br.right - 300) + 'px',
 			});
 			layer(doc).appendChild(menu);
-			// It opens upwards: the message is at the foot of the screen.
+			// Upwards when the message is at the foot of the screen, else downwards.
 			menu.style.display = '';
-			menu.style.top = (br.top - menu.offsetHeight - 6) + 'px';
+			const up = br.top - menu.offsetHeight - 6;
+			menu.style.top = (up >= 80 ? up : br.bottom + 6) + 'px';
 			menu.style.display = 'none';
 			for (const row of menu.querySelectorAll('[role="menuitem"]')) {
 				row.addEventListener('mouseenter', () => { row.style.background = 'var(--sc-primary-light, #eaf0f7)'; });
@@ -330,10 +344,22 @@ const FILL = {
 		appsMenu(doc, (app) => ({ Deck: 'deck', Mail: 'inbox' })[app]);
 	},
 	deckcard(doc) {
+		// The same thread as the linked state: the messages between go.
+		const tom = holding(doc, 'Attached the OIDC client settings');
+		const between = tom && tom.closest('button, article');
+		if (between) between.style.display = 'none';
+		for (const r of doc.querySelectorAll('main button')) {
+			if ([...r.querySelectorAll('span')].some((e) => own(e) === '10 Oct')) r.style.display = 'none';
+		}
 		const item = leaf(doc, 'New event from this mail');
 		let menu = item;
 		while (menu && !/shadow/.test(menu.getAttribute('style') || '')) menu = menu.parentElement;
 		if (menu) menu.style.display = 'none';
+		// Two equal columns that shrink: the seed's board name is longer than the board's sample.
+		for (const g of doc.querySelectorAll('aside [style*="grid-template-columns: 1fr 1fr"]')) {
+			g.style.gridTemplateColumns = 'minmax(0, 1fr) minmax(0, 1fr)';
+			for (const c of g.querySelectorAll('button, select, input, span')) c.style.minWidth = '0';
+		}
 		// The panel's buttons sit at its foot, inside the screen.
 		const create = [...doc.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Create card');
 		const row = create && create.parentElement;
@@ -451,6 +477,11 @@ function crop(iframe, doc) {
 	if (frame && frame !== doc.body) Object.assign(frame.style, { width: '1440px', maxWidth: 'none', boxSizing: 'border-box', border: '0', minHeight: '900px' });
 	const board = doc.querySelector('.sc-board');
 	if (board) board.style.width = '1490px';
+	// The frame's own wrappers are narrower than the frame (the board's caption column): widen them
+	// too, so the screen's right edge is not clipped.
+	for (let e = frame && frame.parentElement; e && e !== board && e !== doc.body; e = e.parentElement) {
+		Object.assign(e.style, { width: '1490px', maxWidth: 'none', minWidth: '0', overflow: 'visible' });
+	}
 	const r = barOf(doc).getBoundingClientRect();
 	iframe.style.left = -Math.round(r.left) + 'px';
 	iframe.style.top = -Math.round(r.top) + 'px';

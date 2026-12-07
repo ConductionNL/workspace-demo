@@ -1,0 +1,18 @@
+{
+  "brand_name": {
+    "nl": "Northwind",
+    "en": "Northwind"
+  },
+  "subtitle": {
+    "nl": "Voor de mensen van Northwind.",
+    "en": "For the people of Northwind."
+  },
+  "sso_label": {
+    "nl": "Inloggen met je Northwind-account",
+    "en": "Sign in with your Northwind account"
+  },
+  "footer": {
+    "nl": "Northwind · werkplek op Nextcloud",
+    "en": "Northwind · workplace on Nextcloud"
+  }
+}
