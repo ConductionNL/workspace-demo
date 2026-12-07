@@ -1,0 +1,40 @@
+{
+  "login": {
+    "start": { "text": "Ilse Brouwer, web editor in Zuiddrecht, builds the Woo portal today", "icon": "login" }
+  },
+  "open": {
+    "app": "She opens PortalIQ, where the municipality's portals live",
+    "portal": "The Woo-publicaties Zuiddrecht portal is ready, with no content yet",
+    "page": "The home page is empty. Ilse opens it in the editor"
+  },
+  "build": {
+    "palette": { "text": "Blok toevoegen opens the palette next to the page", "target": "[data-testid=widget-palette]" },
+    "heading": "She finds a heading and drags it onto the page",
+    "headingText": "On the right she gives the heading its text",
+    "paragraph": "Then a paragraph that tells residents what they find here",
+    "links": "And a list of links to what people search for most",
+    "search": "The OpenCatalogi search block searches all the municipality's Woo publications"
+  },
+  "arrange": {
+    "move": "She moves a block by its title bar",
+    "resize": "From the corner she makes it wider",
+    "undo": "She can always step back, and forward again"
+  },
+  "publish": {
+    "draft": "First a draft: the live page does not change yet",
+    "go": "Then she publishes the page",
+    "done": "The home page of the Woo portal is live"
+  },
+  "resident": {
+    "home": "Henk opens the portal, without logging in"
+  },
+  "search": {
+    "type": "He searches for fietspad, cycle path",
+    "results": "Everything the municipality published about the Lindelaan cycle path",
+    "filter": "With the Woo category he keeps only the council's meeting papers"
+  },
+  "decision": {
+    "open": "The council decision on the money for the lighting",
+    "pdf": "With the decision itself as a PDF, for anyone to read"
+  }
+}
