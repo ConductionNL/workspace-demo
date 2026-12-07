@@ -2,18 +2,21 @@
 // SPDX-FileCopyrightText: 2026 Conduction B.V.
 // SPDX-License-Identifier: EUPL-1.2
 //
-// The Deck board of the Nextcloud and OpenProject film (movies/op-connect),
-// written through Deck's own services as Hans Koster, who leads the Wdto
-// implementation: "Implementatie Wdto, fase 2" with the lists Te doen, Bezig
-// and Klaar. The card the film makes from Yasmin Bouzid's mail ("Voortgangsbrief
-// fase 2 twee weken eerder") is the first in Te doen, with the mail and the work
-// package in its description. The film's own screens of this board are drawn on
-// the stage; this board is the seed they show.
+// The Deck board of the Nextcloud and OpenProject film (movies/op-connect,
+// design-system preview/films/op-connect/SCRIPT.md), written through Deck's own
+// services as Jesse Kramer, the project lead of the Wdto implementation who
+// works in OpenProject in the film: "Implementatie Wdto" with the lists To do,
+// Doing and Done. The card Wouter makes from Lieke Brouwer's mail ("Move the
+// phase 2 deadline to 12 November") is the first in To do, with the mail and
+// the work package in its description. The film's own screens of this board
+// are drawn on the stage (image/stage/); this board is the seed they show.
 //
-// The board is Hans's alone: shared, it would appear in Wouter's Deck in the
-// ministry film (movies/ministry), which this film must leave unchanged.
+// Jesse has no role in the ministry's other films, so his account is made here
+// when the staff seed has not made it. The board is his alone: shared, it would
+// appear in Wouter's Deck in the ministry film (movies/ministry), which this
+// film must leave unchanged.
 //
-//   php /snapshot/op-connect-deck.php     (as www-data, from seed.sh)
+//   php /snapshot/op-connect-deck.php <demo password>   (as www-data, from seed.sh)
 
 declare(strict_types=1);
 
@@ -24,11 +27,19 @@ use OCA\Deck\Service\BoardService;
 use OCA\Deck\Service\CardService;
 use OCA\Deck\Service\StackService;
 
-$owner = 'hans.koster';
-$user = \OCP\Server::get(\OCP\IUserManager::class)->get($owner);
+$owner = 'jesse.kramer';
+$password = $argv[1] ?? '';
+$users = \OCP\Server::get(\OCP\IUserManager::class);
+$user = $users->get($owner);
 if ($user === null) {
-	fwrite(STDERR, "No user $owner\n");
-	exit(1);
+	if ($password === '') {
+		fwrite(STDERR, "No user $owner and no password to make one\n");
+		exit(1);
+	}
+	$user = $users->createUser($owner, $password);
+	$user->setDisplayName('Jesse Kramer');
+	$user->setSystemEMailAddress('jesse.kramer@minvoorbeeldzaken.example');
+	echo "User $owner made\n";
 }
 \OCP\Server::get(\OCP\IUserSession::class)->setUser($user);
 
@@ -42,24 +53,24 @@ foreach ([$boards, $stacks, $cards, $assignments] as $service) {
 	}
 }
 
-$title = 'Implementatie Wdto, fase 2';
+$title = 'Implementatie Wdto';
 $board = $boards->create($title, $owner, '154273');
 
 $day = static fn (string $when): \DateTime => new \DateTime($when);
 $lists = [
-	'Te doen' => [
-		['Voortgangsbrief fase 2 twee weken eerder', '+6 days 12:00',
-			"De vaste Kamercommissie wil de voortgangsbrief over fase 2 twee weken eerder, vóór het commissiedebat. Haal de mijlpaal in het implementatieplan naar voren en laat Yasmin de nieuwe datum weten.\n\n"
-			. "Mail: Implementatieplan Wdto, fase 2 (Yasmin Bouzid, 4 berichten)\n"
-			. "Werkpakket: Implementatieplan Wdto, fase 2"],
-		['Startbijdrage vroege aansluiters voorleggen', null, ''],
+	'To do' => [
+		['Move the phase 2 deadline to 12 November', '+5 days 12:00',
+			"Lieke asks whether the phase 2 deadline can move to 12 November, a week before the Wdto debate. Check with Jesse and Hans, then confirm in the thread.\n\n"
+			. "Mail: Implementatieplan Wdto, fase 2: deadline Kamer (Lieke Brouwer, 6 messages, Wdto / Kamer)\n"
+			. "Work package: PHASE #58412 Implementatieplan Wdto, fase 2"],
+		['Confirm the phase 2 dates with Hans Koster', null, ''],
 	],
-	'Bezig' => [
-		['Overzicht vroege aansluiters verwerken', '+2 days 12:00', ''],
-		['Aansluitprotocol voor de drie regio\'s', null, ''],
+	'Doing' => [
+		['Consultation summary, Koepel Digitale Gemeenten', null, ''],
+		['Milestone planning phase 2', '-1 day 12:00', ''],
 	],
-	'Klaar' => [
-		['Implementatieplan fase 2 vastgesteld', null, ''],
+	'Done' => [
+		['Implementation plan phase 2 reviewed', null, ''],
 	],
 ];
 $order = 0;

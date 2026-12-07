@@ -1,12 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Conduction B.V.
 // SPDX-License-Identifier: EUPL-1.2
 //
-// The Nextcloud and OpenProject movie (design-system preview/films/op-connect/SCRIPT.md): Olivia
-// links Bas's mail to its work package and makes a Deck card from it; Tom sees both on the work
-// package in OpenProject and moves the card to Done. Two windows, one clip each.
+// The Nextcloud and OpenProject movie (design-system preview/films/op-connect/SCRIPT.md), at the
+// Ministerie van Voorbeeldzaken: Wouter links Lieke Brouwer's mail about the Kamer deadline to the
+// work package of the Wdto implementation plan (#58412) and makes a Deck card from it; Jesse Kramer
+// sees both on the work package in OpenProject and moves the card to Done. Two windows, one clip each.
+// MOVIE_LANG=nl (./demo movie op-connect --lang nl) opens the stage with &lang=nl: the story text in
+// Dutch under the Dutch captions; the controls stay English, as the demo's UI.
 //
 // The login is the demo's own page. Every other screen is the demo's stage (/stage/, see
-// demos/northwind/README.md): design-system boards filled with the seed, one preloaded frame per
+// demos/ministry/README.md): design-system boards filled with the seed, one preloaded frame per
 // state, each reached by a click on a real control. The stage is drawn at 1440 x 900, so the movie
 // records at that size (movie.json "size") and the login page with it: no seam between the two.
 //
@@ -17,6 +20,15 @@ const movie = new Movie(__dirname);
 const { base, log } = movie;
 const STAGE = movie.config.stage || '/stage/';
 const WP = process.env.WP_ID || '58412';
+// The seed the stage shows (demos/ministry: the thread in Wouter's folder Wdto / Kamer, Jesse's Deck
+// board). The card and the list are the stage's data-card and data-list keys, English in both takes.
+const SEED = {
+  query: 'Wdto',
+  workPackage: 'Implementatieplan Wdto, fase 2',
+  card: 'Move the phase 2 deadline to 12 November',
+  done: 'Done',
+};
+const LANG = movie.lang === 'nl' ? 'nl' : 'en';
 
 // One state's frame on the stage.
 const frame = (page, state) => page.frameLocator(`iframe[data-state="${state}"]`);
@@ -42,7 +54,7 @@ async function rest(page, target) {
 // camera, so the viewer goes from the login to the first board.
 async function signIn(page, who, card) {
   const { user, password } = movie.config.actors[who];
-  const to = `${STAGE}?as=${who}`;
+  const to = `${STAGE}?as=${who}&lang=${LANG}`;
   await movie.visit(page, `${base}/login?redirect_url=${encodeURIComponent(to)}`, { until: page.locator('#user') });
   if (card) await movie.card(page, card);
   await page.locator('#user').pressSequentially(user, { delay: 40 });
@@ -109,9 +121,9 @@ async function drag(page, state, title, list) {
     .catch(() => log(`the card ${title} did not land in ${list}`));
 }
 
-async function olivia(page) {
+async function wouter(page) {
   await movie.step('login', page, async () => {
-    await signIn(page, 'olivia', 'login.start');
+    await signIn(page, 'wouter', 'login.start');
     await onStage(page, 'dashboard');
     const wp = frame(page, 'dashboard').locator(`[data-wp="${WP}"]`);
     await rest(page, wp);
@@ -130,7 +142,7 @@ async function olivia(page) {
     await row.locator('a').first().click();
     await onStage(page, 'thread');
     await movie.look(page, 600);
-    const last = frame(page, 'thread').getByText('Then we are go for 2 November', { exact: false }).first();
+    const last = frame(page, 'thread').locator('[data-last]').first();
     await rest(page, last);
     await cardAt(page, 'mail.read', last);
   });
@@ -144,7 +156,7 @@ async function olivia(page) {
     const f = frame(page, 'link');
     const input = f.locator('input[data-picker]');
     await input.click();
-    await input.pressSequentially('rollout', { delay: 80 });
+    await input.pressSequentially(SEED.query, { delay: 80 });
     const hit = f.locator(`[data-wp="${WP}"]`);
     await hit.waitFor({ state: 'visible', timeout: 5000 });
     await cardAt(page, 'link.pick', hit, 1500);
@@ -155,7 +167,7 @@ async function olivia(page) {
     await f.getByRole('button', { name: 'Link', exact: true }).click();
     await onStage(page, 'linked');
     await movie.look(page, 800);
-    const panel = frame(page, 'linked').locator('aside').filter({ hasText: 'Link Nextcloud project folders on rollout' }).last();
+    const panel = frame(page, 'linked').locator('aside').filter({ hasText: SEED.workPackage }).last();
     await rest(page, panel);
     await cardAt(page, 'link.done', panel);
   });
@@ -177,7 +189,7 @@ async function olivia(page) {
     await movie.uncard(page);
     await fromAppsMenu(page, 'linked', 'Deck', 'deck');
     const d = frame(page, 'deck');
-    await d.locator('.dcard[data-card="Move kick-off to the afternoon"]').click();
+    await d.locator(`.dcard[data-card="${SEED.card}"]`).click();
     const linked = d.locator('.modal .linked');
     await linked.waitFor({ state: 'visible', timeout: 5000 });
     await rest(page, linked);
@@ -185,11 +197,9 @@ async function olivia(page) {
   });
 }
 
-async function tom(page) {
+async function jesse(page) {
   await movie.step('op', page, async () => {
-    // Tom's half starts on OpenProject's work packages, loaded off camera.
-    await signIn(page, 'tom');
-    await onStage(page, 'workpackages');
+    // Jesse's half starts on OpenProject's work packages: he signed in before his shot (see below).
     await movie.card(page, 'op.open', 1500);
     await movie.read(page, 0.6);
     await frame(page, 'workpackages').locator(`[data-wp="${WP}"]`).getByText(`#${WP}`, { exact: true }).first().click();
@@ -202,10 +212,10 @@ async function tom(page) {
   await movie.step('move', page, async () => {
     await movie.uncard(page);
     await fromAppsMenu(page, 'workpackage', 'Deck', 'deck');
-    const done = frame(page, 'deck').locator('.stack[data-list="Done"]');
+    const done = frame(page, 'deck').locator(`.stack[data-list="${SEED.done}"]`);
     await cardAt(page, 'deck.move', done, 1200);
     await movie.read(page, 0.6);
-    await drag(page, 'deck', 'Move kick-off to the afternoon', 'Done');
+    await drag(page, 'deck', SEED.card, SEED.done);
     await movie.look(page, 1200);
   });
   await movie.step('reflect', page, async () => {
@@ -219,10 +229,14 @@ async function tom(page) {
 }
 
 (async () => {
-  const o = await movie.actor('olivia');
-  await movie.shot('olivia', () => olivia(o));
-  const t = await movie.actor('tom');
-  await movie.shot('tom', () => tom(t));
+  const w = await movie.actor('wouter');
+  await movie.shot('wouter', () => wouter(w));
+  const j = await movie.actor('jesse');
+  // Jesse signs in outside his shot, so his login and the load after it stay off camera: the
+  // viewer goes from Wouter's Deck card straight to OpenProject's work packages.
+  await signIn(j, 'jesse');
+  await onStage(j, 'workpackages');
+  await movie.shot('jesse', () => jesse(j));
   await movie.finish();
 })().catch(async (e) => {
   log('stopped:', e.message.split('\n')[0]);

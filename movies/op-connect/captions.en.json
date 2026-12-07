@@ -1,25 +1,25 @@
 {
   "login": {
-    "start": { "text": "Olivia Brandt, delivery lead at Northwind, starts her day", "icon": "login" },
-    "home": { "text": "Her OpenProject work packages are on her Nextcloud dashboard", "icon": "dashboard" }
+    "start": {"text": "Wouter Dijkstra, policy officer at the Ministerie van Voorbeeldzaken, starts his day", "icon": "login"},
+    "home": {"text": "His OpenProject work packages are on his Nextcloud dashboard", "icon": "dashboard"}
   },
   "mail": {
-    "new": { "text": "A new mail from Bas Hendriks at the ministry about the phase 2 rollout", "icon": "mail" },
-    "read": { "text": "Phase 2 is go. Bas asks to move the kick-off to the afternoon", "icon": "read" }
+    "new": {"text": "A new mail from Lieke Brouwer, the Kamer liaison, about the Wdto implementation plan", "icon": "mail"},
+    "read": {"text": "Phase 2 of the plan has to reach the Kamer a week earlier, Lieke writes", "icon": "read"}
   },
   "link": {
-    "open": { "text": "Olivia links the mail to its work package", "icon": "link" },
-    "pick": { "text": "The picker finds the work package this mail belongs to: #58412", "icon": "link" },
-    "done": { "text": "The mail belongs to #58412 now, and the work package sits next to it", "icon": "link" }
+    "open": {"text": "Wouter links the mail to its work package", "icon": "link"},
+    "pick": {"text": "The picker finds the work package this mail belongs to: #58412", "icon": "link"},
+    "done": {"text": "The mail belongs to #58412 now, and the work package sits next to it", "icon": "link"}
   },
   "deck": {
-    "create": { "text": "From the message menu, Olivia makes a Deck card for Bas's request", "icon": "deck" },
-    "card": { "text": "The card keeps the mail and the work package", "icon": "deck" },
-    "move": { "text": "Tom moves the card to Done", "icon": "move" }
+    "create": {"text": "From the message menu, Wouter makes a Deck card for Lieke's request", "icon": "deck"},
+    "card": {"text": "The card keeps the mail and the work package", "icon": "deck"},
+    "move": {"text": "Jesse moves the card to Done", "icon": "move"}
   },
   "op": {
-    "open": { "text": "Tom Achterberg, integration engineer, opens the work package in OpenProject", "icon": "task" },
-    "linked": { "text": "In OpenProject, the work package shows the mail and the card", "icon": "task" },
-    "reflect": { "text": "The work package reflects it: the card is done", "icon": "done" }
+    "open": {"text": "Jesse Kramer, project lead, opens the work package in OpenProject", "icon": "task"},
+    "linked": {"text": "In OpenProject, the work package shows the mail and the card", "icon": "task"},
+    "reflect": {"text": "The work package reflects it: the card is done", "icon": "done"}
   }
 }

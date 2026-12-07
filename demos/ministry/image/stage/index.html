@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ministerie van Voorbeeldzaken</title>
+<meta name="viewport" content="width=1440">
+<!--
+	SPDX-FileCopyrightText: 2026 Conduction B.V.
+	SPDX-License-Identifier: EUPL-1.2
+
+	The ministry stage: the screens of the Nextcloud and OpenProject film that today's software does
+	not have, as one clickable page. Every state is a design-system board (ds/, copied at one commit by
+	demos/ministry/stage-boards.sh) in the rijkshuisstijl and the rijk look, or the drawn Deck board
+	(deck.html), filled with the film's fixtures (ds/preview/films/op-connect/story.js) and preloaded in
+	its own frame. A click on a real control in a board shows the next state at once: no reload, no
+	loading, the same 1440 x 900 frame and the same pointer.
+
+	  /stage/?as=wouter   Wouter's half: the dashboard, Mail, the link, the Deck card
+	  /stage/?as=jesse    Jesse's half: OpenProject's work packages, Deck, the work package again
+	  &lang=nl            the Dutch film's story text (mails, cards, the work package); controls stay English
+
+	window.stage.state is the state on screen, window.stage.ready() is true once every frame is filled,
+	and every state's frame is iframe[data-state="<name>"], for the recorder's locators.
+-->
+<style>
+	html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; background: #f5f6f8 }
+	.state { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; visibility: hidden; background: #fff }
+	.state.on { visibility: visible }
+	/* Nothing shows until every frame is filled and cropped: no unfilled or uncropped board on camera. */
+	body:not(.filled) .state.on { visibility: hidden }
+</style>
+</head>
+<body>
+<script src="ds/preview/films/op-connect/story.js"></script>
+<script src="stage.js"></script>
+</body>
+</html>

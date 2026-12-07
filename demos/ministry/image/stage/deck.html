@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-sc-look="rijk">
+<head>
+<meta charset="utf-8">
+<title>Deck: Implementatie Wdto</title>
+<!--
+	SPDX-FileCopyrightText: 2026 Conduction B.V.
+	SPDX-License-Identifier: EUPL-1.2
+
+	Deck's board Implementatie Wdto, drawn in the boards' canon (the film's storyboard draws it the
+	same way, frames 6 and 8) from the film's fixtures (story.js): the page frame, a 264 px navigation,
+	three lists, the card that opens in a modal with the mail and the work package under Linked, and a
+	card that is dragged to another list. The stage (stage.js) puts the workplace bar on top and opens
+	the apps menu. ?as=jesse is Jesse's view of the same board; ?lang=nl writes the story text in Dutch.
+	data-card and data-list keep the English names in both languages, for the recorder.
+-->
+<link rel="stylesheet" href="ds/preview/screens/screens.css">
+<style>
+	html, body { margin: 0; overflow: hidden; width: 1440px; height: 900px }
+	body { background: var(--sc-work-ground, #f5f6f8); color: var(--sc-work-ink, #1b1c1d); font-family: var(--sc-font, 'Figtree', system-ui, sans-serif); font-size: 14px; line-height: 21px }
+	svg { width: 18px; height: 18px; flex: none }
+	.deck { position: absolute; left: 0; top: 68px; right: 0; bottom: 0; display: flex }
+	.deck nav { flex: 0 0 264px; background: #fff; border-right: 1px solid var(--sc-work-line, #e4e6ea); padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px }
+	.deck nav .new { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--sc-primary, #3669a5); border: 1px solid var(--sc-primary-deep, #234a78); color: #fff; font-weight: 600; font-size: 15px; border-radius: var(--sc-radius, 4px); margin-bottom: 18px }
+	.deck nav .item { min-height: 42px; display: flex; align-items: center; gap: 12px; padding: 0 10px; font-size: 15px; font-weight: 500 }
+	.deck nav .item .dot { width: 14px; height: 14px; border-radius: 7px; flex: none }
+	.deck nav .item.active { background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); font-weight: 600 }
+	.deck nav .group { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--sc-work-muted, #5e6168); padding: 14px 10px 6px }
+	.deck main { flex: 1 1 0; min-width: 0; padding: 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px }
+	.deck .head { display: flex; align-items: center; gap: 16px }
+	.deck .head h1 { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; flex: 1 1 auto }
+	.btn { height: 40px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--sc-work-field, #828a95); background: #fff; font: inherit; font-size: 14px; font-weight: 600; border-radius: var(--sc-radius, 4px); color: inherit; cursor: pointer }
+	.stacks { display: flex; gap: 20px; align-items: flex-start }
+	.stack { flex: 0 0 340px; min-height: 220px; background: var(--sc-work-soft, #eef0f3); padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px }
+	.stack.over { outline: 2px dashed var(--sc-primary, #3669a5); outline-offset: -2px }
+	.stack h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px }
+	.stack h2 span { font-size: 13px; font-weight: 600; color: var(--sc-work-muted, #5e6168) }
+	.dcard { background: #fff; border: 1px solid var(--sc-work-line, #e4e6ea); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; cursor: pointer; user-select: none; touch-action: none }
+	.dcard .t { font-size: 15px; font-weight: 600; line-height: 20px }
+	.dcard .m { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--sc-work-muted, #5e6168); min-height: 24px }
+	.dcard .av { width: 24px; height: 24px; border-radius: 12px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-left: auto }
+	.chip { font-size: 12px; font-weight: 600; padding: 2px 8px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; gap: 6px; border-radius: 0 }
+	.chip svg { width: 14px; height: 14px }
+	.chip.feature { color: #538b28 }
+	.dcard.lifted { position: fixed; z-index: 30; width: 316px; box-shadow: 0 12px 28px rgba(27,28,29,.22); pointer-events: none }
+	.dcard.ghost { opacity: .35 }
+	.tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase }
+	.backdrop { position: absolute; inset: 0; background: rgba(27,28,29,.45); z-index: 35 }
+	.modal { position: absolute; z-index: 36; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 900px; background: #fff; box-shadow: 0 16px 48px rgba(27,28,29,.28); display: flex; flex-direction: column; border-radius: var(--sc-radius-dialog, 10px); overflow: hidden }
+	.modal[hidden], .backdrop[hidden] { display: none }
+	.modal .mh { display: flex; align-items: center; gap: 12px; padding: 20px 24px 12px }
+	.modal .eyebrow { font-size: 13px; text-transform: uppercase; color: var(--sc-primary-deep, #234a78); font-weight: 600; letter-spacing: .06em }
+	.modal .mh h2 { margin: 0; font-size: 20px; font-weight: 700; flex: 1 1 auto }
+	.modal .mb { display: flex; gap: 24px; padding: 0 24px 20px }
+	.modal .desc { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 14px }
+	.modal .desc h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--sc-work-muted, #5e6168) }
+	.modal .desc p { margin: 0; font-size: 15px; line-height: 22px }
+	.modal .side { flex: 0 0 280px; display: flex; flex-direction: column; gap: 14px; font-size: 14px }
+	.modal .side .row { display: flex; flex-direction: column; gap: 4px }
+	.modal .side .row b { font-weight: 600; color: var(--sc-work-muted, #5e6168); font-size: 13px }
+	.modal .linked { display: flex; flex-direction: column; gap: 10px }
+	.modal .ref { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--sc-work-line, #e4e6ea); padding: 12px 14px; background: #fff }
+	.modal .ref .ic { width: 36px; height: 36px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center; flex: none }
+	.modal .ref .ic svg { width: 20px; height: 20px }
+	.modal .ref .rt { font-size: 15px; font-weight: 600; line-height: 20px }
+	.modal .ref .rm { font-size: 13px; color: var(--sc-work-muted, #5e6168) }
+	.modal .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--sc-work-field, #828a95); margin-top: 4px }
+	.modal .tabs span { min-height: 34px; padding: 8px 12px; border: 1px solid var(--sc-work-field, #828a95); border-bottom: 0; background: var(--sc-work-soft, #eef0f3); font-size: 14px; margin-bottom: -1px; box-sizing: border-box }
+	.modal .tabs span.on { background: #fff; font-weight: 700; border-bottom: 1px solid #fff }
+	.modal .mf { padding: 14px 24px; border-top: 1px solid var(--sc-work-line, #eef0f3); display: flex; gap: 12px; justify-content: flex-end }
+</style>
+</head>
+<body>
+<div class="deck">
+	<nav aria-label="Boards">
+		<div class="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New board</div>
+		<div class="group">Boards</div>
+		<div data-boards></div>
+		<div class="group">Shared with you</div>
+		<div data-shared></div>
+	</nav>
+	<main>
+		<div class="head"><h1 data-board></h1><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add list</button><button class="btn" type="button">Filter</button></div>
+		<div class="stacks"></div>
+	</main>
+</div>
+<div class="backdrop" hidden></div>
+<div class="modal" role="dialog" hidden>
+	<div class="mh"><span class="eyebrow"></span></div>
+	<div class="mh" style="padding-top: 0"><h2 data-title></h2></div>
+	<div class="mb">
+		<div class="desc">
+			<div class="tabs"><span class="on">Details</span><span>Attachments</span><span>Comments</span><span>Activity</span></div>
+			<h3>Description</h3>
+			<p data-description></p>
+			<h3>Linked</h3>
+			<div class="linked">
+				<div class="ref" data-ref="mail"><span class="ic" data-icon="mail"></span><span><div class="rt" data-mail></div><div class="rm" data-mail-meta></div></span></div>
+				<div class="ref" data-ref="workpackage"><span class="ic" data-icon="op"></span><span><div class="rt"><span class="tag" style="color: var(--sc-primary, #154273)">Phase</span> <span data-wp></span></div><div class="rm" data-wp-meta></div></span></div>
+			</div>
+		</div>
+		<div class="side">
+			<div class="row"><b>Assigned to</b><span data-assignee></span></div>
+			<div class="row"><b>Due date</b><span>12 Nov 2026</span></div>
+			<div class="row"><b>Tags</b><span><span class="chip">Kamer</span></span></div>
+			<div class="row"><b>Created from</b><span data-created></span></div>
+		</div>
+	</div>
+	<div class="mf"><button class="btn" type="button" data-close>Close</button></div>
+</div>
+<script src="ds/preview/films/op-connect/story.js"></script>
+<script>
+'use strict';
+const S = window.OP_CONNECT_STORY
+const { STORY } = S
+const P = STORY.people
+const D = STORY.deck
+const WP = STORY.project.workPackage
+const NL = new URLSearchParams(location.search).get('lang') === 'nl'
+const say = (text) => (NL ? S.nl(text) : text)
+const ICONS = {
+	mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/></svg>',
+	op: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+}
+for (const e of document.querySelectorAll('[data-icon]')) e.innerHTML = ICONS[e.dataset.icon]
+const text = (sel, value) => { document.querySelector(sel).textContent = value }
+const item = ([name, colour], active) => `<div class="item${active ? ' active' : ''}"><span class="dot" style="background: ${colour}"></span>${name}</div>`
+document.querySelector('[data-boards]').outerHTML = D.boards.map((b, i) => item(b, i === 0)).join('')
+document.querySelector('[data-shared]').outerHTML = D.shared.map((b) => item(b, false)).join('')
+text('[data-board]', D.board)
+text('[data-title]', say(D.card))
+document.querySelector('.modal').setAttribute('aria-label', say(D.card))
+text('[data-description]', say(D.description))
+text('[data-mail]', STORY.thread.subject)
+text('[data-mail-meta]', `Mail · ${P[STORY.thread.from].name}, today 06:00 · ${STORY.thread.messages} messages · ${STORY.thread.folder}`)
+text('[data-wp]', `${WP.id} ${WP.subject}`)
+text('[data-wp-meta]', `OpenProject · ${STORY.project.name} · ${WP.status} · ${P[WP.assignee].name} · due ${WP.due}`)
+text('[data-assignee]', P.wouter.name)
+text('[data-created]', `Mail, by ${P.wouter.name}, today 08:41`)
+// The board as the seed has it (demos/ministry/snapshot/op-connect-deck.php): the card made from
+// the mail is the first in To do. Keys are the English list names; the heading is said in the take's language.
+const keys = D.lists
+const LISTS = {
+	[keys[0]]: D.cards.todo.map(([title, who], i) => ({ title, who, due: i === 0 ? D.due : '', linked: i === 0 })),
+	[keys[1]]: D.cards.doing.map(([title, who]) => ({ title, who, due: title.startsWith('Milestone') ? (NL ? 'Uiterlijk 9 okt' : 'Due 9 Oct') : '' })),
+	[keys[2]]: D.cards.done.map(([title, who]) => ({ title, who })),
+}
+const label = (key) => (NL ? S.NL.lists[keys.indexOf(key)] : key)
+const stacks = document.querySelector('.stacks')
+function cardHtml(c) {
+	return `<div class="dcard" data-card="${c.title}"><div class="t">${say(c.title)}</div>`
+		+ (c.linked ? `<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">${ICONS.mail}Mail</span><span class="chip feature" style="color: var(--sc-primary, #154273)">${ICONS.op}${WP.id}</span></div>` : '')
+		+ `<div class="m"><span>${c.due ? say(c.due) : ''}</span><span class="av">${c.who}</span></div></div>`
+}
+for (const [name, cards] of Object.entries(LISTS)) {
+	stacks.insertAdjacentHTML('beforeend', `<section class="stack" data-list="${name}"><h2>${label(name)} <span>${cards.length}</span></h2>${cards.map(cardHtml).join('')}</section>`)
+}
+const count = () => { for (const s of document.querySelectorAll('.stack')) s.querySelector('h2 span').textContent = s.querySelectorAll('.dcard:not(.lifted)').length }
+// A click opens the card; a press that moves more than a few pixels drags it to another list.
+const modal = document.querySelector('.modal')
+const backdrop = document.querySelector('.backdrop')
+function open(card) {
+	if (!card.querySelector('.chip')) return
+	modal.querySelector('.eyebrow').textContent = D.board + ' · ' + label(card.closest('.stack').dataset.list)
+	modal.hidden = backdrop.hidden = false
+}
+function close() { modal.hidden = backdrop.hidden = true }
+modal.querySelector('[data-close]').addEventListener('click', close)
+backdrop.addEventListener('click', close)
+
+let drag = null
+document.addEventListener('pointerdown', (e) => {
+	const card = e.target.closest('.dcard')
+	if (!card || e.button !== 0) return
+	const r = card.getBoundingClientRect()
+	drag = { card, x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, moving: false, lifted: null }
+})
+document.addEventListener('pointermove', (e) => {
+	if (!drag) return
+	if (!drag.moving && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return
+	if (!drag.moving) {
+		drag.moving = true
+		drag.lifted = drag.card.cloneNode(true)
+		drag.lifted.classList.add('lifted')
+		document.body.appendChild(drag.lifted)
+		drag.card.classList.add('ghost')
+	}
+	drag.lifted.style.left = (e.clientX - drag.dx) + 'px'
+	drag.lifted.style.top = (e.clientY - drag.dy) + 'px'
+	for (const s of document.querySelectorAll('.stack')) {
+		const r = s.getBoundingClientRect()
+		s.classList.toggle('over', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom)
+	}
+})
+document.addEventListener('pointerup', (e) => {
+	if (!drag) return
+	const { card, moving, lifted } = drag
+	drag = null
+	if (!moving) { open(card); return }
+	lifted.remove()
+	card.classList.remove('ghost')
+	const target = document.querySelector('.stack.over')
+	for (const s of document.querySelectorAll('.stack')) s.classList.remove('over')
+	if (target && target !== card.closest('.stack')) {
+		target.querySelector('h2').after(card)
+		count()
+		if (window.parent && window.parent.stage) window.parent.stage.moved(card.dataset.card, target.dataset.list)
+	}
+})
+</script>
+</body>
+</html>
