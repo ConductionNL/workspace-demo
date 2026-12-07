@@ -9,7 +9,8 @@
 # the /publicatie page every portal needs (portaliq
 # docs/operations/publication-page.md), with the communications team as its
 # administrators. Ilse fills the home page on camera.
-# Prints PORTAL=<slug> and HOME_ID=<page id> for movie.js on stdout;
+# Signs Ilse in once off camera, as a warm-up. Prints PORTAL=<slug> and
+# HOME_ID=<page id> for movie.js on stdout;
 # everything else goes to stderr.
 #
 #   movies/woo-portal/prep.sh        (./demo movie woo-portal runs it after the reset)
@@ -48,6 +49,9 @@ if [ -z "$(call "$api/page?portal=$slug&route=%2Fpublicatie" | first_id)" ]; the
              \"gridX\": 0, \"gridY\": 0, \"gridWidth\": 12, \"gridHeight\": 6}]}}"
 fi
 echo "portal $portal, home page $home" >&2
+
+# The first sign-in on a fresh image is slow; one off camera warms it up.
+HOME_ID=$home PORTAL=$slug node "$here/warm-login.js" >&2 || echo "warm-up failed" >&2
 
 echo "PORTAL=$slug"
 echo "HOME_ID=$home"
