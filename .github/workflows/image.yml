@@ -15,7 +15,7 @@ on:
         description: 'The demo to build'
         required: true
         type: choice
-        options: [zuiddrecht, frankendesk, kvk, ministry, education, business]
+        options: [zuiddrecht, frankendesk, kvk, ministry, education, business, woo]
       thematiq_ref: {description: 'thematiq commit or branch (empty: the pin in apps.env)', required: false, default: ''}
       launchpad_ref: {description: 'launchpad commit or branch', required: false, default: ''}
       openregister_ref: {description: 'OpenRegister commit or branch', required: false, default: ''}

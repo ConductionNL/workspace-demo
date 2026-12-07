@@ -23,6 +23,7 @@ Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, 
 | Education | Zuiddrecht College, a secondary school. | `vaartveld` | `./demo up education` |
 | Public body | [KVK](demos/kvk/README.md), a mock-up workplace for the Business Register | `kvk` | `./demo up public-body` |
 | Business | Zuidwaard Installatietechniek, an installer of heat pumps and solar panels, with Mijn Zuidwaard for its customers. | `zuidwaard` | `./demo up business` |
+| Woo | [Gemeente Zuiddrecht](demos/woo/README.md) with its Woo publications in OpenCatalogi, and PortalIQ to build a public Woo portal on them from an empty page. | `zuiddrecht` | `./demo up woo` |
 | Example: [La Frankendesk](demos/frankendesk/README.md) | The ministry in the design language of La Suite numérique | `frankendesk` | `./demo up frankendesk` |
 | Example: [Gemeente Baarn and every other house style](#house-style) | Any setup in another organisation's house style. The people, cases and start pages stay the setup's own. | `baarn` | `./demo up municipality --style baarn --confirm` |
 
@@ -119,6 +120,7 @@ A house style is a token set in [thematiq](https://github.com/ConductionNL/thema
 | Education | `vaartveld` (Zuiddrecht College) |
 | Public body | `kvk` |
 | Business | `zuidwaard` |
+| Woo | `zuiddrecht` |
 
 The setups and their styles are listed in [setups.tsv](setups.tsv). A setup's own style needs no `--confirm`, also when it is another organisation's house style, such as the ministry's Rijkshuisstijl.
 

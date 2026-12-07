@@ -1,0 +1,191 @@
+{
+	"realm": "zuiddrecht",
+	"displayName": "Gemeente Zuiddrecht",
+	"enabled": true,
+	"sslRequired": "none",
+	"registrationAllowed": false,
+	"loginWithEmailAllowed": true,
+	"resetPasswordAllowed": false,
+	"internationalizationEnabled": true,
+	"supportedLocales": [
+		"en",
+		"nl"
+	],
+	"defaultLocale": "en",
+	"users": [
+		{
+			"username": "pieter",
+			"firstName": "Pieter",
+			"lastName": "Jansen",
+			"email": "pieter@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "marieke",
+			"firstName": "Marieke",
+			"lastName": "Jansen",
+			"email": "marieke@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "sanne",
+			"firstName": "Sanne",
+			"lastName": "de Vries",
+			"email": "sanne@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "thomas",
+			"firstName": "Thomas",
+			"lastName": "Brouwer",
+			"email": "thomas@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "yasmina",
+			"firstName": "Yasmina",
+			"lastName": "El Amrani",
+			"email": "yasmina@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "hanneke",
+			"firstName": "Hanneke",
+			"lastName": "Visser",
+			"email": "hanneke@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "communicatie",
+			"firstName": "Team",
+			"lastName": "Communicatie",
+			"email": "communicatie@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "beheer",
+			"firstName": "Functioneel",
+			"lastName": "beheerder",
+			"email": "beheer@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "nieuw",
+			"firstName": "Noor",
+			"lastName": "Nieuw",
+			"email": "nieuw@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		},
+		{
+			"username": "lotte",
+			"firstName": "Lotte",
+			"lastName": "Verhoeven",
+			"email": "lotte@zuiddrecht.example",
+			"emailVerified": true,
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "${KEYCLOAK_DEMO_PASSWORD}",
+					"temporary": false
+				}
+			]
+		}
+	],
+	"clients": [
+		{
+			"clientId": "nextcloud",
+			"name": "Nextcloud",
+			"enabled": true,
+			"protocol": "openid-connect",
+			"publicClient": false,
+			"clientAuthenticatorType": "client-secret",
+			"secret": "${KEYCLOAK_NEXTCLOUD_SECRET}",
+			"standardFlowEnabled": true,
+			"directAccessGrantsEnabled": false,
+			"rootUrl": "${NEXTCLOUD_URL}",
+			"baseUrl": "${NEXTCLOUD_URL}",
+			"redirectUris": [
+				"${NEXTCLOUD_URL}/*"
+			],
+			"webOrigins": [
+				"${NEXTCLOUD_URL}"
+			],
+			"attributes": {
+				"post.logout.redirect.uris": "${NEXTCLOUD_URL}/*"
+			}
+		}
+	]
+}
