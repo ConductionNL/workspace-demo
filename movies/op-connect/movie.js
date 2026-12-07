@@ -199,9 +199,7 @@ async function wouter(page) {
 
 async function jesse(page) {
   await movie.step('op', page, async () => {
-    // Jesse's half starts on OpenProject's work packages, loaded off camera.
-    await signIn(page, 'jesse');
-    await onStage(page, 'workpackages');
+    // Jesse's half starts on OpenProject's work packages: he signed in before his shot (see below).
     await movie.card(page, 'op.open', 1500);
     await movie.read(page, 0.6);
     await frame(page, 'workpackages').locator(`[data-wp="${WP}"]`).getByText(`#${WP}`, { exact: true }).first().click();
@@ -234,6 +232,10 @@ async function jesse(page) {
   const w = await movie.actor('wouter');
   await movie.shot('wouter', () => wouter(w));
   const j = await movie.actor('jesse');
+  // Jesse signs in outside his shot, so his login and the load after it stay off camera: the
+  // viewer goes from Wouter's Deck card straight to OpenProject's work packages.
+  await signIn(j, 'jesse');
+  await onStage(j, 'workpackages');
   await movie.shot('jesse', () => jesse(j));
   await movie.finish();
 })().catch(async (e) => {
