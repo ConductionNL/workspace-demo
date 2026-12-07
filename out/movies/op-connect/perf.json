@@ -1,0 +1,55 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "olivia",
+   "seconds": 20.539
+  },
+  {
+   "step": "mail",
+   "who": "olivia",
+   "seconds": 18.861
+  },
+  {
+   "step": "link",
+   "who": "olivia",
+   "seconds": 23.213
+  },
+  {
+   "step": "deck",
+   "who": "olivia",
+   "seconds": 24.117
+  },
+  {
+   "step": "op",
+   "who": "tom",
+   "seconds": 25.354
+  },
+  {
+   "step": "move",
+   "who": "tom",
+   "seconds": 10.539
+  },
+  {
+   "step": "reflect",
+   "who": "tom",
+   "seconds": 11.105
+  }
+ ],
+ "slow": [
+  {
+   "who": "tom",
+   "step": "op",
+   "ms": 3990,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "olivia",
+   "step": "login",
+   "ms": 691,
+   "method": "POST",
+   "path": "/login"
+  }
+ ]
+}
