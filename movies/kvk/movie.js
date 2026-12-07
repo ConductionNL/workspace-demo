@@ -358,6 +358,25 @@ async function act(page, choice, reason, card, outcome = '') {
   await movie.settle(page, 5000, 1500);
 }
 
+// Sanne picks the unclaimed case up with the case header's own Oppakken, so
+// she becomes its handler before she moves it (claim before acting). The
+// header shows it as a button, or under Meer when the header is full.
+async function claim(page) {
+  const button = page.getByRole('button', { name: 'Oppakken', exact: true }).filter({ visible: true }).first();
+  if (await movie.appears(button, 8000)) {
+    await movie.pause(page, 600);
+    await button.click();
+  } else {
+    await page.getByRole('button', { name: 'Meer', exact: true }).filter({ visible: true }).first().click();
+    await movie.pause(page, 600);
+    await page.getByRole('menuitem', { name: 'Oppakken' }).first().click();
+  }
+  await movie.card(page, 'handle.claim', 1500);
+  await button.waitFor({ state: 'hidden', timeout: 20000 }).catch(() => log('claim: Oppakken still shown'));
+  await movie.uncard(page);
+  await movie.settle(page, 4000, 1000);
+}
+
 // Fenna's case page picks up the new status by itself; waits until it shows
 // (the still wait is cut short) and keeps the new status in view.
 async function watchStatus(page, card, expect) {
@@ -386,6 +405,7 @@ async function watchStatus(page, card, expect) {
       if (await movie.appears(queue, 8000)) await movie.ready(sanne, { go: () => queue.click() });
       await movie.openCase(sanne, 'Verhuizing doorgeven', `${base}/apps/dossiq/cases/${id}`, { until: sanne.getByRole('button', { name: 'Volgende stap' }) });
       await movie.card(sanne, 'handle.queue');
+      await claim(sanne);
       await act(sanne, 'In behandeling nemen', 'Ik pak de verhuizing van Bakkerij De Gouden Korst op.', 'handle.take');
     });
     await movie.shot('fenna', () => watchStatus(fenna, 'follow.taken', 'In behandeling'));
