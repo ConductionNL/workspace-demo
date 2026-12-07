@@ -6,6 +6,7 @@
   "app": null,
   "opening": "opening-connect",
   "closing": "closing-connect",
+  "music": "connect-calm",
   "size": {
     "width": 1440,
     "height": 900
