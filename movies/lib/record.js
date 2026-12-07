@@ -512,8 +512,8 @@ class Movie {
     if (go) await go();
     if (until) await (typeof until === 'function' ? until() : this.appears(until, timeout));
     // A page that is still blank has no loading sign yet: wait for its frame.
-    await page.locator('#header, #body-public, #body-login, header, main, [role=main]').first()
-      .waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+    await Promise.resolve().then(() => page.locator('#header, #body-public, #body-login, header, main, [role=main]').first()
+      .waitFor({ state: 'visible', timeout: 5000 })).catch(() => {});
     // A frame with an empty content area is still loading too.
     await page.waitForFunction(() => {
       const area = document.querySelector('#app-content, #content-vue, main, [role=main], #content');
