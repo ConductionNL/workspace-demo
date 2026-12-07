@@ -1,0 +1,71 @@
+{
+ "movie": "woo-portal",
+ "app": "portaliq",
+ "lang": "en",
+ "size": {
+  "width": 1600,
+  "height": 900
+ },
+ "clips": {
+  "ilse": "/home/runner/work/workspace-demo/workspace-demo/out/movies/woo-portal/clips/page@09855be4ef35c10bb1f7d41f6839cb78.webm"
+ },
+ "marks": [
+  {
+   "who": "ilse",
+   "from": 2.6152223670000003,
+   "to": 14.452540196
+  },
+  {
+   "who": "ilse",
+   "from": 22.439257585999997,
+   "to": 23.440572964000005
+  },
+  {
+   "who": "ilse",
+   "from": 23.962278161,
+   "to": 31.304486095
+  },
+  {
+   "who": "ilse",
+   "from": 34.706971751999994,
+   "to": 66.913640484
+  }
+ ],
+ "cards": [
+  {
+   "who": "ilse",
+   "t": 3.316,
+   "key": "login.start",
+   "hold": 5.494
+  },
+  {
+   "who": "ilse",
+   "t": 24.063,
+   "key": "open.app",
+   "hold": 4.429
+  }
+ ],
+ "keeps": [
+  {
+   "who": "ilse",
+   "from": 2.715,
+   "to": 3.316
+  },
+  {
+   "who": "ilse",
+   "from": 22.539,
+   "to": 23.141
+  },
+  {
+   "who": "ilse",
+   "from": 28.493,
+   "to": 29.295
+  },
+  {
+   "who": "ilse",
+   "from": 34.807,
+   "to": 35.408
+  }
+ ],
+ "poster": null
+}

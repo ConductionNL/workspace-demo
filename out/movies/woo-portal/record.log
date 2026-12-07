@@ -1,0 +1,25 @@
+17:54:45 step login
+17:55:02 ilse: 404 GET /ocs/v2.php/apps/user_status/api/v1/user_status
+17:55:02 console error (ilse) Failed to load resource: the server responded with a status of 404 (Not Found)
+17:55:02 console error (ilse) [ERROR] core: Failed to load user status {app: core, uid: ilse.brouwer, level: 2, error: AxiosError: Request failed with status code 404 at i (http://localhost:8790/dist/core-common.js…}
+17:55:02 request failed 404 GET /ocs/v2.php/apps/user_status/api/v1/user_status {"ocs":{"meta":{"status":"failure","statuscode":404,"message":"No status for the current user"},"data":[]}}
+17:55:09 step open
+17:55:17 ilse: 403 GET /apps/portaliq/api/setup/status
+17:55:17 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+17:55:17 request failed 403 GET /apps/portaliq/api/setup/status {"message":"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen"}
+17:55:17 ilse: 403 GET /apps/portaliq/api/overview/traffic
+17:55:17 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+17:55:17 ilse: 403 GET /apps/portaliq/api/overview/availability
+17:55:17 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+17:55:18 request failed 403 GET /apps/portaliq/api/overview/traffic {"message":"Aangemeld account moet een beheerder zijn"}
+17:55:18 request failed 403 GET /apps/portaliq/api/overview/availability {"message":"Aangemeld account moet een beheerder zijn"}
+17:55:18 ilse: 403 GET /apps/portaliq/api/overview/availability
+17:55:18 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+17:55:18 ilse: 403 GET /apps/portaliq/api/overview/traffic
+17:55:18 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+17:55:18 request failed 403 GET /apps/portaliq/api/overview/availability {"message":"Aangemeld account moet een beheerder zijn"}
+17:55:18 request failed 403 GET /apps/portaliq/api/overview/traffic {"message":"Aangemeld account moet een beheerder zijn"}
+17:55:51 FAILED open locator.click: Timeout 30000ms exceeded.
+17:55:51 stopped locator.click: Timeout 30000ms exceeded.
+17:55:51 marks 4 cards 2 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/woo-portal/marks.json
+17:55:51 perf 45 requests over 500 ms; slowest 2303 ms GET /avatar/admin/128 | 1756 ms GET /avatar/communicatie/128 | 1741 ms GET /avatar/sanne.devries/128 | 1720 ms GET /avatar/sanne/128 | 1698 ms GET /avatar/sanne.bakker/128
