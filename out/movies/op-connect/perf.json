@@ -1,0 +1,76 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "wouter",
+   "seconds": 32.035
+  },
+  {
+   "step": "mail",
+   "who": "wouter",
+   "seconds": 19.661
+  },
+  {
+   "step": "link",
+   "who": "wouter",
+   "seconds": 23.19
+  },
+  {
+   "step": "deck",
+   "who": "wouter",
+   "seconds": 24.411
+  },
+  {
+   "step": "op",
+   "who": "jesse",
+   "seconds": 28.96
+  },
+  {
+   "step": "move",
+   "who": "jesse",
+   "seconds": 10.724
+  },
+  {
+   "step": "reflect",
+   "who": "jesse",
+   "seconds": 11.069
+  }
+ ],
+ "slow": [
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 4524,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "jesse",
+   "step": "op",
+   "ms": 1205,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 656,
+   "method": "GET",
+   "path": "/login?redirect_url=%2Fstage%2F%3Fas%3Dwouter%26lang%3Den"
+  },
+  {
+   "who": "jesse",
+   "step": "op",
+   "ms": 611,
+   "method": "GET",
+   "path": "/dist/core-common.js?v=23cfe647-12"
+  },
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 587,
+   "method": "GET",
+   "path": "/dist/core-common.js?v=23cfe647-12"
+  }
+ ]
+}

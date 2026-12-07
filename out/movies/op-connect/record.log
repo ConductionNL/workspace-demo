@@ -1,0 +1,26 @@
+16:27:34 step login
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:27:52 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:28:06 step mail
+16:28:26 step link
+16:28:49 step deck
+16:29:13 step op
+16:29:22 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:29:22 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:29:22 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:29:22 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:29:22 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+16:29:42 step move
+16:29:53 step reflect
+16:30:05 marks 4 cards 13 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/op-connect/marks.json
+16:30:05 perf 5 requests over 500 ms; slowest 4524 ms POST /login | 1205 ms POST /login | 656 ms GET /login?redirect_url=%2Fstage%2F%3Fas%3Dwouter%26lang%3Den | 611 ms GET /dist/core-common.js?v=23cfe647-12 | 587 ms GET /dist/core-common.js?v=23cfe647-12
