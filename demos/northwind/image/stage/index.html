@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northwind</title>
+<meta name="viewport" content="width=1440">
+<!--
+	SPDX-FileCopyrightText: 2026 Conduction B.V.
+	SPDX-License-Identifier: EUPL-1.2
+
+	The Northwind stage: the screens of the Nextcloud and OpenProject film that today's software does
+	not have, as one clickable page. Every state is a design-system board (ds/, copied at one commit by
+	demos/northwind/stage-boards.sh) or the drawn Deck board (deck.html), filled with the demo's seed
+	(stage.js) and preloaded in its own frame. A click on a real control in a board shows the next
+	state at once: no reload, no loading, the same 1440 x 900 frame and the same pointer.
+
+	  /stage/?as=olivia   Olivia's half: the dashboard, Mail, the link, the Deck card
+	  /stage/?as=tom      Tom's half: OpenProject's work packages, Deck, the work package again
+
+	window.stage.state is the state on screen, window.stage.ready() is true once every frame is filled,
+	and every state's frame is iframe[data-state="<name>"], for the recorder's locators.
+-->
+<style>
+	html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; background: #fff }
+	.state { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; visibility: hidden; background: #fff }
+	.state.on { visibility: visible }
+</style>
+</head>
+<body>
+<script src="stage.js"></script>
+</body>
+</html>

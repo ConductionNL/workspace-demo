@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail: top bar</title>
+<style>html,body{margin:0;padding:0}body{background:#ffffff}.sc-board{width:1440px;position:relative}</style>
+<style>
+body{margin:0}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+a{color:var(--sc-primary, #3669a5)}a:hover{color:var(--sc-primary-deep, #234a78)}
+.op-hd-btn:hover,.op-hd-btn:focus-visible{background:var(--sc-work-ground, #f5f6f8)}
+.op-hd-btn:focus-visible,.op-hd-apps:focus-visible{outline:2px solid var(--sc-primary, #3669a5);outline-offset:-2px}
+.op-hd-item:hover,.op-hd-item:focus-visible{background:var(--sc-work-ground, #f5f6f8)}
+.op-hd-item:focus-visible{outline:2px solid var(--sc-primary, #3669a5);outline-offset:-2px}
+.op-hd-demo{display:none}
+.sc-board[data-board="OpHeader"]>.op-hd>.op-hd-demo{display:block}
+html[data-sc-look="demo"] #op-search{border-radius:var(--sc-radius-field,4px)!important}
+html[data-sc-look="demo"] .op-hd-btn,html[data-sc-look="demo"] .op-hd-apps{border-radius:var(--sc-radius,4px)!important}
+</style>
+<link rel="stylesheet" href="../screens.css">
+<script src="../theme.js" defer></script>
+</head>
+<body>
+<div class="sc-board" data-board="MlHeader">
+
+
+
+<div class="op-hd" style="position: relative; width: 100%">
+<div style="position: relative; width: 100%">
+<header data-sc-header="app" style="font-family: var(--sc-font, 'Fira Sans'), system-ui, sans-serif; color: var(--sc-work-ink, #1b1c1d); width: 100%; box-sizing: border-box; min-height: 68px; padding: 0 20px 0 14px; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px 16px; background: #ffffff; border-bottom: 1px solid var(--sc-work-line, #e4e6ea)">
+  <div style="flex: 1 1 0; display: flex; align-items: center; gap: 12px; min-width: max-content">
+    <a href="OpHome.html" style="flex: none; width: 237px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 6px; border-radius: 8px; color: var(--sc-work-ink, #1b1c1d); text-decoration: none; min-width: 0">
+      <img src="../assets/zuiddrecht/emblem.svg" alt="" style="height: 34px; width: auto; flex: none" data-sc-logo="emblem">
+      <span style="display: flex; flex-direction: column; line-height: 1.15; min-width: 0"><span data-sc-org style="font-size: 13px; color: var(--sc-work-muted, #5e6168); white-space: nowrap">Gemeente Zuiddrecht</span><strong style="font-size: 18px; font-weight: 700; white-space: nowrap">Mail</strong></span>
+    </a>
+    <span style="width: 1px; height: 28px; background: var(--sc-work-line, #e4e6ea); flex: none"></span>
+    <button type="button" class="op-hd-apps" aria-label="All apps" aria-haspopup="menu" aria-expanded="false" style="flex: none; width: 40px; height: 40px; border: 0; border-radius: 8px; background: var(--sc-work-ground, #f5f6f8); color: var(--sc-work-ink, #1b1c1d); display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16,20H20V16H16M16,14H20V10H16M10,8H14V4H10M16,8H20V4H16M10,14H14V10H10M4,14H8V10H4M4,20H8V16H4M10,20H14V16H10M4,8H8V4H4V8Z"></path></svg>
+    </button>
+  </div>
+  <form role="search" style="flex: 0 1 560px; min-width: 240px; position: relative">
+    <label for="op-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</label>
+    <svg width="18" height="18" viewbox="0 0 24 24" fill="#5e6168" aria-hidden="true" style="position: absolute; left: 14px; top: 13px;fill:var(--sc-work-muted, #5e6168)"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"></path></svg>
+    <input id="op-search" type="search" placeholder="Search mail, people or #work package" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border: 1px solid var(--sc-work-field, #828a95); border-radius: 22px; background: var(--sc-work-ground, #f5f6f8); font: 400 15px var(--sc-font, 'Fira Sans'), sans-serif; color: var(--sc-work-ink, #1b1c1d)">
+  </form>
+  <div style="flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: max-content">
+    <button type="button" class="op-hd-btn" aria-label="Create" aria-haspopup="menu" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"></path></svg>
+    </button>
+    <button type="button" class="op-hd-btn" aria-label="Notifications, 2 new" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--sc-work-ink, #1b1c1d); display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 21H14C14 22.1 13.1 23 12 23S10 22.1 10 21M21 19V20H3V19L5 17V11C5 7.9 7 5.2 10 4.3V4C10 2.9 10.9 2 12 2S14 2.9 14 4V4.3C17 5.2 19 7.9 19 11V17L21 19M17 11C17 8.2 14.8 6 12 6S7 8.2 7 11V18H17V11Z"></path></svg>
+      <span style="position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 5px; background: var(--sc-accent, #cc0000); border: 2px solid #ffffff"></span>
+    </button>
+    <button type="button" class="op-hd-btn" aria-label="Contacts" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--sc-work-ink, #1b1c1d); display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4M20 18H4V6H20V18M4 0H20V2H4M4 22H20V24H4M12 12C13.38 12 14.5 10.88 14.5 9.5S13.38 7 12 7 9.5 8.12 9.5 9.5 10.62 12 12 12M12 8.5C12.55 8.5 13 8.95 13 9.5S12.55 10.5 12 10.5 11 10.05 11 9.5 11.45 8.5 12 8.5M17 16C17 13.9 13.69 13 12 13S7 13.9 7 16V17H17V16M8.81 15.5C9.42 15 10.84 14.5 12 14.5C13.17 14.5 14.59 15 15.2 15.5H8.81Z"></path></svg>
+    </button>
+    <span style="width: 1px; height: 28px; background: var(--sc-work-line, #e4e6ea); margin: 0 6px"></span>
+    <button type="button" class="op-hd-btn" aria-label="Account menu of Olivia Brandt" aria-haspopup="menu" aria-expanded="false" style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px 0 4px; border: 0; border-radius: 24px; background: transparent; font: 400 15px var(--sc-font, 'Fira Sans'), sans-serif; color: var(--sc-work-ink, #1b1c1d)">
+      <span style="width: 38px; height: 38px; border-radius: 19px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">OB</span>
+      <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2"><strong style="font-size: 15px">Olivia Brandt</strong><span style="font-size: 13px; color: var(--sc-work-muted, #5e6168)">Delivery lead</span></span>
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+    </button>
+  </div>
+</header>
+
+
+</div>
+
+<div class="op-hd-demo" style="font-family: var(--sc-font, 'Fira Sans'), system-ui, sans-serif; color: var(--sc-work-ink, #1b1c1d); font-size: 15px; line-height: 22px; background: var(--sc-work-ground, #f5f6f8)">
+  <p style="margin: 0; padding: 14px 28px; color: var(--sc-work-text, #3d4047)">Above: the bar as every board includes it, the Zuiddrecht workplace bar with the Create button before the bell, the same button with the same Create actions as on every other page. Below: the same bar with the all apps button pressed, the complete list of apps and modules.</p>
+  <div style="position: relative; min-height: 520px; border-top: 1px solid var(--sc-work-line, #e4e6ea)">
+    
+
+<div class="op-hd" style="position: relative; width: 100%">
+<div style="position: relative; width: 100%">
+<header data-sc-header="app" style="font-family: var(--sc-font, 'Fira Sans'), system-ui, sans-serif; color: var(--sc-work-ink, #1b1c1d); width: 100%; box-sizing: border-box; min-height: 68px; padding: 0 20px 0 14px; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px 16px; background: #ffffff; border-bottom: 1px solid var(--sc-work-line, #e4e6ea)">
+  <div style="flex: 1 1 0; display: flex; align-items: center; gap: 12px; min-width: max-content">
+    <a href="OpHome.html" style="flex: none; width: 237px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 6px; border-radius: 8px; color: var(--sc-work-ink, #1b1c1d); text-decoration: none; min-width: 0">
+      <img src="../assets/zuiddrecht/emblem.svg" alt="" style="height: 34px; width: auto; flex: none" data-sc-logo="emblem">
+      <span style="display: flex; flex-direction: column; line-height: 1.15; min-width: 0"><span data-sc-org style="font-size: 13px; color: var(--sc-work-muted, #5e6168); white-space: nowrap">Gemeente Zuiddrecht</span><strong style="font-size: 18px; font-weight: 700; white-space: nowrap">OpenProject</strong></span>
+    </a>
+    <span style="width: 1px; height: 28px; background: var(--sc-work-line, #e4e6ea); flex: none"></span>
+    <button type="button" class="op-hd-apps" aria-label="All apps" aria-haspopup="menu" aria-expanded="true" style="flex: none; width: 40px; height: 40px; border: 0; border-radius: 8px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-work-ink, #1b1c1d); display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16,20H20V16H16M16,14H20V10H16M10,8H14V4H10M16,8H20V4H16M10,14H14V10H10M4,14H8V10H4M4,20H8V16H4M10,20H14V16H10M4,8H8V4H4V8Z"></path></svg>
+    </button>
+  </div>
+  <form role="search" style="flex: 0 1 560px; min-width: 240px; position: relative">
+    <label for="op-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</label>
+    <svg width="18" height="18" viewbox="0 0 24 24" fill="#5e6168" aria-hidden="true" style="position: absolute; left: 14px; top: 13px;fill:var(--sc-work-muted, #5e6168)"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"></path></svg>
+    <input id="op-search" type="search" placeholder="Search files, work packages or people" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border: 1px solid var(--sc-work-field, #828a95); border-radius: 22px; background: var(--sc-work-ground, #f5f6f8); font: 400 15px var(--sc-font, 'Fira Sans'), sans-serif; color: var(--sc-work-ink, #1b1c1d)">
+  </form>
+  <div style="flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: max-content">
+    <button type="button" class="op-hd-btn" aria-label="Create" aria-haspopup="menu" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"></path></svg>
+    </button>
+    <button type="button" class="op-hd-btn" aria-label="Notifications, 2 new" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--sc-work-ink, #1b1c1d); display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 21H14C14 22.1 13.1 23 12 23S10 22.1 10 21M21 19V20H3V19L5 17V11C5 7.9 7 5.2 10 4.3V4C10 2.9 10.9 2 12 2S14 2.9 14 4V4.3C17 5.2 19 7.9 19 11V17L21 19M17 11C17 8.2 14.8 6 12 6S7 8.2 7 11V18H17V11Z"></path></svg>
+      <span style="position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 5px; background: var(--sc-accent, #cc0000); border: 2px solid #ffffff"></span>
+    </button>
+    <button type="button" class="op-hd-btn" aria-label="Contacts" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--sc-work-ink, #1b1c1d); display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4M20 18H4V6H20V18M4 0H20V2H4M4 22H20V24H4M12 12C13.38 12 14.5 10.88 14.5 9.5S13.38 7 12 7 9.5 8.12 9.5 9.5 10.62 12 12 12M12 8.5C12.55 8.5 13 8.95 13 9.5S12.55 10.5 12 10.5 11 10.05 11 9.5 11.45 8.5 12 8.5M17 16C17 13.9 13.69 13 12 13S7 13.9 7 16V17H17V16M8.81 15.5C9.42 15 10.84 14.5 12 14.5C13.17 14.5 14.59 15 15.2 15.5H8.81Z"></path></svg>
+    </button>
+    <span style="width: 1px; height: 28px; background: var(--sc-work-line, #e4e6ea); margin: 0 6px"></span>
+    <button type="button" class="op-hd-btn" aria-label="Account menu of Olivia Brandt" aria-haspopup="menu" aria-expanded="false" style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px 0 4px; border: 0; border-radius: 24px; background: transparent; font: 400 15px var(--sc-font, 'Fira Sans'), sans-serif; color: var(--sc-work-ink, #1b1c1d)">
+      <span style="width: 38px; height: 38px; border-radius: 19px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">OB</span>
+      <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2"><strong style="font-size: 15px">Olivia Brandt</strong><span style="font-size: 13px; color: var(--sc-work-muted, #5e6168)">Delivery lead</span></span>
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+    </button>
+  </div>
+</header>
+
+<div style="position: absolute; left: 286px; top: 62px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 10px solid #ffffff; z-index: 31"></div>
+<div role="menu" aria-label="All apps" style="position: absolute; left: 160px; top: 72px; width: 800px; box-sizing: border-box; z-index: 30; font-family: var(--sc-font, 'Fira Sans'), system-ui, sans-serif; color: var(--sc-work-ink, #1b1c1d); font-size: 15px; line-height: 22px; background: #ffffff; border: 1px solid var(--sc-work-line, #e4e6ea); border-radius: var(--sc-radius-dialog, var(--sc-radius-lg, 10px)); box-shadow: 0 8px 24px rgba(27,28,29,0.12); padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 14px">
+  <h2 style="margin: 0; padding: 0 10px; font-size: 16px; font-weight: 700">All apps</h2>
+  <div style="display: flex; flex-direction: column; gap: 16px">
+    
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h3 style="margin: 0 0 2px; padding: 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sc-work-muted, #5e6168)">Nextcloud</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px">
+        
+          <a href="#" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Files</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">Project folders and documents</span></span>
+          </a>
+        
+          <a href="MlInbox.html" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Mail</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">Olivia's mailbox</span></span>
+          </a>
+        
+          <a href="#" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Calendar</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">Meetings and dates</span></span>
+          </a>
+        
+          <a href="#" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Tasks</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">Work packages as cards</span></span>
+          </a>
+        
+          <a href="#" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Talk</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">Chat and calls</span></span>
+          </a>
+        
+          <a href="#" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Contacts</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">People and organisations</span></span>
+          </a>
+        
+        </div>
+      </div>
+    
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h3 style="margin: 0 0 2px; padding: 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sc-work-muted, #5e6168)">OpenProject</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px">
+        
+          <a href="OpHome.html" role="menuitem" class="op-hd-item" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; background: var(--sc-primary-light, #eaf0f7);">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-deep, #234a78); color: #ffffff; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Home</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">My page</span></span>
+          </a>
+        
+          <a href="OpWorkPackages.html" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Work packages</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">All projects</span></span>
+          </a>
+        
+          <a href="#" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14M15 5v14"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Boards</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">Agile boards</span></span>
+          </a>
+        
+          <a href="#" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h8M7 12h10M11 19h10M3 3v18"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Gantt</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">Timelines</span></span>
+          </a>
+        
+          <a href="#" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Meetings</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">Agendas and minutes</span></span>
+          </a>
+        
+          <a href="#" role="menuitem" class="op-hd-item" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); text-decoration: none; ">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: var(--sc-radius, 8px); background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2"></path></svg></span>
+            <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0; flex: 1 1 auto"><strong style="font-size: 14px; font-weight: 600">Time and costs</strong><span style="font-size: 12px; color: var(--sc-work-muted, #5e6168)">Hours and budgets</span></span>
+          </a>
+        
+        </div>
+      </div>
+    
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--sc-work-soft, #eef0f3); font-size: 13px; color: var(--sc-work-muted, #5e6168)">
+    <span>Arrow keys move, Enter opens, Escape closes.</span>
+    
+  </div>
+</div>
+
+
+</div>
+
+</div>
+
+  </div>
+  <p style="margin: 0; padding: 14px 28px; color: var(--sc-work-text, #3d4047); border-top: 1px solid var(--sc-work-line, #e4e6ea)">Below: the account menu, a dropdown under the avatar as Nextcloud draws it. Status first, then settings, appearance and help, then log out.</p>
+  <div style="position: relative; min-height: 463px; border-top: 1px solid var(--sc-work-line, #e4e6ea)">
+    
+
+<div class="op-hd" style="position: relative; width: 100%">
+<div style="position: relative; width: 100%">
+<header data-sc-header="app" style="font-family: var(--sc-font, 'Fira Sans'), system-ui, sans-serif; color: var(--sc-work-ink, #1b1c1d); width: 100%; box-sizing: border-box; min-height: 68px; padding: 0 20px 0 14px; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px 16px; background: #ffffff; border-bottom: 1px solid var(--sc-work-line, #e4e6ea)">
+  <div style="flex: 1 1 0; display: flex; align-items: center; gap: 12px; min-width: max-content">
+    <a href="OpHome.html" style="flex: none; width: 237px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 6px; border-radius: 8px; color: var(--sc-work-ink, #1b1c1d); text-decoration: none; min-width: 0">
+      <img src="../assets/zuiddrecht/emblem.svg" alt="" style="height: 34px; width: auto; flex: none" data-sc-logo="emblem">
+      <span style="display: flex; flex-direction: column; line-height: 1.15; min-width: 0"><span data-sc-org style="font-size: 13px; color: var(--sc-work-muted, #5e6168); white-space: nowrap">Gemeente Zuiddrecht</span><strong style="font-size: 18px; font-weight: 700; white-space: nowrap">OpenProject</strong></span>
+    </a>
+    <span style="width: 1px; height: 28px; background: var(--sc-work-line, #e4e6ea); flex: none"></span>
+    <button type="button" class="op-hd-apps" aria-label="All apps" aria-haspopup="menu" aria-expanded="false" style="flex: none; width: 40px; height: 40px; border: 0; border-radius: 8px; background: var(--sc-work-ground, #f5f6f8); color: var(--sc-work-ink, #1b1c1d); display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16,20H20V16H16M16,14H20V10H16M10,8H14V4H10M16,8H20V4H16M10,14H14V10H10M4,14H8V10H4M4,20H8V16H4M10,20H14V16H10M4,8H8V4H4V8Z"></path></svg>
+    </button>
+  </div>
+  <form role="search" style="flex: 0 1 560px; min-width: 240px; position: relative">
+    <label for="op-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</label>
+    <svg width="18" height="18" viewbox="0 0 24 24" fill="#5e6168" aria-hidden="true" style="position: absolute; left: 14px; top: 13px;fill:var(--sc-work-muted, #5e6168)"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"></path></svg>
+    <input id="op-search" type="search" placeholder="Search files, work packages or people" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border: 1px solid var(--sc-work-field, #828a95); border-radius: 22px; background: var(--sc-work-ground, #f5f6f8); font: 400 15px var(--sc-font, 'Fira Sans'), sans-serif; color: var(--sc-work-ink, #1b1c1d)">
+  </form>
+  <div style="flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: max-content">
+    <button type="button" class="op-hd-btn" aria-label="Create" aria-haspopup="menu" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"></path></svg>
+    </button>
+    <button type="button" class="op-hd-btn" aria-label="Notifications, 2 new" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--sc-work-ink, #1b1c1d); display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 21H14C14 22.1 13.1 23 12 23S10 22.1 10 21M21 19V20H3V19L5 17V11C5 7.9 7 5.2 10 4.3V4C10 2.9 10.9 2 12 2S14 2.9 14 4V4.3C17 5.2 19 7.9 19 11V17L21 19M17 11C17 8.2 14.8 6 12 6S7 8.2 7 11V18H17V11Z"></path></svg>
+      <span style="position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 5px; background: var(--sc-accent, #cc0000); border: 2px solid #ffffff"></span>
+    </button>
+    <button type="button" class="op-hd-btn" aria-label="Contacts" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--sc-work-ink, #1b1c1d); display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4M20 18H4V6H20V18M4 0H20V2H4M4 22H20V24H4M12 12C13.38 12 14.5 10.88 14.5 9.5S13.38 7 12 7 9.5 8.12 9.5 9.5 10.62 12 12 12M12 8.5C12.55 8.5 13 8.95 13 9.5S12.55 10.5 12 10.5 11 10.05 11 9.5 11.45 8.5 12 8.5M17 16C17 13.9 13.69 13 12 13S7 13.9 7 16V17H17V16M8.81 15.5C9.42 15 10.84 14.5 12 14.5C13.17 14.5 14.59 15 15.2 15.5H8.81Z"></path></svg>
+    </button>
+    <span style="width: 1px; height: 28px; background: var(--sc-work-line, #e4e6ea); margin: 0 6px"></span>
+    <button type="button" class="op-hd-btn" aria-label="Account menu of Olivia Brandt" aria-haspopup="menu" aria-expanded="true" style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px 0 4px; border: 0; border-radius: 24px; background: var(--sc-work-ground, #f5f6f8); font: 400 15px var(--sc-font, 'Fira Sans'), sans-serif; color: var(--sc-work-ink, #1b1c1d)">
+      <span style="width: 38px; height: 38px; border-radius: 19px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">OB</span>
+      <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2"><strong style="font-size: 15px">Olivia Brandt</strong><span style="font-size: 13px; color: var(--sc-work-muted, #5e6168)">Delivery lead</span></span>
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path></svg>
+    </button>
+  </div>
+</header>
+
+
+<div style="position: absolute; right: 160px; top: 62px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 10px solid #ffffff; z-index: 31"></div>
+<div role="menu" aria-label="Account menu" style="position: absolute; right: 20px; top: 72px; width: 300px; box-sizing: border-box; z-index: 30; font-family: var(--sc-font, 'Fira Sans'), system-ui, sans-serif; color: var(--sc-work-ink, #1b1c1d); font-size: 15px; line-height: 22px; background: #ffffff; border: 1px solid var(--sc-work-line, #e4e6ea); border-radius: var(--sc-radius-dialog, var(--sc-radius-lg, 10px)); box-shadow: 0 8px 24px rgba(27,28,29,0.12); padding: 10px; display: flex; flex-direction: column; gap: 4px">
+  <div style="display: flex; align-items: center; gap: 12px; padding: 6px 10px 10px">
+    <span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 24px; background: var(--sc-primary-light, #eaf0f7); color: var(--sc-primary-deep, #234a78); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px">OB</span>
+    <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0"><strong style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Olivia Brandt</strong><span style="font-size: 13px; color: var(--sc-work-muted, #5e6168); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Delivery lead</span></span>
+  </div>
+  <button type="button" role="menuitem" class="op-hd-item" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--sc-radius, 8px); background: transparent; color: var(--sc-work-ink, #1b1c1d); font: 500 15px var(--sc-font, 'Fira Sans'), sans-serif; text-align: left; width: 100%">
+    <span aria-hidden="true" style="flex: none; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 6px; background: #538b28"></span></span>
+    <span style="display: flex; flex-direction: column; line-height: 1.25"><span>Online</span><span style="font-size: 13px; font-weight: 400; color: var(--sc-work-muted, #5e6168)">Set status</span></span>
+  </button>
+  <span aria-hidden="true" style="height: 1px; background: var(--sc-work-soft, #eef0f3); margin: 4px 0"></span>
+  
+    <a href="#" role="menuitem" class="op-hd-item" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); font-size: 15px; font-weight: 500; text-decoration: none">
+      <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--sc-work-muted, #5e6168)"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      <span>Settings</span>
+    </a>
+  
+    <a href="OpThemePicker.html" role="menuitem" class="op-hd-item" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); font-size: 15px; font-weight: 500; text-decoration: none">
+      <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--sc-work-muted, #5e6168)"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 2a10 10 0 0 1 0 20M12 2v20"></path></svg>
+      <span>Appearance and accessibility</span>
+    </a>
+  
+    <a href="OpHowItWorks.html" role="menuitem" class="op-hd-item" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); font-size: 15px; font-weight: 500; text-decoration: none">
+      <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--sc-work-muted, #5e6168)"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"></path></svg>
+      <span>Help</span>
+    </a>
+  
+  <span aria-hidden="true" style="height: 1px; background: var(--sc-work-soft, #eef0f3); margin: 4px 0"></span>
+  <a href="OpSignIn.html" role="menuitem" class="op-hd-item" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: var(--sc-radius, 8px); color: var(--sc-work-ink, #1b1c1d); font-size: 15px; font-weight: 500; text-decoration: none">
+    <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--sc-work-muted, #5e6168)"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+    <span>Log out</span>
+  </a>
+</div>
+
+</div>
+
+</div>
+
+  </div>
+</div>
+
+</div>
+
+</div>
+</body>
+</html>
