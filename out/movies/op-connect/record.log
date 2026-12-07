@@ -1,0 +1,27 @@
+18:40:26 step login
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:44 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:40:58 step mail
+18:41:18 step link
+18:41:41 step deck
+18:42:24 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:42:24 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:42:24 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:42:24 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:42:24 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:42:24 console error (jesse) Failed to load resource: the server responded with a status of 404 (Not Found)
+18:42:40 step op
+18:42:53 step move
+18:43:04 step reflect
+18:43:15 marks 3 cards 13 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/op-connect/marks.json
+18:43:15 perf 12 requests over 500 ms; slowest 4812 ms POST /login | 1229 ms POST /login | 922 ms GET /dist/core-common.js?v=cb4eb566-12 | 677 ms GET /login?redirect_url=%2Fstage%2F%3Fas%3Dwouter%26lang%3Den | 669 ms GET /apps/theming/theme/light-highcontrast.css?plain=0&v=fd98bc2f

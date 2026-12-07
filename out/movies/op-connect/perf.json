@@ -1,0 +1,125 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "wouter",
+   "seconds": 32.41
+  },
+  {
+   "step": "mail",
+   "who": "wouter",
+   "seconds": 19.703
+  },
+  {
+   "step": "link",
+   "who": "wouter",
+   "seconds": 23.398
+  },
+  {
+   "step": "deck",
+   "who": "wouter",
+   "seconds": 24.627
+  },
+  {
+   "step": "op",
+   "who": "jesse",
+   "seconds": 12.608
+  },
+  {
+   "step": "move",
+   "who": "jesse",
+   "seconds": 10.885
+  },
+  {
+   "step": "reflect",
+   "who": "jesse",
+   "seconds": 11.121
+  }
+ ],
+ "slow": [
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 4812,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "jesse",
+   "step": "deck",
+   "ms": 1229,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "jesse",
+   "step": "deck",
+   "ms": 922,
+   "method": "GET",
+   "path": "/dist/core-common.js?v=cb4eb566-12"
+  },
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 677,
+   "method": "GET",
+   "path": "/login?redirect_url=%2Fstage%2F%3Fas%3Dwouter%26lang%3Den"
+  },
+  {
+   "who": "jesse",
+   "step": "deck",
+   "ms": 669,
+   "method": "GET",
+   "path": "/apps/theming/theme/light-highcontrast.css?plain=0&v=fd98bc2f"
+  },
+  {
+   "who": "jesse",
+   "step": "deck",
+   "ms": 669,
+   "method": "GET",
+   "path": "/apps/theming/theme/opendyslexic.css?plain=0&v=fd98bc2f"
+  },
+  {
+   "who": "jesse",
+   "step": "deck",
+   "ms": 544,
+   "method": "GET",
+   "path": "/apps/theming/theme/light.css?plain=0&v=fd98bc2f"
+  },
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 516,
+   "method": "GET",
+   "path": "/dist/core-common.js?v=cb4eb566-12"
+  },
+  {
+   "who": "jesse",
+   "step": "deck",
+   "ms": 515,
+   "method": "GET",
+   "path": "/custom_apps/thematiq/js/vendor/loginGrid.js?v=cb4eb566-12"
+  },
+  {
+   "who": "jesse",
+   "step": "deck",
+   "ms": 511,
+   "method": "GET",
+   "path": "/apps/theming/l10n/en_GB.js?v=cb4eb566-12"
+  },
+  {
+   "who": "jesse",
+   "step": "deck",
+   "ms": 505,
+   "method": "GET",
+   "path": "/custom_apps/thematiq/js/app-menu.js?v=cb4eb566-12"
+  },
+  {
+   "who": "jesse",
+   "step": "deck",
+   "ms": 501,
+   "method": "GET",
+   "path": "/custom_apps/thematiq/js/login-copy.js?v=cb4eb566-12"
+  }
+ ]
+}
