@@ -45,6 +45,10 @@ on:
         description: 'Movies to record on the built demo (folders in movies/, separated by spaces), empty for none'
         required: false
         default: ''
+      movie_lang:
+        description: 'Language to record the movies in (captions and closing, e.g. nl), empty for each movie.json language'
+        required: false
+        default: ''
       review_branch:
         description: 'Also push the recorded movies (out/movies/) to a branch review/movies-<demo>-<run id>, without a pull request, for reviewers who cannot download artifacts'
         required: false
@@ -312,13 +316,16 @@ jobs:
           if-no-files-found: ignore
 
       # One movie or several, separated by spaces; each resets the demo first.
+      # movie_lang records them in another language than their own
+      # (./demo movie <name> --lang <code>, out/movies/<name>.<code>.mp4).
       - name: Movie
         if: inputs.movie != ''
         env:
           MOVIES: ${{ inputs.movie }}
+          MOVIE_LANG: ${{ inputs.movie_lang }}
         run: |
           status=0
-          for movie in $MOVIES; do ./demo movie "$movie" || status=1; done
+          for movie in $MOVIES; do ./demo movie "$movie" ${MOVIE_LANG:+--lang "$MOVIE_LANG"} || status=1; done
           exit $status
       - name: Upload the movie
         if: always() && inputs.movie != ''
@@ -356,6 +363,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MOVIES: ${{ inputs.movie }}
+          MOVIE_LANG: ${{ inputs.movie_lang }}
         run: |
           built=$(git rev-parse HEAD)
           branch="movies/$DEMO-$(git rev-parse --short HEAD)-${{ github.run_id }}"
@@ -363,9 +371,12 @@ jobs:
           git config user.email 'ruben@conduction.nl'
           git switch -c "$branch"
           for m in $MOVIES; do
-              [ -f "out/movies/$m.mp4" ] || continue
-              cp "out/movies/$m.mp4" "docs/movies/$m-movie.mp4"
-              [ -f "out/movies/$m.png" ] && cp "out/movies/$m.png" "docs/movies/$m-movie.png"
+              # A movie in another language than its own is <name>.<lang>.mp4.
+              src=$m dst=$m-movie
+              if [ -n "$MOVIE_LANG" ] && [ ! -f "out/movies/$m.mp4" ]; then src=$m.$MOVIE_LANG dst=$m-movie.$MOVIE_LANG; fi
+              [ -f "out/movies/$src.mp4" ] || continue
+              cp "out/movies/$src.mp4" "docs/movies/$dst.mp4"
+              [ -f "out/movies/$src.png" ] && cp "out/movies/$src.png" "docs/movies/$dst.png"
           done
           git add docs/movies
           if git diff --cached --quiet; then git switch --detach "$built"; exit 0; fi
