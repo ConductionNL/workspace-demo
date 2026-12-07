@@ -1,0 +1,2255 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "lars",
+   "seconds": 29.425
+  },
+  {
+   "step": "mail",
+   "who": "lars",
+   "seconds": 21.816
+  },
+  {
+   "step": "link",
+   "who": "lars",
+   "seconds": 16.384
+  },
+  {
+   "step": "case-form",
+   "who": "lars",
+   "seconds": 92.322
+  },
+  {
+   "step": "case",
+   "who": "lars",
+   "seconds": 24.992
+  },
+  {
+   "step": "new-document",
+   "who": "lars",
+   "seconds": 34.372
+  },
+  {
+   "step": "document",
+   "who": "lars",
+   "seconds": 34.214
+  },
+  {
+   "step": "offer",
+   "who": "lars",
+   "seconds": 40.574
+  },
+  {
+   "step": "marleen-login",
+   "who": "marleen",
+   "seconds": 75.596
+  },
+  {
+   "step": "initial",
+   "who": "marleen",
+   "seconds": 43.873
+  },
+  {
+   "step": "karin-login",
+   "who": "karin",
+   "seconds": 78.333
+  },
+  {
+   "step": "decide",
+   "who": "karin",
+   "seconds": 43.215
+  },
+  {
+   "step": "decision",
+   "who": "karin",
+   "seconds": 77.098
+  }
+ ],
+ "slow": [
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 6725,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 5488,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 2547,
+   "method": "GET",
+   "path": "/core/preview?fileId=851&x=250&y=250"
+  },
+  {
+   "who": "lars",
+   "step": "case-form",
+   "ms": 1613,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/_linked/mail"
+  },
+  {
+   "who": "lars",
+   "step": "case-form",
+   "ms": 1479,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1382,
+   "method": "GET",
+   "path": "/avatar/sanne.devries/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1370,
+   "method": "GET",
+   "path": "/avatar/communicatie/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1365,
+   "method": "GET",
+   "path": "/avatar/admin/128"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "ms": 1355,
+   "method": "POST",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/transition"
+  },
+  {
+   "who": "lars",
+   "step": "offer",
+   "ms": 1348,
+   "method": "POST",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/transition"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1347,
+   "method": "GET",
+   "path": "/avatar/sanne.bakker/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1337,
+   "method": "GET",
+   "path": "/avatar/sanne/128"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 1337,
+   "method": "POST",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/transition"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1307,
+   "method": "GET",
+   "path": "/avatar/admin/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1307,
+   "method": "GET",
+   "path": "/avatar/samira.haddou/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 1269,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/available-actions"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1243,
+   "method": "GET",
+   "path": "/avatar/ruud.hendriks/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1225,
+   "method": "GET",
+   "path": "/avatar/pipelinq-portal/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1221,
+   "method": "GET",
+   "path": "/avatar/pipelinq-berichten/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1199,
+   "method": "GET",
+   "path": "/avatar/pieter/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1181,
+   "method": "GET",
+   "path": "/avatar/pieter.bos/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1166,
+   "method": "GET",
+   "path": "/avatar/admin/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1151,
+   "method": "GET",
+   "path": "/avatar/communicatie/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1151,
+   "method": "GET",
+   "path": "/avatar/petra.vandijk/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1146,
+   "method": "GET",
+   "path": "/avatar/communicatie/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1146,
+   "method": "GET",
+   "path": "/avatar/sanne.devries/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1132,
+   "method": "GET",
+   "path": "/avatar/sanne.devries/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1132,
+   "method": "GET",
+   "path": "/avatar/sanne/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1131,
+   "method": "GET",
+   "path": "/avatar/sanne/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1122,
+   "method": "GET",
+   "path": "/avatar/ruud.hendriks/128"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 1117,
+   "method": "POST",
+   "path": "/apps/dossiq/api/cases/370bbd38-07c8-460b-b756-0c918fa80d5b/starting-documents/12f6dfcd-7ee4-52a0-8c60-815a3f4d9c1e"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1114,
+   "method": "GET",
+   "path": "/avatar/samira.haddou/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1112,
+   "method": "GET",
+   "path": "/avatar/sanne.bakker/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1107,
+   "method": "GET",
+   "path": "/avatar/samira.haddou/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1099,
+   "method": "GET",
+   "path": "/avatar/sanne.bakker/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1098,
+   "method": "GET",
+   "path": "/avatar/noor.yilmaz/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 1087,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/370bbd38-07c8-460b-b756-0c918fa80d5b/letters/decision"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1064,
+   "method": "GET",
+   "path": "/avatar/mehmet.yildiz/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1062,
+   "method": "GET",
+   "path": "/avatar/ruud.hendriks/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1037,
+   "method": "GET",
+   "path": "/avatar/pipelinq-berichten/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1034,
+   "method": "GET",
+   "path": "/avatar/marloes.bakker/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1032,
+   "method": "GET",
+   "path": "/avatar/pipelinq-berichten/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1031,
+   "method": "GET",
+   "path": "/avatar/pipelinq-portal/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1016,
+   "method": "GET",
+   "path": "/avatar/nieuw/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1014,
+   "method": "GET",
+   "path": "/avatar/pieter/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 1012,
+   "method": "GET",
+   "path": "/avatar/pipelinq-portal/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 1012,
+   "method": "GET",
+   "path": "/avatar/marleen.postma/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 1002,
+   "method": "GET",
+   "path": "/avatar/pieter/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 981,
+   "method": "GET",
+   "path": "/avatar/petra.vandijk/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 970,
+   "method": "GET",
+   "path": "/avatar/petra.vandijk/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 969,
+   "method": "GET",
+   "path": "/avatar/marja.verbeek/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 965,
+   "method": "GET",
+   "path": "/avatar/noor.yilmaz/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 964,
+   "method": "GET",
+   "path": "/avatar/pieter.bos/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 960,
+   "method": "GET",
+   "path": "/avatar/noor.yilmaz/128"
+  },
+  {
+   "who": "lars",
+   "step": "case-form",
+   "ms": 954,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/31/96/370bbd38-07c8-460b-b756-0c918fa80d5b/files-multipart"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 949,
+   "method": "GET",
+   "path": "/avatar/pieter.bos/128"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 949,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/b77b9918-c244-5f7e-9de2-6ea34e931fcd/blueprint?case=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 933,
+   "method": "GET",
+   "path": "/core/preview?fileId=831&x=250&y=250"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 914,
+   "method": "GET",
+   "path": "/apps/launchpad/api/weather/5"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 913,
+   "method": "GET",
+   "path": "/avatar/mark.visser/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 900,
+   "method": "GET",
+   "path": "/avatar/mehmet.yildiz/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 898,
+   "method": "GET",
+   "path": "/avatar/nieuw/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 888,
+   "method": "GET",
+   "path": "/avatar/nieuw/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 881,
+   "method": "GET",
+   "path": "/avatar/marieke/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 879,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/370bbd38-07c8-460b-b756-0c918fa80d5b/advice-requests"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 874,
+   "method": "GET",
+   "path": "/core/preview?fileId=832&x=250&y=250"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 868,
+   "method": "GET",
+   "path": "/avatar/marloes.bakker/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 865,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 863,
+   "method": "GET",
+   "path": "/avatar/lotte/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 861,
+   "method": "GET",
+   "path": "/avatar/marloes.bakker/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 857,
+   "method": "GET",
+   "path": "/avatar/mehmet.yildiz/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 856,
+   "method": "GET",
+   "path": "/avatar/marieke.visser/128"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 848,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/grants?principalTypes=user,group"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 846,
+   "method": "GET",
+   "path": "/avatar/marleen.postma/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 843,
+   "method": "GET",
+   "path": "/avatar/marleen.postma/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 836,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/available-transitions"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 827,
+   "method": "GET",
+   "path": "/avatar/marieke.visser/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 825,
+   "method": "GET",
+   "path": "/avatar/marja.verbeek/128"
+  },
+  {
+   "who": "lars",
+   "step": "offer",
+   "ms": 820,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/b77b9918-c244-5f7e-9de2-6ea34e931fcd/blueprint?case=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 819,
+   "method": "GET",
+   "path": "/avatar/lotte.mulder/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 817,
+   "method": "GET",
+   "path": "/avatar/mark.visser/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 817,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnRecordListWidget_CnRecordListWidg-70e06a.js?v=231c90c3e5607e374b0c"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 812,
+   "method": "GET",
+   "path": "/avatar/mark.visser/128"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 806,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/timeline"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 793,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/available-transitions"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 793,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/reads?_lang=nl"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 789,
+   "method": "GET",
+   "path": "/avatar/linda.bakker/128"
+  },
+  {
+   "who": "lars",
+   "step": "offer",
+   "ms": 788,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 788,
+   "method": "GET",
+   "path": "/avatar/marja.verbeek/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 788,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "lars",
+   "step": "offer",
+   "ms": 784,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/31/96/370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 771,
+   "method": "GET",
+   "path": "/avatar/lars.dekoning/128"
+  },
+  {
+   "who": "lars",
+   "step": "mail",
+   "ms": 764,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/26/sync"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "ms": 755,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/grants?principalTypes=user,group"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 753,
+   "method": "GET",
+   "path": "/core/preview?fileId=824&x=250&y=250"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 752,
+   "method": "GET",
+   "path": "/apps/recommendations/js/recommendations-main.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 752,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 749,
+   "method": "GET",
+   "path": "/custom_apps/integration_openproject/js/integration_openproject-reference.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 749,
+   "method": "GET",
+   "path": "/apps/files_pdfviewer/js/files_pdfviewer-main.js?v=691aa7f2-13"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 739,
+   "method": "GET",
+   "path": "/avatar/marieke.visser/128"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 738,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/contactmoment?case=370bbd38-07c8-460b-b756-0c918fa80d5b&automatic%5Bisnull%5D=true&_limit=1"
+  },
+  {
+   "who": "lars",
+   "step": "case",
+   "ms": 735,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/grants?principalTypes=user,group"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 734,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/370bbd38-07c8-460b-b756-0c918fa80d5b/decision-letters"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 733,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/emails"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 731,
+   "method": "GET",
+   "path": "/avatar/linda.bakker/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 731,
+   "method": "GET",
+   "path": "/apps/profile/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 730,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/31/96/370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 728,
+   "method": "GET",
+   "path": "/avatar/karin.verbeek/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 725,
+   "method": "GET",
+   "path": "/avatar/marieke/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 725,
+   "method": "GET",
+   "path": "/apps/recommendations/js/recommendations-main.js?v=691aa7f2-13"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 724,
+   "method": "GET",
+   "path": "/avatar/lotte.mulder/128"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 723,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/available-actions"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 719,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/pipelinq/ticket?_limit=20&caseReference=370bbd38-07c8-460b-b756-0c918fa80d5b&ticketType=request"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 713,
+   "method": "GET",
+   "path": "/avatar/marleen.postma/64?guestFallback=true?v=1"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 712,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/timeline"
+  },
+  {
+   "who": "lars",
+   "step": "offer",
+   "ms": 710,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/emails"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 707,
+   "method": "GET",
+   "path": "/avatar/kees/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 699,
+   "method": "GET",
+   "path": "/avatar/kees/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 698,
+   "method": "GET",
+   "path": "/custom_apps/integration_openproject/js/integration_openproject-filesPlugin.js?v=691aa7f2-13"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 696,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/b77b9918-c244-5f7e-9de2-6ea34e931fcd/blueprint?case=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 695,
+   "method": "GET",
+   "path": "/avatar/lars.dekoning/128"
+  },
+  {
+   "who": "marleen",
+   "step": "decision",
+   "ms": 695,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/available-actions"
+  },
+  {
+   "who": "lars",
+   "step": "offer",
+   "ms": 694,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/contactmoment?case=370bbd38-07c8-460b-b756-0c918fa80d5b&automatic%5Bisnull%5D=true&_limit=1"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 690,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/emails"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 690,
+   "method": "GET",
+   "path": "/avatar/lars.dekoning/128"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 689,
+   "method": "GET",
+   "path": "/avatar/lotte.mulder/128"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "ms": 688,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 686,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/active?limit=5&subject=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 684,
+   "method": "GET",
+   "path": "/avatar/marieke/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 684,
+   "method": "GET",
+   "path": "/avatar/linda.bakker/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 683,
+   "method": "GET",
+   "path": "/custom_apps/openregister/js/openregister-global-nextcloud-vue-l10n-en.js?v=aae50c1421b549ae9a27"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 682,
+   "method": "GET",
+   "path": "/core/preview?fileId=826&x=250&y=250"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 681,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/completed?subject=370bbd38-07c8-460b-b756-0c918fa80d5b&limit=5"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 678,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/attention"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "ms": 678,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/b77b9918-c244-5f7e-9de2-6ea34e931fcd/blueprint?case=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 677,
+   "method": "GET",
+   "path": "/avatar/lotte/128"
+  },
+  {
+   "who": "lars",
+   "step": "offer",
+   "ms": 671,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/folder?path="
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 671,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/370bbd38-07c8-460b-b756-0c918fa80d5b/aanvullingsverzoeken"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 667,
+   "method": "GET",
+   "path": "/avatar/lotte/128"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 666,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/files?limit=20&_page=1"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 665,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/b77b9918-c244-5f7e-9de2-6ea34e931fcd/blueprint?case=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 665,
+   "method": "GET",
+   "path": "/apps/files_pdfviewer/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 663,
+   "method": "GET",
+   "path": "/avatar/karin.smit/128"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 659,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/31/96/370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "lars",
+   "step": "mail",
+   "ms": 658,
+   "method": "GET",
+   "path": "/apps/mail/api/messages/13/body"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 658,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/available-actions"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 658,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 656,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnAttentionFlagWidget_CnAttentionFl-1a782e.js?v=55ab3ed9b6ec2a71a051"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 656,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnStatusExplainerWidget_CnStatusExp-2add4d.js?v=2be1f529a1bd80c451ce"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 655,
+   "method": "GET",
+   "path": "/custom_apps/integration_openproject/js/integration_openproject-filesPlugin.js?v=691aa7f2-13"
+  },
+  {
+   "who": "lars",
+   "step": "offer",
+   "ms": 650,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 649,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/files"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 649,
+   "method": "GET",
+   "path": "/apps/files_pdfviewer/js/files_pdfviewer-main.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 648,
+   "method": "GET",
+   "path": "/apps/profile/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 646,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/b77b9918-c244-5f7e-9de2-6ea34e931fcd/blueprint?case=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 646,
+   "method": "GET",
+   "path": "/apps/files_pdfviewer/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 644,
+   "method": "GET",
+   "path": "/apps/dossiq/files-surfaces"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 642,
+   "method": "GET",
+   "path": "/avatar/janwillem.vanderberg/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 640,
+   "method": "GET",
+   "path": "/custom_apps/integration_openproject/js/integration_openproject-reference.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 637,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnObjectSidebar_CnObjectSidebar_vue_js.js?v=64263636fd7f5d54b16e"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 635,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/contactmoment?case=370bbd38-07c8-460b-b756-0c918fa80d5b&automatic%5Bisnull%5D=true&_limit=1"
+  },
+  {
+   "who": "lars",
+   "step": "case",
+   "ms": 634,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/available-actions"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 630,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/files"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 627,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/folder?path="
+  },
+  {
+   "who": "lars",
+   "step": "case",
+   "ms": 626,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/b77b9918-c244-5f7e-9de2-6ea34e931fcd/blueprint?case=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 624,
+   "method": "GET",
+   "path": "/avatar/joris.bakker/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 623,
+   "method": "GET",
+   "path": "/avatar/marleen.postma/64?guestFallback=true"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 623,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/370bbd38-07c8-460b-b756-0c918fa80d5b/completeness"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "ms": 619,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/completed?subject=370bbd38-07c8-460b-b756-0c918fa80d5b&limit=5"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 619,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/files"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 615,
+   "method": "GET",
+   "path": "/core/preview?fileId=829&x=250&y=250"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "ms": 614,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/files"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 612,
+   "method": "PUT",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/read-state"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 612,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/available-actions"
+  },
+  {
+   "who": "lars",
+   "step": "decision",
+   "ms": 610,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/available-actions"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 606,
+   "method": "GET",
+   "path": "/custom_apps/openregister/js/openregister-vendors-node_modules_nextcloud_files_dist_globalScope_mjs-node_modules_nextcloud_files_dist_p-a50a8e.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 606,
+   "method": "GET",
+   "path": "/custom_apps/openregister/js/openregister-vendors-node_modules_nextcloud_files_dist_ui_actions_fileAction_mjs-node_modules_nextcloud_fi-7ad578.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 606,
+   "method": "GET",
+   "path": "/custom_apps/openregister/js/openregister-filesSidebar.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 606,
+   "method": "GET",
+   "path": "/apps/recommendations/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "ms": 605,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/timeline"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 602,
+   "method": "GET",
+   "path": "/ocs/v2.php/core/autocomplete/get?search=lars.dekoning&itemType=+&itemId=+&shareTypes%5B%5D=0&limit=25"
+  },
+  {
+   "who": "lars",
+   "step": "mail",
+   "ms": 600,
+   "method": "GET",
+   "path": "/apps/mail/api/avatars/url/karin.verbeek%40zuiddrecht.example"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 599,
+   "method": "GET",
+   "path": "/avatar/karin.verbeek/128"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 599,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/timeline"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 597,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/31/96/370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 594,
+   "method": "GET",
+   "path": "/avatar/kees/128"
+  },
+  {
+   "who": "lars",
+   "step": "case-form",
+   "ms": 594,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/26/sync"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 594,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/31/96/370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 593,
+   "method": "GET",
+   "path": "/custom_apps/eurooffice/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 593,
+   "method": "GET",
+   "path": "/dist/files-reference-files.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 593,
+   "method": "GET",
+   "path": "/dist/files-init.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 591,
+   "method": "GET",
+   "path": "/avatar/joost.vanleeuwen/128"
+  },
+  {
+   "who": "lars",
+   "step": "offer",
+   "ms": 589,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/370bbd38-07c8-460b-b756-0c918fa80d5b/dossier"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 588,
+   "method": "GET",
+   "path": "/avatar/karin.verbeek/128"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 588,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 587,
+   "method": "GET",
+   "path": "/custom_apps/integration_openproject/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 585,
+   "method": "GET",
+   "path": "/dist/files_sharing-additionalScripts.js?v=691aa7f2-13"
+  },
+  {
+   "who": "lars",
+   "step": "mail",
+   "ms": 583,
+   "method": "GET",
+   "path": "/apps/mail/api/messages/13"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 583,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/available-transitions"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 581,
+   "method": "GET",
+   "path": "/apps/files/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 580,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/caseType?_ids=b77b9918-c244-5f7e-9de2-6ea34e931fcd&_limit=1&_fields=colour"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 580,
+   "method": "GET",
+   "path": "/apps/viewer/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 580,
+   "method": "GET",
+   "path": "/custom_apps/calendar/js/calendar-reference.js?v=691aa7f2-13"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 579,
+   "method": "GET",
+   "path": "/9.3.8-e442c78f93f389f17e2da29310607a4e/fonts/018"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 579,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/contactmoment?case=370bbd38-07c8-460b-b756-0c918fa80d5b&automatic%5Bisnull%5D=true&_limit=1"
+  },
+  {
+   "who": "lars",
+   "step": "case-form",
+   "ms": 574,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/26/sync"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 574,
+   "method": "GET",
+   "path": "/apps/systemtags/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 573,
+   "method": "GET",
+   "path": "/apps/files_trashbin/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 573,
+   "method": "GET",
+   "path": "/dist/files_sharing-init.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 573,
+   "method": "GET",
+   "path": "/apps/files_versions/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 572,
+   "method": "GET",
+   "path": "/apps/files_lock/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 571,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/files"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 569,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/statusType?_ids=522f28c3-005f-510c-9524-8cf548650725&_limit=1&_fields=name%2Ctitle%2Ccolou..."
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 568,
+   "method": "GET",
+   "path": "/avatar/joris.bakker/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 568,
+   "method": "GET",
+   "path": "/apps/text/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "ms": 567,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/active?limit=5&subject=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 566,
+   "method": "GET",
+   "path": "/avatar/karin.smit/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 566,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/available-actions"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 564,
+   "method": "GET",
+   "path": "/9.3.8-e442c78f93f389f17e2da29310607a4e/fonts/017"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 563,
+   "method": "GET",
+   "path": "/9.3.8-e442c78f93f389f17e2da29310607a4e/sdkjs/word/sdk-all.js"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 563,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/attention"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 562,
+   "method": "GET",
+   "path": "/avatar/karin.smit/128"
+  },
+  {
+   "who": "lars",
+   "step": "case",
+   "ms": 562,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/files"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 559,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 559,
+   "method": "GET",
+   "path": "/apps/comments/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 557,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 557,
+   "method": "GET",
+   "path": "/apps/federatedfilesharing/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 556,
+   "method": "GET",
+   "path": "/9.3.8-e442c78f93f389f17e2da29310607a4e/fonts/019"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 551,
+   "method": "GET",
+   "path": "/avatar/jamal.ouali/128"
+  },
+  {
+   "who": "lars",
+   "step": "case",
+   "ms": 550,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 550,
+   "method": "GET",
+   "path": "/9.3.8-e442c78f93f389f17e2da29310607a4e/fonts/020"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 547,
+   "method": "PUT",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/read-state"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "ms": 546,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 545,
+   "method": "GET",
+   "path": "/avatar/joost.vanleeuwen/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 544,
+   "method": "GET",
+   "path": "/avatar/jeroen.vanwijk/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 542,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/schemas/lhsRecommendation?register=dossiq"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 541,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-main.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 541,
+   "method": "GET",
+   "path": "/avatar/jamal.ouali/128"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 538,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/files"
+  },
+  {
+   "who": "lars",
+   "step": "mail",
+   "ms": 537,
+   "method": "GET",
+   "path": "/apps/mail/api/messages?mailboxId=26&limit=20&sort=newest&view=threaded"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 534,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/370bbd38-07c8-460b-b756-0c918fa80d5b/dossier/linked"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 534,
+   "method": "GET",
+   "path": "/avatar/joost.vanleeuwen/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 534,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/370bbd38-07c8-460b-b756-0c918fa80d5b/available-actions"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 532,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/emails"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 532,
+   "method": "GET",
+   "path": "/apps/dossiq/api/rebind/permission"
+  },
+  {
+   "who": "lars",
+   "step": "login",
+   "ms": 530,
+   "method": "GET",
+   "path": "/avatar/janwillem.vanderberg/128"
+  },
+  {
+   "who": "lars",
+   "step": "case",
+   "ms": 529,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/available-transitions"
+  },
+  {
+   "who": "lars",
+   "step": "link",
+   "ms": 528,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/26/sync"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 527,
+   "method": "GET",
+   "path": "/avatar/jamal.ouali/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 526,
+   "method": "GET",
+   "path": "/avatar/lars.dekoning/64?guestFallback=true"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 524,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/31/96/370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "lars",
+   "step": "case-form",
+   "ms": 522,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/26/sync"
+  },
+  {
+   "who": "lars",
+   "step": "case",
+   "ms": 522,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/timeline"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 522,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/370bbd38-07c8-460b-b756-0c918fa80d5b/completeness"
+  },
+  {
+   "who": "lars",
+   "step": "new-document",
+   "ms": 521,
+   "method": "GET",
+   "path": "/9.3.8-e442c78f93f389f17e2da29310607a4e/fonts/103"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 517,
+   "method": "GET",
+   "path": "/avatar/janwillem.vanderberg/128"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 516,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/b77b9918-c244-5f7e-9de2-6ea34e931fcd/terms"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 515,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-shared-nc-vue.js?v=691aa7f2-13"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 514,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/l10n/nl.js?v=691aa7f2-13"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 513,
+   "method": "PUT",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/read-state"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 513,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 512,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/b77b9918-c244-5f7e-9de2-6ea34e931fcd/blueprint?case=370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 509,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/90/e7da32f4-314d-5e9f-a0c4-6319a784b245"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 509,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/schemas/decisionAdvice?register=dossiq"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 508,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/90/e7da32f4-314d-5e9f-a0c4-6319a784b245"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 508,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/files"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 507,
+   "method": "GET",
+   "path": "/avatar/ilse.brouwer/128"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 506,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-shared-vendor.js?v=691aa7f2-13"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "ms": 506,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/contactmoment?case=370bbd38-07c8-460b-b756-0c918fa80d5b&automatic%5Bisnull%5D=true&_limit=1"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "ms": 505,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/acts"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "ms": 505,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/31/96/370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "lars",
+   "step": "case",
+   "ms": 504,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/31/96/370bbd38-07c8-460b-b756-0c918fa80d5b"
+  },
+  {
+   "who": "lars",
+   "step": "document",
+   "ms": 500,
+   "method": "GET",
+   "path": "/dist/files_sharing-main.js?v=691aa7f2-13"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "ms": 500,
+   "method": "GET",
+   "path": "/ocs/v2.php/core/autocomplete/get?search=marleen.postma&itemType=+&itemId=+&shareTypes%5B%5D=0&limit=25"
+  }
+ ],
+ "failed": [
+  {
+   "who": "lars",
+   "step": "case-form",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectives, contacts, cospend, deck, email, files, flow, forms, kvk, maps, notes, opencorporates, openproject, photos, polls, shares, tags, talk, tasks, time-tracker, xwiki\",\"instance\":\"\\/apps\\/openregister\\/"
+  },
+  {
+   "who": "lars",
+   "step": "case-form",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectives, contacts, cospend, deck, email, files, flow, forms, kvk, maps, notes, opencorporates, openproject, photos, polls, shares, tags, talk, tasks, time-tracker, xwiki\",\"instance\":\"\\/apps\\/openregister\\/"
+  },
+  {
+   "who": "lars",
+   "step": "case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/370bbd38-07c8-460b-b756-0c918fa80d5b",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/370bbd38-07c8-460b-b756-0c918fa80d5b\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/370bbd38-07c8-460b-b756-0c918fa80d5b",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/370bbd38-07c8-460b-b756-0c918fa80d5b\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/grants",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Reading who has access to this object needs the right to read its grants\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/dossiq\\/case\\/370bbd38-07c8-460b-b756-0c918fa80d5b\\/grants\",\"message\":\"Reading who has access to this object needs the right to read its grants\"}"
+  },
+  {
+   "who": "marleen",
+   "step": "marleen-login",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Not authorized\",\"error\":\"Not authorized\"}"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/370bbd38-07c8-460b-b756-0c918fa80d5b",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/370bbd38-07c8-460b-b756-0c918fa80d5b\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/grants",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Reading who has access to this object needs the right to read its grants\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/dossiq\\/case\\/370bbd38-07c8-460b-b756-0c918fa80d5b\\/grants\",\"message\":\"Reading who has access to this object needs the right to read its grants\"}"
+  },
+  {
+   "who": "marleen",
+   "step": "initial",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "marleen",
+   "step": "karin-login",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/370bbd38-07c8-460b-b756-0c918fa80d5b",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/370bbd38-07c8-460b-b756-0c918fa80d5b\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/grants",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Reading who has access to this object needs the right to read its grants\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/dossiq\\/case\\/370bbd38-07c8-460b-b756-0c918fa80d5b\\/grants\",\"message\":\"Reading who has access to this object needs the right to read its grants\"}"
+  },
+  {
+   "who": "karin",
+   "step": "karin-login",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Not authorized\",\"error\":\"Not authorized\"}"
+  },
+  {
+   "who": "marleen",
+   "step": "decide",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/370bbd38-07c8-460b-b756-0c918fa80d5b",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/370bbd38-07c8-460b-b756-0c918fa80d5b\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/grants",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Reading who has access to this object needs the right to read its grants\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/dossiq\\/case\\/370bbd38-07c8-460b-b756-0c918fa80d5b\\/grants\",\"message\":\"Reading who has access to this object needs the right to read its grants\"}"
+  },
+  {
+   "who": "karin",
+   "step": "decide",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/370bbd38-07c8-460b-b756-0c918fa80d5b",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/370bbd38-07c8-460b-b756-0c918fa80d5b\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/grants",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Reading who has access to this object needs the right to read its grants\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/dossiq\\/case\\/370bbd38-07c8-460b-b756-0c918fa80d5b\\/grants\",\"message\":\"Reading who has access to this object needs the right to read its grants\"}"
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "marleen",
+   "step": "decision",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "lars",
+   "step": "decision",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/audit-trails",
+   "body": ""
+  },
+  {
+   "who": "lars",
+   "step": "decision",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/audit-trails",
+   "body": ""
+  },
+  {
+   "who": "marleen",
+   "step": "decision",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/370bbd38-07c8-460b-b756-0c918fa80d5b/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "marleen",
+   "step": "decision",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/audit-trails",
+   "body": ""
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/audit-trails",
+   "body": ""
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/audit-trails",
+   "body": ""
+  },
+  {
+   "who": "karin",
+   "step": "decision",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/objects/dossiq/case/370bbd38-07c8-460b-b756-0c918fa80d5b/audit-trails",
+   "body": ""
+  }
+ ]
+}
