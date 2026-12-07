@@ -1,0 +1,794 @@
+{
+ "movie": "ministry",
+ "app": "dossiq",
+ "lang": "en",
+ "size": {
+  "width": 1600,
+  "height": 900
+ },
+ "clips": {
+  "wouter": "/home/runner/work/workspace-demo/workspace-demo/out/movies/ministry/clips/page@d62d1216bcc6546fa958a8289f398829.webm",
+  "daan": "/home/runner/work/workspace-demo/workspace-demo/out/movies/ministry/clips/page@89bee099fbb8925a7e6ac716f4cf4a3c.webm",
+  "hans": "/home/runner/work/workspace-demo/workspace-demo/out/movies/ministry/clips/page@b4e6cac635ebf5eb4ec81177f1f92fc0.webm"
+ },
+ "marks": [
+  {
+   "who": "wouter",
+   "from": 2.5196839939999998,
+   "to": 13.647149258999999
+  },
+  {
+   "who": "wouter",
+   "from": 25.138661002999996,
+   "to": 26.139999334000002
+  },
+  {
+   "who": "wouter",
+   "from": 29.658623351999996,
+   "to": 37.189138078000006
+  },
+  {
+   "who": "wouter",
+   "from": 41.768590709,
+   "to": 42.77004659
+  },
+  {
+   "who": "wouter",
+   "from": 58.295534190000005,
+   "to": 65.01105052
+  },
+  {
+   "who": "wouter",
+   "from": 66.83371708800001,
+   "to": 74.016896508
+  },
+  {
+   "who": "wouter",
+   "from": 74.53653877500001,
+   "to": 90.265719722
+  },
+  {
+   "who": "wouter",
+   "from": 98.574404478,
+   "to": 99.77896938
+  },
+  {
+   "who": "wouter",
+   "from": 98.978975572,
+   "to": 119.907628675
+  },
+  {
+   "who": "wouter",
+   "from": 120.74218773300001,
+   "to": 132.96763900800002
+  },
+  {
+   "who": "wouter",
+   "from": 133.496307934,
+   "to": 148.47068631
+  },
+  {
+   "who": "wouter",
+   "from": 149.42663419,
+   "to": 154.32838175599997
+  },
+  {
+   "who": "wouter",
+   "from": 155.134499567,
+   "to": 164.012267372
+  },
+  {
+   "who": "wouter",
+   "from": 164.816678191,
+   "to": 171.309991685
+  },
+  {
+   "who": "wouter",
+   "from": 170.510024817,
+   "to": 180.29934296299996
+  },
+  {
+   "who": "wouter",
+   "from": 184.479757804,
+   "to": 196.72150352699998
+  },
+  {
+   "who": "wouter",
+   "from": 198.02717415499998,
+   "to": 207.49104486299998
+  },
+  {
+   "who": "wouter",
+   "from": 208.60590955299998,
+   "to": 230.635961702
+  },
+  {
+   "who": "wouter",
+   "from": 234.96419927,
+   "to": 235.078909976
+  },
+  {
+   "who": "wouter",
+   "from": 239.897037269,
+   "to": 248.92664580299999
+  },
+  {
+   "who": "wouter",
+   "from": 253.14619242199998,
+   "to": 253.868557665
+  },
+  {
+   "who": "wouter",
+   "from": 258.68226583499995,
+   "to": 261.395705077
+  },
+  {
+   "who": "wouter",
+   "from": 268.543315177,
+   "to": 282.16424408200004
+  },
+  {
+   "who": "wouter",
+   "from": 284.23782171799996,
+   "to": 290.952901409
+  },
+  {
+   "who": "wouter",
+   "from": 291.8329883079999,
+   "to": 302.074315814
+  },
+  {
+   "who": "wouter",
+   "from": 312.49527531499996,
+   "to": 334.905260275
+  },
+  {
+   "who": "wouter",
+   "from": 334.1052681,
+   "to": 335.54145859299996
+  },
+  {
+   "who": "wouter",
+   "from": 346.82313859,
+   "to": 355.35573295
+  },
+  {
+   "who": "wouter",
+   "from": 359.11815043499996,
+   "to": 371.466160382
+  },
+  {
+   "who": "wouter",
+   "from": 372.594395267,
+   "to": 388.368500815
+  },
+  {
+   "who": "daan",
+   "from": 2.3177594449999743,
+   "to": 13.073463929999969
+  },
+  {
+   "who": "daan",
+   "from": 18.28672065599996,
+   "to": 19.287116976999968
+  },
+  {
+   "who": "daan",
+   "from": 22.80238435799995,
+   "to": 27.86577883299999
+  },
+  {
+   "who": "wouter",
+   "from": 414.974008754,
+   "to": 423.807753618
+  },
+  {
+   "who": "wouter",
+   "from": 428.89291944199994,
+   "to": 429.893092764
+  },
+  {
+   "who": "wouter",
+   "from": 433.40943795399994,
+   "to": 435.708631014
+  },
+  {
+   "who": "wouter",
+   "from": 437.32537675799995,
+   "to": 444.489851319
+  },
+  {
+   "who": "wouter",
+   "from": 445.71678722499996,
+   "to": 452.715521103
+  },
+  {
+   "who": "wouter",
+   "from": 453.4684455529999,
+   "to": 477.214990662
+  },
+  {
+   "who": "daan",
+   "from": 98.24248817699997,
+   "to": 112.01957645999995
+  },
+  {
+   "who": "daan",
+   "from": 115.50125695099996,
+   "to": 122.33347632299999
+  },
+  {
+   "who": "daan",
+   "from": 121.53348451799998,
+   "to": 127.10041830199997
+  },
+  {
+   "who": "daan",
+   "from": 127.77730010100001,
+   "to": 140.62517996799997
+  },
+  {
+   "who": "hans",
+   "from": 2.214272404999938,
+   "to": 8.449030046999919
+  },
+  {
+   "who": "hans",
+   "from": 13.280078760999954,
+   "to": 14.2814533409999
+  },
+  {
+   "who": "hans",
+   "from": 17.798609727000002,
+   "to": 29.391797714999996
+  },
+  {
+   "who": "hans",
+   "from": 30.078824667999985,
+   "to": 41.57200830499991
+  },
+  {
+   "who": "wouter",
+   "from": 586.5497362980001,
+   "to": 601.8628535150001
+  },
+  {
+   "who": "wouter",
+   "from": 605.6596549750001,
+   "to": 617.9872228050001
+  },
+  {
+   "who": "wouter",
+   "from": 619.6785560610001,
+   "to": 634.965397446
+  },
+  {
+   "who": "wouter",
+   "from": 642.2534207980001,
+   "to": 673.675402523
+  },
+  {
+   "who": "hans",
+   "from": 246.82638428899995,
+   "to": 256.890468854
+  }
+ ],
+ "cards": [
+  {
+   "who": "wouter",
+   "t": 3.224,
+   "key": "login.start",
+   "hold": 4.09
+  },
+  {
+   "who": "wouter",
+   "t": 30.36,
+   "key": "actor.wouter",
+   "hold": 3.751
+  },
+  {
+   "who": "wouter",
+   "t": 58.997,
+   "key": "mail.inbox",
+   "hold": 4.108
+  },
+  {
+   "who": "wouter",
+   "t": 67.535,
+   "key": "mail.read",
+   "hold": 6.181
+  },
+  {
+   "who": "wouter",
+   "t": 75.241,
+   "key": "link.panel",
+   "hold": 5.589
+  },
+  {
+   "who": "wouter",
+   "t": 99.3,
+   "key": "link.done",
+   "hold": 6.64
+  },
+  {
+   "who": "wouter",
+   "t": 110.654,
+   "key": "note.add",
+   "hold": 5.135
+  },
+  {
+   "who": "wouter",
+   "t": 126.476,
+   "key": "task.add",
+   "hold": 6.191
+  },
+  {
+   "who": "wouter",
+   "t": 133.596,
+   "key": "task.assign",
+   "hold": 5.947
+  },
+  {
+   "who": "wouter",
+   "t": 156.238,
+   "key": "card.add",
+   "hold": 5.833
+  },
+  {
+   "who": "wouter",
+   "t": 165.921,
+   "key": "card.done",
+   "hold": 4.889
+  },
+  {
+   "who": "wouter",
+   "t": 198.732,
+   "key": "deck.board",
+   "hold": 6.288
+  },
+  {
+   "who": "wouter",
+   "t": 209.308,
+   "key": "deck.card",
+   "hold": 4.54
+  },
+  {
+   "who": "wouter",
+   "t": 217.124,
+   "key": "deck.start",
+   "hold": 3.838
+  },
+  {
+   "who": "wouter",
+   "t": 269.25,
+   "key": "case.open",
+   "hold": 6.237
+  },
+  {
+   "who": "wouter",
+   "t": 275.51,
+   "key": "case.note",
+   "hold": 4.779
+  },
+  {
+   "who": "wouter",
+   "t": 284.954,
+   "key": "document.open",
+   "hold": 4.079
+  },
+  {
+   "who": "wouter",
+   "t": 294.136,
+   "key": "document.type",
+   "hold": 5.48
+  },
+  {
+   "who": "wouter",
+   "t": 315.854,
+   "key": "document.editor",
+   "hold": 4.444
+  },
+  {
+   "who": "wouter",
+   "t": 327.171,
+   "key": "document.typed",
+   "hold": 7.234
+  },
+  {
+   "who": "wouter",
+   "t": 373.296,
+   "key": "deck.decision",
+   "hold": 5.589
+  },
+  {
+   "who": "daan",
+   "t": 23.504,
+   "key": "actor.daan",
+   "hold": 3.4
+  },
+  {
+   "who": "wouter",
+   "t": 438.031,
+   "key": "decision.list",
+   "hold": 4.794
+  },
+  {
+   "who": "wouter",
+   "t": 446.424,
+   "key": "decision.open",
+   "hold": 4.784
+  },
+  {
+   "who": "wouter",
+   "t": 454.181,
+   "key": "decision.route",
+   "hold": 4.19
+  },
+  {
+   "who": "wouter",
+   "t": 462.411,
+   "key": "decision.send",
+   "hold": 5.479
+  },
+  {
+   "who": "wouter",
+   "t": 471.933,
+   "key": "decision.sent",
+   "hold": 4.78
+  },
+  {
+   "who": "daan",
+   "t": 104.152,
+   "key": "advice.notified",
+   "hold": 4.789
+  },
+  {
+   "who": "daan",
+   "t": 116.227,
+   "key": "advice.task",
+   "hold": 5.144
+  },
+  {
+   "who": "daan",
+   "t": 121.853,
+   "key": "advice.bell",
+   "hold": 3.031
+  },
+  {
+   "who": "daan",
+   "t": 128.482,
+   "key": "advice.open",
+   "hold": 4.538
+  },
+  {
+   "who": "daan",
+   "t": 136.39,
+   "key": "advice.done",
+   "hold": 3.731
+  },
+  {
+   "who": "hans",
+   "t": 18.5,
+   "key": "actor.hans",
+   "hold": 3.756
+  },
+  {
+   "who": "hans",
+   "t": 22.745,
+   "key": "decide.bell",
+   "hold": 4.431
+  },
+  {
+   "who": "hans",
+   "t": 30.784,
+   "key": "decide.open",
+   "hold": 3.489
+  },
+  {
+   "who": "hans",
+   "t": 37.693,
+   "key": "decide.done",
+   "hold": 3.379
+  },
+  {
+   "who": "wouter",
+   "t": 586.85,
+   "key": "decision.done",
+   "hold": 5.241
+  },
+  {
+   "who": "wouter",
+   "t": 620.38,
+   "key": "deck.done",
+   "hold": 5.244
+  },
+  {
+   "who": "wouter",
+   "t": 642.955,
+   "key": "today.start",
+   "hold": 4.79
+  },
+  {
+   "who": "wouter",
+   "t": 647.822,
+   "key": "today.tasks",
+   "hold": 3.385
+  },
+  {
+   "who": "wouter",
+   "t": 651.245,
+   "key": "today.notes",
+   "hold": 4.43
+  },
+  {
+   "who": "wouter",
+   "t": 665.678,
+   "key": "today.deck",
+   "hold": 3.73
+  },
+  {
+   "who": "wouter",
+   "t": 669.444,
+   "key": "today.decisions",
+   "hold": 3.73
+  },
+  {
+   "who": "hans",
+   "t": 247.528,
+   "key": "team.decisions",
+   "hold": 4.429
+  },
+  {
+   "who": "hans",
+   "t": 251.959,
+   "key": "team.end",
+   "hold": 4.43
+  }
+ ],
+ "keeps": [
+  {
+   "who": "wouter",
+   "from": 2.62,
+   "to": 3.22
+  },
+  {
+   "who": "wouter",
+   "from": 25.239,
+   "to": 25.84
+  },
+  {
+   "who": "wouter",
+   "from": 29.759,
+   "to": 30.36
+  },
+  {
+   "who": "wouter",
+   "from": 34.575,
+   "to": 35.376
+  },
+  {
+   "who": "wouter",
+   "from": 41.869,
+   "to": 42.47
+  },
+  {
+   "who": "wouter",
+   "from": 58.396,
+   "to": 58.997
+  },
+  {
+   "who": "wouter",
+   "from": 66.934,
+   "to": 67.535
+  },
+  {
+   "who": "wouter",
+   "from": 74.637,
+   "to": 75.238
+  },
+  {
+   "who": "wouter",
+   "from": 98.674,
+   "to": 99.276
+  },
+  {
+   "who": "wouter",
+   "from": 170.817,
+   "to": 171.617
+  },
+  {
+   "who": "wouter",
+   "from": 184.58,
+   "to": 185.181
+  },
+  {
+   "who": "wouter",
+   "from": 198.127,
+   "to": 198.729
+  },
+  {
+   "who": "wouter",
+   "from": 208.706,
+   "to": 209.306
+  },
+  {
+   "who": "wouter",
+   "from": 228.935,
+   "to": 230.136
+  },
+  {
+   "who": "wouter",
+   "from": 240.016,
+   "to": 240.818
+  },
+  {
+   "who": "wouter",
+   "from": 246.186,
+   "to": 246.988
+  },
+  {
+   "who": "wouter",
+   "from": 253.246,
+   "to": 253.848
+  },
+  {
+   "who": "wouter",
+   "from": 258.813,
+   "to": 259.614
+  },
+  {
+   "who": "wouter",
+   "from": 268.643,
+   "to": 269.245
+  },
+  {
+   "who": "wouter",
+   "from": 284.338,
+   "to": 284.939
+  },
+  {
+   "who": "wouter",
+   "from": 334.436,
+   "to": 335.238
+  },
+  {
+   "who": "wouter",
+   "from": 346.923,
+   "to": 347.525
+  },
+  {
+   "who": "wouter",
+   "from": 359.218,
+   "to": 359.82
+  },
+  {
+   "who": "wouter",
+   "from": 372.694,
+   "to": 373.296
+  },
+  {
+   "who": "wouter",
+   "from": 386.667,
+   "to": 387.868
+  },
+  {
+   "who": "daan",
+   "from": 2.418,
+   "to": 3.019
+  },
+  {
+   "who": "daan",
+   "from": 18.387,
+   "to": 18.987
+  },
+  {
+   "who": "daan",
+   "from": 22.902,
+   "to": 23.504
+  },
+  {
+   "who": "wouter",
+   "from": 415.275,
+   "to": 416.075
+  },
+  {
+   "who": "wouter",
+   "from": 428.993,
+   "to": 429.593
+  },
+  {
+   "who": "wouter",
+   "from": 433.509,
+   "to": 434.111
+  },
+  {
+   "who": "wouter",
+   "from": 437.425,
+   "to": 438.027
+  },
+  {
+   "who": "wouter",
+   "from": 445.817,
+   "to": 446.418
+  },
+  {
+   "who": "wouter",
+   "from": 453.568,
+   "to": 454.17
+  },
+  {
+   "who": "daan",
+   "from": 98.551,
+   "to": 104.152
+  },
+  {
+   "who": "daan",
+   "from": 109.408,
+   "to": 110.208
+  },
+  {
+   "who": "daan",
+   "from": 115.601,
+   "to": 116.201
+  },
+  {
+   "who": "daan",
+   "from": 127.877,
+   "to": 128.478
+  },
+  {
+   "who": "hans",
+   "from": 2.314,
+   "to": 2.916
+  },
+  {
+   "who": "hans",
+   "from": 13.38,
+   "to": 13.981
+  },
+  {
+   "who": "hans",
+   "from": 17.899,
+   "to": 18.5
+  },
+  {
+   "who": "hans",
+   "from": 30.179,
+   "to": 30.78
+  },
+  {
+   "who": "wouter",
+   "from": 592.117,
+   "to": 592.917
+  },
+  {
+   "who": "wouter",
+   "from": 605.76,
+   "to": 606.361
+  },
+  {
+   "who": "wouter",
+   "from": 619.779,
+   "to": 620.38
+  },
+  {
+   "who": "wouter",
+   "from": 633.265,
+   "to": 634.465
+  },
+  {
+   "who": "wouter",
+   "from": 642.353,
+   "to": 642.955
+  },
+  {
+   "who": "hans",
+   "from": 246.926,
+   "to": 247.528
+  }
+ ],
+ "poster": {
+  "who": "hans",
+  "t": 251.959
+ }
+}
