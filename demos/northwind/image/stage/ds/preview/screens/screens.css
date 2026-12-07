@@ -1,0 +1,270 @@
+/* ============================================================
+   Screens: shared styles
+   ------------------------------------------------------------
+   Linked by every board document (boards/<Name>.html) and by
+   the three gallery pages. Everything for the gallery chrome
+   is scoped under body.sc-chrome, so a board document only
+   gets the two logo rules at the top. The chrome itself runs
+   on preview.css tokens; the --sc-* variables are the screen's
+   design system, set by theme.js.
+   ============================================================ */
+
+/* Board documents: a swapped logo keeps its own proportions. */
+img[data-sc-logo] { object-fit: contain; object-position: left center; }
+
+/* Board documents: the caption header (design systems with headerStyle
+   "caption", set on <html data-sc-header> by theme.js). The NL Design System
+   Rijkshuisstijl writes the organisation as the logo's caption: 0.9rem,
+   semi-bold, in the primary colour, beside the logo (rijkshuisstijl-community
+   logo-css). The set hangs no lint in the header (brand decision 2 December
+   2026; only its login screens keep the ribbon), so a board from another set
+   keeps its own logo image, swapped by theme.js to the set's mark, and only
+   the organisation line changes. The Rijkshuisstijl boards draw the whole page
+   header themselves. */
+html[data-sc-header="caption"] header[data-sc-header="app"] [data-sc-org] { color: var(--sc-primary, #154273) !important; font-weight: 600; font-size: 14.4px !important; line-height: 1.18; }
+
+/* Board documents: the KVK header (headerStyle "kvk"). kvk.nl opens every
+   page with a thin colour band, magenta into orange, above a white header.
+   The KVK boards draw the band themselves (data-sc-band); a board from
+   another set gets it from this rule. */
+html[data-sc-header="kvk"] header[data-sc-header="app"]:not([data-sc-band]) { position: relative; z-index: 20; padding-top: 6px !important; }
+html[data-sc-header="kvk"] header[data-sc-header="app"]:not([data-sc-band])::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: linear-gradient(90deg, var(--sc-accent, #aa418c), var(--sc-highlight, #ff9300));
+}
+
+/* Board documents: the La Frankendesk header (headerStyle "tricolore"). Every
+   page opens with the tricolore seam: a straight 4 px band in three equal
+   parts, bleu France, the hairline grey (the page is the white), rouge
+   Marianne, above a white header. The La Frankendesk boards draw the band
+   themselves (data-sc-band); a board from another set gets it from this rule. */
+html[data-sc-header="tricolore"] header[data-sc-header="app"]:not([data-sc-band]) { position: relative; z-index: 20; padding-top: 4px !important; }
+html[data-sc-header="tricolore"] header[data-sc-header="app"]:not([data-sc-band])::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--sc-primary, #000091) 0 33.333%, var(--sc-work-line, #dddddd) 33.333% 66.667%, var(--sc-accent, #e1000f) 66.667% 100%);
+}
+
+/* Board documents: the NL Design System look (design systems with look
+   "nldesign", set on <html data-sc-look> by theme.js). The boards draw
+   their controls inline, so this layer does for them what thematiq's
+   css/systems/nldesign/element-overrides.css does for a Nextcloud page:
+   squared controls on the set's radius, a bold button label, a visible
+   control edge, underlined links in prose, a black focus ring and plain
+   table rules. Values follow the rhc.* tokens the set is mapped from. */
+html[data-sc-look="nldesign"] body { line-height: 1.5; }
+html[data-sc-look="nldesign"] button,
+html[data-sc-look="nldesign"] a[role="button"],
+html[data-sc-look="nldesign"] input,
+html[data-sc-look="nldesign"] select,
+html[data-sc-look="nldesign"] textarea,
+html[data-sc-look="nldesign"] [role="tab"],
+html[data-sc-look="nldesign"] [role="switch"] { border-radius: var(--sc-radius, 2px) !important; }
+html[data-sc-look="nldesign"] button { font-weight: 700 !important; }
+html[data-sc-look="nldesign"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-sc-look="nldesign"] select,
+html[data-sc-look="nldesign"] textarea { border: 1px solid var(--sc-work-field, #64748b) !important; }
+html[data-sc-look="nldesign"] input[type="checkbox"] { border-radius: 0 !important; }
+html[data-sc-look="nldesign"] p a,
+html[data-sc-look="nldesign"] li a:not([aria-current]),
+html[data-sc-look="nldesign"] td a,
+html[data-sc-look="nldesign"] dd a { text-decoration: underline !important; text-underline-offset: 0.15em; }
+html[data-sc-look="nldesign"] :focus-visible { outline: 2px solid #000000 !important; outline-offset: 2px !important; }
+html[data-sc-look="nldesign"] th { font-weight: 700; }
+html[data-sc-look="nldesign"] th,
+html[data-sc-look="nldesign"] td { border-radius: 0 !important; }
+html[data-sc-look="nldesign"] table { border-collapse: collapse; }
+html[data-sc-look="nldesign"] h1,
+html[data-sc-look="nldesign"] h2,
+html[data-sc-look="nldesign"] h3 { font-weight: 700; letter-spacing: 0; }
+
+/* Board documents: the Conduction look (the "conduction" design system,
+   look "conduction"). The boards' own chrome already runs on the --sc-*
+   roles; this layer adds what the roles cannot carry and conduction.nl
+   does: Figtree headings at 700 with the brand's negative tracking, the
+   focus ring as the kit draws it (a KNVB orange ring with a cobalt-900 halo
+   outside it, so one of the two clears 3:1 on every ground), and the mono
+   eyebrow. Bars and coloured edges stay straight with square ends. */
+html[data-sc-look="conduction"] h1,
+html[data-sc-look="conduction"] h2 { font-weight: 700; letter-spacing: -0.02em; }
+html[data-sc-look="conduction"] h3 { font-weight: 600; letter-spacing: -0.01em; }
+html[data-sc-look="conduction"] :focus-visible {
+  outline: 2px solid #f36c21 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px #0a172f !important;
+}
+html[data-sc-look="conduction"] button { font-weight: 500; }
+/* ---------- Straight bars and edges (every system) ----------
+   A bar is straight: no rounded ends on a progress bar or its track, on an
+   inset bar that marks the active row, or on a coloured edge of a card, a
+   tab or a tile. The element that carries the bar gets square corners, so
+   the bar ends where the element ends. Boards write these as inline styles,
+   so the rule matches the style text; it applies to every board that loads
+   this sheet, whichever design system is chosen. */
+[style*="inset 3px 0 0"], [style*="inset 4px 0 0"], [style*="inset 5px 0 0"],
+[style*="inset -3px 0 0"], [style*="inset 0 -2px 0"], [style*="inset 0 -3px 0"], [style*="inset 0 3px 0"],
+[style*="border-left: 2px solid"], [style*="border-left: 3px solid"], [style*="border-left: 4px solid"],
+[style*="border-left: 5px solid"], [style*="border-left: 6px solid"],
+[style*="border-right: 2px solid"], [style*="border-right: 3px solid"], [style*="border-right: 4px solid"],
+[style*="border-top: 2px solid"], [style*="border-top: 3px solid"], [style*="border-top: 4px solid"],
+[style*="border-top: 5px solid"], [style*="border-top: 6px solid"],
+[style*="border-bottom: 2px solid"], [style*="border-bottom: 3px solid"], [style*="border-bottom:3px solid"],
+[style*="border-bottom: 4px solid"], [style*="border-bottom:4px solid"], [style*="border-bottom: 5px solid"], [style*="border-bottom: 6px solid"],
+[style*="height: 2px; border-radius"], [style*="height: 3px; border-radius"], [style*="height: 4px; border-radius"],
+[style*="height: 5px; border-radius"], [style*="height: 6px; border-radius"], [style*="height: 7px; border-radius"],
+[style*="height: 8px; border-radius"], [style*="height: 9px; border-radius"], [style*="height: 10px; border-radius"],
+[style*="height: 11px; border-radius"], [style*="height: 12px; border-radius"], [style*="height: 13px; border-radius"],
+[style*="height: 14px; border-radius"] { border-radius: 0 !important; }
+/* Board documents: the Baarn header (headerStyle "baarn"). baarn.nl
+   underlines the menu item you are on in gold and opens a page title with
+   a straight gold bar; on the boards the white app header carries a 4px
+   stripe on its bottom edge, gold under the logo (the site's 200px logo
+   slot) and blue for the rest, square ends. */
+html[data-sc-header="baarn"] header[data-sc-header="app"] { position: relative; z-index: 20; }
+html[data-sc-header="baarn"] header[data-sc-header="app"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; pointer-events: none;
+  background: linear-gradient(90deg, var(--sc-accent, #e0ad10) 0 200px, var(--sc-primary, #1a7abf) 200px);
+}
+
+/* A design system with shape "square" (theme.js sets data-sc-shape):
+   boards write their corner radius inline, so the system's --sc-radius
+   cannot reach them. Every rounded element goes square, except circles
+   and pills (50%, 999px and up), which keep their shape. A few boards
+   (LpToday and the launchpad loading boards) draw their cards from a
+   class in their own <style> block instead (.lp-card, .lp-alert, .lp-ph):
+   those go square too. */
+html[data-sc-shape="square"] :is(.lp-card, .lp-alert, .lp-ph),
+html[data-sc-shape="square"] [style*="border-radius"]:not([style*="50%"]):not([style*="999"]):not([style*="100%"]),
+html[data-sc-shape="square"] [style*="border-radius"]:not([style*="50%"]):not([style*="999"]):not([style*="100%"])::before,
+html[data-sc-shape="square"] [style*="border-radius"]:not([style*="50%"]):not([style*="999"]):not([style*="100%"])::after { border-radius: 0 !important; }
+
+/* The Baarn look on top of the NL Design System layer: the site sets its
+   headings light (300) in the blue and its buttons at regular weight. */
+html[data-sc-ds="baarn"] h1,
+html[data-sc-ds="baarn"] h2 { font-weight: 300 !important; color: var(--sc-primary, #1a7abf); }
+html[data-sc-ds="baarn"] button { font-weight: 400 !important; }
+
+/* ---------- Legal note: the screens are mock-ups ---------- */
+.sc-legal { font-size: 13px; line-height: 1.5; color: var(--c-cobalt-700, #3d4b66); max-width: 72ch; margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--c-cobalt-300, #9aa7c0); background: var(--c-cobalt-50, #f3f5fa); }
+.sc-legal-short { display: inline-block; max-width: none; margin: 0; padding: 2px 8px; font-size: 12px; }
+
+/* ---------- Gallery chrome ---------- */
+body.sc-chrome { padding: 0; background: var(--c-cobalt-50); }
+.sc-chrome [hidden] { display: none !important; }
+
+.sc-chrome .sc-wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--space-12); }
+
+/* Hero, same shape as the home page hero */
+.sc-chrome .hero {
+  background: var(--conduction-color-background-inverse);
+  color: white;
+  padding: 80px 64px 64px;
+  border-radius: 0;
+}
+.sc-chrome .hero .crumb a { color: var(--c-cobalt-200); }
+.sc-chrome .hero .crumb { color: rgba(255,255,255,0.7); }
+.sc-chrome .hero h1 { color: white; font-size: 64px; font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; max-width: 18ch; }
+.sc-chrome .hero p { color: rgba(255,255,255,0.82); font-size: 19px; margin-top: var(--space-6); max-width: 62ch; line-height: 1.5; }
+.sc-chrome .hero p a, .sc-chrome .hero .meta a { color: white; }
+.sc-chrome .hero .meta { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-8); font-family: var(--conduction-typography-font-family-code); font-size: 12px; color: rgba(255,255,255,0.7); }
+.sc-chrome .hero .meta strong { display: block; color: white; font-family: var(--conduction-typography-font-family-body); font-size: 16px; font-weight: 600; margin-top: 4px; }
+
+/* Segmented control for the design system */
+.sc-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: white; border: 1px solid var(--c-cobalt-100); border-radius: var(--radius-md); }
+.sc-seg button {
+  font: inherit; font-size: 14px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; min-height: 36px;
+  border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--c-cobalt-700); cursor: pointer;
+}
+.sc-seg button:hover { background: var(--c-cobalt-50); }
+.sc-seg button[aria-pressed="true"] { background: var(--c-cobalt-50); color: var(--c-cobalt-900); font-weight: 600; box-shadow: inset 0 0 0 2px var(--c-blue-cobalt); }
+.sc-seg button:focus-visible { outline: 2px solid var(--conduction-color-focus-ring); outline-offset: 2px; }
+.sc-seg .dot { width: 12px; height: 14px; clip-path: var(--hex-pointy-top); flex: none; }
+
+/* The stable screen id, copyable */
+.sc-id {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--conduction-typography-font-family-code); font-size: 12px;
+  color: var(--c-cobalt-700); background: var(--c-cobalt-50);
+  border: 1px solid var(--c-cobalt-100); border-radius: var(--radius-sm);
+  padding: 2px 4px 2px 8px; max-width: 100%;
+}
+.sc-id code { font: inherit; background: none; padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-id button {
+  font: inherit; font-size: 11px; border: 0; cursor: pointer;
+  background: white; color: var(--c-cobalt-700);
+  border-radius: 3px; padding: 2px 6px; min-height: 22px;
+}
+.sc-id button:hover { color: var(--c-coral-600); }
+.sc-id button:focus-visible { outline: 2px solid var(--conduction-color-focus-ring); outline-offset: 1px; }
+
+/* Badge for sets drawn in their own house style */
+.sc-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--conduction-typography-font-family-code); font-size: 11px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--c-cobalt-700); background: white;
+  border: 1px solid var(--c-cobalt-200); border-radius: 999px; padding: 3px 10px;
+}
+
+.sc-swatch { display: inline-flex; height: 10px; border-radius: 2px; overflow: hidden; width: 72px; }
+.sc-swatch span { flex: 1; }
+
+@media (max-width: 720px) {
+  .sc-chrome .sc-wrap { padding: 0 var(--space-4); }
+  .sc-chrome .hero { padding: 56px 16px 40px; }
+  .sc-chrome .hero h1 { font-size: 44px; }
+}
+
+/* ---------- Capabilities: status pills and system chips ----------
+   Shared by board.html (sidebar) and ../capabilities/index.html. */
+.sc-pill {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  font-family: var(--conduction-typography-font-family-code); font-size: 11px; line-height: 1.3;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid transparent;
+  color: var(--c-cobalt-700); background: var(--c-cobalt-50);
+}
+.sc-pill[data-status="built"] { color: var(--conduction-color-status-success-ink); background: var(--conduction-color-status-success-tint); }
+.sc-pill[data-status="building"] { color: var(--conduction-color-status-warning-ink); background: var(--conduction-color-status-warning-tint); }
+.sc-pill[data-status="specified"] { color: var(--c-blue-cobalt); background: var(--c-cobalt-50); border-color: var(--c-cobalt-200); }
+.sc-pill[data-status="in-flight"] { color: var(--c-coral-700); background: var(--c-coral-50); }
+.sc-pill[data-status="decided-no"] { color: var(--c-cobalt-700); background: var(--c-cobalt-100); text-decoration: line-through; }
+.sc-pill[data-status="designed"] { color: var(--c-cobalt-700); background: white; border-color: var(--c-cobalt-400); }
+.sc-pill[data-status="external"] { color: var(--c-cobalt-700); background: white; border-color: var(--c-cobalt-200); border-style: dashed; }
+
+.sc-sys { display: inline-flex; align-items: center; gap: 4px; font-family: var(--conduction-typography-font-family-code); font-size: 10.5px; line-height: 1.3; padding: 1px 6px; border-radius: var(--radius-sm); border: 1px solid transparent; white-space: nowrap; }
+.sc-sys[data-v="yes"] { color: var(--conduction-color-status-success-ink); background: var(--conduction-color-status-success-tint); }
+.sc-sys[data-v="partial"] { color: var(--conduction-color-status-warning-ink); background: var(--conduction-color-status-warning-tint); }
+.sc-sys[data-v="no"] { color: var(--c-cobalt-700); background: var(--c-cobalt-100); }
+.sc-sys[data-v="unknown"] { color: var(--c-cobalt-400); background: white; border-color: var(--c-cobalt-200); }
+
+/* ---------- Build status: how far a screen is built in its app ----------
+   Shared by index.html (tiles, row lines) and board.html (sidebar).
+   Data from build-status.json, read through build-status.js. */
+.sc-bs {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; line-height: 1.3;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid transparent;
+  color: var(--c-cobalt-700); background: var(--c-cobalt-50);
+}
+.sc-bs::before { content: ""; width: 8px; height: 9px; flex: none; clip-path: var(--hex-pointy-top); background: currentColor; }
+.sc-bs[data-bs="match"] { color: var(--conduction-color-status-success-ink); background: var(--conduction-color-status-success-tint); }
+.sc-bs[data-bs="differs"] { color: var(--conduction-color-status-info-ink); background: var(--conduction-color-status-info-tint); border-color: var(--c-cobalt-200); }
+.sc-bs[data-bs="partial"] { color: var(--conduction-color-status-warning-ink); background: var(--conduction-color-status-warning-tint); }
+.sc-bs[data-bs="missing"] { color: var(--conduction-color-status-error-ink); background: var(--conduction-color-status-error-tint); }
+.sc-bs[data-bs="stateOf"] { color: var(--c-cobalt-700); background: white; border-color: var(--c-cobalt-400); border-style: dashed; }
+.sc-bs[data-bs="none"] { color: var(--c-cobalt-700); background: white; border-color: var(--c-cobalt-200); font-weight: 400; }
+.sc-bs[data-bs="none"]::before { background: var(--c-cobalt-200); }
+.sc-bs-pct { font-family: var(--conduction-typography-font-family-code); font-size: 11px; color: var(--c-cobalt-700); white-space: nowrap; }
+
+/* The demo style (Ruben's standing rule for every demo movie): cards, panels, tabs, chips, badges and
+   list rows square, buttons and fields 4 px; dialogs and menus keep their own. Set html[data-sc-look="demo"]
+   on a board that a movie records. The boards take it through the tokens; --sc-radius-chip is the token
+   chips, badges, list rows, message cards and tabs take, with --sc-radius (or their pill) as the fallback. */
+/* Dialogs, menus and popovers take --sc-radius-dialog, the old --sc-radius-lg value by default; the demo look
+   leaves it alone, so they keep their radius. Fields take --sc-radius-field (4 px in the demo look). */
+:root { --sc-radius-dialog: 10px; }
+/* !important: theme.js writes a design system's --sc-radius and --sc-radius-lg inline on <html>, which would
+   otherwise beat this rule, so the demo look would keep the system's rounder corners. */
+html[data-sc-look="demo"] { --sc-radius: 4px !important; --sc-radius-lg: 0px !important; --sc-radius-chip: 0px !important; --sc-radius-field: 4px !important; }

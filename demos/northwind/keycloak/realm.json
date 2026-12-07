@@ -1,0 +1,86 @@
+{
+  "realm": "northwind",
+  "displayName": "Northwind",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "resetPasswordAllowed": false,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "nl",
+    "en"
+  ],
+  "defaultLocale": "en",
+  "users": [
+    {
+      "username": "olivia.brandt",
+      "firstName": "Olivia",
+      "lastName": "Brandt",
+      "email": "olivia@northwind-projects.test",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "tom.achterberg",
+      "firstName": "Tom",
+      "lastName": "Achterberg",
+      "email": "tom@northwind-projects.test",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "priya.raman",
+      "firstName": "Priya",
+      "lastName": "Raman",
+      "email": "priya@northwind-projects.test",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "nextcloud",
+      "name": "Nextcloud",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_NEXTCLOUD_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${NEXTCLOUD_URL}",
+      "baseUrl": "${NEXTCLOUD_URL}",
+      "redirectUris": [
+        "${NEXTCLOUD_URL}/*"
+      ],
+      "webOrigins": [
+        "${NEXTCLOUD_URL}"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "${NEXTCLOUD_URL}/*"
+      }
+    }
+  ]
+}

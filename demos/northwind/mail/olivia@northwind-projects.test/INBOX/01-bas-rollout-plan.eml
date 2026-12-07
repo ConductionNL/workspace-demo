@@ -1,0 +1,20 @@
+From: Bas Hendriks <bas.hendriks@minvoorbeeldzaken.example>
+To: Olivia Brandt <olivia@northwind-projects.test>
+Cc: Tom Achterberg <tom@northwind-projects.test>
+Subject: Rollout plan phase 2, Voorbeeldzaken
+Date: 7 days ago 09:12
+Message-ID: <northwind-rollout-1@workspace-demo.example>
+X-Demo-Read: yes
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Hi Olivia,
+
+Please find the rollout plan for phase 2 attached. We propose to start with the planning department: about 140 people, one floor, and a department head who wants to go first.
+
+The plan has the folder structure per project, the group names from our Keycloak and the dates we have in mind.
+
+Best regards,
+Bas Hendriks
+Projectleider, Ministerie van Voorbeeldzaken

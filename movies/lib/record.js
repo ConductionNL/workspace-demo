@@ -208,6 +208,10 @@ class Movie {
     this.name = path.basename(dir);
     this.config = JSON.parse(fs.readFileSync(path.join(dir, 'movie.json'), 'utf8'));
     this.lang = process.env.MOVIE_LANG || this.config.language;
+    // The window size: movie.json's "size" ({ width, height }) for a movie whose screens are
+    // drawn at another size (the Northwind stage's boards are 1440 x 900), else 1600 x 900.
+    // The cut fits a clip of another size into the frame, on the Conduction blue.
+    this.size = this.config.size ? { width: +this.config.size.width, height: +this.config.size.height } : SIZE;
     this.base = (process.env.MOVIE_BASE || this.config.url).replace(/\/$/, '');
     this.out = process.env.MOVIE_OUT || path.join(dir, '..', '..', 'out', 'movies', this.name);
     fs.mkdirSync(path.join(this.out, 'clips'), { recursive: true });
@@ -233,9 +237,9 @@ class Movie {
     const person = this.config.actors[who];
     if (!person) throw new Error(`movie.json has no actor ${who}`);
     const context = await this.browser.newContext({
-      viewport: SIZE,
+      viewport: this.size,
       locale: this.config.locale || 'nl-NL',
-      recordVideo: { dir: path.join(this.out, 'clips'), size: SIZE },
+      recordVideo: { dir: path.join(this.out, 'clips'), size: this.size },
       permissions: ['notifications'],
     });
     await context.addInitScript(fs.existsSync(CARD) ? { path: CARD } : { content: FALLBACK_CARD });
@@ -244,7 +248,7 @@ class Movie {
     await context.addInitScript({ content: CURSOR });
     const page = await context.newPage();
     page.movieWho = who;
-    page.movieMouse = { x: SIZE.width / 2, y: SIZE.height / 2 };
+    page.movieMouse = { x: this.size.width / 2, y: this.size.height / 2 };
     this.glideClicks(page);
     // A refused API call is logged with its status, so a step that silently did nothing shows why.
     page.on('response', (response) => {
@@ -617,7 +621,7 @@ class Movie {
       if ((await menu.getAttribute('aria-expanded').catch(() => null)) === 'true') await menu.click().catch(() => {});
       // The pointer glides there, so the next glide starts beside the page and not
       // on the waffle: the apps menu opens on hover and would cover what comes next.
-      const aside = { x: SIZE.width - 20, y: SIZE.height - 20 };
+      const aside = { x: this.size.width - 20, y: this.size.height - 20 };
       await this.glide(page, aside).catch(() => {});
       await page.mouse.click(aside.x, aside.y).catch(() => {});
       page.movieMouse = aside;
@@ -817,7 +821,8 @@ class Movie {
     if (this.browser) await this.browser.close();
     const file = path.join(this.out, 'marks.json');
     fs.writeFileSync(file, JSON.stringify({
-      movie: this.name, app: this.config.app, lang: this.lang, size: SIZE, clips, marks: this.marks, cards: this.cards, keeps: this.keeps, poster: this.posterAt,
+      movie: this.name, app: this.config.app, opening: this.config.opening, closing: this.config.closing,
+      lang: this.lang, size: this.size, clips, marks: this.marks, cards: this.cards, keeps: this.keeps, poster: this.posterAt,
     }, null, 1));
     log('marks', this.marks.length, 'cards', this.cards.length, 'written to', file);
     this.perf.slow.sort((a, b) => b.ms - a.ms);

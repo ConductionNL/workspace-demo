@@ -1,0 +1,15 @@
+From: Jana Köhler <jana.koehler@stadtwerke-kassel.de>
+To: Olivia Brandt <olivia@northwind-projects.test>
+Subject: Gantt export cuts off the last week
+Date: today 04:00
+Message-ID: <northwind-08-jana-gantt-export@workspace-demo.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Hello Olivia,
+
+The last week of the plan is missing on the PDF. We need the export for the board on Thursday. Your support colleague mentioned this is tracked as #58231, is there a workaround we can use until then?
+
+Kind regards,
+Jana
