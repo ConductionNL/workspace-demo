@@ -9,6 +9,7 @@
 // possible) and <out>.png, the poster.
 //
 //   node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--opening <name>] [--closing <name>] [--poster <s>] [--no-tighten]
+//                          [--music <preset> | --no-music] [--design-system <checkout>]
 //
 // --lang     the closing's language; default: the language marks.json was
 //            recorded in
@@ -27,6 +28,10 @@
 //            second or more in which nothing moves is cut down to a quarter
 //            of a second, except while a card is read or the script asked
 //            the viewer to look (tighten.js)
+// --music    a music preset in place of movie.json's "music" (music.js)
+// --no-music  cuts without the bed a movie.json "music" asks for
+// --design-system  the checkout whose scripts/films/score.mjs renders the
+//            bed; default: $DESIGN_SYSTEM, ./design-system, ~/ds-film
 const { execFileSync, spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
@@ -34,6 +39,7 @@ const path = require('path');
 const ffmpeg = require('ffmpeg-static');
 const tighten = require('./tighten');
 const { pieces } = require('./pieces');
+const music = require('./music');
 
 const W = 1600;
 const H = 900;
@@ -48,7 +54,7 @@ const ASSETS = path.join(__dirname, '..', 'assets');
 const argv = process.argv.slice(2);
 const opts = {};
 const files = [];
-const FLAGS = ['no-tighten'];
+const FLAGS = ['no-tighten', 'no-music'];
 for (let i = 0; i < argv.length; i++) {
   if (FLAGS.includes(argv[i].slice(2))) opts[argv[i].slice(2)] = true;
   else if (argv[i].startsWith('--')) opts[argv[i].slice(2)] = argv[++i];
@@ -56,7 +62,7 @@ for (let i = 0; i < argv.length; i++) {
 }
 const [marksFile, out] = files;
 if (!marksFile || !out) {
-  console.error('usage: node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--opening <name>] [--closing <name>] [--poster <s>] [--no-tighten]');
+  console.error('usage: node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--opening <name>] [--closing <name>] [--poster <s>] [--no-tighten] [--music <preset> | --no-music] [--design-system <checkout>]');
   process.exit(2);
 }
 
@@ -88,6 +94,8 @@ const { opening, closing } = pieces({
   opening: opts.opening || recording.opening || config.opening,
   closing: opts.closing || recording.closing || config.closing,
 });
+// The music bed under the body, when movie.json asks for one (music.js).
+const bedSpec = opts['no-music'] ? null : music.resolve(opts.music !== undefined ? opts.music : config.music);
 const click = path.join(ASSETS, 'click.wav');
 for (const f of [opening, closing, click]) {
   if (!fs.existsSync(f)) throw new Error(`missing ${f}; movies/assets/render.sh <design-system checkout> [${app} | --connect] renders it`);
@@ -163,11 +171,19 @@ try {
   const mixed = path.join(tmp, 'mix.m4a');
   const peakOf = (file) => +stderrOf(['-nostats', '-i', file, '-filter_complex', 'ebur128=peak=true', '-f', 'null', '-'])
     .split('Summary').pop().match(/Peak:\s*(-?[\d.]+|-inf)/)[1];
+  // The bed (music.js) goes in after the loudness pass, at its own level: the
+  // opening, the clicks and the closing are normalised exactly as without it,
+  // and a quiet bed is not lifted by loudnorm. It ducks under every click.
+  const bed = bedSpec ? music.render({ spec: bedSpec, body, tmp, ffmpeg, ds: music.designSystem(opts['design-system']) }) : null;
+  if (bed) console.error(`music: ${Math.ceil(body / (240 / bedSpec.bpm))} bars at ${bedSpec.bpm} BPM, the bed at ${bedSpec.level} LUFS, ducked under the clicks`);
   // The AAC encoder can overshoot the true peak; then the target goes down by the overshoot.
   let tp = TP;
   for (let attempt = 0; attempt < 3; attempt++) {
-    run(['-i', raw, '-af', `loudnorm=I=${LUFS}:TP=${tp}:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,aresample=48000`,
-      '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-t', String(total), mixed]);
+    const norm = `loudnorm=I=${LUFS}:TP=${tp}:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,aresample=48000`;
+    const sound = bed
+      ? ['-i', raw, '-i', bed, '-filter_complex', music.underGraph({ norm, start, total, spec: bedSpec }), '-map', '[a]']
+      : ['-i', raw, '-af', norm];
+    run([...sound, '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-t', String(total), mixed]);
     const peak = peakOf(mixed);
     if (!(peak > TP)) break;
     tp = +(tp - (peak - TP) - 0.1).toFixed(2);
