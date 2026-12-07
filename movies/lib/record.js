@@ -701,8 +701,17 @@ class Movie {
   async hideEditorTips(editor) {
     if (!editor) return;
     await editor.getByRole('button', { name: /^\s*(OK|Sluiten|Close|Begrepen|Got it)\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
-    await editor.evaluate(() => {
-      const hide = (el) => el && el.style.setProperty('display', 'none', 'important');
+    const hidden = await editor.evaluate(() => {
+      // Only small floating boxes go; the ribbon, menus and status bar stay.
+      const keep = '#toolbar, .toolbar, .ribtab, #left-menu, #right-menu, #statusbar, #editor_sdk, #app-title, #viewport';
+      const names = [];
+      const hide = (el) => {
+        if (!el || el.matches(keep) || el.querySelector(keep)) return;
+        const r = el.getBoundingClientRect();
+        if (r.width >= 500 || r.height >= 300) return;
+        el.style.setProperty('display', 'none', 'important');
+        names.push(`${el.tagName.toLowerCase()}.${String(el.className).trim().split(/\s+/).slice(0, 2).join('.')}`);
+      };
       document.querySelectorAll('[class*="tooltip"], [class*="tip-"], [class*="-tip"], [class*="balloon"], [class*="hint"]').forEach((el) => {
         const pos = getComputedStyle(el).position;
         if (pos === 'absolute' || pos === 'fixed') hide(el);
@@ -711,9 +720,11 @@ class Movie {
         if (!/^\s*(Nieuw|New)\b/.test(el.textContent || '') || el.children.length > 3) continue;
         let box = el;
         while (box && box !== document.body && !['absolute', 'fixed'].includes(getComputedStyle(box).position)) box = box.parentElement;
-        if (box && box !== document.body && box.getBoundingClientRect().width < 500) hide(box);
+        if (box && box !== document.body) hide(box);
       }
-    }).catch(() => {});
+      return names;
+    }).catch(() => []);
+    log(`editor tips hidden: ${hidden.length ? hidden.join(', ') : 'none'}`);
   }
 
   // Opens what a notification in the bell is about, by clicking it. False
