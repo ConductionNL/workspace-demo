@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Woo: Gemeente Zuiddrecht with its Woo publications in OpenCatalogi and
+# PortalIQ to build a public Woo portal on them. ./demo up woo, then open
+# http://localhost:8790. Keycloak runs next to it on :8792. Settings go in
+# demos/woo/.env (see .env.example there).
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down woo` throws it away and the next `up`
+# starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-woo-db:${TAG:-latest}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-woo:${TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8790}:80"
+    environment:
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud}
+      NEXTCLOUD_PORT: ${PORT:-8790}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8790}}
+      SNAPSHOT_LANGUAGE: en
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
+      OIDC_DISCOVERY_URI: http://keycloak:8080/realms/zuiddrecht/.well-known/openid-configuration
+      OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-zuiddrecht-nextcloud-secret}
+
+  # GreenMail, the demo's mail server (base/mail). Every person has a mailbox
+  # at their own address; the ones in demos/woo/mail start with mail in them.
+  # Internal only: nothing is published, and no mail goes out.
+  mail:
+    extends: {file: ../../base/mail/compose.yaml, service: mail}
+    volumes:
+      - ./mail:/demo-mail/mailboxes:ro
+
+  clamav:
+    extends: {file: ../../base/compose.yaml, service: clamav}
+
+  keycloak:
+    extends: {file: ../../base/compose.yaml, service: keycloak}
+    ports:
+      - "${KEYCLOAK_PORT:-8792}:8080"
+    environment:
+      KC_HOSTNAME: ${KEYCLOAK_URL:-http://localhost:${KEYCLOAK_PORT:-8792}}
+      KEYCLOAK_DEMO_PASSWORD: ${DEMO_PASSWORD:-Zuiddrecht-demo-2026!}
+      KEYCLOAK_NEXTCLOUD_SECRET: ${KEYCLOAK_CLIENT_SECRET:-zuiddrecht-nextcloud-secret}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8790}}
+    volumes:
+      - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}

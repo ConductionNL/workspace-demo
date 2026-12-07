@@ -1,0 +1,35 @@
+{
+	"timezone": "Europe/Amsterdam",
+	"calendarName": "Personal",
+	"calendars": {"vergunningen": "Team Permits"},
+	"weather": {"address": "Zuiddrecht", "lat": 51.8133, "lon": 4.6901, "altitude": 2},
+	"events": {
+		"pieter": [
+			{"day": 0, "start": "08:45", "end": "09:00", "title": "Stand-up permits team", "location": "Room 2.14"},
+			{"day": 0, "start": "11:00", "end": "12:00", "title": "Woo request Kerkstraat: documents with legal", "location": "Room 3.02", "description": "With Thomas Kuiper. Which of the 14 documents go into the decision, and what is redacted."},
+			{"day": 0, "start": "14:00", "end": "14:30", "title": "Call Femke de Ridder about her dormer window", "location": "Phone"},
+			{"day": 0, "start": "15:30", "end": "16:30", "title": "Check the Woo decisions before publication", "location": "Own desk"},
+			{"day": 1, "start": "10:00", "end": "11:00", "title": "Site visit Lindelaan 4, noise report", "location": "Lindelaan 4, Zuiddrecht"},
+			{"day": 2, "start": "09:30", "end": "11:00", "title": "Permits team meeting", "location": "Council chamber"},
+			{"day": 3, "start": "13:00", "end": "14:00", "title": "Demo of the new Woo publication page", "location": "Online"}
+		],
+		"marieke": [
+			{"day": 0, "start": "08:45", "end": "09:00", "title": "Stand-up permits team", "location": "Room 2.14"},
+			{"day": 0, "start": "10:30", "end": "11:00", "title": "One-to-one with Sanne", "location": "Room 2.10"},
+			{"day": 0, "start": "13:30", "end": "15:00", "title": "Hearing objection parking permit Voorstraat", "location": "Council chamber"},
+			{"day": 1, "start": "11:00", "end": "12:00", "title": "One-to-one with Hanneke", "location": "Room 4.01"},
+			{"day": 2, "start": "09:30", "end": "11:00", "title": "Permits team meeting", "location": "Council chamber"},
+			{"day": 1, "start": "09:00", "end": "10:00", "title": "Week start team Permits", "location": "City office, room 2.14", "calendar": "vergunningen"},
+			{"day": 2, "start": "09:30", "end": "10:30", "title": "Case meeting", "location": "Room 2.14 · agenda in the wiki", "calendar": "vergunningen"},
+			{"day": 3, "start": "14:00", "end": "15:30", "title": "Aesthetics committee", "location": "Council chamber · 6 files", "calendar": "vergunningen"},
+			{"day": 4, "start": "15:30", "end": "16:30", "title": "Cake: 1,000th environmental permit", "location": "Canteen", "calendar": "vergunningen"}
+		],
+		"sanne": [
+			{"day": 0, "start": "08:45", "end": "09:00", "title": "Stand-up permits team", "location": "Room 2.14"},
+			{"day": 0, "start": "10:30", "end": "11:00", "title": "One-to-one with Marieke", "location": "Room 2.10"},
+			{"day": 0, "start": "15:00", "end": "15:30", "title": "Call back Mrs El Idrissi about Esdoornlaan 3", "location": "Phone"},
+			{"day": 1, "start": "10:00", "end": "11:00", "title": "Site visit Lindelaan 4, noise report", "location": "Lindelaan 4, Zuiddrecht"},
+			{"day": 2, "start": "09:30", "end": "11:00", "title": "Permits team meeting", "location": "Council chamber"}
+		]
+	}
+}
