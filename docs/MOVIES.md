@@ -51,6 +51,7 @@ movies/
 The cut:
 
 - the opening (5.6 s), every mark in recording order, the closing (13.1 s) with the movie's `app` as its lead cell, in the movie's language. A closing that is not in `movies/assets/` yet is rendered first, from the design-system checkout in `DESIGN_SYSTEM` (default `~/ds-film`);
+- a movie can name its own pieces instead: `"opening": "opening-connect"` takes `movies/assets/opening-connect.mp4`, `"closing": "closing-connect"` takes `movies/assets/closing-connect.<lang>.mp4` (`movies/lib/pieces.js`; `movies/assets/render.sh <checkout> --connect` renders the Connect ones). A movie that names neither is cut exactly as before;
 - 1600 x 900 at 25 fps; a clip of another size is fitted and framed in the Conduction blue;
 - every still stretch of a second or more (nothing moves) cut down to a quarter of a second, except while a card is being read or the script asked the viewer to look; the cut prints how many seconds it removed, and `--no-tighten` keeps them;
 - a click under every caption card, at the moment the card appears;
