@@ -112,10 +112,12 @@ occ config:app:delete decidiq voter_token_secret
 # PortalIQ makes its session signing secret on install, encrypted the same
 # way; the first start of a container makes a new one (base/entrypoint.sh).
 occ config:app:delete portaliq jwt_signing_secret
-psql_nc -c 'DELETE FROM oc_openregister_tenant_keys'
+# A demo without OpenRegister (Northwind) has neither table, so each delete
+# runs only when its table exists.
+psql_nc -c "DO \$\$ BEGIN IF to_regclass('oc_openregister_tenant_keys') IS NOT NULL THEN DELETE FROM oc_openregister_tenant_keys; END IF; END \$\$"
 # Dossiq registers two API consumers for its development and test clients,
 # with credentials encrypted the same way. The demos do not use them.
-psql_nc -c "DELETE FROM oc_openregister_consumers WHERE name IN ('procest-admin', 'procest-limited')"
+psql_nc -c "DO \$\$ BEGIN IF to_regclass('oc_openregister_consumers') IS NOT NULL THEN DELETE FROM oc_openregister_consumers WHERE name IN ('procest-admin', 'procest-limited'); END IF; END \$\$"
 occ maintenance:update:htaccess
 # The running stack reaches the database by its service name.
 occ config:system:set dbhost --value=db
