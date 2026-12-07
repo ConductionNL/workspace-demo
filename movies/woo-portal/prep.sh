@@ -35,6 +35,13 @@ portal=$(call "$api/portal?slug=$slug" | first_id)
 # seed does this for images made after it).
 occ user:setting ilse.brouwer portaliq support-dialog-seen 1
 occ user:setting ilse.brouwer portaliq walkthrough_completed_version 999.0.0
+# The note reads its own preference, so it is set the way the note writes it,
+# as Ilse (portaliq tests/e2e/ci-seed.sh does the same for the admin).
+ilse_password=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["actors"]["ilse"]["password"])' "$here/movie.json")
+code=$(curl -sS -o /dev/null -w '%{http_code}' -u "ilse.brouwer:$ilse_password" -X PUT \
+    -H 'Content-Type: application/json' -H 'OCS-APIRequest: true' --data '{"value":"1"}' \
+    "$base/index.php/apps/portaliq/api/preferences/support-dialog-seen" || echo 000)
+echo "support note marked seen for Ilse: HTTP $code" >&2
 # The communications team administers the portal: it lists the portal for
 # them, and its pages are theirs to edit.
 call -o /dev/null -X PATCH "$api/portal/$portal" -d '{"status":"published","theme":"zuiddrecht","adminGroups":["zuiddrecht-communicatie"]}'
