@@ -1,0 +1,203 @@
+{
+ "movie": "op-connect",
+ "app": null,
+ "opening": "opening-connect",
+ "closing": "closing-connect",
+ "lang": "en",
+ "size": {
+  "width": 1440,
+  "height": 900
+ },
+ "clips": {
+  "olivia": "/home/runner/work/workspace-demo/workspace-demo/out/movies/op-connect/clips/page@f0c8d472dfc135b1dd2c43426ef6142d.webm",
+  "tom": "/home/runner/work/workspace-demo/workspace-demo/out/movies/op-connect/clips/page@46ef299af393c22f3be62ef704a03502.webm"
+ },
+ "marks": [
+  {
+   "who": "olivia",
+   "from": 2.224738355,
+   "to": 12.938515510999999
+  },
+  {
+   "who": "olivia",
+   "from": 14.67734311,
+   "to": 88.484429609
+  },
+  {
+   "who": "tom",
+   "from": 2.270036273999998,
+   "to": 13.268155330000008
+  },
+  {
+   "who": "tom",
+   "from": 14.903846550000003,
+   "to": 49.94932072599999
+  }
+ ],
+ "cards": [
+  {
+   "who": "olivia",
+   "t": 2.926,
+   "key": "login.start",
+   "hold": 4.784
+  },
+  {
+   "who": "olivia",
+   "t": 16.204,
+   "key": "login.home",
+   "hold": 5.237
+  },
+  {
+   "who": "olivia",
+   "t": 23.781,
+   "key": "mail.new",
+   "hold": 6.989
+  },
+  {
+   "who": "olivia",
+   "t": 33.72,
+   "key": "mail.read",
+   "hold": 6.637
+  },
+  {
+   "who": "olivia",
+   "t": 40.374,
+   "key": "link.open",
+   "hold": 4.886
+  },
+  {
+   "who": "olivia",
+   "t": 47.76,
+   "key": "link.pick",
+   "hold": 5.935
+  },
+  {
+   "who": "olivia",
+   "t": 56.839,
+   "key": "link.done",
+   "hold": 6.991
+  },
+  {
+   "who": "olivia",
+   "t": 65.052,
+   "key": "deck.create",
+   "hold": 6.286
+  },
+  {
+   "who": "olivia",
+   "t": 82.747,
+   "key": "deck.card",
+   "hold": 5.236
+  },
+  {
+   "who": "tom",
+   "t": 15.609,
+   "key": "op.open",
+   "hold": 5.138
+  },
+  {
+   "who": "tom",
+   "t": 21.741,
+   "key": "op.linked",
+   "hold": 5.943
+  },
+  {
+   "who": "tom",
+   "t": 31.948,
+   "key": "deck.move",
+   "hold": 4.19
+  },
+  {
+   "who": "tom",
+   "t": 43.396,
+   "key": "op.reflect",
+   "hold": 5.251
+  }
+ ],
+ "keeps": [
+  {
+   "who": "olivia",
+   "from": 2.325,
+   "to": 2.926
+  },
+  {
+   "who": "olivia",
+   "from": 14.777,
+   "to": 15.379
+  },
+  {
+   "who": "olivia",
+   "from": 23.152,
+   "to": 23.753
+  },
+  {
+   "who": "olivia",
+   "from": 32.382,
+   "to": 32.983
+  },
+  {
+   "who": "olivia",
+   "from": 45.155,
+   "to": 45.755
+  },
+  {
+   "who": "olivia",
+   "from": 55.301,
+   "to": 56.102
+  },
+  {
+   "who": "olivia",
+   "from": 72.948,
+   "to": 74.95
+  },
+  {
+   "who": "olivia",
+   "from": 76.098,
+   "to": 77.299
+  },
+  {
+   "who": "olivia",
+   "from": 80.296,
+   "to": 80.896
+  },
+  {
+   "who": "tom",
+   "from": 2.37,
+   "to": 2.97
+  },
+  {
+   "who": "tom",
+   "from": 15.004,
+   "to": 15.605
+  },
+  {
+   "who": "tom",
+   "from": 20.19,
+   "to": 20.79
+  },
+  {
+   "who": "tom",
+   "from": 31.271,
+   "to": 31.871
+  },
+  {
+   "who": "tom",
+   "from": 37.185,
+   "to": 38.386
+  },
+  {
+   "who": "tom",
+   "from": 41.877,
+   "to": 42.479
+  },
+  {
+   "who": "tom",
+   "from": 48.649,
+   "to": 49.449
+  }
+ ],
+ "poster": {
+  "who": "olivia",
+  "t": 21.441
+ }
+}
