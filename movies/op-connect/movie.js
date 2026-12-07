@@ -47,6 +47,9 @@ async function signIn(page, who, card) {
   if (card) await movie.card(page, card);
   await page.locator('#user').pressSequentially(user, { delay: 40 });
   await page.locator('#password').pressSequentially(password, { delay: 30 });
+  // The card is read before Sign in: the cut of the load starts no later than the card's reading
+  // end, so a card still being read would keep the blank page between login and stage on camera.
+  await movie.read(page);
   await movie.ready(page, {
     go: () => Promise.all([
       page.waitForURL((u) => u.pathname.startsWith(STAGE), { timeout: 60000 }),
