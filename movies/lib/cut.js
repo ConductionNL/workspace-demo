@@ -8,13 +8,18 @@
 // is 1600 x 900 at 25 fps. Writes <out>.mp4 (H.264 + AAC, under 16 MB where
 // possible) and <out>.png, the poster.
 //
-//   node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--poster <s>] [--no-tighten]
+//   node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--opening <name>] [--closing <name>] [--poster <s>] [--no-tighten]
 //
 // --lang     the closing's language; default: the language marks.json was
 //            recorded in
 // --app      the closing's lead cell, movies/assets/closing-<app>.<lang>.mp4
 //            (movies/assets/render.sh <checkout> <app> makes it); default:
 //            the app in marks.json, from movie.json
+// --opening  another opening, movies/assets/<name>.mp4; default: "opening"
+//            in marks.json or movie.json, else the house opening.mp4
+// --closing  another closing, movies/assets/<name>.<lang>.mp4, in place of
+//            the app's; default: "closing" in marks.json or movie.json
+//            (pieces.js). A movie that names neither is cut as before.
 // --poster   the poster frame, in seconds from the start of the movie;
 //            default: the moment movie.js marked with movie.poster(), or
 //            three seconds after the opening
@@ -28,6 +33,7 @@ const os = require('os');
 const path = require('path');
 const ffmpeg = require('ffmpeg-static');
 const tighten = require('./tighten');
+const { pieces } = require('./pieces');
 
 const W = 1600;
 const H = 900;
@@ -50,7 +56,7 @@ for (let i = 0; i < argv.length; i++) {
 }
 const [marksFile, out] = files;
 if (!marksFile || !out) {
-  console.error('usage: node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--poster <s>] [--no-tighten]');
+  console.error('usage: node movies/lib/cut.js <marks.json> <out.mp4> [--lang nl] [--app dossiq] [--opening <name>] [--closing <name>] [--poster <s>] [--no-tighten]');
   process.exit(2);
 }
 
@@ -71,12 +77,20 @@ const jsonOf = (text) => JSON.parse(text.slice(text.lastIndexOf('{'), text.lastI
 
 const recording = JSON.parse(fs.readFileSync(marksFile, 'utf8'));
 const lang = opts.lang || recording.lang || 'nl';
-const opening = path.join(ASSETS, 'opening.mp4');
 const app = opts.app || recording.app || 'openregister';
-const closing = path.join(ASSETS, `closing-${app}.${lang}.mp4`);
+// The movie's own opening and closing, when its movie.json names them (a
+// recording from before record.js wrote them into marks.json reads movie.json).
+let config = {};
+const movieJson = recording.movie && /^[a-z0-9-]+$/.test(recording.movie) ? path.join(__dirname, '..', recording.movie, 'movie.json') : null;
+if (movieJson && fs.existsSync(movieJson)) config = JSON.parse(fs.readFileSync(movieJson, 'utf8'));
+const { opening, closing } = pieces({
+  assets: ASSETS, lang, app,
+  opening: opts.opening || recording.opening || config.opening,
+  closing: opts.closing || recording.closing || config.closing,
+});
 const click = path.join(ASSETS, 'click.wav');
 for (const f of [opening, closing, click]) {
-  if (!fs.existsSync(f)) throw new Error(`missing ${f}; movies/assets/render.sh <design-system checkout> ${app} renders a closing`);
+  if (!fs.existsSync(f)) throw new Error(`missing ${f}; movies/assets/render.sh <design-system checkout> [${app} | --connect] renders it`);
 }
 const clips = Object.entries(recording.clips).filter(([, f]) => f);
 for (const [, f] of clips) if (!fs.existsSync(f)) throw new Error(`missing clip ${f}`);
