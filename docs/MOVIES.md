@@ -37,7 +37,7 @@ The command:
 4. runs `movie.js`, which records one clip per actor in `out/movies/<name>/clips` and writes `out/movies/<name>/marks.json`;
 5. cuts `out/movies/<name>.mp4` and its poster `out/movies/<name>.png` with `movies/lib/cut.js`.
 
-A movie in another language than its own goes to `out/movies/<name>.<lang>.mp4`. The KVK run takes about fifteen minutes, most of it the reset and Euro-Office warming up.
+A movie in another language than its own goes to `out/movies/<name>.<lang>.mp4`. On a GitHub runner the Image workflow records it with `-f movie=<name> -f movie_lang=<lang>` (for example `-f movie=op-connect -f movie_lang=nl`); its pull request then carries `docs/movies/<name>-movie.<lang>.mp4`. The KVK run takes about fifteen minutes, most of it the reset and Euro-Office warming up.
 
 When a recording stops, `out/movies/<name>/record.log` says at which step, and `stopped-<actor>.png` and `failed-<step>.png` show the screen at that moment.
 
