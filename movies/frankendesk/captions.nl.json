@@ -1,0 +1,219 @@
+{
+  "login": {
+    "start": {
+      "text": "La Frankendesk: werken vanuit de mailbox",
+      "icon": "government"
+    }
+  },
+  "mail": {
+    "inbox": {
+      "text": "Inês begint haar dag in de mailbox",
+      "icon": "inbox"
+    },
+    "read": {
+      "text": "Anneli stuurt het concept voor het flexplekbeleid en wil voor vrijdag reacties",
+      "icon": "read"
+    }
+  },
+  "link": {
+    "panel": {
+      "text": "Onder Connections zoekt Inês de zaak bij deze mail",
+      "icon": "search",
+      "target": ".or-mail-sidebar"
+    },
+    "done": {
+      "text": "De mail hangt nu aan zaak 2026-0421, het flexplekbeleid",
+      "icon": "link",
+      "target": ".or-mail-object-card"
+    }
+  },
+  "note": {
+    "add": {
+      "text": "Vanuit de mail zet Inês een notitie op de zaak",
+      "icon": "note"
+    }
+  },
+  "task": {
+    "add": {
+      "text": "En een taak met een deadline: Anneli wil voor vrijdag reacties",
+      "icon": "deadline"
+    },
+    "assign": {
+      "text": "Ze wijst de taak aan zichzelf toe, in haar eigen takenlijst",
+      "icon": "person",
+      "target": "[data-testid=or-add-to-item-assignee]"
+    }
+  },
+  "card": {
+    "add": {
+      "text": "Het werk zelf komt als kaart op het bord Hot-desking policy",
+      "icon": "deck"
+    },
+    "done": {
+      "text": "Notitie, taak en kaart, allemaal vanuit één mail",
+      "icon": "mail",
+      "target": ".or-mail-object-card"
+    }
+  },
+  "deck": {
+    "board": {
+      "text": "Het bord Hot-desking policy in Deck, met de nieuwe kaart bij Incoming",
+      "icon": "deck",
+      "target": "[data-cy-stack=\"Incoming\"]"
+    },
+    "card": {
+      "text": "De kaart verwijst terug naar de mail",
+      "icon": "link",
+      "target": ".app-sidebar"
+    },
+    "start": {
+      "text": "Inês pakt de kaart op",
+      "icon": "take",
+      "target": "[data-cy-stack=\"In progress\"]"
+    },
+    "decision": {
+      "text": "De nota is geschreven: de kaart gaat naar For decision",
+      "icon": "move",
+      "target": "[data-cy-stack=\"For decision\"]"
+    },
+    "done": {
+      "text": "Het beleid is vastgesteld: de kaart gaat naar Done",
+      "icon": "done",
+      "target": "[data-cy-stack=\"Done\"]"
+    }
+  },
+  "case": {
+    "open": {
+      "text": "Zaak 2026-0421 in Dossiq: het flexplekbeleid voor het Joint Office",
+      "icon": "case"
+    },
+    "note": {
+      "text": "De notitie uit de mail staat bij de zaak",
+      "icon": "note"
+    }
+  },
+  "document": {
+    "open": {
+      "text": "Inês schrijft een nota voor deze zaak",
+      "icon": "new-document"
+    },
+    "type": {
+      "text": "Het zaaktype geeft het sjabloon: een nota met kernpunten en goedkeuringen",
+      "icon": "template"
+    },
+    "editor": {
+      "text": "De nota in Euro-Office, direct in de browser",
+      "icon": "document"
+    },
+    "typed": {
+      "text": "Ze schrijft de vrijgaveregel voor flexplekken in de nota; die staat meteen in de zaak",
+      "icon": "write"
+    }
+  },
+  "decision": {
+    "list": {
+      "text": "In Decidiq staat het besluit over het beleid klaar",
+      "icon": "decision"
+    },
+    "open": {
+      "text": "Het besluit hoort bij de zaak en de nota",
+      "icon": "link"
+    },
+    "route": {
+      "text": "Inês biedt de nota ter goedkeuring aan",
+      "icon": "send",
+      "target": "[data-testid=decision-send-for-approval]"
+    },
+    "send": {
+      "text": "Langs de route: eerst juridisch advies, dan geeft het unithoofd akkoord",
+      "icon": "route"
+    },
+    "sent": {
+      "text": "De route loopt, juridisch advies is als eerste aan de beurt",
+      "icon": "route"
+    },
+    "done": {
+      "text": "Twee van twee fasen besloten: het beleid is vastgesteld",
+      "icon": "done",
+      "target": "[data-testid=route-progress]"
+    }
+  },
+  "advice": {
+    "notified": {
+      "text": "Matteo krijgt meteen een melding in zijn browser",
+      "icon": "bell"
+    },
+    "task": {
+      "text": "Op zijn Today staat de taak al onder My tasks",
+      "icon": "task"
+    },
+    "bell": {
+      "text": "Dezelfde melding wacht onder de bel",
+      "icon": "bell"
+    },
+    "open": {
+      "text": "Het juridisch advies is aan hem toegewezen",
+      "icon": "person",
+      "target": ".notification"
+    },
+    "done": {
+      "text": "Matteo keurt goed, rechtstreeks vanuit de melding",
+      "icon": "approve"
+    }
+  },
+  "decide": {
+    "notified": {
+      "text": "Dan is het unithoofd aan de beurt: Lukas krijgt meteen een melding",
+      "icon": "bell"
+    },
+    "task": {
+      "text": "Het akkoord staat onder zijn My tasks",
+      "icon": "task"
+    },
+    "bell": {
+      "text": "Lukas opent de bel",
+      "icon": "bell"
+    },
+    "open": {
+      "text": "Het akkoord van het unithoofd ligt bij hem",
+      "icon": "sign",
+      "target": ".notification"
+    },
+    "done": {
+      "text": "Akkoord gegeven, zonder een ander scherm te openen",
+      "icon": "done"
+    }
+  },
+  "today": {
+    "start": {
+      "text": "Terug op Today ziet Inês alles weer bij elkaar",
+      "icon": "dashboard"
+    },
+    "tasks": {
+      "text": "Haar taak uit de mail",
+      "icon": "task"
+    },
+    "notes": {
+      "text": "Haar notitie bij de mail, met de zaak erbij",
+      "icon": "note"
+    },
+    "deck": {
+      "text": "De kaart op het bord Hot-desking policy",
+      "icon": "deck"
+    },
+    "decisions": {
+      "text": "En haar stuk ter besluitvorming: vastgesteld",
+      "icon": "decision"
+    }
+  },
+  "team": {
+    "decisions": {
+      "text": "Lukas ziet op de pagina Digital policy unit de besluiten van zijn unit",
+      "icon": "team"
+    },
+    "end": {
+      "text": "Werken vanuit de mailbox: van mail tot besluit",
+      "icon": "mail"
+    }
+  }
+}

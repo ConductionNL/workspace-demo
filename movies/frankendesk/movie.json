@@ -24,7 +24,7 @@
   "reset": ["--with", "office", "--lang", "en"],
   "url": "http://localhost:8700",
   "language": "en",
-  "languages": ["en"],
+  "languages": ["en", "nl"],
   "locale": "en-GB",
   "actors": {
     "ines": { "name": "Inês Carvalho", "role": "Adviser on shared workplaces, Digital policy unit", "user": "ines", "password": "Frankendesk-demo-2026!" },
