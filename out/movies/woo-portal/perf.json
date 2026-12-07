@@ -1,0 +1,369 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "ilse",
+   "seconds": 18.996
+  },
+  {
+   "step": "open",
+   "who": "ilse",
+   "seconds": 37.245
+  },
+  {
+   "step": "build",
+   "who": "ilse",
+   "seconds": 48.382
+  },
+  {
+   "step": "arrange",
+   "who": "ilse",
+   "seconds": 19.002
+  },
+  {
+   "step": "search-block",
+   "who": "ilse",
+   "seconds": 8.813
+  },
+  {
+   "step": "publish",
+   "who": "ilse",
+   "seconds": 21.072
+  },
+  {
+   "step": "resident",
+   "who": "henk",
+   "seconds": 18.129
+  },
+  {
+   "step": "search",
+   "who": "henk",
+   "seconds": 37.41
+  },
+  {
+   "step": "decision",
+   "who": "henk",
+   "seconds": 49.882
+  }
+ ],
+ "slow": [
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1408,
+   "method": "GET",
+   "path": "/avatar/admin/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1081,
+   "method": "GET",
+   "path": "/avatar/communicatie/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1072,
+   "method": "GET",
+   "path": "/avatar/sanne.devries/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1055,
+   "method": "GET",
+   "path": "/avatar/sanne/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1016,
+   "method": "GET",
+   "path": "/avatar/samira.haddou/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1010,
+   "method": "GET",
+   "path": "/avatar/ruud.hendriks/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1003,
+   "method": "GET",
+   "path": "/avatar/pipelinq-berichten/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 999,
+   "method": "GET",
+   "path": "/avatar/sanne.bakker/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 993,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 993,
+   "method": "GET",
+   "path": "/avatar/pipelinq-portal/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 967,
+   "method": "GET",
+   "path": "/avatar/pieter/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 887,
+   "method": "GET",
+   "path": "/avatar/pieter.bos/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 878,
+   "method": "GET",
+   "path": "/avatar/petra.vandijk/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 876,
+   "method": "GET",
+   "path": "/avatar/noor.yilmaz/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 867,
+   "method": "GET",
+   "path": "/avatar/mehmet.yildiz/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 860,
+   "method": "GET",
+   "path": "/avatar/nieuw/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 845,
+   "method": "GET",
+   "path": "/avatar/marloes.bakker/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 770,
+   "method": "GET",
+   "path": "/avatar/mark.visser/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 762,
+   "method": "GET",
+   "path": "/avatar/marieke.visser/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 758,
+   "method": "GET",
+   "path": "/avatar/marieke/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 754,
+   "method": "GET",
+   "path": "/avatar/marja.verbeek/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 748,
+   "method": "GET",
+   "path": "/avatar/marleen.postma/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 726,
+   "method": "GET",
+   "path": "/avatar/lotte/128"
+  },
+  {
+   "who": "ilse",
+   "step": "search-block",
+   "ms": 658,
+   "method": "GET",
+   "path": "/index.php/apps/opencatalogi/api/federation/publications?_limit=10&_page=1&_facets%5BresultType%5D%5Btype%5D=terms&_facets%5BwooCategory..."
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 654,
+   "method": "GET",
+   "path": "/avatar/linda.bakker/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 652,
+   "method": "GET",
+   "path": "/avatar/lotte.mulder/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 635,
+   "method": "GET",
+   "path": "/avatar/lars.dekoning/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 624,
+   "method": "GET",
+   "path": "/avatar/kees/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 605,
+   "method": "GET",
+   "path": "/avatar/karin.verbeek/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 565,
+   "method": "GET",
+   "path": "/avatar/karin.smit/128"
+  },
+  {
+   "who": "henk",
+   "step": "search",
+   "ms": 557,
+   "method": "GET",
+   "path": "/index.php/apps/opencatalogi/api/federation/publications?_limit=10&_page=1&_search=fietspad&_content=true&_fuzzy=true&_facets%5BresultTy..."
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 554,
+   "method": "GET",
+   "path": "/avatar/joost.vanleeuwen/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 547,
+   "method": "GET",
+   "path": "/avatar/joris.bakker/128"
+  },
+  {
+   "who": "henk",
+   "step": "search",
+   "ms": 530,
+   "method": "GET",
+   "path": "/index.php/apps/opencatalogi/api/federation/publications?_search=fietspad&_limit=5&_page=1&_fields=name%2Ctitle%2CresultType%2C%40self"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 518,
+   "method": "GET",
+   "path": "/avatar/janwillem.vanderberg/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 500,
+   "method": "GET",
+   "path": "/avatar/jamal.ouali/128"
+  }
+ ],
+ "failed": [
+  {
+   "who": "ilse",
+   "step": "open",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/portaliq/api/setup/status",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen\"}"
+  },
+  {
+   "who": "ilse",
+   "step": "open",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/portaliq/api/overview/availability",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder zijn\"}"
+  },
+  {
+   "who": "ilse",
+   "step": "open",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/portaliq/api/overview/traffic",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder zijn\"}"
+  },
+  {
+   "who": "ilse",
+   "step": "open",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/portaliq/api/overview/availability",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder zijn\"}"
+  },
+  {
+   "who": "ilse",
+   "step": "open",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/portaliq/portal/c01c8cef-c033-46d8-b705-8ba9b77e9fa3/folder",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/portaliq\\/portal\\/c01c8cef-c033-46d8-b705-8ba9b77e9fa3\\/folder\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "henk",
+   "step": "decision",
+   "status": 401,
+   "method": "GET",
+   "path": "/apps/portaliq/api/cms/editing-context",
+   "body": ""
+  },
+  {
+   "who": "henk",
+   "step": "decision",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/portaliq/api/content/page",
+   "body": ""
+  },
+  {
+   "who": "henk",
+   "step": "decision",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/files_pdfviewer/js/pdfjs/web/locale/locale.json",
+   "body": ""
+  }
+ ]
+}
