@@ -703,10 +703,12 @@ class Movie {
     await editor.getByRole('button', { name: /^\s*(OK|Sluiten|Close|Begrepen|Got it)\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
     const hidden = await editor.evaluate(() => {
       // Only small floating boxes go; the ribbon, menus and status bar stay.
-      const keep = '#toolbar, .toolbar, .ribtab, #left-menu, #right-menu, #statusbar, #editor_sdk, #app-title, #viewport';
+      const keep = '[id*="toolbar"], [class*="toolbar"], .ribtab, #left-menu, #right-menu, #statusbar, #editor_sdk, #app-title, #viewport';
       const names = [];
       const hide = (el) => {
         if (!el || el.matches(keep) || el.querySelector(keep)) return;
+        // Inside the ribbon only a tip itself goes, never a panel or section.
+        if (el.closest(keep) && !/tip|balloon/i.test(String(el.className))) return;
         const r = el.getBoundingClientRect();
         if (r.width >= 500 || r.height >= 300) return;
         el.style.setProperty('display', 'none', 'important');
