@@ -1,0 +1,28 @@
+{
+  "title": "One mail, one work package, one card",
+  "description": "Olivia links Bas's mail to its OpenProject work package and makes a Deck card from it; Tom sees both in OpenProject and moves the card",
+  "setup": "northwind",
+  "demo": "northwind",
+  "app": null,
+  "opening": "opening-connect",
+  "closing": "closing-connect",
+  "size": { "width": 1440, "height": 900 },
+  "icon": "conduction",
+  "icons": {
+    "login": "conduction",
+    "mail": "mail",
+    "link": "link",
+    "deck": "deck",
+    "op": "task"
+  },
+  "reset": ["--lang", "en"],
+  "url": "http://localhost:8800",
+  "stage": "/stage/",
+  "language": "en",
+  "languages": ["en", "nl"],
+  "locale": "en-GB",
+  "actors": {
+    "olivia": { "name": "Olivia Brandt", "role": "Delivery lead, Northwind", "user": "olivia.brandt", "password": "Northwind-demo-2026!" },
+    "tom": { "name": "Tom Achterberg", "role": "Integration engineer, Northwind", "user": "tom.achterberg", "password": "Northwind-demo-2026!" }
+  }
+}
