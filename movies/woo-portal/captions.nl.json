@@ -1,0 +1,40 @@
+{
+  "login": {
+    "start": { "text": "Ilse Brouwer, webredacteur bij Gemeente Zuiddrecht, bouwt vandaag het Woo-portaal", "icon": "login" }
+  },
+  "open": {
+    "app": "Ze opent PortalIQ, waar de portalen van de gemeente staan",
+    "portal": "Het portaal Woo-publicaties Zuiddrecht staat klaar, nog zonder inhoud",
+    "page": "De startpagina is leeg. Ilse opent hem in de editor"
+  },
+  "build": {
+    "palette": { "text": "Blok toevoegen opent het palet naast de pagina", "target": "[data-testid=widget-palette]" },
+    "heading": "Ze zoekt een kop en sleept die naar de pagina",
+    "headingText": "Rechts geeft ze de kop zijn tekst",
+    "paragraph": "Dan een alinea die uitlegt wat inwoners hier vinden",
+    "links": "En een lijst met links naar wat veel gezocht wordt",
+    "search": "Het zoekblok van OpenCatalogi doorzoekt alle Woo-publicaties van de gemeente"
+  },
+  "arrange": {
+    "move": "Een blok verplaatst ze aan de titelbalk",
+    "resize": "Aan de hoek maakt ze het breder",
+    "undo": "Een stap terug kan altijd, en weer vooruit"
+  },
+  "publish": {
+    "draft": "Eerst een concept: de live pagina verandert dan nog niet",
+    "go": "Dan publiceert ze de pagina",
+    "done": "De startpagina van het Woo-portaal staat live"
+  },
+  "resident": {
+    "home": "Henk opent het portaal, zonder in te loggen"
+  },
+  "search": {
+    "type": "Hij zoekt op fietspad",
+    "results": "Alles wat de gemeente over het fietspad aan de Lindelaan publiceerde",
+    "filter": "Met de Woo-categorie houdt hij alleen de vergaderstukken van de raad over"
+  },
+  "decision": {
+    "open": "Het raadsbesluit over het geld voor de verlichting",
+    "pdf": "Met het besluit zelf als pdf, voor iedereen te lezen"
+  }
+}

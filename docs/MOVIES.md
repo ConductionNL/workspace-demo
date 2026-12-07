@@ -6,6 +6,19 @@ SPDX-License-Identifier: EUPL-1.2
 
 Every demo can have a movie: a real run through the demo, recorded in the browser, with a caption card per step. The Conduction opening goes in front and the Built on Nextcloud closing goes behind. A movie is a script, so when the demo changes you record it again with one command.
 
+## The movies
+
+| Movie | Setup | What happens |
+|---|---|---|
+| `zuiddrecht` | municipality | Lars turns the alderman's mail into a case, writes the advice, and the college decides |
+| `baarn` | municipality, in the Baarn house style | The Zuiddrecht movie in Baarn's house style |
+| `kvk` | public-body | Sanne registers Fenna's bakery from her mail, and Fenna reports the bakery's move in Mijn KVK |
+| `ministry` | ministry | Wouter puts a note, a task and a Deck card on a mail, writes the policy note and sends it along an approval route |
+| `frankendesk` | frankendesk | Inês does the same in La Suite's design language, in English |
+| `woo-portal` | woo | Ilse builds the Woo portal's home page from an empty page in PortalIQ's editor and publishes it; a resident searches it, filters on a Woo category and opens a decision with its PDF |
+
+The `woo-portal` movie needs a portal, and adding one is for an administrator in PortalIQ. Its `prep.sh` adds "Woo-publicaties Zuiddrecht" off camera, with an empty home page and the `/publicatie` page every portal needs. Ilse, a web editor, builds the home page on camera.
+
 ## Remake a movie
 
 ```bash

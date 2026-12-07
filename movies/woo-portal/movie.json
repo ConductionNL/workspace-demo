@@ -1,0 +1,27 @@
+{
+  "title": "Woo: een portaal bouwen vanaf een lege pagina",
+  "description": "Ilse builds the Woo portal of Zuiddrecht from an empty page in PortalIQ's editor and publishes it, and a resident searches it, filters on a Woo category and opens a decision with its PDF",
+  "setup": "woo",
+  "demo": "woo",
+  "app": "portaliq",
+  "icon": "conduction",
+  "icons": {
+    "login": "conduction",
+    "open": "portaliq",
+    "build": "portaliq",
+    "arrange": "portaliq",
+    "publish": "portaliq",
+    "resident": "portaliq",
+    "search": "portaliq",
+    "decision": "portaliq"
+  },
+  "reset": ["--lang", "nl"],
+  "url": "http://localhost:8790",
+  "language": "nl",
+  "languages": ["nl"],
+  "locale": "nl-NL",
+  "actors": {
+    "ilse": { "name": "Ilse Brouwer", "role": "Webredacteur, Gemeente Zuiddrecht", "user": "ilse.brouwer", "password": "Zuiddrecht-demo-2026!" },
+    "henk": { "name": "Henk Bakker", "role": "Inwoner van Zuiddrecht" }
+  }
+}
