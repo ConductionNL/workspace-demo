@@ -5,11 +5,12 @@
 # Renders the opening, the closings and the card click with the Conduction
 # film engine, from a checkout of ConductionNL/design-system:
 #
-#   movies/assets/render.sh [design-system checkout] [app ...]
+#   movies/assets/render.sh [design-system checkout] [app ... | --connect]
 #
 #   With no app: everything, with the closings of every app a movie.json
 #   names. With apps: only the closings of those apps (the movie's `app`).
-#   The checkout defaults to ~/ds-film.
+#   With --connect: only the Connect pieces below. The checkout defaults
+#   to ~/ds-film.
 #
 # opening.mp4             the Conduction opening (3 bars, never voiced), with
 #                         the handover, so it ends on the plain field
@@ -17,6 +18,13 @@
 #                         the install board, in Dutch
 # closing-<app>.en.mp4    the same in English
 # click.wav               the house click, unnormalised, laid under every card
+# opening-connect.mp4     the Connect intro (concept C1, the bridge between
+#                         Nextcloud and OpenProject), with the handover
+# closing-connect.en.mp4  the Connect closing: the bridge held, one line and
+# closing-connect.nl.mp4  conduction.nl, in English and in Dutch (?nl)
+#
+# A movie picks the Connect pieces in its movie.json ("opening" and
+# "closing"); cut.js reads them.
 #
 # All at 1600 x 900, 25 fps, H.264 + AAC, the sound mixed by the engine's
 # score.mjs to -14 LUFS with the true peak at -1.5 dBTP. README.md records
@@ -29,7 +37,11 @@ ds=$(cd "${1:-$HOME/ds-film}" && pwd)
 shift || true
 apps=("$@")
 everything=no
-if [ ${#apps[@]} -eq 0 ]; then
+connect=no
+if [ "${apps[0]:-}" = --connect ]; then
+    connect=yes
+    apps=()
+elif [ ${#apps[@]} -eq 0 ]; then
     everything=yes
     mapfile -t apps < <(cd "$movies" && node -e "const fs = require('fs'); const s = new Set(); for (const d of fs.readdirSync('.')) { try { s.add(require('./' + d + '/movie.json').app) } catch (e) {} } console.log([...s].filter(Boolean).join('\\n'))")
 fi
@@ -111,6 +123,14 @@ render() {
     echo "$name: kept at $i LUFS, $peak dBTP" >&2
 }
 
+# The Connect pieces (films about Nextcloud and OpenProject): the intro is
+# concept C1 with its handover; the closing has its own Dutch line under ?nl.
+if [ "$everything" = yes ] || [ "$connect" = yes ]; then
+    render 'preview/films/opening-connect/index.html?c=C1&handover' "$here/opening-connect.mp4"
+    render 'preview/films/closing-connect/index.html?nl' "$here/closing-connect.nl.mp4"
+    render 'preview/films/closing-connect/index.html' "$here/closing-connect.en.mp4"
+fi
+[ "$connect" = no ] || { echo "Rendered opening-connect.mp4 and closing-connect.{en,nl}.mp4 in $here"; exit 0; }
 if [ "$everything" = yes ]; then
     render 'preview/films/opening/index.html?handover' "$here/opening.mp4"
 fi
