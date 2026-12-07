@@ -368,8 +368,8 @@ async function act(page, choice, reason, card, outcome = '') {
 // header shows it as a button, or under Meer when the header is full.
 async function claim(page) {
   await headerReport(page, 'before claim');
-  const claimed = page.waitForResponse((r) => r.request().method() === 'POST' && /\/claim(\?|$)|\/actions\/claim(\?|$)/.test(new URL(r.url()).pathname), { timeout: 30000 })
-    .then((r) => log('claim: POST', r.status(), new URL(r.url()).pathname), () => log('claim: no claim request within 30 s'));
+  const claimed = page.waitForResponse((r) => r.request().method() === 'POST' && /\/claim(\?|$)|\/actions\/claim(\?|$)/.test(new URL(r.url()).pathname), { timeout: 60000 })
+    .then((r) => log('claim: POST', r.status(), new URL(r.url()).pathname), () => log('claim: no claim request within 60 s'));
   const button = page.getByRole('button', { name: 'Oppakken', exact: true }).filter({ visible: true }).first();
   if (await movie.appears(button, 8000)) {
     log('claim: Oppakken on the header');
@@ -412,7 +412,11 @@ async function headerReport(page, when) {
 // (the still wait is cut short) and keeps the new status in view.
 async function watchStatus(page, card, expect) {
   await movie.card(page, card, 500);
-  await page.getByText(expect).first().waitFor({ timeout: 40000 }).catch(() => log('status not seen:', expect));
+  // The record head's badge carries the status as the portal shows it (its
+  // public label); the page reads the case again every caseRefreshSeconds.
+  const badge = page.locator('[data-testid=record-head-badge]').filter({ hasText: expect }).first();
+  await badge.or(page.getByText(expect, { exact: true }).first()).first().waitFor({ timeout: 45000 })
+    .then(() => log('status seen:', expect), () => log('status not seen:', expect));
   await movie.look(page, 2000);
 }
 
@@ -444,7 +448,7 @@ async function watchStatus(page, card, expect) {
       await act(sanne, 'Controle afronden', 'Nieuw adres bestaat in de BAG: Korenmolenstraat 8, Amersfoort.', 'handle.check');
       await act(sanne, 'Verhuizing inschrijven', 'Verhuizing ingeschreven per de opgegeven datum.', 'handle.register', 'Verhuisd');
     });
-    await movie.shot('fenna', () => watchStatus(fenna, 'follow.done', 'Afgehandeld'));
+    await movie.shot('fenna', () => watchStatus(fenna, 'follow.done', 'Afgerond'));
   } catch (e) {
     failed = true;
     log('stopped', e.message.split('\n')[0]);
