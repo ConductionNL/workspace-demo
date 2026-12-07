@@ -122,6 +122,10 @@
       "text": "At KVK, the move lands in team Registration's work queue",
       "icon": "queue"
     },
+    "claim": {
+      "text": "Sanne picks up the move and becomes its handler",
+      "icon": "take"
+    },
     "take": {
       "text": "Sanne takes the case on",
       "icon": "take"
