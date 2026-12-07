@@ -1,0 +1,198 @@
+{
+ "movie": "op-connect",
+ "app": null,
+ "opening": "opening-connect",
+ "closing": "closing-connect",
+ "lang": "nl",
+ "size": {
+  "width": 1440,
+  "height": 900
+ },
+ "clips": {
+  "wouter": "/home/runner/work/workspace-demo/workspace-demo/out/movies/op-connect/clips/page@6989b6a3e4e9e5ac654d634a0d9613a8.webm",
+  "jesse": "/home/runner/work/workspace-demo/workspace-demo/out/movies/op-connect/clips/page@23c2ea172c949906198cbbb701207f0a.webm"
+ },
+ "marks": [
+  {
+   "who": "wouter",
+   "from": 2.5566767229999994,
+   "to": 17.681545004
+  },
+  {
+   "who": "wouter",
+   "from": 24.599406295999998,
+   "to": 95.81444469
+  },
+  {
+   "who": "jesse",
+   "from": 15.857539296999995,
+   "to": 49.95674203699999
+  }
+ ],
+ "cards": [
+  {
+   "who": "wouter",
+   "t": 3.258,
+   "key": "login.start",
+   "hold": 5.491
+  },
+  {
+   "who": "wouter",
+   "t": 26.069,
+   "key": "login.home",
+   "hold": 4.886
+  },
+  {
+   "who": "wouter",
+   "t": 33.299,
+   "key": "mail.new",
+   "hold": 6.288
+  },
+  {
+   "who": "wouter",
+   "t": 42.532,
+   "key": "mail.read",
+   "hold": 6.985
+  },
+  {
+   "who": "wouter",
+   "t": 49.565,
+   "key": "link.open",
+   "hold": 5.935
+  },
+  {
+   "who": "wouter",
+   "t": 57.221,
+   "key": "link.pick",
+   "hold": 5.236
+  },
+  {
+   "who": "wouter",
+   "t": 65.548,
+   "key": "link.done",
+   "hold": 5.936
+  },
+  {
+   "who": "wouter",
+   "t": 72.733,
+   "key": "deck.create",
+   "hold": 5.585
+  },
+  {
+   "who": "wouter",
+   "t": 89.728,
+   "key": "deck.card",
+   "hold": 5.586
+  },
+  {
+   "who": "jesse",
+   "t": 16.158,
+   "key": "op.open",
+   "hold": 4.446
+  },
+  {
+   "who": "jesse",
+   "t": 21.781,
+   "key": "op.linked",
+   "hold": 5.595
+  },
+  {
+   "who": "jesse",
+   "t": 31.726,
+   "key": "deck.move",
+   "hold": 4.188
+  },
+  {
+   "who": "jesse",
+   "t": 43.412,
+   "key": "op.reflect",
+   "hold": 5.243
+  }
+ ],
+ "keeps": [
+  {
+   "who": "wouter",
+   "from": 2.657,
+   "to": 3.258
+  },
+  {
+   "who": "wouter",
+   "from": 24.699,
+   "to": 25.301
+  },
+  {
+   "who": "wouter",
+   "from": 32.668,
+   "to": 33.269
+  },
+  {
+   "who": "wouter",
+   "from": 41.201,
+   "to": 41.802
+  },
+  {
+   "who": "wouter",
+   "from": 54.89,
+   "to": 55.491
+  },
+  {
+   "who": "wouter",
+   "from": 64.034,
+   "to": 64.834
+  },
+  {
+   "who": "wouter",
+   "from": 79.916,
+   "to": 81.917
+  },
+  {
+   "who": "wouter",
+   "from": 83.098,
+   "to": 84.3
+  },
+  {
+   "who": "wouter",
+   "from": 87.28,
+   "to": 87.882
+  },
+  {
+   "who": "jesse",
+   "from": 2.533,
+   "to": 3.133
+  },
+  {
+   "who": "jesse",
+   "from": 15.545,
+   "to": 16.145
+  },
+  {
+   "who": "jesse",
+   "from": 20.255,
+   "to": 20.854
+  },
+  {
+   "who": "jesse",
+   "from": 31.069,
+   "to": 31.67
+  },
+  {
+   "who": "jesse",
+   "from": 37.051,
+   "to": 38.251
+  },
+  {
+   "who": "jesse",
+   "from": 41.862,
+   "to": 42.463
+  },
+  {
+   "who": "jesse",
+   "from": 48.655,
+   "to": 49.457
+  }
+ ],
+ "poster": {
+  "who": "wouter",
+  "t": 30.956
+ }
+}
