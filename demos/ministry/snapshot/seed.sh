@@ -150,7 +150,8 @@ else
     echo "Pipelinq's register access job is not registered; cron applies the CRM groups on the first start." >&2
 fi
 
-# The Nextcloud and OpenProject film (movies/op-connect): Hans Koster's Deck
-# board for the Wdto implementation. Its mail thread is in Wouter's folder Wdto
-# (mail/), outside his inbox, so the ministry film's inbox stays as it was.
-setpriv --reuid=www-data --regid=www-data --init-groups php /snapshot/op-connect-deck.php
+# The Nextcloud and OpenProject film (movies/op-connect): Jesse Kramer's Deck
+# board "Implementatie Wdto" (and Jesse's account, when the staff seed has not
+# made it). Its mail thread is in Wouter's folder Wdto / Kamer (mail/), outside
+# his inbox, so the ministry film's inbox stays as it was.
+setpriv --reuid=www-data --regid=www-data --init-groups php /snapshot/op-connect-deck.php "$password"

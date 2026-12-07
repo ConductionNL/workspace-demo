@@ -1,0 +1,779 @@
+{
+  "default": "conduction",
+  "boardOrg": "Gemeente Zuiddrecht",
+  "boardPlace": "Zuiddrecht",
+  "order": [
+    "conduction",
+    "zuiddrecht",
+    "openproject",
+    "rijkshuisstijl",
+    "kvk",
+    "zuidwaard",
+    "frankendesk",
+    "frankendesk-v1",
+    "wilgenboom",
+    "vaartveld",
+    "esdoornveen",
+    "warmtepompacademie",
+    "baarn"
+  ],
+  "systems": {
+    "conduction": {
+      "title": "Conduction",
+      "short": "Conduction",
+      "kind": "own",
+      "look": "conduction",
+      "font": {
+        "family": "'Figtree', system-ui, sans-serif",
+        "heading": "'Figtree', system-ui, sans-serif",
+        "google": "family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500"
+      },
+      "vars": {
+        "--sc-primary": "#21468b",
+        "--sc-primary-deep": "#1b3a75",
+        "--sc-primary-light": "#eef2f8",
+        "--sc-accent": "#c64e0b",
+        "--sc-accent-deep": "#833307",
+        "--sc-site-ink": "#0a172f",
+        "--sc-site-muted": "#4d69a4",
+        "--sc-site-border": "#dce3f0",
+        "--sc-site-ground": "#eef2f8",
+        "--sc-work-ink": "#0a172f",
+        "--sc-work-text": "#152d5c",
+        "--sc-work-muted": "#4d69a4",
+        "--sc-work-line": "#dce3f0",
+        "--sc-work-soft": "#eef2f8",
+        "--sc-work-ground": "#eef2f8",
+        "--sc-work-chip": "#dce3f0",
+        "--sc-work-field": "#4d69a4",
+        "--sc-link": "#21468b",
+        "--sc-radius": "6px",
+        "--sc-radius-lg": "10px"
+      },
+      "source": {
+        "thematiq": "conduction-new",
+        "brand": "tokens.css (theme-conduction-2026): cobalt ramp for every neutral, coral-600 as the text-safe accent, 6px and 10px radii"
+      },
+      "logos": {
+        "logo": "../../brand/assets/wordmark-conduction.svg",
+        "logo-wit": "../../brand/assets/wordmark-conduction-white.svg",
+        "emblem": "../../brand/assets/avatar-conduction.svg",
+        "emblem-grijs": "../../brand/assets/avatar-conduction.svg",
+        "emblem-wit": "../../brand/assets/avatar-conduction-white.svg"
+      }
+    },
+    "zuiddrecht": {
+      "title": "Gemeente Zuiddrecht",
+      "short": "Zuiddrecht",
+      "orgName": "Gemeente Zuiddrecht",
+      "kind": "example",
+      "set": "zuiddrecht",
+      "font": {
+        "family": "'Fira Sans', system-ui, sans-serif",
+        "heading": "'Fira Sans', system-ui, sans-serif",
+        "google": "family=Fira+Sans:wght@400;500;600;700"
+      },
+      "vars": {
+        "--sc-primary": "#3669a5",
+        "--sc-primary-deep": "#234a78",
+        "--sc-primary-light": "#eaf0f7",
+        "--sc-accent": "#cc0000",
+        "--sc-accent-deep": "#a30000",
+        "--sc-site-ink": "#1a1a1a",
+        "--sc-site-muted": "#4a4a4a",
+        "--sc-site-border": "#d3d8df",
+        "--sc-site-ground": "#f4f6f9",
+        "--sc-work-ink": "#1b1c1d",
+        "--sc-work-text": "#3d4047",
+        "--sc-work-muted": "#5e6168",
+        "--sc-work-line": "#e4e6ea",
+        "--sc-work-soft": "#eef0f3",
+        "--sc-work-ground": "#f5f6f8",
+        "--sc-work-chip": "#f0f1f3",
+        "--sc-work-field": "#828a95",
+        "--sc-radius-lg": "0px"
+      },
+      "logos": {
+        "logo": "assets/zuiddrecht/logo.svg",
+        "logo-wit": "assets/zuiddrecht/logo-wit.svg",
+        "emblem": "assets/zuiddrecht/emblem.svg",
+        "emblem-grijs": "assets/zuiddrecht/emblem-grijs.svg",
+        "emblem-wit": "assets/zuiddrecht/emblem.svg"
+      }
+    },
+    "wilgenboom": {
+      "title": "Basisschool De Wilgenboom",
+      "short": "De Wilgenboom",
+      "orgName": "Basisschool De Wilgenboom",
+      "kind": "example",
+      "set": "wilgenboom",
+      "font": {
+        "family": "'Lexend', system-ui, sans-serif",
+        "heading": "'Lexend', system-ui, sans-serif",
+        "google": "family=Lexend:wght@400;500;600;700"
+      },
+      "vars": {
+        "--sc-primary": "#2f6b4a",
+        "--sc-primary-deep": "#1f4a33",
+        "--sc-primary-light": "#e8f1eb",
+        "--sc-accent": "#f5b82e",
+        "--sc-accent-deep": "#6b4a00",
+        "--sc-site-ink": "#1a1a1a",
+        "--sc-site-muted": "#4a4a4a",
+        "--sc-site-border": "#d3d8df",
+        "--sc-site-ground": "#f4f6f9",
+        "--sc-work-ink": "#1b1c1d",
+        "--sc-work-text": "#3d4047",
+        "--sc-work-muted": "#5e6168",
+        "--sc-work-line": "#e4e6ea",
+        "--sc-work-soft": "#eef0f3",
+        "--sc-work-ground": "#f5f6f8",
+        "--sc-work-chip": "#f0f1f3",
+        "--sc-work-field": "#828a95"
+      },
+      "logos": {
+        "logo": "assets/wilgenboom/logo.svg",
+        "logo-wit": "assets/wilgenboom/logo-wit.svg",
+        "emblem": "assets/wilgenboom/emblem.svg",
+        "emblem-grijs": "assets/wilgenboom/emblem.svg",
+        "emblem-wit": "assets/wilgenboom/emblem-wit.svg"
+      }
+    },
+    "vaartveld": {
+      "title": "Zuiddrecht College",
+      "short": "Zuiddrecht College",
+      "orgName": "Zuiddrecht College",
+      "kind": "example",
+      "set": "vaartveld",
+      "font": {
+        "family": "'Red Hat Text', system-ui, sans-serif",
+        "heading": "'Red Hat Display', system-ui, sans-serif",
+        "google": "family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700"
+      },
+      "vars": {
+        "--sc-primary": "#1f4fd8",
+        "--sc-primary-deep": "#14338f",
+        "--sc-primary-light": "#e8eefc",
+        "--sc-accent": "#1fb5a8",
+        "--sc-accent-deep": "#0b6259",
+        "--sc-site-ink": "#1a1a1a",
+        "--sc-site-muted": "#4a4a4a",
+        "--sc-site-border": "#d3d8df",
+        "--sc-site-ground": "#f4f6f9",
+        "--sc-work-ink": "#1b1c1d",
+        "--sc-work-text": "#3d4047",
+        "--sc-work-muted": "#5e6168",
+        "--sc-work-line": "#e4e6ea",
+        "--sc-work-soft": "#eef0f3",
+        "--sc-work-ground": "#f5f6f8",
+        "--sc-work-chip": "#f0f1f3",
+        "--sc-work-field": "#828a95"
+      },
+      "logos": {
+        "logo": "assets/vaartveld/logo.svg",
+        "logo-wit": "assets/vaartveld/logo-wit.svg",
+        "emblem": "assets/vaartveld/emblem.svg",
+        "emblem-grijs": "assets/vaartveld/emblem.svg",
+        "emblem-wit": "assets/vaartveld/emblem-wit.svg"
+      }
+    },
+    "esdoornveen": {
+      "title": "Esdoornveen, mbo college",
+      "short": "Esdoornveen",
+      "orgName": "Esdoornveen, mbo college",
+      "kind": "example",
+      "set": "esdoornveen",
+      "font": {
+        "family": "'IBM Plex Sans', system-ui, sans-serif",
+        "heading": "'IBM Plex Sans', system-ui, sans-serif",
+        "google": "family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500"
+      },
+      "vars": {
+        "--sc-primary": "#5b2e91",
+        "--sc-primary-deep": "#43206e",
+        "--sc-primary-light": "#f0eaf7",
+        "--sc-accent": "#c2255c",
+        "--sc-accent-deep": "#9c1c49",
+        "--sc-site-ink": "#1a1a1a",
+        "--sc-site-muted": "#4a4a4a",
+        "--sc-site-border": "#d3d8df",
+        "--sc-site-ground": "#f4f6f9",
+        "--sc-work-ink": "#1b1c1d",
+        "--sc-work-text": "#3d4047",
+        "--sc-work-muted": "#5e6168",
+        "--sc-work-line": "#e4e6ea",
+        "--sc-work-soft": "#eef0f3",
+        "--sc-work-ground": "#f5f6f8",
+        "--sc-work-chip": "#f0f1f3",
+        "--sc-work-field": "#828a95"
+      },
+      "logos": {
+        "logo": "assets/esdoornveen/logo.svg",
+        "logo-wit": "assets/esdoornveen/logo-wit.svg",
+        "emblem": "assets/esdoornveen/emblem.svg",
+        "emblem-grijs": "assets/esdoornveen/emblem.svg",
+        "emblem-wit": "assets/esdoornveen/emblem-wit.svg"
+      }
+    },
+    "warmtepompacademie": {
+      "title": "Warmtepompacademie",
+      "short": "Warmtepompacademie",
+      "orgName": "Warmtepompacademie",
+      "kind": "example",
+      "set": "warmtepompacademie",
+      "font": {
+        "family": "'Barlow', system-ui, sans-serif",
+        "heading": "'Barlow Semi Condensed', system-ui, sans-serif",
+        "google": "family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700"
+      },
+      "vars": {
+        "--sc-primary": "#0b6e7a",
+        "--sc-primary-deep": "#084f58",
+        "--sc-primary-light": "#e3f1f3",
+        "--sc-accent": "#c2410c",
+        "--sc-accent-deep": "#9a3412",
+        "--sc-site-ink": "#1a1a1a",
+        "--sc-site-muted": "#4a4a4a",
+        "--sc-site-border": "#d3d8df",
+        "--sc-site-ground": "#f4f6f9",
+        "--sc-work-ink": "#1b1c1d",
+        "--sc-work-text": "#3d4047",
+        "--sc-work-muted": "#5e6168",
+        "--sc-work-line": "#e4e6ea",
+        "--sc-work-soft": "#eef0f3",
+        "--sc-work-ground": "#f5f6f8",
+        "--sc-work-chip": "#f0f1f3",
+        "--sc-work-field": "#828a95"
+      },
+      "logos": {
+        "logo": "assets/warmtepompacademie/logo.svg",
+        "logo-wit": "assets/warmtepompacademie/logo-wit.svg",
+        "emblem": "assets/warmtepompacademie/emblem.svg",
+        "emblem-grijs": "assets/warmtepompacademie/emblem.svg",
+        "emblem-wit": "assets/warmtepompacademie/emblem-wit.svg"
+      }
+    },
+    "openproject": {
+      "title": "OpenProject",
+      "short": "OpenProject",
+      "kind": "example",
+      "font": {
+        "family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif",
+        "heading": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+      },
+      "vars": {
+        "--sc-primary": "#1a67a3",
+        "--sc-primary-deep": "#124872",
+        "--sc-primary-light": "#ebf3f7",
+        "--sc-accent": "#cf222e",
+        "--sc-accent-deep": "#a40e26",
+        "--sc-site-ink": "#1f2328",
+        "--sc-site-muted": "#59636e",
+        "--sc-site-border": "#d1d9e0",
+        "--sc-site-ground": "#f6f8fa",
+        "--sc-work-ink": "#1f2328",
+        "--sc-work-text": "#333333",
+        "--sc-work-muted": "#59636e",
+        "--sc-work-line": "#eaeaea",
+        "--sc-work-soft": "#f6f8fa",
+        "--sc-work-ground": "#f6f8fa",
+        "--sc-work-chip": "#eff2f5",
+        "--sc-work-field": "#d1d9e0",
+        "--sc-action": "#1f883d",
+        "--sc-action-deep": "#197032",
+        "--sc-link": "#175a8e",
+        "--sc-radius": "3px",
+        "--sc-radius-lg": "6px"
+      },
+      "logos": {
+        "logo": "assets/openproject/logo.svg",
+        "logo-wit": "assets/openproject/logo-wit.svg",
+        "emblem": "assets/openproject/emblem.svg",
+        "emblem-grijs": "assets/openproject/emblem-grijs.svg",
+        "emblem-wit": "assets/openproject/emblem-wit.svg"
+      }
+    },
+    "kvk": {
+      "title": "KVK (hackathon)",
+      "short": "KVK",
+      "orgName": "Kamer van Koophandel",
+      "kind": "example",
+      "set": "kvk",
+      "headerStyle": "kvk",
+      "look": "nldesign",
+      "font": {
+        "family": "'Roboto', system-ui, sans-serif",
+        "heading": "'Ciutadella', 'Roboto', system-ui, sans-serif",
+        "google": "family=Roboto:wght@300;400;500;700"
+      },
+      "vars": {
+        "--sc-primary": "#00526e",
+        "--sc-primary-deep": "#003f54",
+        "--sc-primary-light": "#e6f2f5",
+        "--sc-accent": "#aa418c",
+        "--sc-accent-deep": "#883370",
+        "--sc-site-ink": "#343434",
+        "--sc-site-muted": "#757575",
+        "--sc-site-border": "#d9d9d9",
+        "--sc-site-ground": "#efefef",
+        "--sc-work-ink": "#343434",
+        "--sc-work-text": "#343434",
+        "--sc-work-muted": "#757575",
+        "--sc-work-line": "#d9d9d9",
+        "--sc-work-soft": "#efefef",
+        "--sc-work-ground": "#efefef",
+        "--sc-work-chip": "#e6f2f5",
+        "--sc-work-field": "#757575",
+        "--sc-link": "#0070b9",
+        "--sc-highlight": "#ff9300",
+        "--sc-radius": "4px",
+        "--sc-radius-lg": "8px"
+      },
+      "logos": {
+        "logo": "assets/kvk/logo.svg",
+        "logo-wit": "assets/kvk/logo-wit.svg",
+        "emblem": "assets/kvk/emblem.svg",
+        "emblem-grijs": "assets/kvk/emblem-grijs.svg",
+        "emblem-wit": "assets/kvk/emblem-wit.svg"
+      },
+      "source": {
+        "tokens": "nl-design-system/themes, proprietary/kvk-design-tokens (npm @nl-design-system-community/kvk-design-tokens 1.0.0), values verbatim",
+        "permission": "KVK gave permission to use its house style for a hackathon (Ruben, 30 Nov 2026); the licence otherwise limits the logo and house style to KVK"
+      },
+      "footer": {
+        "logo": "logo-wit",
+        "background": "#00526e",
+        "noteBackground": "#003f54",
+        "ink": "#ffffff",
+        "band": "linear-gradient(90deg, #aa418c 0%, #ff9300 100%)",
+        "intro": "Vraag over je inschrijving, een wijziging of het Handelsregister? Bel of mail ons, we helpen je graag.",
+        "button": "Contact en openingstijden",
+        "columns": [
+          {
+            "title": "Contact",
+            "items": [
+              "Telefoon: 088 000 0000 (voorbeeldnummer)",
+              "E-mail: info@kvk.example",
+              "Kantoren: Amsterdam, Rotterdam, Utrecht en elf andere steden"
+            ]
+          },
+          {
+            "title": "Snel naar",
+            "items": [
+              {
+                "label": "Inschrijven"
+              },
+              {
+                "label": "Wijzigen"
+              },
+              {
+                "label": "Uittreksel bestellen"
+              },
+              {
+                "label": "UBO-opgave"
+              },
+              {
+                "label": "Jaarrekening deponeren"
+              }
+            ]
+          },
+          {
+            "title": "Over deze website",
+            "items": [
+              {
+                "label": "Toegankelijkheid"
+              },
+              {
+                "label": "Privacy"
+              },
+              {
+                "label": "Cookies"
+              },
+              {
+                "label": "Kwetsbaarheid melden"
+              },
+              {
+                "label": "Status van de dienstverlening"
+              }
+            ]
+          }
+        ],
+        "note": "Deze schermen zijn een demo in de huisstijl van KVK, met toestemming van KVK voor een hackathon. Alle bedrijven, personen en nummers zijn fictief."
+      }
+    },
+    "zuidwaard": {
+      "title": "Zuidwaard Installatietechniek",
+      "short": "Zuidwaard",
+      "orgName": "Zuidwaard Installatietechniek",
+      "kind": "example",
+      "set": "zuidwaard",
+      "font": {
+        "family": "'Source Sans 3', system-ui, sans-serif",
+        "heading": "'Source Sans 3', system-ui, sans-serif",
+        "google": "family=Source+Sans+3:wght@400;600;700"
+      },
+      "vars": {
+        "--sc-primary": "#243b6b",
+        "--sc-primary-deep": "#182a4f",
+        "--sc-primary-light": "#e8edf6",
+        "--sc-accent": "#f28c28",
+        "--sc-accent-deep": "#9a4d00",
+        "--sc-accent-light": "#fdeedc",
+        "--sc-site-ink": "#1b1c1d",
+        "--sc-site-muted": "#5e6168",
+        "--sc-site-border": "#e4e6ea",
+        "--sc-site-ground": "#f5f6f8",
+        "--sc-work-ink": "#1b1c1d",
+        "--sc-work-text": "#3d4047",
+        "--sc-work-muted": "#5e6168",
+        "--sc-work-line": "#e4e6ea",
+        "--sc-work-soft": "#eef0f3",
+        "--sc-work-ground": "#f5f6f8",
+        "--sc-work-chip": "#f0f1f3",
+        "--sc-work-field": "#828a95",
+        "--sc-link": "#243b6b",
+        "--sc-radius": "6px",
+        "--sc-radius-lg": "8px"
+      },
+      "logos": {
+        "logo": "assets/zuidwaard/logo.svg",
+        "logo-wit": "assets/zuidwaard/logo-wit.svg",
+        "emblem": "assets/zuidwaard/emblem.svg",
+        "emblem-grijs": "assets/zuidwaard/emblem-grijs.svg",
+        "emblem-wit": "assets/zuidwaard/emblem-wit.svg"
+      },
+      "source": {
+        "thematiq": "zuidwaard",
+        "brand": "Conduction's own design for the fictitious installation company of the workspace-demo business setup (2 Dec 2026): navy #243B6B for every action, sun orange #F28C28 as the one accent (counters, the band, today), the Zuiddrecht workplace neutrals, Source Sans 3 (OFL), 6px and 8px radii. Unrestricted."
+      },
+      "footer": {
+        "logo": "logo-wit",
+        "background": "#243b6b",
+        "noteBackground": "#182a4f",
+        "ink": "#ffffff",
+        "band": "linear-gradient(90deg, #f28c28 0 25%, #243b6b 25%)",
+        "intro": "Vraag over je warmtepomp, je zonnepanelen of een storing? Bel of mail ons, we helpen je graag.",
+        "button": "Contact en openingstijden",
+        "columns": [
+          {
+            "title": "Contact",
+            "items": [
+              "Telefoon: 0800 000 0000 (voorbeeldnummer)",
+              "Storingsdienst: 7 dagen per week, 7.00 tot 22.00 uur",
+              "Industrieweg 14, 4631 KL Zuiddrecht"
+            ]
+          },
+          {
+            "title": "Snel naar",
+            "items": [
+              {
+                "label": "Storing melden"
+              },
+              {
+                "label": "Offerte aanvragen"
+              },
+              {
+                "label": "Onderhoudscontract"
+              },
+              {
+                "label": "Subsidie ISDE"
+              },
+              {
+                "label": "Mijn Zuidwaard"
+              }
+            ]
+          },
+          {
+            "title": "Over deze website",
+            "items": [
+              {
+                "label": "Toegankelijkheid"
+              },
+              {
+                "label": "Privacy"
+              },
+              {
+                "label": "Cookies"
+              },
+              {
+                "label": "Algemene voorwaarden"
+              },
+              {
+                "label": "Werken bij Zuidwaard"
+              }
+            ]
+          }
+        ],
+        "note": "Zuidwaard Installatietechniek bestaat niet: het is de voorbeeldonderneming van de workspace-demo. Alle personen, adressen en bedragen zijn fictief."
+      }
+    },
+    "frankendesk": {
+      "title": "La Frankendesk",
+      "short": "La Frankendesk",
+      "orgName": "La Frankendesk",
+      "kind": "example",
+      "set": "frankendesk",
+      "headerStyle": "tricolore",
+      "font": {
+        "family": "'Public Sans', system-ui, sans-serif",
+        "heading": "'Public Sans', system-ui, sans-serif",
+        "google": "family=Public+Sans:wght@400;500;600;700"
+      },
+      "vars": {
+        "--sc-primary": "#000091",
+        "--sc-primary-deep": "#1212ff",
+        "--sc-primary-light": "#f5f5fe",
+        "--sc-primary-soft": "#e3e3fd",
+        "--sc-accent": "#e1000f",
+        "--sc-accent-deep": "#c9191e",
+        "--sc-site-ink": "#161616",
+        "--sc-site-muted": "#666666",
+        "--sc-site-border": "#dddddd",
+        "--sc-site-ground": "#f6f6f6",
+        "--sc-work-ink": "#161616",
+        "--sc-work-text": "#3a3a3a",
+        "--sc-work-muted": "#666666",
+        "--sc-work-line": "#dddddd",
+        "--sc-work-soft": "#eeeeee",
+        "--sc-work-ground": "#f6f6f6",
+        "--sc-work-chip": "#e5e5e5",
+        "--sc-work-field": "#929292",
+        "--sc-link": "#000091",
+        "--sc-radius": "0",
+        "--sc-radius-lg": "0"
+      },
+      "logos": {
+        "logo": "assets/frankendesk/logo.svg",
+        "logo-wit": "assets/frankendesk/logo-wit.svg",
+        "emblem": "assets/frankendesk/emblem.svg",
+        "emblem-grijs": "assets/frankendesk/emblem-grijs.svg",
+        "emblem-wit": "assets/frankendesk/emblem-wit.svg"
+      },
+      "source": {
+        "thematiq": "frankendesk",
+        "tokens": "screens-src/frankendesk/tokens/frankendesk-v2.css, the tricolore set (2 Dec 2026): La Suite numerique's current look (the dsfr Cunningham theme of suitenumerique/ui-kit, MIT: white chrome with hairlines, a grey ground, flat cards, a 4 px grid) with the French flag leading. Bleu France #000091 for every action and link, rouge Marianne #E1000F as the one accent, white surfaces, DSFR greys (#161616 / #3A3A3A / #666666 / #DDDDDD / #F6F6F6), square corners, pills for tags, a 2 px #0A76F6 focus ring. Colour values from the open DSFR source (GouvernementFR/dsfr, Etalab 2.0, attribution); no DSFR code or components. Dark scheme: #161616 / #1E1E1E / #242424 with #8585F6 and #F95C5E. Every pair measured AA, see tokens/README.md",
+        "licence": "Conduction-made. The mark is the v1 stitched frames redrawn square in bleu France and rouge Marianne with gold neck bolts (the one German accent), the wordmark set in Public Sans SemiBold (SIL OFL 1.1) as outlines. No Marianne typeface, no Marianne figure or bloc-marque, no La Suite logo: those belong to the French state and to La Suite. An example style for a fictional body, not a government site"
+      }
+    },
+    "frankendesk-v1": {
+      "title": "La Frankendesk v1 (violet)",
+      "short": "La Frankendesk v1",
+      "orgName": "Joint Office for Shared Workplaces",
+      "kind": "example",
+      "set": "frankendesk",
+      "font": {
+        "family": "'Inter', system-ui, sans-serif",
+        "heading": "'Inter', system-ui, sans-serif",
+        "google": "family=Inter:wght@400;500;600;700"
+      },
+      "vars": {
+        "--sc-primary": "#4844ad",
+        "--sc-primary-deep": "#36347d",
+        "--sc-primary-light": "#eef1fa",
+        "--sc-accent": "#4844ad",
+        "--sc-accent-deep": "#36347d",
+        "--sc-site-ink": "#1b1b23",
+        "--sc-site-muted": "#6b6b80",
+        "--sc-site-border": "#c5c6d5",
+        "--sc-site-ground": "#f4f4f8",
+        "--sc-work-ink": "#1b1b23",
+        "--sc-work-text": "#303040",
+        "--sc-work-muted": "#75758a",
+        "--sc-work-line": "#e2e2ea",
+        "--sc-work-soft": "#f0f0f3",
+        "--sc-work-ground": "#f4f4f8",
+        "--sc-work-chip": "#e6e6ee",
+        "--sc-work-field": "#8c8ca1",
+        "--sc-link": "#4844ad",
+        "--sc-radius": "4px",
+        "--sc-radius-lg": "4px"
+      },
+      "logos": {
+        "logo": "assets/frankendesk/v1-logo.svg",
+        "logo-wit": "assets/frankendesk/v1-logo-wit.svg",
+        "emblem": "assets/frankendesk/v1-emblem.svg",
+        "emblem-grijs": "assets/frankendesk/v1-emblem-grijs.svg",
+        "emblem-wit": "assets/frankendesk/v1-emblem-wit.svg"
+      },
+      "source": {
+        "thematiq": "frankendesk",
+        "tokens": "The first La Frankendesk set (1 Dec 2026), kept so the two can be compared: thematiq's css/tokens/frankendesk.css, the lasuite set with the La Frankendesk mark: Cunningham design tokens (@gouvfr-lasuite/cunningham-react, MIT), violet #4844ad for every action and link, Cunningham greys for text, lines and grounds, 4 px corners everywhere, Inter self-hosted. The screens add four steps between those greys (work-text #303040, site-muted #6b6b80, work-chip #e6e6ee, work-field #8c8ca1) so muted text on the grey ground and the field edge pass WCAG AA. Recorded in screens-src/frankendesk/tokens/frankendesk-v1.css; superseded by the v2 tricolore set on 2 Dec 2026",
+        "licence": "Conduction-made. The mark is thematiq's img/logos/frankendesk.svg recoloured to the Cunningham violets, with a wordmark set in Inter (OFL) as outlines. No La Suite, DINUM or French state logo and no Marianne typeface: those are reserved for French state bodies, so Inter carries the page"
+      }
+    },
+    "rijkshuisstijl": {
+      "title": "Rijkshuisstijl (voorbeeld)",
+      "short": "Rijkshuisstijl (voorbeeld)",
+      "kind": "example",
+      "set": "rijkshuisstijl",
+      "shape": "square",
+      "orgName": "Ministerie van Voorbeeldzaken",
+      "headerStyle": "caption",
+      "look": "nldesign",
+      "font": {
+        "family": "'RijksSansVF', 'Fira Sans', 'Arial', 'Verdana', system-ui, sans-serif",
+        "heading": "'RijksSansVF', 'Fira Sans', 'Arial', 'Verdana', system-ui, sans-serif",
+        "google": "family=Fira+Sans:wght@400;500;600;700"
+      },
+      "vars": {
+        "--sc-primary": "#154273",
+        "--sc-primary-deep": "#162f50",
+        "--sc-primary-light": "#dce3ea",
+        "--sc-accent": "#007bc7",
+        "--sc-accent-deep": "#01496c",
+        "--sc-site-ink": "#0f172a",
+        "--sc-site-muted": "#334155",
+        "--sc-site-border": "#cbd5e1",
+        "--sc-site-ground": "#f1f5f9",
+        "--sc-work-ink": "#0f172a",
+        "--sc-work-text": "#334155",
+        "--sc-work-muted": "#334155",
+        "--sc-work-line": "#cbd5e1",
+        "--sc-work-soft": "#f1f5f9",
+        "--sc-work-ground": "#f8fafc",
+        "--sc-work-chip": "#e2e8f0",
+        "--sc-work-field": "#154273",
+        "--sc-link": "#01689b",
+        "--sc-radius": "0px",
+        "--sc-radius-lg": "0px"
+      },
+      "adjust": {
+        "--sc-work-text": {
+          "value": "#334155",
+          "why": "cool-grey-700: body text one step under the ink, as the Zuiddrecht set keeps it; Nextcloud has one text colour. The role also paints the launchpad's dark neutral tile (Zuiddrecht's #3d4047), which read as black on cool-grey-900."
+        },
+        "--sc-work-ground": {
+          "value": "#f8fafc",
+          "why": "cool-grey-50, the lightest step, is the page ground under white cards, as on rijksoverheid.nl; thematiq names no surface token and its background-hover (cool-grey-100) is the row divider and the soft ground here."
+        },
+        "--sc-accent": {
+          "value": "#007bc7",
+          "why": "hemelblauw 500, rijksoverheid.nl's link and the current step on the boards; thematiq names no accent, so the mapping would fall back to the primary."
+        },
+        "--sc-accent-deep": {
+          "value": "#01496c",
+          "why": "donkerblauw 600, the hover of the accent."
+        }
+      },
+      "logos": {
+        "logo": "assets/rijkshuisstijl/nederland-map.svg",
+        "logo-wit": "assets/rijkshuisstijl/nederland-map-wit.svg",
+        "emblem": "assets/rijkshuisstijl/nederland-map.svg",
+        "emblem-grijs": "assets/rijkshuisstijl/nederland-map-grijs.svg",
+        "emblem-wit": "assets/rijkshuisstijl/nederland-map-wit.svg"
+      },
+      "source": {
+        "thematiq": "rijkshuisstijl",
+        "generator": "scripts/screens/sc_from_thematiq.py",
+        "overrides": "css/token-overrides/rijkshuisstijl.css"
+      }
+    },
+    "baarn": {
+      "title": "Gemeente Baarn",
+      "short": "Baarn",
+      "orgName": "Gemeente Baarn",
+      "place": "Baarn",
+      "kind": "example",
+      "set": "baarn",
+      "shape": "square",
+      "headerStyle": "baarn",
+      "look": "nldesign",
+      "font": {
+        "family": "Calibri, 'Carlito', 'Segoe UI', system-ui, sans-serif",
+        "heading": "Calibri, 'Carlito', 'Segoe UI', system-ui, sans-serif",
+        "google": "family=Carlito:wght@400;700"
+      },
+      "vars": {
+        "--sc-primary": "#1a7abf",
+        "--sc-primary-deep": "#156299",
+        "--sc-primary-light": "#e8f2f9",
+        "--sc-accent": "#e0ad10",
+        "--sc-accent-deep": "#7a4f00",
+        "--sc-site-ink": "#333333",
+        "--sc-site-muted": "#6f6f6f",
+        "--sc-site-border": "#e2e8f0",
+        "--sc-site-ground": "#f4f4f4",
+        "--sc-work-ink": "#333333",
+        "--sc-work-text": "#333333",
+        "--sc-work-muted": "#6f6f6f",
+        "--sc-work-line": "#e2e8f0",
+        "--sc-work-soft": "#ededed",
+        "--sc-work-ground": "#f4f4f4",
+        "--sc-work-chip": "#f0f1f3",
+        "--sc-work-field": "#878787",
+        "--sc-link": "#176ba8",
+        "--sc-radius": "0px",
+        "--sc-radius-lg": "0px"
+      },
+      "logos": {
+        "logo": "assets/baarn/logo.svg",
+        "logo-wit": "assets/baarn/logo-wit.svg",
+        "emblem": "assets/baarn/emblem.svg",
+        "emblem-grijs": "assets/baarn/emblem-grijs.svg",
+        "emblem-wit": "assets/baarn/emblem-wit.svg"
+      },
+      "source": {
+        "thematiq": "baarn",
+        "tokens": "Conduction's reading of the computed styles of baarn.nl (30 Nov 2026), the same decisions as thematiq's css/tokens/baarn.css: blue #1a7abf for actions and light headings, the gold of the arms #e0ad10 as the accent with ink on it, square corners, Calibri with Carlito as the open stand-in; the text blue #176ba8 and the field edge #878787 are one step deeper than the site's for WCAG AA",
+        "licence": "Conduction-made, derived from baarn.nl, for Gemeente Baarn's own use; the arms, wordmark and house style belong to Gemeente Baarn. No logo is vendored: assets/baarn/ holds a text-only placeholder wordmark and a letter emblem, not the arms"
+      },
+      "footer": {
+        "logo": "logo-wit",
+        "background": "#1a7abf",
+        "noteBackground": "#156299",
+        "ink": "#ffffff",
+        "band": "linear-gradient(90deg, #e0ad10 0 200px, #1a7abf 200px)",
+        "intro": "Vragen over een aanvraag, een melding of uw afspraak? Bel ons op werkdagen of stel uw vraag via het contactformulier, zeven dagen per week.",
+        "button": "Alle contactmogelijkheden",
+        "columns": [
+          {
+            "title": "Contact",
+            "items": [
+              "Stationsweg 18, 3743 EN Baarn",
+              "Tel. 035 - 548 16 11",
+              "Werkdagen 08:00 - 12:00 en 13:00 - 16:00 uur, vrijdag tot 12:00 uur"
+            ]
+          },
+          {
+            "title": "Meer informatie",
+            "items": [
+              {
+                "label": "Toegankelijkheid"
+              },
+              {
+                "label": "Privacyverklaring"
+              },
+              {
+                "label": "Archiefweb"
+              },
+              {
+                "label": "Vacatures"
+              }
+            ]
+          },
+          {
+            "title": "Volg de gemeente",
+            "items": [
+              {
+                "label": "Facebook"
+              },
+              {
+                "label": "X"
+              },
+              {
+                "label": "YouTube"
+              },
+              {
+                "label": "Instagram"
+              },
+              {
+                "label": "LinkedIn"
+              }
+            ]
+          }
+        ],
+        "note": "Gemeente Baarn"
+      }
+    }
+  }
+}

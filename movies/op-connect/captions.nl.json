@@ -1,25 +1,25 @@
 {
   "login": {
-    "start": { "text": "Wouter Dijkstra, beleidsmedewerker bij het Ministerie van Voorbeeldzaken, begint zijn dag", "icon": "login" },
-    "home": { "text": "Zijn OpenProject-werkpakketten staan op zijn Nextcloud-dashboard", "icon": "dashboard" }
+    "start": {"text": "Wouter Dijkstra, beleidsmedewerker bij het Ministerie van Voorbeeldzaken, begint zijn dag", "icon": "login"},
+    "home": {"text": "Zijn werkpakketten uit OpenProject staan op zijn Nextcloud-dashboard", "icon": "dashboard"}
   },
   "mail": {
-    "new": { "text": "Een nieuwe mail van Yasmin Bouzid, parlementaire zaken, over het implementatieplan Wdto", "icon": "mail" },
-    "read": { "text": "De Kamercommissie wil de voortgangsbrief twee weken eerder", "icon": "read" }
+    "new": {"text": "Een nieuwe mail van Lieke Brouwer, de Kamerliaison, over het implementatieplan Wdto", "icon": "mail"},
+    "read": {"text": "Fase 2 van het plan moet een week eerder naar de Kamer, schrijft Lieke", "icon": "read"}
   },
   "link": {
-    "open": { "text": "Wouter koppelt de mail aan het werkpakket", "icon": "link" },
-    "pick": { "text": "De kiezer vindt het werkpakket waar deze mail bij hoort: Implementatieplan Wdto, fase 2", "icon": "link" },
-    "done": { "text": "De mail hoort nu bij het implementatieplan, en het werkpakket staat ernaast", "icon": "link" }
+    "open": {"text": "Wouter koppelt de mail aan het werkpakket waar hij bij hoort", "icon": "link"},
+    "pick": {"text": "De kiezer vindt het werkpakket bij deze mail: #58412", "icon": "link"},
+    "done": {"text": "De mail hoort nu bij #58412, en het werkpakket staat ernaast", "icon": "link"}
   },
   "deck": {
-    "create": { "text": "Vanuit het berichtmenu maakt Wouter een Deck-kaart van het verzoek van Yasmin", "icon": "deck" },
-    "card": { "text": "De kaart bewaart de mail en het werkpakket", "icon": "deck" },
-    "move": { "text": "Hans zet de kaart op Klaar", "icon": "move" }
+    "create": {"text": "Vanuit het berichtmenu maakt Wouter een Deck-kaart van Liekes verzoek", "icon": "deck"},
+    "card": {"text": "De kaart houdt de mail en het werkpakket bij zich", "icon": "deck"},
+    "move": {"text": "Jesse schuift de kaart naar Gereed", "icon": "move"}
   },
   "op": {
-    "open": { "text": "Hans Koster, projectleider van de Wdto-invoering, opent het werkpakket in OpenProject", "icon": "task" },
-    "linked": { "text": "In OpenProject toont het werkpakket de mail en de kaart", "icon": "task" },
-    "reflect": { "text": "Het werkpakket ziet het meteen: de kaart is klaar", "icon": "done" }
+    "open": {"text": "Jesse Kramer, projectleider, opent het werkpakket in OpenProject", "icon": "task"},
+    "linked": {"text": "In OpenProject toont het werkpakket de mail en de kaart", "icon": "task"},
+    "reflect": {"text": "Het werkpakket laat het zien: de kaart is gereed", "icon": "done"}
   }
 }

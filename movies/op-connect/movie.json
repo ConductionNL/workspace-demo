@@ -1,12 +1,15 @@
 {
   "title": "One mail, one work package, one card",
-  "description": "Wouter links Yasmin's mail to the work package of the Wdto implementation plan and makes a Deck card from it; Hans sees both in OpenProject and moves the card",
+  "description": "Wouter links Lieke's mail about the Kamer deadline to its OpenProject work package and makes a Deck card from it; Jesse sees both in OpenProject and moves the card",
   "setup": "ministry",
   "demo": "ministry",
   "app": null,
   "opening": "opening-connect",
   "closing": "closing-connect",
-  "size": { "width": 1440, "height": 900 },
+  "size": {
+    "width": 1440,
+    "height": 900
+  },
   "icon": "conduction",
   "icons": {
     "login": "conduction",
@@ -15,14 +18,30 @@
     "deck": "deck",
     "op": "task"
   },
-  "reset": ["--lang", "en"],
+  "reset": [
+    "--lang",
+    "en"
+  ],
   "url": "http://localhost:8780",
   "stage": "/stage/",
   "language": "en",
-  "languages": ["en", "nl"],
+  "languages": [
+    "en",
+    "nl"
+  ],
   "locale": "en-GB",
   "actors": {
-    "wouter": { "name": "Wouter Dijkstra", "role": "Beleidsmedewerker, Ministerie van Voorbeeldzaken", "user": "wouter.dijkstra", "password": "Voorbeeldzaken-demo-2026!" },
-    "hans": { "name": "Hans Koster", "role": "Projectleider implementatie Wdto, Ministerie van Voorbeeldzaken", "user": "hans.koster", "password": "Voorbeeldzaken-demo-2026!" }
+    "wouter": {
+      "name": "Wouter Dijkstra",
+      "role": "Policy officer, Ministerie van Voorbeeldzaken",
+      "user": "wouter.dijkstra",
+      "password": "Voorbeeldzaken-demo-2026!"
+    },
+    "jesse": {
+      "name": "Jesse Kramer",
+      "role": "Project lead Implementatie Wdto, Ministerie van Voorbeeldzaken",
+      "user": "jesse.kramer",
+      "password": "Voorbeeldzaken-demo-2026!"
+    }
   }
 }

@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: EUPL-1.2
 //
 // The Nextcloud and OpenProject movie (design-system preview/films/op-connect/SCRIPT.md), at the
-// Ministerie van Voorbeeldzaken: Wouter links Yasmin's mail to the work package of the Wdto
-// implementation plan and makes a Deck card from it; Hans sees both on the work package in
-// OpenProject and moves the card to Klaar. Two windows, one clip each.
+// Ministerie van Voorbeeldzaken: Wouter links Lieke Brouwer's mail about the Kamer deadline to the
+// work package of the Wdto implementation plan (#58412) and makes a Deck card from it; Jesse Kramer
+// sees both on the work package in OpenProject and moves the card to Done. Two windows, one clip each.
+// MOVIE_LANG=nl (./demo movie op-connect --lang nl) opens the stage with &lang=nl: the story text in
+// Dutch under the Dutch captions; the controls stay English, as the demo's UI.
 //
 // The login is the demo's own page. Every other screen is the demo's stage (/stage/, see
 // demos/ministry/README.md): design-system boards filled with the seed, one preloaded frame per
@@ -18,14 +20,15 @@ const movie = new Movie(__dirname);
 const { base, log } = movie;
 const STAGE = movie.config.stage || '/stage/';
 const WP = process.env.WP_ID || '58412';
-// The seed the stage shows (demos/ministry: the thread in Wouter's folder Wdto, Hans's Deck board).
+// The seed the stage shows (demos/ministry: the thread in Wouter's folder Wdto / Kamer, Jesse's Deck
+// board). The card and the list are the stage's data-card and data-list keys, English in both takes.
 const SEED = {
   query: 'Wdto',
-  lastLine: 'twee weken eerder',
   workPackage: 'Implementatieplan Wdto, fase 2',
-  card: 'Voortgangsbrief fase 2 twee weken eerder',
-  done: 'Klaar',
+  card: 'Move the phase 2 deadline to 12 November',
+  done: 'Done',
 };
+const LANG = movie.lang === 'nl' ? 'nl' : 'en';
 
 // One state's frame on the stage.
 const frame = (page, state) => page.frameLocator(`iframe[data-state="${state}"]`);
@@ -51,7 +54,7 @@ async function rest(page, target) {
 // camera, so the viewer goes from the login to the first board.
 async function signIn(page, who, card) {
   const { user, password } = movie.config.actors[who];
-  const to = `${STAGE}?as=${who}`;
+  const to = `${STAGE}?as=${who}&lang=${LANG}`;
   await movie.visit(page, `${base}/login?redirect_url=${encodeURIComponent(to)}`, { until: page.locator('#user') });
   if (card) await movie.card(page, card);
   await page.locator('#user').pressSequentially(user, { delay: 40 });
@@ -139,7 +142,7 @@ async function wouter(page) {
     await row.locator('a').first().click();
     await onStage(page, 'thread');
     await movie.look(page, 600);
-    const last = frame(page, 'thread').getByText(SEED.lastLine, { exact: false }).first();
+    const last = frame(page, 'thread').locator('[data-last]').first();
     await rest(page, last);
     await cardAt(page, 'mail.read', last);
   });
@@ -194,10 +197,10 @@ async function wouter(page) {
   });
 }
 
-async function hans(page) {
+async function jesse(page) {
   await movie.step('op', page, async () => {
-    // Hans's half starts on OpenProject's work packages, loaded off camera.
-    await signIn(page, 'hans');
+    // Jesse's half starts on OpenProject's work packages, loaded off camera.
+    await signIn(page, 'jesse');
     await onStage(page, 'workpackages');
     await movie.card(page, 'op.open', 1500);
     await movie.read(page, 0.6);
@@ -230,8 +233,8 @@ async function hans(page) {
 (async () => {
   const w = await movie.actor('wouter');
   await movie.shot('wouter', () => wouter(w));
-  const h = await movie.actor('hans');
-  await movie.shot('hans', () => hans(h));
+  const j = await movie.actor('jesse');
+  await movie.shot('jesse', () => jesse(j));
   await movie.finish();
 })().catch(async (e) => {
   log('stopped:', e.message.split('\n')[0]);
