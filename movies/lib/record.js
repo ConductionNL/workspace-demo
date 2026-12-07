@@ -168,7 +168,7 @@ const BUSY = [
 // A status line that says the page is loading (LaunchPad's "Widgets worden
 // geladen" / "Nog 3 widgets worden geladen", "Loading widgets" / "Still
 // loading 3 widgets"); "could not be loaded" is an error, not a wait.
-const BUSY_STATUS = '[role=status], [aria-live=polite], [aria-live=assertive]';
+const BUSY_STATUS = '[role=status], [aria-live=polite], [aria-live=assertive], .empty-content, [class*=empty-content]';
 const BUSY_TEXT = '\\b(loading|laden|wordt geladen|worden geladen)\\b';
 const NOT_BUSY_TEXT = '\\b(niet|not|failed|mislukt)\\b';
 // How long the page has to stay without a loading sign, so a panel that
@@ -531,7 +531,7 @@ class Movie {
     // The cut starts once the click and the start of the page change were seen.
     // Nor before the card has had its full reading time on screen.
     const readEnd = settling ? 0 : ((this.readUntil[who] || 0) - this.actors[who].started) / 1000;
-    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.6, readEnd);
+    const from = Math.max(t0 + 0.3, (this.clickedAt[who] || 0) + 0.35, readEnd);
     if (this.gaps[who] && t1 - from > 0.5) this.gaps[who].push([from, t1 - 0.1]);
     // The new screen has a moment before the next card or action.
     if (go) await this.look(page, 600);
