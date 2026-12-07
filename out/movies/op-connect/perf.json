@@ -1,0 +1,62 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "olivia",
+   "seconds": 25.695
+  },
+  {
+   "step": "mail",
+   "who": "olivia",
+   "seconds": 19.258
+  },
+  {
+   "step": "link",
+   "who": "olivia",
+   "seconds": 22.421
+  },
+  {
+   "step": "deck",
+   "who": "olivia",
+   "seconds": 23.925
+  },
+  {
+   "step": "op",
+   "who": "tom",
+   "seconds": 32.869
+  },
+  {
+   "step": "move",
+   "who": "tom",
+   "seconds": 10.843
+  },
+  {
+   "step": "reflect",
+   "who": "tom",
+   "seconds": 11.192
+  }
+ ],
+ "slow": [
+  {
+   "who": "tom",
+   "step": "op",
+   "ms": 5889,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "olivia",
+   "step": "login",
+   "ms": 938,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "tom",
+   "step": "op",
+   "ms": 556,
+   "method": "GET",
+   "path": "/dist/core-common.js?v=7fca42cf-8"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+13:26:39 step login
+13:27:04 step mail
+13:27:24 step link
+13:27:46 step deck
+13:28:10 step op
+13:28:43 step move
+13:28:54 step reflect
+13:29:06 marks 4 cards 13 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/op-connect/marks.json
+13:29:06 perf 3 requests over 500 ms; slowest 5889 ms POST /login | 938 ms POST /login | 556 ms GET /dist/core-common.js?v=7fca42cf-8
