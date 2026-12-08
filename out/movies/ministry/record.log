@@ -1,0 +1,32 @@
+06:52:14 step login
+06:52:46 step mail
+06:52:48 console error (wouter) [ERROR] viewer: The following mime is already registered {app: viewer, uid: wouter.dijkstra, level: 2, mime: application/pdf, handler: Object}
+06:53:14 wouter: 403 GET /apps/mail/api/messages
+06:53:14 console error (wouter) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:53:14 console error (wouter) AxiosError: Request failed with status code 403 at nt (http://localhost:8780/custom_apps/mail/js/mail.js?v=23cfe647-12:2:672416) at XMLHttpRequest.v (http://localhost:8780/custom_apps/mail/js/mail.js?v=23cfe647-12:2:679554) at Ht.request (http://localhost:8780/custom_apps/mail/js/mail.js?v=23cfe647-
+06:53:14 request failed 403 GET /apps/mail/api/messages []
+06:53:23 step link
+06:53:46 step note
+06:54:07 step task
+06:54:33 step card
+06:54:52 step deck
+06:54:58 apps menu: clicked More "Minder" expanded=true
+06:55:01 console error (wouter) [ERROR] viewer: The following mime is already registered {app: viewer, uid: wouter.dijkstra, level: 2, mime: application/pdf, handler: Object}
+06:55:33 console error (wouter) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8780/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8780/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+06:55:46 step case
+06:56:01 bell: no notification about MVZ-2026-4021
+06:56:31 step document-open
+06:56:55 console error (wouter) [ERROR] viewer: The following mime is already registered {app: viewer, uid: wouter.dijkstra, level: 2, mime: application/pdf, handler: Object}
+06:56:57 console error (wouter) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8780/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8780/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+06:57:02 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+06:57:02 step document
+06:57:05 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+06:57:24 step deck-decision
+06:57:40 apps menu: clicked More "Minder" expanded=true
+06:57:42 console error (wouter) [ERROR] viewer: The following mime is already registered {app: viewer, uid: wouter.dijkstra, level: 2, mime: application/pdf, handler: Object}
+06:58:12 step advice-login
+06:58:37 step decision
+06:58:44 apps menu: clicked More "Minder" expanded=true
+06:58:46 wouter: 403 GET /apps/decidiq/api/setup/status
+06:58:46 console error (wouter) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:58:47 request failed 403 GET /apps/decidiq/api/setup/status {"message":"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen"}
