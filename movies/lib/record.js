@@ -726,6 +726,15 @@ class Movie {
       return names;
     }).catch(() => []);
     if (dismissed.length) log(`editor tips dismissed: ${dismissed.join(', ')}`);
+    // Euro-Office draws its "New" tips again on the next focus; a style rule
+    // keeps them hidden when they come back. Only the tip classes, never the ribbon.
+    await editor.evaluate(() => {
+      if (document.getElementById('movie-hide-tips')) return;
+      const style = document.createElement('style');
+      style.id = 'movie-hide-tips';
+      style.textContent = '.synch-tip-root, .tip-arrow { display: none !important; }';
+      document.head.appendChild(style);
+    }).catch(() => {});
     const hidden = await editor.evaluate(() => {
       // Only small floating boxes go; the ribbon, menus and status bar stay.
       const keep = '[id*="toolbar"], [class*="toolbar"], .ribtab, #left-menu, #right-menu, #statusbar, #editor_sdk, #app-title, #viewport';
