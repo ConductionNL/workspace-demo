@@ -1,0 +1,76 @@
+05:56:48 step login
+05:56:59 ines: 404 GET /ocs/v2.php/apps/user_status/api/v1/user_status
+05:56:59 console error (ines) Failed to load resource: the server responded with a status of 404 (Not Found)
+05:56:59 console error (ines) [ERROR] core: Failed to load user status {app: core, uid: ines, level: 2, error: AxiosError: Request failed with status code 404 at i (http://localhost:8700/dist/core-common.js…}
+05:56:59 request failed 404 GET /ocs/v2.php/apps/user_status/api/v1/user_status {"ocs":{"meta":{"status":"failure","statuscode":404,"message":"No status for the current user"},"data":[]}}
+05:57:11 step mail
+05:57:14 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+05:57:15 ines: 409 POST /apps/mail/api/mailboxes/3/sync
+05:57:15 console error (ines) Failed to load resource: the server responded with a status of 409 (Conflict)
+05:57:15 request failed 409 POST /apps/mail/api/mailboxes/3/sync {"status":"fail","data":{"message":"3 is already being synced","type":"OCA\\Mail\\Exception\\MailboxLockedException"}}
+05:57:38 ines: 403 GET /apps/mail/api/messages
+05:57:38 console error (ines) Failed to load resource: the server responded with a status of 403 (Forbidden)
+05:57:38 console error (ines) AxiosError: Request failed with status code 403 at nt (http://localhost:8700/custom_apps/mail/js/mail.js?v=309088d1-6:2:672416) at XMLHttpRequest.v (http://localhost:8700/custom_apps/mail/js/mail.js?v=309088d1-6:2:679554) at Ht.request (http://localhost:8700/custom_apps/mail/js/mail.js?v=309088d1-6:
+05:57:38 request failed 403 GET /apps/mail/api/messages []
+05:57:45 step link
+05:58:03 step note
+05:58:21 step task
+05:58:45 step card
+05:59:03 step deck
+05:59:10 apps menu: clicked More "Fewer" expanded=true
+05:59:13 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+05:59:44 console error (ines) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+05:59:56 step case
+06:00:06 bell: clicked the notification; moved=false (/apps/deck/board/1) arrived=true
+06:01:05 step document-open
+06:01:32 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+06:01:34 console error (ines) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+06:01:40 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+06:01:40 step document
+06:01:43 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+06:01:58 step deck-decision
+06:02:17 apps menu: clicked More "Fewer" expanded=true
+06:02:19 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+06:02:49 step advice-login
+06:02:59 matteo: 503 GET /apps/openregister/api/v1/integrations/xwiki/search
+06:02:59 console error (matteo) Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+06:02:59 request failed 503 GET /apps/openregister/api/v1/integrations/xwiki/search {"type":"about:blank","title":"Service Unavailable","status":503,"detail":"xWiki source is not available","instance":"\/apps\/openregister\/api\/v1\/integrations\/xwiki\/search","error":"xWiki source 
+06:03:10 step decision
+06:03:16 apps menu: clicked More "Fewer" expanded=true
+06:03:19 ines: 403 GET /apps/decidiq/api/setup/status
+06:03:19 console error (ines) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:03:19 request failed 403 GET /apps/decidiq/api/setup/status {"message":"Logged in account must be an admin, a sub admin or gotten special right to access this setting"}
+06:04:10 notification for matteo: Assigned to you: Legal advice
+06:04:10 step advice-notified
+06:04:55 step advice
+06:05:14 step decide-login
+06:05:23 lukas: 404 GET /ocs/v2.php/apps/user_status/api/v1/user_status
+06:05:23 console error (lukas) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:05:23 console error (lukas) [ERROR] core: Failed to load user status {app: core, uid: lukas, level: 2, error: AxiosError: Request failed with status code 404 at i (http://localhost:8700/dist/core-common.js…}
+06:05:23 lukas: 503 GET /apps/openregister/api/v1/integrations/xwiki/search
+06:05:23 console error (lukas) Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+06:05:23 request failed 404 GET /ocs/v2.php/apps/user_status/api/v1/user_status {"ocs":{"meta":{"status":"failure","statuscode":404,"message":"No status for the current user"},"data":[]}}
+06:05:23 request failed 503 GET /apps/openregister/api/v1/integrations/xwiki/search {"type":"about:blank","title":"Service Unavailable","status":503,"detail":"xWiki source is not available","instance":"\/apps\/openregister\/api\/v1\/integrations\/xwiki\/search","error":"xWiki source 
+06:05:37 notification for lukas: Assigned to you: Sign-off by the head of unit
+06:05:37 step decide-notified
+06:06:24 step decide
+06:06:46 ines: 403 GET /apps/decidiq/api/setup/status
+06:06:46 console error (ines) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:06:46 request failed 403 GET /apps/decidiq/api/setup/status {"message":"Logged in account must be an admin, a sub admin or gotten special right to access this setting"}
+06:06:48 ines: 404 GET /ocs/v2.php/cloud/users/matteo
+06:06:48 console error (ines) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:06:48 request failed 404 GET /ocs/v2.php/cloud/users/matteo {"ocs":{"meta":{"status":"failure","statuscode":998,"message":""},"data":[]}}
+06:06:48 ines: 404 GET /ocs/v2.php/cloud/users/lukas
+06:06:48 console error (ines) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:06:48 request failed 404 GET /ocs/v2.php/cloud/users/lukas {"ocs":{"meta":{"status":"failure","statuscode":998,"message":""},"data":[]}}
+06:06:50 step decision-done
+06:06:55 step deck-done
+06:07:02 apps menu: clicked More "Fewer" expanded=true
+06:07:04 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+06:07:39 step today
+06:08:05 lukas: 503 GET /apps/openregister/api/v1/integrations/xwiki/search
+06:08:05 console error (lukas) Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+06:08:05 request failed 503 GET /apps/openregister/api/v1/integrations/xwiki/search {"type":"about:blank","title":"Service Unavailable","status":503,"detail":"xWiki source is not available","instance":"\/apps\/openregister\/api\/v1\/integrations\/xwiki\/search","error":"xWiki source 
+06:08:06 step team
+06:08:29 marks 39 cards 45 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/frankendesk/marks.json
+06:08:29 perf 47 requests over 500 ms; slowest 4895 ms GET /core/preview?fileId=349&x=250&y=250 | 4741 ms GET /core/preview?fileId=401&x=250&y=250 | 4696 ms GET /core/preview?fileId=347&x=250&y=250 | 3419 ms POST /login | 3198 ms POST /login
