@@ -27,27 +27,36 @@ const DECISION = 'Raadsbesluit krediet verlichting fietspad Lindelaan';
 // pointer is only decoration, so its updates give up after a moment.
 const within = (promise, ms) => Promise.race([promise.catch(() => {}), new Promise((done) => setTimeout(done, ms))]);
 
-async function dragTo(page, from, to, { steps = 45 } = {}) {
+async function dragTo(page, from, to, { steps = 24, ms = 900 } = {}) {
   await from.scrollIntoViewIfNeeded().catch(() => {});
   const a = await from.boundingBox();
   if (!a) throw new Error('nothing to drag');
   const start = { x: a.x + a.width / 2, y: a.y + a.height / 2 };
   await movie.glide(page, start);
+  // Over the handle the way the e2e suite does it, so the drag starts on it.
+  await from.hover({ force: true, timeout: 5000 }).catch(() => {});
   await page.waitForTimeout(250);
-  await within(page.evaluate(([x, y]) => window.__movieCursor && window.__movieCursor(x, y, true), [start.x, start.y]), 500);
+  // The drawn pointer travels on its own in the page: page calls can wait
+  // while Chromium runs a native drag, mouse moves cannot.
+  await within(page.evaluate(([x0, y0, x1, y1, d]) => {
+    if (!window.__movieCursor) return;
+    window.__movieCursor(x0, y0, true);
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / d);
+      const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      window.__movieCursor(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [start.x, start.y, to.x, to.y, ms]), 500);
   log(`drag from ${Math.round(start.x)},${Math.round(start.y)} to ${Math.round(to.x)},${Math.round(to.y)}`);
   await page.mouse.down();
-  for (let i = 1; i <= steps; i++) {
-    const t = i / steps;
-    const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-    const x = start.x + (to.x - start.x) * e;
-    const y = start.y + (to.y - start.y) * e;
-    await page.mouse.move(x, y);
-    await within(page.evaluate(([cx, cy]) => window.__movieCursor && window.__movieCursor(cx, cy), [x, y]), 120);
-    await page.waitForTimeout(16);
-  }
-  await page.waitForTimeout(300);
+  await page.mouse.move(to.x, to.y, { steps });
+  await page.mouse.move(to.x + 2, to.y + 2, { steps: 2 });
   await page.mouse.up();
+  // The drawn pointer finishes its path before the next action.
+  await page.waitForTimeout(Math.max(0, ms - 300));
   log('drag dropped');
   page.movieMouse = to;
 }
