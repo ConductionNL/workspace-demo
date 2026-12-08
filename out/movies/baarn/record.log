@@ -1,0 +1,130 @@
+08:36:47 step login
+08:37:17 step mail
+08:37:21 console error (lars) [ERROR] viewer: The following mime is already registered {app: viewer, uid: lars.dekoning, level: 2, mime: application/pdf, handler: Object}
+08:37:39 step link
+08:37:56 step case-form
+08:38:05 lars: 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form
+08:38:05 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:38:05 request failed 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form {"type":"about:blank","title":"Not Found","status":404,"detail":"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectiv
+08:38:12 required field Portefeuillehouder
+08:38:25 lars: 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form
+08:38:25 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:38:25 request failed 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form {"type":"about:blank","title":"Not Found","status":404,"detail":"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectiv
+08:39:31 case 6ac1afb5-0ef5-4db1-bfaf-296516271f20
+08:39:31 step case
+08:39:39 lars: 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails
+08:39:39 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:39:41 lars: 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20
+08:39:41 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:39:41 request failed 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/6ac1afb5-0ef5-4db1-bfaf-296516271f20","error":"Not found"}
+08:39:58 step new-document
+08:40:38 console error (lars) [ERROR] viewer: The following mime is already registered {app: viewer, uid: lars.dekoning, level: 2, mime: application/pdf, handler: Object}
+08:40:41 console error (lars) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8080/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8080/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+08:40:48 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+08:40:49 step document
+08:40:52 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+08:41:15 lars: 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails
+08:41:15 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:41:23 step offer
+08:42:04 step marleen-login
+08:42:42 marleen: 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails
+08:42:42 console error (marleen) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:42:45 marleen: 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20
+08:42:45 console error (marleen) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:42:45 marleen: 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants
+08:42:45 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:42:46 request failed 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/6ac1afb5-0ef5-4db1-bfaf-296516271f20","error":"Not found"}
+08:42:46 request failed 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants {"type":"about:blank","title":"Forbidden","status":403,"detail":"Reading who has access to this object needs the right to read its grants","instance":"\/apps\/openregister\/api\/v1\/objects\/dossiq\/c
+08:42:47 marleen: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:42:47 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:42:47 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:43:16 bell: clicked its link; moved=true (/apps/dossiq/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20) arrived=true
+08:43:20 step initial
+08:43:30 marleen: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:43:30 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:43:30 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle {"type":"about:blank","title":"Forbidden","status":403,"detail":"Not authorized","error":"Not authorized"}
+08:43:39 marleen: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:43:39 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:43:39 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:43:46 marleen: 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20
+08:43:46 console error (marleen) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:43:46 request failed 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/6ac1afb5-0ef5-4db1-bfaf-296516271f20","error":"Not found"}
+08:43:46 marleen: 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants
+08:43:46 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:43:46 request failed 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants {"type":"about:blank","title":"Forbidden","status":403,"detail":"Reading who has access to this object needs the right to read its grants","instance":"\/apps\/openregister\/api\/v1\/objects\/dossiq\/c
+08:43:47 marleen: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:43:47 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:43:47 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:44:04 step karin-login
+08:44:39 marleen: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:44:39 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:44:39 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:44:43 karin: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:44:43 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:44:47 karin: 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails
+08:44:47 console error (karin) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:44:47 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:44:48 karin: 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20
+08:44:48 console error (karin) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:44:48 karin: 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants
+08:44:48 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:44:48 request failed 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/6ac1afb5-0ef5-4db1-bfaf-296516271f20","error":"Not found"}
+08:44:48 request failed 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants {"type":"about:blank","title":"Forbidden","status":403,"detail":"Reading who has access to this object needs the right to read its grants","instance":"\/apps\/openregister\/api\/v1\/objects\/dossiq\/c
+08:45:17 bell: clicked its link; moved=true (/apps/dossiq/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20) arrived=true
+08:45:22 step decide
+08:45:33 karin: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:45:33 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:45:33 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle {"type":"about:blank","title":"Forbidden","status":403,"detail":"Not authorized","error":"Not authorized"}
+08:45:39 marleen: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:45:39 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:45:39 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:45:41 karin: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:45:41 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:45:41 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:45:42 result options: Aangeh
+ouden | Besluit 
+genomen | Ingetr
+okken
+08:45:53 karin: 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20
+08:45:53 console error (karin) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:45:54 request failed 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/6ac1afb5-0ef5-4db1-bfaf-296516271f20","error":"Not found"}
+08:45:54 karin: 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants
+08:45:54 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:45:54 request failed 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants {"type":"about:blank","title":"Forbidden","status":403,"detail":"Reading who has access to this object needs the right to read its grants","instance":"\/apps\/openregister\/api\/v1\/objects\/dossiq\/c
+08:45:55 karin: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:45:55 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:45:55 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:46:07 step decision
+08:46:12 karin: 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails
+08:46:12 console error (karin) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:46:14 karin: 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20
+08:46:14 console error (karin) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:46:14 karin: 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants
+08:46:14 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:46:15 request failed 404 GET /apps/openregister/api/v1/cases/6ac1afb5-0ef5-4db1-bfaf-296516271f20 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/6ac1afb5-0ef5-4db1-bfaf-296516271f20","error":"Not found"}
+08:46:15 request failed 403 GET /apps/openregister/api/v1/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/grants {"type":"about:blank","title":"Forbidden","status":403,"detail":"Reading who has access to this object needs the right to read its grants","instance":"\/apps\/openregister\/api\/v1\/objects\/dossiq\/c
+08:46:19 karin: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:46:19 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:46:19 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:46:39 marleen: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:46:39 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:46:39 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:47:09 karin: 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails
+08:47:09 console error (karin) Failed to load resource: the server responded with a status of 404 (Not Found)
+08:47:11 karin: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:47:11 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:47:11 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:47:38 marleen: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:47:38 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:47:38 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:47:57 request failed 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails 
+08:47:57 request failed 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails 
+08:48:07 karin: 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle
+08:48:07 console error (karin) Failed to load resource: the server responded with a status of 403 (Forbidden)
+08:48:07 request failed 403 GET /apps/dossiq/api/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/lifecycle 
+08:48:10 request failed 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails 
+08:48:14 request failed 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails 
+08:48:14 request failed 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails 
+08:48:14 request failed 404 GET /apps/openregister/api/objects/dossiq/case/6ac1afb5-0ef5-4db1-bfaf-296516271f20/audit-trails 
+08:48:14 marks 30 cards 26 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/baarn/marks.json
+08:48:14 perf 408 requests over 500 ms; slowest 6414 ms POST /login | 6102 ms POST /login | 2580 ms GET /core/preview?fileId=853&x=250&y=250 | 1949 ms GET /avatar/admin/128 | 1922 ms GET /avatar/sanne.devries/128
