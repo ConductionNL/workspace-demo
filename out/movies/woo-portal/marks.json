@@ -1,0 +1,149 @@
+{
+ "movie": "woo-portal",
+ "app": "portaliq",
+ "lang": "nl",
+ "size": {
+  "width": 1600,
+  "height": 900
+ },
+ "clips": {
+  "ilse": "/home/runner/work/workspace-demo/workspace-demo/out/movies/woo-portal/clips/page@1626bc867a17f0a4dc3a0a851769ff29.webm"
+ },
+ "marks": [
+  {
+   "who": "ilse",
+   "from": 2.314302288,
+   "to": 13.677180116999999
+  },
+  {
+   "who": "ilse",
+   "from": 18.311395016,
+   "to": 19.312050366
+  },
+  {
+   "who": "ilse",
+   "from": 19.865517818999997,
+   "to": 27.795025753
+  },
+  {
+   "who": "ilse",
+   "from": 31.050192874,
+   "to": 33.127826917
+  },
+  {
+   "who": "ilse",
+   "from": 34.020220564999995,
+   "to": 40.813977654999995
+  },
+  {
+   "who": "ilse",
+   "from": 42.829425965999995,
+   "to": 44.833563298
+  },
+  {
+   "who": "ilse",
+   "from": 45.570409798,
+   "to": 47.757202680999995
+  },
+  {
+   "who": "ilse",
+   "from": 48.61401684,
+   "to": 51.785874662999994
+  },
+  {
+   "who": "ilse",
+   "from": 53.455709428,
+   "to": 61.078489198999996
+  },
+  {
+   "who": "ilse",
+   "from": 91.75644116000001,
+   "to": 127.940658974
+  }
+ ],
+ "cards": [
+  {
+   "who": "ilse",
+   "t": 3.016,
+   "key": "login.start",
+   "hold": 5.137
+  },
+  {
+   "who": "ilse",
+   "t": 19.966,
+   "key": "open.app",
+   "hold": 5.129
+  },
+  {
+   "who": "ilse",
+   "t": 34.722,
+   "key": "open.portal",
+   "hold": 4.784
+  },
+  {
+   "who": "ilse",
+   "t": 54.156,
+   "key": "open.page",
+   "hold": 5.131
+  },
+  {
+   "who": "ilse",
+   "t": 92.457,
+   "key": "build.palette",
+   "hold": 4.889
+  }
+ ],
+ "keeps": [
+  {
+   "who": "ilse",
+   "from": 2.414,
+   "to": 3.015
+  },
+  {
+   "who": "ilse",
+   "from": 18.411,
+   "to": 19.012
+  },
+  {
+   "who": "ilse",
+   "from": 25.096,
+   "to": 25.897
+  },
+  {
+   "who": "ilse",
+   "from": 31.15,
+   "to": 31.751
+  },
+  {
+   "who": "ilse",
+   "from": 34.12,
+   "to": 34.722
+  },
+  {
+   "who": "ilse",
+   "from": 42.929,
+   "to": 43.531
+  },
+  {
+   "who": "ilse",
+   "from": 45.67,
+   "to": 46.272
+  },
+  {
+   "who": "ilse",
+   "from": 48.714,
+   "to": 49.315
+  },
+  {
+   "who": "ilse",
+   "from": 53.556,
+   "to": 54.156
+  },
+  {
+   "who": "ilse",
+   "from": 91.856,
+   "to": 92.457
+  }
+ ],
+ "poster": null
+}
