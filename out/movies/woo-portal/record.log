@@ -1,0 +1,64 @@
+22:26:05 step login
+22:26:24 step open
+22:26:31 ilse: 403 GET /apps/portaliq/api/setup/status
+22:26:31 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+22:26:31 request failed 403 GET /apps/portaliq/api/setup/status {"message":"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen"}
+22:26:31 ilse: 403 GET /apps/portaliq/api/overview/availability
+22:26:31 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+22:26:31 ilse: 403 GET /apps/portaliq/api/overview/traffic
+22:26:31 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+22:26:32 request failed 403 GET /apps/portaliq/api/overview/availability {"message":"Aangemeld account moet een beheerder zijn"}
+22:26:32 request failed 403 GET /apps/portaliq/api/overview/traffic {"message":"Aangemeld account moet een beheerder zijn"}
+22:26:43 ilse: 404 GET /apps/openregister/api/v1/objects/portaliq/portal/bd191459-eb7c-4959-b616-ea63ddcbf953/folder
+22:26:43 console error (ilse) Failed to load resource: the server responded with a status of 404 (Not Found)
+22:26:43 request failed 404 GET /apps/openregister/api/v1/objects/portaliq/portal/bd191459-eb7c-4959-b616-ea63ddcbf953/folder {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/objects\/portaliq\/portal\/bd191459-eb7c-4959-b616-ea63ddcbf953\/folder","error":
+22:27:00 step build
+22:27:12 place nlHeading
+22:27:13 card drag from 692,633 to 356,289
+22:27:14 card dropped on {"target":"cn-widget-drop-outline-layer","dropped":false}
+22:27:14 placed nlHeading
+22:27:25 ilse: 404 GET /api/public-records//
+22:27:25 console error (ilse) Failed to load resource: the server responded with a status of 404 (Not Found)
+22:27:25 ilse: 404 GET /portal/api/intake/catalogue
+22:27:25 console error (ilse) Failed to load resource: the server responded with a status of 404 (Not Found)
+22:27:27 place nlParagraph
+22:27:28 card drag from 692,422 to 356,425
+22:27:29 card dropped on {"target":"cn-widget-drop-outline-layer","dropped":false}
+22:27:29 placed nlParagraph
+22:27:34 place nlLinkList
+22:27:35 card drag from 1124,422 to 356,585
+22:27:36 card dropped on {"target":"cn-widget-drop-outline-layer","dropped":false}
+22:27:36 placed nlLinkList
+22:27:39 step settings
+22:27:56 step arrange
+22:27:59 drag from 343,614 to 998,443
+22:28:00 drag dropped
+22:28:01 link list after the move: x6 y2 w4
+22:28:05 drag from 1348,637 to 1580,637
+22:28:06 drag dropped
+22:28:07 link list after the resize: x6 y2 w6
+22:28:14 step search-block
+22:28:18 ilse: 404 GET /portal/api/intake/catalogue
+22:28:18 console error (ilse) Failed to load resource: the server responded with a status of 404 (Not Found)
+22:28:19 ilse: 404 GET /api/content/catalogue
+22:28:19 console error (ilse) Failed to load resource: the server responded with a status of 404 (Not Found)
+22:28:21 place federatedSearch
+22:28:22 card drag from 692,434 to 356,665
+22:28:23 card dropped on {"target":"cn-widget-drop-outline-layer","dropped":false}
+22:28:23 placed federatedSearch
+22:28:23 ilse: 404 GET /api/content/catalogue
+22:28:23 console error (ilse) Failed to load resource: the server responded with a status of 404 (Not Found)
+22:28:27 step publish
+22:28:48 step resident
+22:28:49 henk: 401 GET /apps/portaliq/api/cms/editing-context
+22:28:49 console error (henk) Failed to load resource: the server responded with a status of 401 (Unauthorized)
+22:29:06 step search
+22:29:43 step decision
+22:29:44 henk: 404 GET /apps/portaliq/api/content/page
+22:29:44 console error (henk) Failed to load resource: the server responded with a status of 404 (Not Found)
+22:30:06 console error (henk) Failed to load resource: the server responded with a status of 404 (Not Found)
+22:30:56 request failed 401 GET /apps/portaliq/api/cms/editing-context 
+22:30:56 request failed 404 GET /apps/portaliq/api/content/page 
+22:30:56 request failed 404 GET /apps/files_pdfviewer/js/pdfjs/web/locale/locale.json 
+22:30:56 marks 18 cards 24 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/woo-portal/marks.json
+22:30:56 perf 30 requests over 500 ms; slowest 1149 ms GET /avatar/admin/128 | 910 ms GET /avatar/sanne.devries/128 | 906 ms GET /avatar/communicatie/128 | 903 ms GET /avatar/sanne/128 | 895 ms POST /login
