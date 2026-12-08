@@ -153,12 +153,14 @@ async function sanneHandlesRegistration(page) {
         for (let i = 0; i < 60; i++) {
           await movie.pause(page, 1000);
           editor = page.frames().find((f) => f.name() === 'frameEditor');
-          const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full') && ![...document.querySelectorAll('.asc-loadmask, .asc-loadmask-body, #loadmask, .loadmask')].some((el) => el.offsetParent !== null)).catch(() => false);
+          const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full') && ![...document.querySelectorAll('.asc-loadmask, .asc-loadmask-body, #loadmask, .loadmask')].some((el) => el.offsetParent !== null) && ![...document.querySelectorAll('div, span')].some((el) => el.offsetParent !== null && el.children.length === 0 && /(wordt geladen|Loading document|Document laden)/i.test(el.textContent || ''))).catch(() => false);
           if (ready) break;
         }
+        // The first-visit tips go while the wait is still cut.
+        await movie.pause(page, 800);
+        await movie.hideEditorTips(editor);
       },
     });
-    await movie.hideEditorTips(editor);
     await page.mouse.click(800, 400);
     // The viewer first sees the letter as KVK sends it: the letterhead on top.
     await page.keyboard.press('Control+Home');
