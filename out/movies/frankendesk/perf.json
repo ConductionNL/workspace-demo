@@ -1,0 +1,532 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "ines",
+   "seconds": 25.774
+  },
+  {
+   "step": "mail",
+   "who": "ines",
+   "seconds": 37.085
+  },
+  {
+   "step": "link",
+   "who": "ines",
+   "seconds": 17.204
+  },
+  {
+   "step": "note",
+   "who": "ines",
+   "seconds": 18.628
+  },
+  {
+   "step": "task",
+   "who": "ines",
+   "seconds": 23.604
+  },
+  {
+   "step": "card",
+   "who": "ines",
+   "seconds": 16.762
+  },
+  {
+   "step": "deck",
+   "who": "ines",
+   "seconds": 53.566
+  },
+  {
+   "step": "case",
+   "who": "ines",
+   "seconds": 69.095
+  },
+  {
+   "step": "document-open",
+   "who": "ines",
+   "seconds": 21.492
+  },
+  {
+   "step": "document",
+   "who": "ines",
+   "seconds": 18.252
+  },
+  {
+   "step": "deck-decision",
+   "who": "ines",
+   "seconds": 50.111
+  },
+  {
+   "step": "advice-login",
+   "who": "matteo",
+   "seconds": 21.276
+  },
+  {
+   "step": "decision",
+   "who": "ines",
+   "seconds": 53.511
+  },
+  {
+   "step": "advice-notified",
+   "who": "matteo",
+   "seconds": 44.071
+  },
+  {
+   "step": "advice",
+   "who": "matteo",
+   "seconds": 18.615
+  },
+  {
+   "step": "decide-login",
+   "who": "lukas",
+   "seconds": 21.576
+  },
+  {
+   "step": "decide-notified",
+   "who": "lukas",
+   "seconds": 46.841
+  },
+  {
+   "step": "decide",
+   "who": "lukas",
+   "seconds": 18.198
+  },
+  {
+   "step": "decision-done",
+   "who": "ines",
+   "seconds": 5.09
+  },
+  {
+   "step": "deck-done",
+   "who": "ines",
+   "seconds": 39.638
+  },
+  {
+   "step": "today",
+   "who": "ines",
+   "seconds": 24.831
+  },
+  {
+   "step": "team",
+   "who": "lukas",
+   "seconds": 14.636
+  }
+ ],
+ "slow": [
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 5046,
+   "method": "GET",
+   "path": "/core/preview?fileId=348&x=250&y=250"
+  },
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 5029,
+   "method": "GET",
+   "path": "/core/preview?fileId=349&x=250&y=250"
+  },
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 4815,
+   "method": "GET",
+   "path": "/core/preview?fileId=401&x=250&y=250"
+  },
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 4775,
+   "method": "GET",
+   "path": "/core/preview?fileId=347&x=250&y=250"
+  },
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 4695,
+   "method": "GET",
+   "path": "/core/preview?fileId=350&x=250&y=250"
+  },
+  {
+   "who": "ines",
+   "step": "login",
+   "ms": 4394,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/notes/nc-note?_limit=1"
+  },
+  {
+   "who": "lukas",
+   "step": "decide-login",
+   "ms": 3494,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "matteo",
+   "step": "advice-login",
+   "ms": 3455,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "ines",
+   "step": "link",
+   "ms": 2837,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/12e2a4fc-cfc1-4edb-86bd-4e5980dfc2fc/_linked/mail"
+  },
+  {
+   "who": "ines",
+   "step": "deck-decision",
+   "ms": 2445,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/12e2a4fc-cfc1-4edb-86bd-4e5980dfc2fc/relations"
+  },
+  {
+   "who": "ines",
+   "step": "case",
+   "ms": 1764,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/12e2a4fc-cfc1-4edb-86bd-4e5980dfc2fc/relations"
+  },
+  {
+   "who": "ines",
+   "step": "login",
+   "ms": 1673,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/notes/nc-note?_limit=3&_page=1&_lang=en-GB&_order%5Bcreated%5D=desc"
+  },
+  {
+   "who": "ines",
+   "step": "deck-done",
+   "ms": 1527,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/notes/nc-note?_limit=1"
+  },
+  {
+   "who": "ines",
+   "step": "mail",
+   "ms": 1224,
+   "method": "GET",
+   "path": "/apps/mail/api/messages?mailboxId=3&filter=is:pi-other&limit=20&sort=newest&view=threaded"
+  },
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 1024,
+   "method": "POST",
+   "path": "/apps/dossiq/api/cases/12e2a4fc-cfc1-4edb-86bd-4e5980dfc2fc/starting-documents/4ef2f7a5-a62d-4673-9f9e-23dd6da9a51d"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 949,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/decision"
+  },
+  {
+   "who": "ines",
+   "step": "today",
+   "ms": 945,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/notes/nc-note?_limit=3&_page=1&_lang=en-GB&_order%5Bcreated%5D=desc"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 811,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/vote"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 752,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnIndexPage_rowsToCsv_js-node_modul-97d6e1.js?v=4d4939568b5157a9edd3"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 750,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-vendors-node_modules_conduction_nextcloud-vue_dist_esm_components_CnRecordListWidget_CnRecord-1b45f0.js?v=a6fba9772f6daaf1ed8c"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 749,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-vendors-node_modules_conduction_nextcloud-vue_dist_esm_components_CnWidgetObjectTable_CnWidge-ffacfc.js?v=d00199adb96c8873a969"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 748,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/counts"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 725,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-vendors-node_modules_conduction_nextcloud-vue_dist_esm_components_CnStackedBarWidget_CnStacke-d7dc61.js?v=1406b321681d862dc895"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 720,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/participant"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 715,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-vendors-node_modules_conduction_nextcloud-vue_dist_esm_components_CnHeaderWidget_CnHeaderWidg-9e5640.js?v=a761420f13b789261617"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 710,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/meeting?lifecycle=scheduled"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 688,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/member-onboarding/value?metric=count&filter%5Blifecycle%5D=in-execution"
+  },
+  {
+   "who": "ines",
+   "step": "login",
+   "ms": 681,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 676,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/voting-round?lifecycle=open"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 649,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/member-offboarding/value?metric=count&filter%5Blifecycle%5D=in-execution"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 647,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/member-onboarding/value?metric=count&filter%5Blifecycle%5D=started"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 637,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/planned-agenda-item?lifecycle%5B%5D=planned&lifecycle%5B%5D=postponed"
+  },
+  {
+   "who": "ines",
+   "step": "mail",
+   "ms": 619,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/3/sync"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 617,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/member-offboarding/value?metric=count&filter%5Blifecycle%5D=started"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 611,
+   "method": "GET",
+   "path": "/custom_apps/openregister/img/app.svg"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 611,
+   "method": "GET",
+   "path": "/apps/notifications/img/notifications-dark.svg"
+  },
+  {
+   "who": "ines",
+   "step": "deck-decision",
+   "ms": 566,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/12e2a4fc-cfc1-4edb-86bd-4e5980dfc2fc/available-actions"
+  },
+  {
+   "who": "ines",
+   "step": "case",
+   "ms": 559,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_order=%7B%22deadline%22%3A%22asc%22%7D&isTemplate=false&statu..."
+  },
+  {
+   "who": "ines",
+   "step": "deck-decision",
+   "ms": 544,
+   "method": "GET",
+   "path": "/apps/recommendations/js/recommendations-main.js?v=309088d1-6"
+  },
+  {
+   "who": "ines",
+   "step": "deck-decision",
+   "ms": 530,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/12e2a4fc-cfc1-4edb-86bd-4e5980dfc2fc/lifecycle"
+  },
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 527,
+   "method": "GET",
+   "path": "/9.3.8-213bd45ce3c72ac74092360a2002aff9/fonts/018"
+  },
+  {
+   "who": "ines",
+   "step": "deck-decision",
+   "ms": 527,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/12e2a4fc-cfc1-4edb-86bd-4e5980dfc2fc/aanvullingsverzoeken"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "ms": 527,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/minutes/value?metric=count&filter%5Blifecycle%5D=review"
+  },
+  {
+   "who": "ines",
+   "step": "deck-decision",
+   "ms": 517,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/12e2a4fc-cfc1-4edb-86bd-4e5980dfc2fc/timeline"
+  },
+  {
+   "who": "ines",
+   "step": "task",
+   "ms": 514,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/3/sync"
+  },
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 514,
+   "method": "GET",
+   "path": "/9.3.8-213bd45ce3c72ac74092360a2002aff9/fonts/017"
+  },
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 512,
+   "method": "GET",
+   "path": "/9.3.8-213bd45ce3c72ac74092360a2002aff9/fonts/020"
+  },
+  {
+   "who": "ines",
+   "step": "document-open",
+   "ms": 511,
+   "method": "GET",
+   "path": "/9.3.8-213bd45ce3c72ac74092360a2002aff9/fonts/019"
+  },
+  {
+   "who": "lukas",
+   "step": "decide-login",
+   "ms": 509,
+   "method": "GET",
+   "path": "/ocs/v2.php/apps/dashboard/api/v2/widget-items?widgets%5B%5D=spreed&limit=30"
+  },
+  {
+   "who": "ines",
+   "step": "note",
+   "ms": 505,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/3/sync"
+  }
+ ],
+ "failed": [
+  {
+   "who": "ines",
+   "step": "mail",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/mail/api/messages",
+   "body": "[]"
+  },
+  {
+   "who": "matteo",
+   "step": "advice-login",
+   "status": 503,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/integrations/xwiki/search",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"xWiki source is not available\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/integrations\\/xwiki\\/search\",\"error\":\"xWiki source is not available\",\"details\":{\"cause\":\"openconnector-down\"}}"
+  },
+  {
+   "who": "ines",
+   "step": "decision",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/decidiq/api/setup/status",
+   "body": "{\"message\":\"Logged in account must be an admin, a sub admin or gotten special right to access this setting\"}"
+  },
+  {
+   "who": "lukas",
+   "step": "decide-login",
+   "status": 503,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/integrations/xwiki/search",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"xWiki source is not available\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/integrations\\/xwiki\\/search\",\"error\":\"xWiki source is not available\",\"details\":{\"cause\":\"openconnector-down\"}}"
+  },
+  {
+   "who": "ines",
+   "step": "decide",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/decidiq/api/setup/status",
+   "body": "{\"message\":\"Logged in account must be an admin, a sub admin or gotten special right to access this setting\"}"
+  },
+  {
+   "who": "ines",
+   "step": "decide",
+   "status": 404,
+   "method": "GET",
+   "path": "/ocs/v2.php/cloud/users/matteo",
+   "body": "{\"ocs\":{\"meta\":{\"status\":\"failure\",\"statuscode\":998,\"message\":\"\"},\"data\":[]}}"
+  },
+  {
+   "who": "ines",
+   "step": "decide",
+   "status": 404,
+   "method": "GET",
+   "path": "/ocs/v2.php/cloud/users/lukas",
+   "body": "{\"ocs\":{\"meta\":{\"status\":\"failure\",\"statuscode\":998,\"message\":\"\"},\"data\":[]}}"
+  },
+  {
+   "who": "lukas",
+   "step": "today",
+   "status": 503,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/integrations/xwiki/search",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"xWiki source is not available\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/integrations\\/xwiki\\/search\",\"error\":\"xWiki source is not available\",\"details\":{\"cause\":\"openconnector-down\"}}"
+  }
+ ]
+}
