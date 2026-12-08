@@ -1,0 +1,57 @@
+06:08:53 step login
+06:09:27 step mail
+06:09:30 console error (wouter) [ERROR] viewer: The following mime is already registered {app: viewer, uid: wouter.dijkstra, level: 2, mime: application/pdf, handler: Object}
+06:09:57 wouter: 403 GET /apps/mail/api/messages
+06:09:57 console error (wouter) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:09:57 console error (wouter) AxiosError: Request failed with status code 403 at nt (http://localhost:8780/custom_apps/mail/js/mail.js?v=ae952eb5-12:2:672416) at XMLHttpRequest.v (http://localhost:8780/custom_apps/mail/js/mail.js?v=ae952eb5-12:2:679554) at Ht.request (http://localhost:8780/custom_apps/mail/js/mail.js?v=ae952eb5-
+06:09:57 request failed 403 GET /apps/mail/api/messages []
+06:10:06 step link
+06:10:30 step note
+06:10:53 step task
+06:11:21 step card
+06:11:42 step deck
+06:11:49 apps menu: clicked More "Minder" expanded=true
+06:11:52 console error (wouter) [ERROR] viewer: The following mime is already registered {app: viewer, uid: wouter.dijkstra, level: 2, mime: application/pdf, handler: Object}
+06:12:26 console error (wouter) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8780/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8780/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+06:12:40 step case
+06:12:56 bell: no notification about MVZ-2026-4021
+06:13:29 step document-open
+06:13:54 console error (wouter) [ERROR] viewer: The following mime is already registered {app: viewer, uid: wouter.dijkstra, level: 2, mime: application/pdf, handler: Object}
+06:13:57 console error (wouter) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8780/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8780/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+06:14:04 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+06:14:04 step document
+06:14:07 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+06:14:24 step deck-decision
+06:14:44 apps menu: clicked More "Minder" expanded=true
+06:14:47 console error (wouter) [ERROR] viewer: The following mime is already registered {app: viewer, uid: wouter.dijkstra, level: 2, mime: application/pdf, handler: Object}
+06:15:17 step advice-login
+06:15:45 step decision
+06:15:52 apps menu: clicked More "Minder" expanded=true
+06:15:56 wouter: 403 GET /apps/decidiq/api/setup/status
+06:15:56 console error (wouter) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:15:56 request failed 403 GET /apps/decidiq/api/setup/status {"message":"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen"}
+06:16:56 notification for daan: Aan jou toegewezen: Juridisch advies
+06:16:56 step advice-notified
+06:17:19 step advice
+06:17:45 notification for hans: Aan jou toegewezen: Vaststelling door het afdelingshoofd
+06:17:45 step decide-login
+06:18:08 step decide
+06:18:32 wouter: 403 GET /apps/decidiq/api/setup/status
+06:18:32 console error (wouter) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:18:32 request failed 403 GET /apps/decidiq/api/setup/status {"message":"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen"}
+06:18:36 wouter: 404 GET /ocs/v2.php/cloud/users/daan.mulder
+06:18:36 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:18:36 request failed 404 GET /ocs/v2.php/cloud/users/daan.mulder {"ocs":{"meta":{"status":"failure","statuscode":998,"message":""},"data":[]}}
+06:18:36 wouter: 404 GET /ocs/v2.php/cloud/users/hans.koster
+06:18:36 console error (wouter) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:18:36 request failed 404 GET /ocs/v2.php/cloud/users/hans.koster {"ocs":{"meta":{"status":"failure","statuscode":998,"message":""},"data":[]}}
+06:18:38 step decision-done
+06:18:43 step deck-done
+06:18:50 apps menu: clicked More "Minder" expanded=true
+06:18:53 console error (wouter) [ERROR] viewer: The following mime is already registered {app: viewer, uid: wouter.dijkstra, level: 2, mime: application/pdf, handler: Object}
+06:19:30 step today
+06:19:57 widget not seen: Wet digitale toegang overheid
+06:21:21 not seen after 3 tries: getByText('Besluiten van de afdeling')
+06:21:21 step team
+06:22:45 marks 52 cards 45 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/ministry/marks.json
+06:22:45 perf 140 requests over 500 ms; slowest 9255 ms GET /apps/openregister/api/v1/objects/notes/nc-note?_limit=1 | 6473 ms POST /apps/openregister/api/v1/objects/reads?_lang=nl | 6380 ms POST /apps/openregister/api/v1/objects/4209e0b9-2d26-4eb0-b2fe-4a4dc61d340a/_linked/mail | 5913 ms GET /apps/dossiq/api/cases/4209e0b9-2d26-4eb0-b2fe-4a4dc61d340a/relations | 5442 ms POST /login
