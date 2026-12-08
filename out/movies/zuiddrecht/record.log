@@ -1,0 +1,27 @@
+06:55:39 step login
+06:56:07 step mail
+06:56:11 console error (lars) [ERROR] viewer: The following mime is already registered {app: viewer, uid: lars.dekoning, level: 2, mime: application/pdf, handler: Object}
+06:56:12 lars: 409 POST /apps/mail/api/mailboxes/26/sync
+06:56:12 console error (lars) Failed to load resource: the server responded with a status of 409 (Conflict)
+06:56:12 request failed 409 POST /apps/mail/api/mailboxes/26/sync {"status":"fail","data":{"message":"26 is already being synced","type":"OCA\\Mail\\Exception\\MailboxLockedException"}}
+06:56:21 lars: 403 GET /apps/mail/api/messages
+06:56:21 console error (lars) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:56:21 console error (lars) AxiosError: Request failed with status code 403 at nt (http://localhost:8080/custom_apps/mail/js/mail.js?v=691aa7f2-11:2:672416) at XMLHttpRequest.v (http://localhost:8080/custom_apps/mail/js/mail.js?v=691aa7f2-11:2:679554) at Ht.request (http://localhost:8080/custom_apps/mail/js/mail.js?v=691aa7f2-
+06:56:21 request failed 403 GET /apps/mail/api/messages []
+06:56:29 step link
+06:56:46 step case-form
+06:56:54 lars: 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form
+06:56:54 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:56:54 request failed 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form {"type":"about:blank","title":"Not Found","status":404,"detail":"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectiv
+06:57:00 required field Portefeuillehouder
+06:57:13 lars: 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form
+06:57:13 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:57:13 request failed 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form {"type":"about:blank","title":"Not Found","status":404,"detail":"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectiv
+06:58:19 case 681dbca2-858d-452d-b869-59bdab5630f0
+06:58:19 step case
+06:58:26 lars: 404 GET /apps/openregister/api/objects/dossiq/case/681dbca2-858d-452d-b869-59bdab5630f0/audit-trails
+06:58:26 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:58:27 lars: 404 GET /apps/openregister/api/v1/cases/681dbca2-858d-452d-b869-59bdab5630f0
+06:58:27 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:58:27 request failed 404 GET /apps/openregister/api/v1/cases/681dbca2-858d-452d-b869-59bdab5630f0 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/681dbca2-858d-452d-b869-59bdab5630f0","error":"Not found"}
+06:58:44 step new-document
