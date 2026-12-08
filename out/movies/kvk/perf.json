@@ -1,0 +1,1472 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "sanne",
+   "seconds": 22.83
+  },
+  {
+   "step": "mail",
+   "who": "sanne",
+   "seconds": 19.182
+  },
+  {
+   "step": "link",
+   "who": "sanne",
+   "seconds": 25.696
+  },
+  {
+   "step": "case",
+   "who": "sanne",
+   "seconds": 31.101
+  },
+  {
+   "step": "edit",
+   "who": "sanne",
+   "seconds": 38.678
+  },
+  {
+   "step": "document",
+   "who": "sanne",
+   "seconds": 66.519
+  },
+  {
+   "step": "register",
+   "who": "sanne",
+   "seconds": 21.972
+  },
+  {
+   "step": "account",
+   "who": "sanne",
+   "seconds": 33.292
+  },
+  {
+   "step": "portal",
+   "who": "fenna",
+   "seconds": 44.092
+  },
+  {
+   "step": "move",
+   "who": "fenna",
+   "seconds": 24.231
+  },
+  {
+   "step": "move-case",
+   "who": "fenna",
+   "seconds": 17.986
+  }
+ ],
+ "slow": [
+  {
+   "who": "sanne",
+   "step": "link",
+   "ms": 9454,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/65313186-feca-4dd4-a24b-7f8da08fd61e/_linked/mail"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 6256,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doorgev&isTemplate=false&statusHiddenInList..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 6141,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doorgeven&isTemplate=false&statusHiddenInLi..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 6082,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doorgeve&isTemplate=false&statusHiddenInLis..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 6081,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doorge&isTemplate=false&statusHiddenInLists..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 5648,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doorg&isTemplate=false&statusHiddenInLists=..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 5293,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doo&isTemplate=false&statusHiddenInLists=fa..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 5293,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+doorgeven&isTemplate=false&statusHiddenInL..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 5005,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+do&isTemplate=false&statusHiddenInLists=fal..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 4995,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+doorgeve&isTemplate=false&statusHiddenInLi..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 4919,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+doorgev&isTemplate=false&statusHiddenInLis..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 4900,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+door&isTemplate=false&statusHiddenInLists=f..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 4693,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+d&isTemplate=false&statusHiddenInLists=fals..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 4600,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+doorge&isTemplate=false&statusHiddenInList..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 4503,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+&isTemplate=false&statusHiddenInLists=false..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 4344,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+doorg&isTemplate=false&statusHiddenInLists..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 4097,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing&isTemplate=false&statusHiddenInLists=false&..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 3665,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+door&isTemplate=false&statusHiddenInLists=..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 3498,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuiz&isTemplate=false&statusHiddenInLists=false&isD..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 3435,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizin&isTemplate=false&statusHiddenInLists=false&i..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 3402,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+doo&isTemplate=false&statusHiddenInLists=f..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 3296,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+do&isTemplate=false&statusHiddenInLists=fa..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 3170,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizi&isTemplate=false&statusHiddenInLists=false&is..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 2987,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhui&isTemplate=false&statusHiddenInLists=false&isDr..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 2961,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+d&isTemplate=false&statusHiddenInLists=fal..."
+  },
+  {
+   "who": "sanne",
+   "step": "register",
+   "ms": 2783,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/65313186-feca-4dd4-a24b-7f8da08fd61e/transition"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 2781,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhu&isTemplate=false&statusHiddenInLists=false&isDra..."
+  },
+  {
+   "who": "sanne",
+   "step": "account",
+   "ms": 2768,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/kvkCompany?_limit=1&_page=1&_order=%7B%22tradeName%22%3A%22asc%22%7D&_facets=extend"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 2677,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing+&isTemplate=false&statusHiddenInLists=fals..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 2430,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizing&isTemplate=false&statusHiddenInLists=false..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 2315,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Ver&isTemplate=false&statusHiddenInLists=false&isDraft..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 2293,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verh&isTemplate=false&statusHiddenInLists=false&isDraf..."
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 2276,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/65313186-feca-4dd4-a24b-7f8da08fd61e/dossier/linked"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1981,
+   "method": "POST",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/transition"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1877,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizin&isTemplate=false&statusHiddenInLists=false&..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1859,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Ve&isTemplate=false&statusHiddenInLists=false&isDraft=..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1793,
+   "method": "POST",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/transition"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1792,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/7a6fbb5b-b41b-5656-8021-d794a212efc6/blueprint?case=1644c571-c65f-4db1-b981-938d361e24a4"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1790,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuizi&isTemplate=false&statusHiddenInLists=false&i..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1734,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/fcbeea2b-6b6c-5054-9e4e-3b59862a7345/blueprint?case=92300f33-cef8-40c7-8038-40097fc00d60"
+  },
+  {
+   "who": "sanne",
+   "step": "account",
+   "ms": 1721,
+   "method": "POST",
+   "path": "/apps/portaliq/api/accounts/for-object"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 1651,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/65313186-feca-4dd4-a24b-7f8da08fd61e/dossier/linked"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1646,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/85ea9c49-9b50-5431-958e-ccc7aa8a7eeb/blueprint?case=afdebbfa-551d-4958-9e0b-d34ed093faa4"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1634,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/bcd969fd-ae15-5c99-96d6-5e4635c2834f/blueprint?case=4bab60ed-24ef-4d32-b094-3d527e5a426b"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1602,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhuiz&isTemplate=false&statusHiddenInLists=false&is..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1572,
+   "method": "POST",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/transition"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1556,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/bcd969fd-ae15-5c99-96d6-5e4635c2834f/blueprint?case=397f0e8f-7e0b-400d-9716-93a3230ff583"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1551,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/grants?principalTypes=user,group"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1455,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/dbdc6a6c-aaa5-5391-9531-6b6c14905b27/blueprint?case=897795a3-25c5-44a9-8f38-35402e287b9b"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1453,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/74894db2-478a-5d8c-abff-3249d0b9d316/blueprint?case=8ea9f642-20c1-4f44-b469-069b17ec6b38"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1453,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/0083dbc1-3539-58ed-9f26-7e2e60ccdd1e/blueprint?case=59f1a8b1-9001-47c2-ade4-8c80ed7624be"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1393,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=V&isTemplate=false&statusHiddenInLists=false&isDraft=f..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1381,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/grants?principalTypes=user,group"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1378,
+   "method": "GET",
+   "path": "/apps/portaliq/api/proposals/context?register=dossiq&schema=case&id=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1262,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/grants?principalTypes=user,group"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1254,
+   "method": "GET",
+   "path": "/apps/portaliq/api/proposals/context?register=dossiq&schema=case&id=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1235,
+   "method": "GET",
+   "path": "/apps/portaliq/api/proposals/context?register=dossiq&schema=case&id=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1228,
+   "method": "GET",
+   "path": "/apps/portaliq/api/proposals/context?register=dossiq&schema=case&id=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1206,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/grants?principalTypes=user,group"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1172,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/bcd969fd-ae15-5c99-96d6-5e4635c2834f/blueprint?case=fd532e18-c35e-441d-8e06-03a3de9601be"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1149,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhui&isTemplate=false&statusHiddenInLists=false&isD..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1142,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/85ea9c49-9b50-5431-958e-ccc7aa8a7eeb/blueprint?case=ab754da1-31dd-4762-9aef-a5aac48e2a99"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1125,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/completed?subject=2ddd74bb-6847-45e7-91da-551ead3ccf36&limit=5"
+  },
+  {
+   "who": "fenna",
+   "step": "portal",
+   "ms": 1120,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "sanne",
+   "step": "edit",
+   "ms": 1103,
+   "method": "PATCH",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1101,
+   "method": "POST",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/claim"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1056,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/caseType/ef94f3e3-e304-5b22-996f-1aba4b402f92"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1053,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 1040,
+   "method": "GET",
+   "path": "/apps/portaliq/api/proposals?register=dossiq&schema=case&id=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 996,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/bcd969fd-ae15-5c99-96d6-5e4635c2834f/blueprint?case=890207c5-e086-4c84-a18c-b27baf978ba1"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 990,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/ef94f3e3-e304-5b22-996f-1aba4b402f92/blueprint?case=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 986,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/ef94f3e3-e304-5b22-996f-1aba4b402f92/blueprint?case=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 955,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/completed?subject=2ddd74bb-6847-45e7-91da-551ead3ccf36&limit=5"
+  },
+  {
+   "who": "sanne",
+   "step": "mail",
+   "ms": 949,
+   "method": "GET",
+   "path": "/apps/mail/api/messages?mailboxId=10&filter=is:pi-other&limit=20&sort=newest&view=threaded"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 947,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/caseType/ef94f3e3-e304-5b22-996f-1aba4b402f92"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 941,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verhu&isTemplate=false&statusHiddenInLists=false&isDr..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 936,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/0083dbc1-3539-58ed-9f26-7e2e60ccdd1e/blueprint?case=648a8a89-d006-4dac-979c-951241284847"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 932,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/ef94f3e3-e304-5b22-996f-1aba4b402f92/blueprint?case=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 929,
+   "method": "GET",
+   "path": "/apps/portaliq/api/proposals/context?register=dossiq&schema=case&id=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 922,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/active?limit=5&subject=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 913,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/active?limit=5&subject=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 910,
+   "method": "GET",
+   "path": "/apps/portaliq/api/proposals?register=dossiq&schema=case&id=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 905,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/d027c073-1347-5897-8656-eaf3ba9df07f/blueprint?case=9a275608-1138-4e72-8dc2-e50b0a716370"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 897,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/caseType/ef94f3e3-e304-5b22-996f-1aba4b402f92"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 862,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/completed?subject=2ddd74bb-6847-45e7-91da-551ead3ccf36&limit=5"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 861,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/65313186-feca-4dd4-a24b-7f8da08fd61e/available-transitions"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 855,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_order=%7B%22deadline%22%3A%22asc%22%7D&assignedGroup%5B%5D=kv..."
+  },
+  {
+   "who": "sanne",
+   "step": "login",
+   "ms": 844,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 843,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/ef94f3e3-e304-5b22-996f-1aba4b402f92/blueprint?case=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 838,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/active?limit=5&subject=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 833,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/timeline"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 829,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/completed?subject=2ddd74bb-6847-45e7-91da-551ead3ccf36&limit=5"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 825,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/ef94f3e3-e304-5b22-996f-1aba4b402f92/terms"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 808,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/contactmoment?case=2ddd74bb-6847-45e7-91da-551ead3ccf36&automatic%5Bisnull%5D=true&_limit=1"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 806,
+   "method": "GET",
+   "path": "/apps/portaliq/api/proposals?register=dossiq&schema=case&id=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 802,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/caseType/ef94f3e3-e304-5b22-996f-1aba4b402f92"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 798,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/fcbeea2b-6b6c-5054-9e4e-3b59862a7345/blueprint?case=49333693-3a32-4b8c-b3a2-f295bc87f184"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 794,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/contactmoment?case=2ddd74bb-6847-45e7-91da-551ead3ccf36&automatic%5Bisnull%5D=true&_limit=1"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 792,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/contactmoment?case=2ddd74bb-6847-45e7-91da-551ead3ccf36&automatic%5Bisnull%5D=true&_limit=1"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 774,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_order=%7B%22deadline%22%3A%22asc%22%2C%22receivedAt%22%3A%22a..."
+  },
+  {
+   "who": "fenna",
+   "step": "move",
+   "ms": 773,
+   "method": "POST",
+   "path": "/apps/portaliq/portal/api/intake/submit"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 771,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/contactmoment?case=2ddd74bb-6847-45e7-91da-551ead3ccf36&automatic%5Bisnull%5D=true&_limit=1"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 768,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-runs/active?limit=5&subject=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 760,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 733,
+   "method": "GET",
+   "path": "/apps/dossiq/api/dashboard/kpis"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 726,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 724,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/timeline"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 685,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 683,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/74894db2-478a-5d8c-abff-3249d0b9d316/blueprint?case=5e2ec7ff-f9b1-4cd7-afd2-4fa9fc1988ad"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 679,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_order=%7B%22deadline%22%3A%22asc%22%2C%22receivedAt%22%3A%22a..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 674,
+   "method": "GET",
+   "path": "/apps/dossiq/api/work-queue?rows=ids"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 673,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/65313186-feca-4dd4-a24b-7f8da08fd61e/lifecycle"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 666,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e/files?limit=20&_page=1"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 665,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?assignee=sanne.verhoeven&isFinalStatus=false&statusHiddenInLists=false&isDraft=..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 657,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/grants?principalTypes=user,group"
+  },
+  {
+   "who": "fenna",
+   "step": "move-case",
+   "ms": 655,
+   "method": "GET",
+   "path": "/apps/portaliq/portal/api/collections/dossiq/case?collection=mijnZaken"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 647,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/files"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 644,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/statusType?caseType=ef94f3e3-e304-5b22-996f-1aba4b402f92&_limit=50&_order%5Border%5D=asc"
+  },
+  {
+   "who": "sanne",
+   "step": "account",
+   "ms": 642,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/kvkCompany/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f/parties"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 636,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "fenna",
+   "step": "portal",
+   "ms": 635,
+   "method": "GET",
+   "path": "/apps/portaliq/portal/api/tasks"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 630,
+   "method": "GET",
+   "path": "/apps/dossiq/api/work-queue?rows=ids"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 627,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e/integrations/buildiq-page-layout"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 622,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/timeline"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 621,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/e024955d-0123-58f9-a34b-c5cfca7bf2fe/blueprint?case=65313186-feca-4dd4-a24b-7f8da08fd61e"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 617,
+   "method": "GET",
+   "path": "/apps/portaliq/api/proposals?register=dossiq&schema=case&id=2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 611,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/files"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 611,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/2ddd74bb-6847-45e7-91da-551ead3ccf36/available-actions"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 605,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Verh&isTemplate=false&statusHiddenInLists=false&isDra..."
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 602,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e/folder?path="
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 597,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_order=%7B%22deadline%22%3A%22asc%22%7D&assignedGroup%5B%5D=kv..."
+  },
+  {
+   "who": "fenna",
+   "step": "move-case",
+   "ms": 589,
+   "method": "GET",
+   "path": "/apps/portaliq/portal/api/collections/dossiq/case?collection=mijnZaken"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 588,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/44/b1b56028-5096-5a68-9137-aa4ae7e29fe9"
+  },
+  {
+   "who": "sanne",
+   "step": "register",
+   "ms": 578,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/65313186-feca-4dd4-a24b-7f8da08fd61e/dossier"
+  },
+  {
+   "who": "sanne",
+   "step": "edit",
+   "ms": 577,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e/lock"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 572,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/files"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 566,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/50/2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 565,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/65313186-feca-4dd4-a24b-7f8da08fd61e/available-actions"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 563,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/counts"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 561,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e"
+  },
+  {
+   "who": "sanne",
+   "step": "register",
+   "ms": 557,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/50/65313186-feca-4dd4-a24b-7f8da08fd61e"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 555,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 553,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/files"
+  },
+  {
+   "who": "sanne",
+   "step": "register",
+   "ms": 546,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e/files"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 546,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_search=Ver&isTemplate=false&statusHiddenInLists=false&isDraf..."
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 545,
+   "method": "GET",
+   "path": "/ocs/v2.php/core/autocomplete/get?search=kvk-deponeringen&itemType=+&itemId=+&shareTypes%5B%5D=1&limit=25"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 544,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/43/ef94f3e3-e304-5b22-996f-1aba4b402f92"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 544,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/50/2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 544,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/available-transitions"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 544,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/2ddd74bb-6847-45e7-91da-551ead3ccf36/available-actions"
+  },
+  {
+   "who": "sanne",
+   "step": "account",
+   "ms": 541,
+   "method": "GET",
+   "path": "/apps/dossiq/api/parties/open-tickets/list?key=6b766b00-0000-4000-8000-000090412736"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 540,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnTasksWidget_CnTasksWidget_vue_js.js?v=298a5f41f576fa786823"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 540,
+   "method": "GET",
+   "path": "/ocs/v2.php/core/autocomplete/get?search=kvk-afscherming&itemType=+&itemId=+&shareTypes%5B%5D=1&limit=25"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 539,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/2ddd74bb-6847-45e7-91da-551ead3ccf36"
+  },
+  {
+   "who": "sanne",
+   "step": "case",
+   "ms": 537,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/65313186-feca-4dd4-a24b-7f8da08fd61e/available-actions"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 537,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 533,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e/files"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 527,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnDecisionListWidget_CnDecisionList-24de61.js?v=3c6b0d27f3e6f81471bf"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 527,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/ef94f3e3-e304-5b22-996f-1aba4b402f92/terms"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 527,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/timeline"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 522,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/acts"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 518,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnFlowRunsWidget_CnFlowRunsWidget_vue_js.js?v=c3280333e3d275678e6b"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 517,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnPlanWidget_CnPlanWidget_vue_js.js?v=c73a8e2e5f204eec5c4c"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 516,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnNcWidgetWidget_CnNcWidgetWidget_vue_js.js?v=5f822f609c4330d28ae6"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 514,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e/folder?path="
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 514,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_node_modules_leaflet_dist_leaflet-src_js.js?v=e62607579978daf5e2ed"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 514,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/available-transitions"
+  },
+  {
+   "who": "sanne",
+   "step": "register",
+   "ms": 510,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/e024955d-0123-58f9-a34b-c5cfca7bf2fe/blueprint?case=65313186-feca-4dd4-a24b-7f8da08fd61e"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "ms": 509,
+   "method": "GET",
+   "path": "/9.3.8-cb541d95635854e9c418786ba5b7900c/fonts/017"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 509,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/acts"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 504,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case?_limit=20&_page=1&_order=%7B%22deadline%22%3A%22asc%22%7D&assignedGroup%5B%5D=k..."
+  },
+  {
+   "who": "sanne",
+   "step": "case",
+   "ms": 503,
+   "method": "GET",
+   "path": "/apps/openregister/api/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e/audit-trails?limit=20&_page=1&_sort%5Bcreated%5D=DESC"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 503,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/acts"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 500,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnStackedBarWidget_CnStackedBarWidg-cd7c96.js?v=1bc80af79240903a2dd3"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "ms": 500,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnRecordListWidget_CnRecordListWidg-70e06a.js?v=63ef03a4de8a54334489"
+  }
+ ],
+ "failed": [
+  {
+   "who": "sanne",
+   "step": "login",
+   "status": 404,
+   "method": "GET",
+   "path": "/ocs/v2.php/apps/user_status/api/v1/statuses/bas.wolters",
+   "body": "{\"ocs\":{\"meta\":{\"status\":\"failure\",\"statuscode\":404,\"message\":\"No status for the requested userId\"},\"data\":[]}}"
+  },
+  {
+   "who": "sanne",
+   "step": "login",
+   "status": 404,
+   "method": "GET",
+   "path": "/ocs/v2.php/apps/user_status/api/v1/statuses/esmee.vos",
+   "body": "{\"ocs\":{\"meta\":{\"status\":\"failure\",\"statuscode\":404,\"message\":\"No status for the requested userId\"},\"data\":[]}}"
+  },
+  {
+   "who": "sanne",
+   "step": "mail",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/mail/api/messages",
+   "body": "[]"
+  },
+  {
+   "who": "sanne",
+   "step": "case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/65313186-feca-4dd4-a24b-7f8da08fd61e",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/65313186-feca-4dd4-a24b-7f8da08fd61e\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/28\\/brpPerson\\/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f\",\"error\":\"Not Found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "edit",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/dossiq\\/brpPerson\\/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f\",\"error\":\"Not Found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "edit",
+   "status": 404,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/65313186-feca-4dd4-a24b-7f8da08fd61e/unlock",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"This object was not locked, so no lock was released.\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/dossiq\\/case\\/65313186-feca-4dd4-a24b-7f8da08fd61e\\/unlock\",\"message\":\"This object was not locked, so no lock was released.\",\"error\":\"not-locked\",\"locked\":false,\"released\":false,\"uuid\":\"65313186-feca-4dd4-a24b-7f8da08fd61e\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "document",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/28\\/brpPerson\\/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f\",\"error\":\"Not Found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "register",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/28\\/brpPerson\\/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f\",\"error\":\"Not Found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/grants",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Reading who has access to this object needs the right to read its grants\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/dossiq\\/case\\/2ddd74bb-6847-45e7-91da-551ead3ccf36\\/grants\",\"message\":\"Reading who has access to this object needs the right to read its grants\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/2ddd74bb-6847-45e7-91da-551ead3ccf36",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/2ddd74bb-6847-45e7-91da-551ead3ccf36\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/28\\/brpPerson\\/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f\",\"error\":\"Not Found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/2ddd74bb-6847-45e7-91da-551ead3ccf36/lifecycle",
+   "body": ""
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/2ddd74bb-6847-45e7-91da-551ead3ccf36",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/2ddd74bb-6847-45e7-91da-551ead3ccf36\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/28\\/brpPerson\\/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f\",\"error\":\"Not Found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/2ddd74bb-6847-45e7-91da-551ead3ccf36",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/2ddd74bb-6847-45e7-91da-551ead3ccf36\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/28\\/brpPerson\\/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f\",\"error\":\"Not Found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/2ddd74bb-6847-45e7-91da-551ead3ccf36",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/2ddd74bb-6847-45e7-91da-551ead3ccf36\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/28\\/brpPerson\\/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f\",\"error\":\"Not Found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/cases/2ddd74bb-6847-45e7-91da-551ead3ccf36",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/cases\\/2ddd74bb-6847-45e7-91da-551ead3ccf36\",\"error\":\"Not found\"}"
+  },
+  {
+   "who": "sanne",
+   "step": "move-case",
+   "status": 404,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/28/brpPerson/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f",
+   "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Not Found\",\"instance\":\"\\/apps\\/openregister\\/api\\/v1\\/objects\\/28\\/brpPerson\\/4c99eee9-9c41-405c-bb9f-98c4e54b0a1f\",\"error\":\"Not Found\"}"
+  },
+  {
+   "who": "fenna",
+   "step": "move-case",
+   "status": 401,
+   "method": "GET",
+   "path": "/apps/portaliq/api/cms/editing-context",
+   "body": ""
+  }
+ ]
+}
