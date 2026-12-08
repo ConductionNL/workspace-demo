@@ -1,0 +1,440 @@
+{
+ "movie": "zuiddrecht",
+ "app": "dossiq",
+ "lang": "nl",
+ "size": {
+  "width": 1600,
+  "height": 900
+ },
+ "clips": {
+  "lars": "/home/runner/work/workspace-demo/workspace-demo/out/movies/zuiddrecht/clips/page@eee173bfdb3143a0a5e36b95154b0b3f.webm",
+  "marleen": "/home/runner/work/workspace-demo/workspace-demo/out/movies/zuiddrecht/clips/page@74b78d16fb012dabe8ab627111222465.webm",
+  "karin": "/home/runner/work/workspace-demo/workspace-demo/out/movies/zuiddrecht/clips/page@49d046935bf98f73bd1384707a6c595f.webm"
+ },
+ "marks": [
+  {
+   "who": "lars",
+   "from": 1.9308288180000002,
+   "to": 14.673055673
+  },
+  {
+   "who": "lars",
+   "from": 18.364483560999997,
+   "to": 19.364398794000003
+  },
+  {
+   "who": "lars",
+   "from": 22.880629245999998,
+   "to": 30.570268354
+  },
+  {
+   "who": "lars",
+   "from": 33.722398,
+   "to": 41.873077423000005
+  },
+  {
+   "who": "lars",
+   "from": 43.06453887600001,
+   "to": 49.899846279
+  },
+  {
+   "who": "lars",
+   "from": 50.418145757000005,
+   "to": 93.49042051699999
+  },
+  {
+   "who": "lars",
+   "from": 95.44410129900001,
+   "to": 152.26709392000004
+  },
+  {
+   "who": "lars",
+   "from": 152.80398123900002,
+   "to": 159.276999545
+  },
+  {
+   "who": "lars",
+   "from": 158.477013256,
+   "to": 161.39859818600002
+  },
+  {
+   "who": "lars",
+   "from": 176.12735164900002,
+   "to": 184.03211046700002
+  },
+  {
+   "who": "lars",
+   "from": 193.218882803,
+   "to": 199.889393069
+  },
+  {
+   "who": "lars",
+   "from": 208.572131697,
+   "to": 216.198067122
+  },
+  {
+   "who": "lars",
+   "from": 228.98399968500001,
+   "to": 251.636166172
+  },
+  {
+   "who": "lars",
+   "from": 261.98718736,
+   "to": 283.052681802
+  },
+  {
+   "who": "lars",
+   "from": 291.73542213999997,
+   "to": 302.923261182
+  },
+  {
+   "who": "marleen",
+   "from": 1.9078146570000096,
+   "to": 10.379153282999992
+  },
+  {
+   "who": "marleen",
+   "from": 14.375004957000026,
+   "to": 15.375086552000024
+  },
+  {
+   "who": "marleen",
+   "from": 18.889211607000032,
+   "to": 19.615175943000008
+  },
+  {
+   "who": "marleen",
+   "from": 24.42946702000004,
+   "to": 28.47945648699999
+  },
+  {
+   "who": "marleen",
+   "from": 42.753740425000025,
+   "to": 71.21533159400003
+  },
+  {
+   "who": "marleen",
+   "from": 79.93039613900002,
+   "to": 91.81656874900003
+  },
+  {
+   "who": "karin",
+   "from": 1.895741296000022,
+   "to": 10.26147330100002
+  },
+  {
+   "who": "karin",
+   "from": 14.020945545000025,
+   "to": 15.021389481000021
+  },
+  {
+   "who": "karin",
+   "from": 18.53771707100002,
+   "to": 19.263018813000002
+  },
+  {
+   "who": "karin",
+   "from": 24.077377719999987,
+   "to": 28.059874287999993
+  },
+  {
+   "who": "karin",
+   "from": 66.76801364199999,
+   "to": 100.43515486200002
+  },
+  {
+   "who": "karin",
+   "from": 109.13114931800001,
+   "to": 116.03952029499999
+  },
+  {
+   "who": "karin",
+   "from": 129.79892716899997,
+   "to": 152.080634272
+  },
+  {
+   "who": "karin",
+   "from": 160.63136850299995,
+   "to": 166.713056623
+  }
+ ],
+ "cards": [
+  {
+   "who": "lars",
+   "t": 2.637,
+   "key": "login.start",
+   "hold": 6.537
+  },
+  {
+   "who": "lars",
+   "t": 23.582,
+   "key": "actor.lars",
+   "hold": 4.097
+  },
+  {
+   "who": "lars",
+   "t": 34.427,
+   "key": "mail.new",
+   "hold": 5.847
+  },
+  {
+   "who": "lars",
+   "t": 43.769,
+   "key": "mail.read",
+   "hold": 5.829
+  },
+  {
+   "who": "lars",
+   "t": 51.123,
+   "key": "link.panel",
+   "hold": 5.588
+  },
+  {
+   "who": "lars",
+   "t": 58.706,
+   "key": "link.create",
+   "hold": 5.481
+  },
+  {
+   "who": "lars",
+   "t": 67.74,
+   "key": "caseForm.type",
+   "hold": 3.38
+  },
+  {
+   "who": "lars",
+   "t": 86.374,
+   "key": "caseForm.create",
+   "hold": 5.129
+  },
+  {
+   "who": "lars",
+   "t": 152.904,
+   "key": "caseForm.filed",
+   "hold": 5.239
+  },
+  {
+   "who": "lars",
+   "t": 176.834,
+   "key": "case.open",
+   "hold": 5.479
+  },
+  {
+   "who": "lars",
+   "t": 193.936,
+   "key": "document.new",
+   "hold": 4.078
+  },
+  {
+   "who": "lars",
+   "t": 209.678,
+   "key": "document.type",
+   "hold": 4.192
+  },
+  {
+   "who": "lars",
+   "t": 232.316,
+   "key": "document.open",
+   "hold": 4.789
+  },
+  {
+   "who": "lars",
+   "t": 245.032,
+   "key": "document.typed",
+   "hold": 5.48
+  },
+  {
+   "who": "lars",
+   "t": 262.729,
+   "key": "offer.start",
+   "hold": 4.779
+  },
+  {
+   "who": "lars",
+   "t": 276.558,
+   "key": "offer.confirm",
+   "hold": 4.54
+  },
+  {
+   "who": "lars",
+   "t": 298.342,
+   "key": "offer.done",
+   "hold": 4.08
+  },
+  {
+   "who": "marleen",
+   "t": 43.468,
+   "key": "actor.marleen",
+   "hold": 3.436
+  },
+  {
+   "who": "marleen",
+   "t": 47.369,
+   "key": "initial.open",
+   "hold": 4.784
+  },
+  {
+   "who": "marleen",
+   "t": 62.864,
+   "key": "initial.confirm",
+   "hold": 6.289
+  },
+  {
+   "who": "marleen",
+   "t": 86.536,
+   "key": "initial.done",
+   "hold": 4.779
+  },
+  {
+   "who": "karin",
+   "t": 67.479,
+   "key": "actor.karin",
+   "hold": 4.832
+  },
+  {
+   "who": "karin",
+   "t": 72.782,
+   "key": "decide.open",
+   "hold": 5.129
+  },
+  {
+   "who": "karin",
+   "t": 93.787,
+   "key": "decide.confirm",
+   "hold": 4.54
+  },
+  {
+   "who": "karin",
+   "t": 130.5,
+   "key": "decision.closed",
+   "hold": 4.821
+  },
+  {
+   "who": "karin",
+   "t": 160.732,
+   "key": "decision.recorded",
+   "hold": 5.48
+  }
+ ],
+ "keeps": [
+  {
+   "who": "lars",
+   "from": 2.031,
+   "to": 2.632
+  },
+  {
+   "who": "lars",
+   "from": 18.465,
+   "to": 19.064
+  },
+  {
+   "who": "lars",
+   "from": 22.981,
+   "to": 23.582
+  },
+  {
+   "who": "lars",
+   "from": 28.143,
+   "to": 28.946
+  },
+  {
+   "who": "lars",
+   "from": 33.822,
+   "to": 34.423
+  },
+  {
+   "who": "lars",
+   "from": 43.165,
+   "to": 43.765
+  },
+  {
+   "who": "lars",
+   "from": 50.518,
+   "to": 51.119
+  },
+  {
+   "who": "lars",
+   "from": 158.815,
+   "to": 159.616
+  },
+  {
+   "who": "lars",
+   "from": 176.227,
+   "to": 176.828
+  },
+  {
+   "who": "lars",
+   "from": 193.319,
+   "to": 193.92
+  },
+  {
+   "who": "lars",
+   "from": 250.535,
+   "to": 251.336
+  },
+  {
+   "who": "lars",
+   "from": 262.087,
+   "to": 262.688
+  },
+  {
+   "who": "marleen",
+   "from": 2.008,
+   "to": 2.608
+  },
+  {
+   "who": "marleen",
+   "from": 14.475,
+   "to": 15.075
+  },
+  {
+   "who": "marleen",
+   "from": 18.989,
+   "to": 19.589
+  },
+  {
+   "who": "marleen",
+   "from": 24.552,
+   "to": 25.353
+  },
+  {
+   "who": "marleen",
+   "from": 42.854,
+   "to": 43.455
+  },
+  {
+   "who": "karin",
+   "from": 1.996,
+   "to": 2.597
+  },
+  {
+   "who": "karin",
+   "from": 14.121,
+   "to": 14.721
+  },
+  {
+   "who": "karin",
+   "from": 18.638,
+   "to": 19.239
+  },
+  {
+   "who": "karin",
+   "from": 24.197,
+   "to": 24.998
+  },
+  {
+   "who": "karin",
+   "from": 66.868,
+   "to": 67.469
+  },
+  {
+   "who": "karin",
+   "from": 129.899,
+   "to": 130.5
+  }
+ ],
+ "poster": {
+  "who": "karin",
+  "t": 160.732
+ }
+}
