@@ -8,11 +8,12 @@
     "page": "The home page is empty. Ilse opens it in the editor"
   },
   "build": {
-    "palette": { "text": "Blok toevoegen opens the palette next to the page", "target": "[data-testid=widget-palette]" },
+    "picker": { "text": "Blok toevoegen opens a window with every widget, by kind", "target": "[data-testid=designer-widget-picker]" },
     "heading": "She finds a heading and drags it onto the page",
-    "headingText": "On the right she gives the heading its text",
+    "headingText": "A heading asks for its text straight away",
     "paragraph": "Then a paragraph that tells residents what they find here",
     "links": "And a list of links to what people search for most",
+    "settings": "With Instellen she gives each block its content",
     "search": "The OpenCatalogi search block searches all the municipality's Woo publications"
   },
   "arrange": {

@@ -3,8 +3,9 @@
 //
 // The woo-portal movie: Ilse Brouwer, web editor of Zuiddrecht, builds the
 // home page of the portal "Woo-publicaties Zuiddrecht" from an empty page in
-// PortalIQ's page editor. She drags four blocks in from the palette, moves
-// and resizes one, undoes and redoes, saves a draft and publishes. Then Henk
+// PortalIQ's page editor. She drags four blocks in from the widget picker,
+// sets their content in their settings dialogs, moves and resizes one, undoes
+// and redoes, saves a draft and publishes. Then Henk
 // Bakker, a resident, opens the live portal without signing in, searches,
 // filters on a Woo information category and opens a council decision with
 // its PDF. prep.sh provisions the portal off camera (an administrator's job
@@ -21,7 +22,7 @@ const DECISION = 'Raadsbesluit krediet verlichting fietspad Lindelaan';
 // A drag the viewer sees: the drawn pointer glides to the handle, the mouse
 // goes down, and the pointer travels in small steps to the drop point with
 // real mouse moves, so the browser runs its own drag and drop (HTML5 from the
-// palette, GridStack on the grid).
+// widget picker, GridStack on the grid).
 async function dragTo(page, from, to, { steps = 45 } = {}) {
   await from.scrollIntoViewIfNeeded().catch(() => {});
   const a = await from.boundingBox();
@@ -47,6 +48,8 @@ async function dragTo(page, from, to, { steps = 45 } = {}) {
 
 const canvasOf = (page) => page.getByTestId('designer-canvas');
 const cellOf = (page, key) => canvasOf(page).locator(`[data-widget-key="${key}"]`).first();
+const pickerOf = (page) => page.getByTestId('designer-widget-picker');
+const settingsOf = (page) => page.getByTestId('designer-configure-dialog');
 
 // A drop point on the canvas: share of its width, and just below a placed
 // block (or at the top when none is named).
@@ -60,12 +63,19 @@ async function dropPoint(page, share, below) {
   return { x: c.x + c.width * share, y };
 }
 
-// Searches the palette for word and drags the entry for key onto the canvas.
+// Opens the widget picker with Blok toevoegen.
+async function openPicker(page) {
+  await movie.ready(page, { go: () => page.getByTestId('designer-add-widget').click(), until: pickerOf(page).locator('.cn-widget-picker__card').first() });
+}
+
+// Searches the picker for word and drags the card for key onto the canvas.
+// The picker folds into its tray while the card is dragged, the drop outline
+// shows where it lands, and the picker comes back after the drop.
 async function place(page, word, key, card, to) {
-  const search = page.getByTestId('widget-palette-search');
+  const search = pickerOf(page).getByRole('textbox').first();
   await search.fill('');
   await search.pressSequentially(word, { delay: 80 });
-  const tile = page.getByTestId(`widget-palette-tile-${key}`);
+  const tile = pickerOf(page).getByTestId(`cn-widget-picker-card-${key}`);
   await tile.waitFor({ timeout: 10000 });
   await movie.card(page, card, 1500);
   await dragTo(page, tile, await to());
@@ -73,13 +83,32 @@ async function place(page, word, key, card, to) {
   await movie.look(page, 1000);
 }
 
-// Fills an inspector field of the selected block at viewer speed.
+// The text field of a field in the open settings dialog.
+function field(page, name) {
+  return settingsOf(page).getByTestId(`field-list-form-${name}`);
+}
+
+// Types text into a field of the open settings dialog at viewer speed.
 async function type(page, name, text, delay = 35) {
-  const field = page.getByTestId(`designer-field-${name}`);
-  await field.waitFor({ timeout: 10000 });
-  const input = (await field.evaluate((n) => ['INPUT', 'TEXTAREA'].includes(n.tagName))) ? field : field.locator('input, textarea').first();
+  const input = field(page, name);
+  await input.waitFor({ timeout: 10000 });
   await input.click();
   await input.pressSequentially(text, { delay });
+}
+
+// Saves the open settings dialog; the block shows what was set.
+async function saveSettings(page) {
+  await movie.look(page, 700);
+  await settingsOf(page).getByTestId('cn-widget-style-save').click();
+  await settingsOf(page).waitFor({ state: 'detached', timeout: 10000 });
+  await movie.look(page, 900);
+}
+
+// Opens the settings dialog of a placed block with Instellen in its title bar.
+async function configure(page, key) {
+  const id = (await cellOf(page, key).getAttribute('data-testid')).replace(/^designer-widget-/, '');
+  await page.getByTestId(`designer-configure-${id}`).click();
+  await field(page, 'text').or(field(page, 'heading')).first().waitFor({ timeout: 10000 });
 }
 
 // The grid cell of a block, as GridStack keeps it: "x6 y2 w4".
@@ -117,48 +146,58 @@ async function ilseBuilds(page) {
     await movie.card(page, 'open.page');
   });
 
-  // Editor action: open the palette and drag blocks from it onto the grid.
+  // Editor action: open the widget picker and drag cards from it onto the grid.
   await movie.step('build', page, async () => {
-    await movie.ready(page, { go: () => page.getByTestId('designer-add-widget').click(), until: page.getByTestId('widget-palette') });
-    await movie.card(page, 'build.palette');
+    await openPicker(page);
+    await movie.card(page, 'build.picker');
     await place(page, 'kop', 'nlHeading', 'build.heading', () => dropPoint(page, 0.06));
-    await cellOf(page, 'nlHeading').click();
+    // A heading needs its text, so its settings open as soon as it lands.
+    await field(page, 'text').waitFor({ timeout: 10000 });
     await movie.card(page, 'build.headingText', 1500);
     await type(page, 'text', HEADING, 45);
-    await movie.look(page, 900);
+    await saveSettings(page);
+    await pickerOf(page).locator('.cn-widget-picker__card').first().waitFor({ timeout: 10000 });
     await place(page, 'alinea', 'nlParagraph', 'build.paragraph', () => dropPoint(page, 0.06, 'nlHeading'));
-    await cellOf(page, 'nlParagraph').click();
-    await type(page, 'text', 'Hier vindt u de besluiten, raadsstukken en rapporten die de gemeente openbaar maakt onder de Wet open overheid.', 22);
-    await movie.look(page, 900);
     await place(page, 'links', 'nlLinkList', 'build.links', () => dropPoint(page, 0.06, 'nlParagraph'));
-    await cellOf(page, 'nlLinkList').click();
+    await pickerOf(page).getByTestId('cn-widget-picker-cancel').click();
+    await pickerOf(page).waitFor({ state: 'detached', timeout: 10000 });
+    await movie.look(page, 600);
+  });
+
+  // Editor action: fill the paragraph and the link list through their settings.
+  await movie.step('settings', page, async () => {
+    await movie.card(page, 'build.settings', 1500);
+    await configure(page, 'nlParagraph');
+    await type(page, 'text', 'Hier vindt u de besluiten, raadsstukken en rapporten die de gemeente openbaar maakt onder de Wet open overheid.', 22);
+    await saveSettings(page);
+    await configure(page, 'nlLinkList');
     await type(page, 'heading', 'Veel gezocht', 60);
-    const links = page.getByTestId('designer-field-links');
-    const linksInput = (await links.evaluate((n) => n.tagName === 'TEXTAREA')) ? links : links.locator('textarea').first();
-    await linksInput.fill(JSON.stringify([
+    await field(page, 'links').fill(JSON.stringify([
       { label: 'Fietspad Lindelaan', href: '/?_search=fietspad' },
       { label: 'Woo-besluiten', href: '/?f.wooCategory=infocat014' },
       { label: 'Raadsstukken', href: '/?f.wooCategory=infocat008' },
     ]));
-    await movie.look(page, 900);
+    await saveSettings(page);
   });
 
-  // Editor action: move a block by its title bar, resize it by its corner, undo and redo.
+  // Editor action: move a block, resize it by its corner, undo and redo.
   await movie.step('arrange', page, async () => {
     await movie.card(page, 'arrange.move', 1500);
     const para = await cellOf(page, 'nlParagraph').boundingBox();
     const c = await canvasOf(page).boundingBox();
-    // The block follows its title bar, held in the middle: its left edge goes
+    // The block follows its title bar, held at its name: its left edge goes
     // to the middle of the grid, so it sits beside the six-column paragraph.
-    const bar = cellOf(page, 'nlLinkList').locator('header').first();
-    const b = await bar.boundingBox();
-    await dragTo(page, bar, { x: c.x + c.width / 2 + b.width / 2 + 12, y: para.y + 12 });
+    const name = cellOf(page, 'nlLinkList').locator('header span').first();
+    const n = await name.boundingBox();
+    const item = await cellOf(page, 'nlLinkList').boundingBox();
+    const grip = n.x + n.width / 2 - item.x;
+    await dragTo(page, name, { x: c.x + c.width / 2 + grip + 12, y: para.y + 12 });
     await movie.look(page, 1200);
     log('link list after the move:', await geometry(page, 'nlLinkList'));
     await movie.card(page, 'arrange.resize', 1500);
-    const item = cellOf(page, 'nlLinkList').locator('xpath=ancestor::div[contains(concat(" ", @class, " "), " grid-stack-item ")][1]');
-    await item.hover();
-    const handle = item.locator('.ui-resizable-se').first();
+    const gridItem = cellOf(page, 'nlLinkList').locator('xpath=ancestor::div[contains(concat(" ", @class, " "), " grid-stack-item ")][1]');
+    await gridItem.hover();
+    const handle = gridItem.locator('.ui-resizable-se').first();
     const h = await handle.boundingBox();
     if (h) await dragTo(page, handle, { x: c.x + c.width - 8, y: h.y + h.height / 2 }, { steps: 30 });
     else log('no resize handle on the link list');
@@ -173,7 +212,14 @@ async function ilseBuilds(page) {
 
   // Editor action: the OpenCatalogi search block, dropped below the other blocks.
   await movie.step('search-block', page, async () => {
+    await openPicker(page);
     await place(page, 'zoeken', 'federatedSearch', 'build.search', () => dropPoint(page, 0.06, ['nlParagraph', 'nlLinkList']));
+    if (await settingsOf(page).isVisible().catch(() => false)) {
+      log('the search block opened its settings');
+      await saveSettings(page);
+    }
+    await pickerOf(page).getByTestId('cn-widget-picker-cancel').click();
+    await pickerOf(page).waitFor({ state: 'detached', timeout: 10000 });
     await cellOf(page, 'federatedSearch').scrollIntoViewIfNeeded();
     await movie.look(page, 1800);
   });
@@ -186,7 +232,7 @@ async function ilseBuilds(page) {
     await movie.look(page, 1500);
     await movie.card(page, 'publish.go', 1500);
     await page.getByTestId('designer-publish').click();
-    const confirm = page.getByTestId('publish-page-confirm');
+    const confirm = page.getByTestId('cn-publish-page-confirm');
     await confirm.waitFor({ timeout: 10000 });
     await movie.look(page, 1200);
     await movie.ready(page, { go: () => confirm.click(), until: page.getByTestId('designer-notice') });

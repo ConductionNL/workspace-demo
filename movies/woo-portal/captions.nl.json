@@ -8,11 +8,12 @@
     "page": "De startpagina is leeg. Ilse opent hem in de editor"
   },
   "build": {
-    "palette": { "text": "Blok toevoegen opent het palet naast de pagina", "target": "[data-testid=widget-palette]" },
+    "picker": { "text": "Blok toevoegen opent een venster met alle widgets, per soort", "target": "[data-testid=designer-widget-picker]" },
     "heading": "Ze zoekt een kop en sleept die naar de pagina",
-    "headingText": "Rechts geeft ze de kop zijn tekst",
+    "headingText": "Een kop vraagt meteen om zijn tekst",
     "paragraph": "Dan een alinea die uitlegt wat inwoners hier vinden",
     "links": "En een lijst met links naar wat veel gezocht wordt",
+    "settings": "Met Instellen geeft ze elk blok zijn inhoud",
     "search": "Het zoekblok van OpenCatalogi doorzoekt alle Woo-publicaties van de gemeente"
   },
   "arrange": {

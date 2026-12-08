@@ -14,7 +14,7 @@ Open <http://localhost:8790> and log in as `ilse.brouwer` with password `Zuiddre
 
 - **Nextcloud 34**, the workplace itself, in thematiq's `zuiddrecht` house style.
 - **[OpenCatalogi](https://github.com/ConductionNL/opencatalogi)** with the Zuiddrecht example set: seventeen Woo publications with their PDFs, in eleven Woo categories.
-- **[PortalIQ](https://github.com/ConductionNL/portaliq)**, for public portals. It starts without a portal. The page editor drags blocks from a palette onto a grid, among them OpenCatalogi's search and publication blocks.
+- **[PortalIQ](https://github.com/ConductionNL/portaliq)**, for public portals. It starts without a portal. The page editor places blocks from a widget picker on a grid, among them OpenCatalogi's search and publication blocks.
 - **[OpenRegister](https://github.com/ConductionNL/openregister)**, **[dossiq](https://github.com/ConductionNL/dossiq)**, **[pipelinq](https://github.com/ConductionNL/pipelinq)** and **[Launchpad](https://github.com/ConductionNL/launchpad)**, as in the [Zuiddrecht demo](../zuiddrecht/README.md), with the same people and cases.
 - **Calendar** and **Mail**, Nextcloud's own apps, and **[Keycloak](https://www.keycloak.org/)** for the login.
 
