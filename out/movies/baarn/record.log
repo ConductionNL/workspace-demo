@@ -1,0 +1,48 @@
+06:21:25 step login
+06:21:53 step mail
+06:21:57 console error (lars) [ERROR] viewer: The following mime is already registered {app: viewer, uid: lars.dekoning, level: 2, mime: application/pdf, handler: Object}
+06:22:15 step link
+06:22:32 step case-form
+06:22:40 lars: 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form
+06:22:40 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:22:40 request failed 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form {"type":"about:blank","title":"Not Found","status":404,"detail":"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectiv
+06:22:46 required field Portefeuillehouder
+06:22:59 lars: 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form
+06:22:59 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:22:59 request failed 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form {"type":"about:blank","title":"Not Found","status":404,"detail":"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectiv
+06:24:05 case b6abe5b2-7332-4bdd-ac9e-4c42b02f8815
+06:24:05 step case
+06:24:11 lars: 404 GET /apps/openregister/api/objects/dossiq/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/audit-trails
+06:24:11 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:24:12 lars: 404 GET /apps/openregister/api/v1/cases/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815
+06:24:12 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:24:13 request failed 404 GET /apps/openregister/api/v1/cases/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815","error":"Not found"}
+06:24:30 step new-document
+06:25:08 console error (lars) [ERROR] viewer: The following mime is already registered {app: viewer, uid: lars.dekoning, level: 2, mime: application/pdf, handler: Object}
+06:25:10 console error (lars) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8080/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8080/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+06:25:16 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+06:25:16 step document
+06:25:19 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+06:25:40 lars: 404 GET /apps/openregister/api/objects/dossiq/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/audit-trails
+06:25:40 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:25:48 step offer
+06:26:29 step marleen-login
+06:27:02 marleen: 404 GET /apps/openregister/api/objects/dossiq/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/audit-trails
+06:27:02 console error (marleen) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:27:05 marleen: 404 GET /apps/openregister/api/v1/cases/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815
+06:27:05 console error (marleen) Failed to load resource: the server responded with a status of 404 (Not Found)
+06:27:06 marleen: 403 GET /apps/openregister/api/v1/objects/dossiq/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/grants
+06:27:06 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:27:06 request failed 404 GET /apps/openregister/api/v1/cases/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815","error":"Not found"}
+06:27:06 request failed 403 GET /apps/openregister/api/v1/objects/dossiq/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/grants {"type":"about:blank","title":"Forbidden","status":403,"detail":"Reading who has access to this object needs the right to read its grants","instance":"\/apps\/openregister\/api\/v1\/objects\/dossiq\/c
+06:27:06 marleen: 403 GET /apps/dossiq/api/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/lifecycle
+06:27:06 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:27:06 request failed 403 GET /apps/dossiq/api/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/lifecycle 
+06:27:38 bell: clicked its link; moved=true (/apps/dossiq/cases/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815) arrived=true
+06:27:42 step initial
+06:27:51 marleen: 403 GET /apps/dossiq/api/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/lifecycle
+06:27:51 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:27:51 request failed 403 GET /apps/dossiq/api/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/lifecycle {"type":"about:blank","title":"Forbidden","status":403,"detail":"Not authorized","error":"Not authorized"}
+06:28:01 marleen: 403 GET /apps/dossiq/api/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/lifecycle
+06:28:01 console error (marleen) Failed to load resource: the server responded with a status of 403 (Forbidden)
+06:28:01 request failed 403 GET /apps/dossiq/api/case/b6abe5b2-7332-4bdd-ac9e-4c42b02f8815/lifecycle 
