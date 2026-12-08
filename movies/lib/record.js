@@ -713,6 +713,19 @@ class Movie {
   async hideEditorTips(editor) {
     if (!editor) return;
     await editor.getByRole('button', { name: /^\s*(OK|Sluiten|Close|Begrepen|Got it)\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
+    // A tip that is only hidden comes back on the next focus; its own button
+    // dismisses it for good. Clicked in the page, so no pointer is drawn.
+    const dismissed = await editor.evaluate(() => {
+      const names = [];
+      for (const el of document.querySelectorAll('[class*="tip"] button, [class*="tip"] .btn, [class*="tip"] label, [class*="tip"] a')) {
+        if (/^\s*(OK|Sluiten|Close|Begrepen|Got it)\s*$/i.test(el.textContent || '') && el.offsetParent !== null) {
+          el.click();
+          names.push((el.textContent || '').trim());
+        }
+      }
+      return names;
+    }).catch(() => []);
+    if (dismissed.length) log(`editor tips dismissed: ${dismissed.join(', ')}`);
     const hidden = await editor.evaluate(() => {
       // Only small floating boxes go; the ribbon, menus and status bar stay.
       const keep = '[id*="toolbar"], [class*="toolbar"], .ribtab, #left-menu, #right-menu, #statusbar, #editor_sdk, #app-title, #viewport';
