@@ -1,0 +1,29 @@
+07:45:32 step login
+07:46:01 step mail
+07:46:05 console error (lars) [ERROR] viewer: The following mime is already registered {app: viewer, uid: lars.dekoning, level: 2, mime: application/pdf, handler: Object}
+07:46:07 lars: 409 GET /apps/mail/api/messages
+07:46:07 console error (lars) Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:07 console error (lars) [ERROR] mail: could not fetch next envelope page {app: mail, uid: lars.dekoning, level: 2, error: MailboxLockedError: 26 is already being synced at p (http://localhost:8080/custom_apps/mail/js/…}
+07:46:07 request failed 409 GET /apps/mail/api/messages {"status":"fail","data":{"message":"26 is already being synced","type":"OCA\\Mail\\Exception\\MailboxLockedException"}}
+07:46:24 step link
+07:46:41 step case-form
+07:46:49 lars: 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form
+07:46:49 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+07:46:49 request failed 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form {"type":"about:blank","title":"Not Found","status":404,"detail":"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectiv
+07:46:56 required field Portefeuillehouder
+07:47:10 lars: 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form
+07:47:10 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+07:47:10 request failed 404 GET /apps/openregister/api/objects/dossiq/caseType/b77b9918-c244-5f7e-9de2-6ea34e931fcd/integrations/buildiq-registration-form {"type":"about:blank","title":"Not Found","status":404,"detail":"Integration 'buildiq-registration-form' is not registered. Registered: activity, analytics, audit-trail, bookmarks, calendar, collectiv
+07:48:16 case ea4f2db4-9e49-477a-b6f3-3a20c8b6a7ec
+07:48:16 step case
+07:48:24 lars: 404 GET /apps/openregister/api/objects/dossiq/case/ea4f2db4-9e49-477a-b6f3-3a20c8b6a7ec/audit-trails
+07:48:24 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+07:48:28 lars: 404 GET /apps/openregister/api/v1/cases/ea4f2db4-9e49-477a-b6f3-3a20c8b6a7ec
+07:48:28 console error (lars) Failed to load resource: the server responded with a status of 404 (Not Found)
+07:48:29 request failed 404 GET /apps/openregister/api/v1/cases/ea4f2db4-9e49-477a-b6f3-3a20c8b6a7ec {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/ea4f2db4-9e49-477a-b6f3-3a20c8b6a7ec","error":"Not found"}
+07:48:44 step new-document
+07:49:23 console error (lars) [ERROR] viewer: The following mime is already registered {app: viewer, uid: lars.dekoning, level: 2, mime: application/pdf, handler: Object}
+07:49:26 console error (lars) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8080/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8080/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+07:49:32 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+07:49:32 step document
+07:49:35 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
