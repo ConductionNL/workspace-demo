@@ -23,6 +23,10 @@ const DECISION = 'Raadsbesluit krediet verlichting fietspad Lindelaan';
 // goes down, and the pointer travels in small steps to the drop point with
 // real mouse moves, so the browser runs its own drag and drop (HTML5 from the
 // widget picker, GridStack on the grid).
+// A page call during a native drag can block until the drag ends; the drawn
+// pointer is only decoration, so its updates give up after a moment.
+const within = (promise, ms) => Promise.race([promise.catch(() => {}), new Promise((done) => setTimeout(done, ms))]);
+
 async function dragTo(page, from, to, { steps = 45 } = {}) {
   await from.scrollIntoViewIfNeeded().catch(() => {});
   const a = await from.boundingBox();
@@ -30,7 +34,8 @@ async function dragTo(page, from, to, { steps = 45 } = {}) {
   const start = { x: a.x + a.width / 2, y: a.y + a.height / 2 };
   await movie.glide(page, start);
   await page.waitForTimeout(250);
-  await page.evaluate(([x, y]) => window.__movieCursor && window.__movieCursor(x, y, true), [start.x, start.y]);
+  await within(page.evaluate(([x, y]) => window.__movieCursor && window.__movieCursor(x, y, true), [start.x, start.y]), 500);
+  log(`drag from ${Math.round(start.x)},${Math.round(start.y)} to ${Math.round(to.x)},${Math.round(to.y)}`);
   await page.mouse.down();
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
@@ -38,11 +43,12 @@ async function dragTo(page, from, to, { steps = 45 } = {}) {
     const x = start.x + (to.x - start.x) * e;
     const y = start.y + (to.y - start.y) * e;
     await page.mouse.move(x, y);
-    await page.evaluate(([cx, cy]) => window.__movieCursor && window.__movieCursor(cx, cy), [x, y]).catch(() => {});
+    await within(page.evaluate(([cx, cy]) => window.__movieCursor && window.__movieCursor(cx, cy), [x, y]), 120);
     await page.waitForTimeout(16);
   }
   await page.waitForTimeout(300);
   await page.mouse.up();
+  log('drag dropped');
   page.movieMouse = to;
 }
 
@@ -78,8 +84,10 @@ async function place(page, word, key, card, to) {
   const tile = pickerOf(page).getByTestId(`cn-widget-picker-card-${key}`);
   await tile.waitFor({ timeout: 10000 });
   await movie.card(page, card, 1500);
+  log(`place ${key}`);
   await dragTo(page, tile, await to());
   await cellOf(page, key).waitFor({ timeout: 10000 });
+  log(`placed ${key}`);
   await movie.look(page, 1000);
 }
 
