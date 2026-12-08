@@ -1,0 +1,12 @@
+19:11:37 step login
+19:11:56 step open
+19:12:05 ilse: 403 GET /apps/portaliq/api/setup/status
+19:12:05 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+19:12:05 request failed 403 GET /apps/portaliq/api/setup/status {"message":"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen"}
+19:12:05 ilse: 403 GET /apps/portaliq/api/overview/availability
+19:12:05 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+19:12:05 ilse: 403 GET /apps/portaliq/api/overview/traffic
+19:12:05 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+19:12:05 request failed 403 GET /apps/portaliq/api/overview/availability {"message":"Aangemeld account moet een beheerder zijn"}
+19:12:05 request failed 403 GET /apps/portaliq/api/overview/traffic {"message":"Aangemeld account moet een beheerder zijn"}
+19:12:35 step build
