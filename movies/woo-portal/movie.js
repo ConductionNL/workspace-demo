@@ -61,6 +61,50 @@ async function dragTo(page, from, to, { steps = 24, ms = 900 } = {}) {
   page.movieMouse = to;
 }
 
+// Drags a widget picker card onto the page with the picker's own HTML5
+// events, sent in the page: Playwright's interception of a native drag hangs
+// under the movie recorder. The picker folds into its tray on dragstart, the
+// drop outline follows the dragover events, and the drop places the widget;
+// the drawn pointer travels the same path.
+async function dragCard(page, card, to, { ms = 900, steps = 24 } = {}) {
+  await card.scrollIntoViewIfNeeded().catch(() => {});
+  const a = await card.boundingBox();
+  if (!a) throw new Error('no card to drag');
+  const start = { x: a.x + a.width / 2, y: a.y + a.height / 2 };
+  await movie.glide(page, start);
+  await page.waitForTimeout(250);
+  log(`card drag from ${Math.round(start.x)},${Math.round(start.y)} to ${Math.round(to.x)},${Math.round(to.y)}`);
+  const handle = await card.elementHandle();
+  const result = await page.evaluate(async ([el, x0, y0, x1, y1, d, n]) => {
+    const dt = new DataTransfer();
+    const fire = (target, type, x, y) => target && target.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, composed: true, dataTransfer: dt, clientX: x, clientY: y }));
+    const cursor = (x, y, press) => window.__movieCursor && window.__movieCursor(x, y, press);
+    const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+    cursor(x0, y0, true);
+    fire(el, 'dragstart', x0, y0);
+    await frame();
+    let over = null;
+    for (let i = 1; i <= n; i++) {
+      const t = i / n;
+      const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      const x = x0 + (x1 - x0) * e;
+      const y = y0 + (y1 - y0) * e;
+      cursor(x, y);
+      const target = document.elementFromPoint(x, y);
+      if (target !== over) { fire(target, 'dragenter', x, y); over = target; }
+      fire(target, 'dragover', x, y);
+      await new Promise((r) => setTimeout(r, d / n));
+    }
+    const target = document.elementFromPoint(x1, y1);
+    fire(target, 'dragover', x1, y1);
+    const dropped = fire(target, 'drop', x1, y1);
+    fire(el.isConnected ? el : document, 'dragend', x1, y1);
+    return { target: target && (target.dataset.testid || target.className || target.tagName), dropped };
+  }, [handle, start.x, start.y, to.x, to.y, ms, steps]);
+  log(`card dropped on ${JSON.stringify(result)}`);
+  page.movieMouse = to;
+}
+
 const canvasOf = (page) => page.getByTestId('designer-canvas');
 const cellOf = (page, key) => canvasOf(page).locator(`[data-widget-key="${key}"]`).first();
 const pickerOf = (page) => page.getByTestId('designer-widget-picker');
@@ -94,7 +138,7 @@ async function place(page, word, key, card, to) {
   await tile.waitFor({ timeout: 10000 });
   await movie.card(page, card, 1500);
   log(`place ${key}`);
-  await dragTo(page, tile, await to());
+  await dragCard(page, tile, await to());
   await cellOf(page, key).waitFor({ timeout: 10000 });
   log(`placed ${key}`);
   await movie.look(page, 1000);
