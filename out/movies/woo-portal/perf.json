@@ -1,0 +1,274 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "ilse",
+   "seconds": 19.385
+  },
+  {
+   "step": "open",
+   "who": "ilse",
+   "seconds": 37.786
+  }
+ ],
+ "slow": [
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1401,
+   "method": "GET",
+   "path": "/avatar/admin/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1096,
+   "method": "GET",
+   "path": "/avatar/sanne.devries/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1082,
+   "method": "GET",
+   "path": "/avatar/communicatie/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1065,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1055,
+   "method": "GET",
+   "path": "/avatar/pipelinq-berichten/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1054,
+   "method": "GET",
+   "path": "/avatar/samira.haddou/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1049,
+   "method": "GET",
+   "path": "/avatar/sanne.bakker/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 1005,
+   "method": "GET",
+   "path": "/avatar/pipelinq-portal/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 999,
+   "method": "GET",
+   "path": "/avatar/sanne/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 998,
+   "method": "GET",
+   "path": "/avatar/ruud.hendriks/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 915,
+   "method": "GET",
+   "path": "/avatar/nieuw/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 911,
+   "method": "GET",
+   "path": "/avatar/pieter.bos/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 892,
+   "method": "GET",
+   "path": "/avatar/noor.yilmaz/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 891,
+   "method": "GET",
+   "path": "/avatar/mehmet.yildiz/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 891,
+   "method": "GET",
+   "path": "/avatar/petra.vandijk/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 885,
+   "method": "GET",
+   "path": "/avatar/pieter/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 782,
+   "method": "GET",
+   "path": "/avatar/marloes.bakker/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 772,
+   "method": "GET",
+   "path": "/avatar/marleen.postma/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 771,
+   "method": "GET",
+   "path": "/avatar/mark.visser/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 757,
+   "method": "GET",
+   "path": "/avatar/marja.verbeek/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 754,
+   "method": "GET",
+   "path": "/avatar/marieke/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 739,
+   "method": "GET",
+   "path": "/avatar/marieke.visser/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 700,
+   "method": "GET",
+   "path": "/avatar/lotte/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 649,
+   "method": "GET",
+   "path": "/avatar/kees/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 640,
+   "method": "GET",
+   "path": "/avatar/lotte.mulder/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 627,
+   "method": "GET",
+   "path": "/avatar/linda.bakker/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 601,
+   "method": "GET",
+   "path": "/avatar/karin.verbeek/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 600,
+   "method": "GET",
+   "path": "/avatar/lars.dekoning/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 584,
+   "method": "GET",
+   "path": "/avatar/karin.smit/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 542,
+   "method": "GET",
+   "path": "/avatar/jamal.ouali/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 519,
+   "method": "GET",
+   "path": "/avatar/joris.bakker/128"
+  },
+  {
+   "who": "ilse",
+   "step": "login",
+   "ms": 501,
+   "method": "GET",
+   "path": "/avatar/joost.vanleeuwen/128"
+  }
+ ],
+ "failed": [
+  {
+   "who": "ilse",
+   "step": "open",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/portaliq/api/setup/status",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen\"}"
+  },
+  {
+   "who": "ilse",
+   "step": "open",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/portaliq/api/overview/availability",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder zijn\"}"
+  },
+  {
+   "who": "ilse",
+   "step": "open",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/portaliq/api/overview/traffic",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder zijn\"}"
+  },
+  {
+   "who": "ilse",
+   "step": "open",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/portaliq/api/overview/availability",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder zijn\"}"
+  }
+ ]
+}

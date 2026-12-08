@@ -1,0 +1,19 @@
+15:46:28 step login
+15:46:48 step open
+15:46:55 ilse: 403 GET /apps/portaliq/api/setup/status
+15:46:55 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+15:46:56 request failed 403 GET /apps/portaliq/api/setup/status {"message":"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen"}
+15:46:56 ilse: 403 GET /apps/portaliq/api/overview/availability
+15:46:56 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+15:46:56 ilse: 403 GET /apps/portaliq/api/overview/traffic
+15:46:56 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+15:46:56 request failed 403 GET /apps/portaliq/api/overview/availability {"message":"Aangemeld account moet een beheerder zijn"}
+15:46:56 request failed 403 GET /apps/portaliq/api/overview/traffic {"message":"Aangemeld account moet een beheerder zijn"}
+15:46:56 ilse: 403 GET /apps/portaliq/api/overview/availability
+15:46:56 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+15:46:56 request failed 403 GET /apps/portaliq/api/overview/availability {"message":"Aangemeld account moet een beheerder zijn"}
+15:47:26 step build
+15:48:34 FAILED build locator.fill: Timeout 30000ms exceeded.
+15:48:34 stopped locator.fill: Timeout 30000ms exceeded.
+15:48:39 marks 10 cards 5 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/woo-portal/marks.json
+15:48:39 perf 32 requests over 500 ms; slowest 1401 ms GET /avatar/admin/128 | 1096 ms GET /avatar/sanne.devries/128 | 1082 ms GET /avatar/communicatie/128 | 1065 ms POST /login | 1055 ms GET /avatar/pipelinq-berichten/128
