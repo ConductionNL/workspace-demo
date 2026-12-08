@@ -1,0 +1,14 @@
+20:47:08 step login
+20:47:27 step open
+20:47:35 ilse: 403 GET /apps/portaliq/api/setup/status
+20:47:35 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+20:47:35 request failed 403 GET /apps/portaliq/api/setup/status {"message":"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen"}
+20:47:36 ilse: 403 GET /apps/portaliq/api/overview/traffic
+20:47:36 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+20:47:36 ilse: 403 GET /apps/portaliq/api/overview/availability
+20:47:36 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+20:47:36 request failed 403 GET /apps/portaliq/api/overview/traffic {"message":"Aangemeld account moet een beheerder zijn"}
+20:47:36 request failed 403 GET /apps/portaliq/api/overview/availability {"message":"Aangemeld account moet een beheerder zijn"}
+20:48:05 step build
+20:48:17 place nlHeading
+20:48:18 drag from 692,633 to 356,289
