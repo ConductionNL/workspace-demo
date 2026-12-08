@@ -1,0 +1,624 @@
+{
+ "movie": "frankendesk",
+ "app": "dossiq",
+ "lang": "nl",
+ "size": {
+  "width": 1600,
+  "height": 900
+ },
+ "clips": {
+  "ines": "/home/runner/work/workspace-demo/workspace-demo/out/movies/frankendesk/clips/page@8020d42882c906bbced36a5f98def89e.webm",
+  "matteo": "/home/runner/work/workspace-demo/workspace-demo/out/movies/frankendesk/clips/page@4aa06b3e77dd57322799c65b3b49815d.webm",
+  "lukas": "/home/runner/work/workspace-demo/workspace-demo/out/movies/frankendesk/clips/page@a545ab683ef1645510db9f4b5ce3ecf4.webm"
+ },
+ "marks": [
+  {
+   "who": "ines",
+   "from": 0,
+   "to": 9.596593078
+  },
+  {
+   "who": "ines",
+   "from": 15.667364138,
+   "to": 28.066370088
+  },
+  {
+   "who": "ines",
+   "from": 31.69631414,
+   "to": 72.394201993
+  },
+  {
+   "who": "ines",
+   "from": 77.00901706100001,
+   "to": 79.11493564599999
+  },
+  {
+   "who": "ines",
+   "from": 78.31496218000001,
+   "to": 133.11375551700002
+  },
+  {
+   "who": "ines",
+   "from": 133.926542508,
+   "to": 139.62215790300002
+  },
+  {
+   "who": "ines",
+   "from": 138.822164531,
+   "to": 148.514836061
+  },
+  {
+   "who": "ines",
+   "from": 151.855711377,
+   "to": 164.095176175
+  },
+  {
+   "who": "ines",
+   "from": 165.118221389,
+   "to": 194.43519394600003
+  },
+  {
+   "who": "ines",
+   "from": 198.761323994,
+   "to": 202.679329824
+  },
+  {
+   "who": "ines",
+   "from": 203.347322729,
+   "to": 206.65629145800003
+  },
+  {
+   "who": "ines",
+   "from": 209.72218202200003,
+   "to": 210.439119802
+  },
+  {
+   "who": "ines",
+   "from": 215.252611005,
+   "to": 216.98379671200001
+  },
+  {
+   "who": "ines",
+   "from": 218.90350389000002,
+   "to": 221.97631745200002
+  },
+  {
+   "who": "ines",
+   "from": 252.65101933000003,
+   "to": 265.302398262
+  },
+  {
+   "who": "ines",
+   "from": 266.84712623999997,
+   "to": 285.950930976
+  },
+  {
+   "who": "ines",
+   "from": 297.20136949,
+   "to": 316.35126055099994
+  },
+  {
+   "who": "ines",
+   "from": 315.55126811899993,
+   "to": 319.707621699
+  },
+  {
+   "who": "ines",
+   "from": 327.58152709999996,
+   "to": 335.987069991
+  },
+  {
+   "who": "ines",
+   "from": 339.070056368,
+   "to": 351.554623617
+  },
+  {
+   "who": "ines",
+   "from": 352.6059595869999,
+   "to": 367.710304315
+  },
+  {
+   "who": "matteo",
+   "from": 0,
+   "to": 8.823376754999975
+  },
+  {
+   "who": "matteo",
+   "from": 12.602081318999991,
+   "to": 22.36278355499997
+  },
+  {
+   "who": "ines",
+   "from": 388.80639952399997,
+   "to": 397.222816714
+  },
+  {
+   "who": "ines",
+   "from": 401.274656618,
+   "to": 406.46634580700004
+  },
+  {
+   "who": "ines",
+   "from": 407.39443996599994,
+   "to": 443.331405621
+  },
+  {
+   "who": "matteo",
+   "from": 82.83348163,
+   "to": 95.87020272099994
+  },
+  {
+   "who": "matteo",
+   "from": 111.53561018099997,
+   "to": 127.73697024999996
+  },
+  {
+   "who": "matteo",
+   "from": 126.93697559099999,
+   "to": 146.29570013699995
+  },
+  {
+   "who": "lukas",
+   "from": 0,
+   "to": 8.887050803999998
+  },
+  {
+   "who": "lukas",
+   "from": 12.615504740000004,
+   "to": 22.725196809999993
+  },
+  {
+   "who": "lukas",
+   "from": 24.067399647000013,
+   "to": 39.88607722700003
+  },
+  {
+   "who": "lukas",
+   "from": 55.55239467099996,
+   "to": 71.75397343599994
+  },
+  {
+   "who": "lukas",
+   "from": 70.95398469800001,
+   "to": 90.04964501699992
+  },
+  {
+   "who": "ines",
+   "from": 610.0914480110001,
+   "to": 624.1866922780001
+  },
+  {
+   "who": "ines",
+   "from": 627.094334342,
+   "to": 639.382329134
+  },
+  {
+   "who": "ines",
+   "from": 640.438904223,
+   "to": 656.561344901
+  },
+  {
+   "who": "ines",
+   "from": 661.840754025,
+   "to": 687.5022700860001
+  },
+  {
+   "who": "lukas",
+   "from": 176.94534231799992,
+   "to": 192.41244475599996
+  }
+ ],
+ "cards": [
+  {
+   "who": "ines",
+   "t": 0.671,
+   "key": "login.start",
+   "hold": 3.74
+  },
+  {
+   "who": "ines",
+   "t": 20.371,
+   "key": "actor.ines",
+   "hold": 4.788
+  },
+  {
+   "who": "ines",
+   "t": 48.404,
+   "key": "mail.inbox",
+   "hold": 4.107
+  },
+  {
+   "who": "ines",
+   "t": 55.23,
+   "key": "mail.read",
+   "hold": 5.83
+  },
+  {
+   "who": "ines",
+   "t": 61.37,
+   "key": "link.panel",
+   "hold": 5.24
+  },
+  {
+   "who": "ines",
+   "t": 78.63,
+   "key": "link.done",
+   "hold": 5.239
+  },
+  {
+   "who": "ines",
+   "t": 87.756,
+   "key": "note.add",
+   "hold": 5.132
+  },
+  {
+   "who": "ines",
+   "t": 101.963,
+   "key": "task.add",
+   "hold": 5.479
+  },
+  {
+   "who": "ines",
+   "t": 107.442,
+   "key": "task.assign",
+   "hold": 5.939
+  },
+  {
+   "who": "ines",
+   "t": 125.737,
+   "key": "card.add",
+   "hold": 5.481
+  },
+  {
+   "who": "ines",
+   "t": 135.03,
+   "key": "card.done",
+   "hold": 4.892
+  },
+  {
+   "who": "ines",
+   "t": 166.728,
+   "key": "deck.board",
+   "hold": 6.288
+  },
+  {
+   "who": "ines",
+   "t": 174.728,
+   "key": "deck.card",
+   "hold": 4.538
+  },
+  {
+   "who": "ines",
+   "t": 182.409,
+   "key": "deck.start",
+   "hold": 3.839
+  },
+  {
+   "who": "ines",
+   "t": 254.861,
+   "key": "case.open",
+   "hold": 5.173
+  },
+  {
+   "who": "ines",
+   "t": 260.034,
+   "key": "case.note",
+   "hold": 4.781
+  },
+  {
+   "who": "ines",
+   "t": 267.961,
+   "key": "document.open",
+   "hold": 4.08
+  },
+  {
+   "who": "ines",
+   "t": 278.099,
+   "key": "document.type",
+   "hold": 5.481
+  },
+  {
+   "who": "ines",
+   "t": 300.525,
+   "key": "document.editor",
+   "hold": 4.442
+  },
+  {
+   "who": "ines",
+   "t": 311.721,
+   "key": "document.typed",
+   "hold": 6.88
+  },
+  {
+   "who": "ines",
+   "t": 354.211,
+   "key": "deck.decision",
+   "hold": 5.589
+  },
+  {
+   "who": "matteo",
+   "t": 17.304,
+   "key": "actor.matteo",
+   "hold": 4.094
+  },
+  {
+   "who": "ines",
+   "t": 408.5,
+   "key": "decision.list",
+   "hold": 4.809
+  },
+  {
+   "who": "ines",
+   "t": 415.368,
+   "key": "decision.open",
+   "hold": 4.781
+  },
+  {
+   "who": "ines",
+   "t": 421.331,
+   "key": "decision.route",
+   "hold": 4.539
+  },
+  {
+   "who": "ines",
+   "t": 429.857,
+   "key": "decision.send",
+   "hold": 5.479
+  },
+  {
+   "who": "ines",
+   "t": 438.702,
+   "key": "decision.sent",
+   "hold": 5.479
+  },
+  {
+   "who": "matteo",
+   "t": 88.739,
+   "key": "advice.notified",
+   "hold": 4.43
+  },
+  {
+   "who": "matteo",
+   "t": 127.246,
+   "key": "advice.bell",
+   "hold": 3.728
+  },
+  {
+   "who": "matteo",
+   "t": 134.393,
+   "key": "advice.open",
+   "hold": 4.538
+  },
+  {
+   "who": "matteo",
+   "t": 142.165,
+   "key": "advice.done",
+   "hold": 4.08
+  },
+  {
+   "who": "lukas",
+   "t": 17.318,
+   "key": "actor.lukas",
+   "hold": 4.444
+  },
+  {
+   "who": "lukas",
+   "t": 31.372,
+   "key": "decide.notified",
+   "hold": 5.83
+  },
+  {
+   "who": "lukas",
+   "t": 71.267,
+   "key": "decide.bell",
+   "hold": 3.03
+  },
+  {
+   "who": "lukas",
+   "t": 77.795,
+   "key": "decide.open",
+   "hold": 4.889
+  },
+  {
+   "who": "lukas",
+   "t": 85.918,
+   "key": "decide.done",
+   "hold": 4.43
+  },
+  {
+   "who": "ines",
+   "t": 610.392,
+   "key": "decision.done",
+   "hold": 5.241
+  },
+  {
+   "who": "ines",
+   "t": 642.045,
+   "key": "deck.done",
+   "hold": 5.242
+  },
+  {
+   "who": "ines",
+   "t": 666.144,
+   "key": "today.start",
+   "hold": 4.799
+  },
+  {
+   "who": "ines",
+   "t": 670.944,
+   "key": "today.tasks",
+   "hold": 3.379
+  },
+  {
+   "who": "ines",
+   "t": 674.396,
+   "key": "today.notes",
+   "hold": 4.78
+  },
+  {
+   "who": "ines",
+   "t": 679.176,
+   "key": "today.deck",
+   "hold": 4.079
+  },
+  {
+   "who": "ines",
+   "t": 683.274,
+   "key": "today.decisions",
+   "hold": 3.729
+  },
+  {
+   "who": "lukas",
+   "t": 181.287,
+   "key": "team.decisions",
+   "hold": 6.179
+  },
+  {
+   "who": "lukas",
+   "t": 187.467,
+   "key": "team.end",
+   "hold": 4.444
+  }
+ ],
+ "keeps": [
+  {
+   "who": "ines",
+   "from": 15.767,
+   "to": 16.368
+  },
+  {
+   "who": "ines",
+   "from": 25.625,
+   "to": 26.426
+  },
+  {
+   "who": "ines",
+   "from": 31.796,
+   "to": 32.396
+  },
+  {
+   "who": "ines",
+   "from": 139.922,
+   "to": 140.722
+  },
+  {
+   "who": "ines",
+   "from": 151.956,
+   "to": 152.557
+  },
+  {
+   "who": "ines",
+   "from": 198.876,
+   "to": 199.678
+  },
+  {
+   "who": "ines",
+   "from": 203.447,
+   "to": 204.049
+  },
+  {
+   "who": "ines",
+   "from": 204.089,
+   "to": 204.89
+  },
+  {
+   "who": "ines",
+   "from": 209.822,
+   "to": 210.423
+  },
+  {
+   "who": "ines",
+   "from": 219.004,
+   "to": 219.605
+  },
+  {
+   "who": "ines",
+   "from": 219.634,
+   "to": 220.435
+  },
+  {
+   "who": "ines",
+   "from": 252.751,
+   "to": 253.352
+  },
+  {
+   "who": "ines",
+   "from": 318.601,
+   "to": 319.402
+  },
+  {
+   "who": "ines",
+   "from": 327.682,
+   "to": 328.283
+  },
+  {
+   "who": "ines",
+   "from": 339.17,
+   "to": 339.771
+  },
+  {
+   "who": "matteo",
+   "from": 12.702,
+   "to": 13.303
+  },
+  {
+   "who": "ines",
+   "from": 389.107,
+   "to": 389.909
+  },
+  {
+   "who": "ines",
+   "from": 401.375,
+   "to": 401.975
+  },
+  {
+   "who": "matteo",
+   "from": 83.138,
+   "to": 88.738
+  },
+  {
+   "who": "matteo",
+   "from": 93.632,
+   "to": 94.433
+  },
+  {
+   "who": "matteo",
+   "from": 111.636,
+   "to": 112.237
+  },
+  {
+   "who": "lukas",
+   "from": 12.716,
+   "to": 13.317
+  },
+  {
+   "who": "lukas",
+   "from": 24.37,
+   "to": 31.372
+  },
+  {
+   "who": "lukas",
+   "from": 37.666,
+   "to": 38.469
+  },
+  {
+   "who": "lukas",
+   "from": 55.652,
+   "to": 56.254
+  },
+  {
+   "who": "ines",
+   "from": 615.632,
+   "to": 616.432
+  },
+  {
+   "who": "ines",
+   "from": 627.194,
+   "to": 627.794
+  }
+ ],
+ "poster": {
+  "who": "lukas",
+  "t": 185.417
+ }
+}
