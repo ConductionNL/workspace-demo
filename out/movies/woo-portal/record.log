@@ -1,0 +1,39 @@
+12:22:33 step login
+12:22:54 step open
+12:23:01 ilse: 403 GET /apps/portaliq/api/setup/status
+12:23:01 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+12:23:02 request failed 403 GET /apps/portaliq/api/setup/status {"message":"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen"}
+12:23:02 ilse: 403 GET /apps/portaliq/api/overview/availability
+12:23:02 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+12:23:02 ilse: 403 GET /apps/portaliq/api/overview/traffic
+12:23:02 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+12:23:02 request failed 403 GET /apps/portaliq/api/overview/availability {"message":"Aangemeld account moet een beheerder zijn"}
+12:23:02 request failed 403 GET /apps/portaliq/api/overview/traffic {"message":"Aangemeld account moet een beheerder zijn"}
+12:23:02 ilse: 403 GET /apps/portaliq/api/overview/availability
+12:23:02 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+12:23:02 ilse: 403 GET /apps/portaliq/api/overview/traffic
+12:23:02 console error (ilse) Failed to load resource: the server responded with a status of 403 (Forbidden)
+12:23:02 request failed 403 GET /apps/portaliq/api/overview/availability {"message":"Aangemeld account moet een beheerder zijn"}
+12:23:02 request failed 403 GET /apps/portaliq/api/overview/traffic {"message":"Aangemeld account moet een beheerder zijn"}
+12:23:15 ilse: 404 GET /apps/openregister/api/v1/objects/portaliq/portal/d1be4809-d7de-445c-b7be-a91255111773/folder
+12:23:15 console error (ilse) Failed to load resource: the server responded with a status of 404 (Not Found)
+12:23:15 request failed 404 GET /apps/openregister/api/v1/objects/portaliq/portal/d1be4809-d7de-445c-b7be-a91255111773/folder {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/objects\/portaliq\/portal\/d1be4809-d7de-445c-b7be-a91255111773\/folder","error":
+12:23:33 step build
+12:24:22 step arrange
+12:24:29 link list after the move: x6 y2 w4
+12:24:35 link list after the resize: x6 y2 w6
+12:24:42 step search-block
+12:24:51 step publish
+12:25:13 step resident
+12:25:15 henk: 401 GET /apps/portaliq/api/cms/editing-context
+12:25:15 console error (henk) Failed to load resource: the server responded with a status of 401 (Unauthorized)
+12:25:33 step search
+12:26:09 step decision
+12:26:11 henk: 404 GET /apps/portaliq/api/content/page
+12:26:11 console error (henk) Failed to load resource: the server responded with a status of 404 (Not Found)
+12:26:34 console error (henk) Failed to load resource: the server responded with a status of 404 (Not Found)
+12:27:07 request failed 401 GET /apps/portaliq/api/cms/editing-context 
+12:27:07 request failed 404 GET /apps/portaliq/api/content/page 
+12:27:07 request failed 404 GET /apps/files_pdfviewer/js/pdfjs/web/locale/locale.json 
+12:27:07 marks 17 cards 23 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/woo-portal/marks.json
+12:27:07 perf 58 requests over 500 ms; slowest 1947 ms GET /avatar/admin/128 | 1455 ms GET /avatar/communicatie/128 | 1423 ms GET /avatar/sanne/128 | 1413 ms GET /avatar/sanne.bakker/128 | 1413 ms GET /avatar/sanne.devries/128
