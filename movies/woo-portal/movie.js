@@ -336,7 +336,20 @@ async function henkSearches(page) {
     // The link opens a new tab on the site; the movie keeps it in this window.
     await view.evaluate((a) => a.removeAttribute('target'));
     await movie.card(page, 'decision.pdf', 1500);
-    await movie.ready(page, { go: () => view.click(), until: page.locator('iframe, .pdfViewer, #viewer').first() });
+    // Off camera until a page of the PDF is drawn, in the page or its viewer
+    // frame: the viewer's shell shows white before the document is in.
+    await movie.ready(page, {
+      go: () => view.click(),
+      until: async () => {
+        const drawn = '.pdfViewer .page canvas, .pdfViewer .textLayer span, embed[type="application/pdf"]';
+        for (let i = 0; i < 60; i++) {
+          for (const frame of page.frames()) {
+            if (await frame.locator(drawn).first().isVisible().catch(() => false)) return;
+          }
+          await page.waitForTimeout(500);
+        }
+      },
+    });
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
     await movie.look(page, 3000);
   });
