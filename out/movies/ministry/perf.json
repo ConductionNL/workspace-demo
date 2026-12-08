@@ -1,0 +1,910 @@
+{
+ "steps": [
+  {
+   "step": "login",
+   "who": "wouter",
+   "seconds": 33.29
+  },
+  {
+   "step": "mail",
+   "who": "wouter",
+   "seconds": 38.638
+  },
+  {
+   "step": "link",
+   "who": "wouter",
+   "seconds": 17.225
+  },
+  {
+   "step": "note",
+   "who": "wouter",
+   "seconds": 20.412
+  },
+  {
+   "step": "task",
+   "who": "wouter",
+   "seconds": 26.252
+  },
+  {
+   "step": "card",
+   "who": "wouter",
+   "seconds": 19.67
+  },
+  {
+   "step": "deck",
+   "who": "wouter",
+   "seconds": 55.35
+  },
+  {
+   "step": "case",
+   "who": "wouter",
+   "seconds": 46.822
+  },
+  {
+   "step": "document-open",
+   "who": "wouter",
+   "seconds": 19.56
+  },
+  {
+   "step": "document",
+   "who": "wouter",
+   "seconds": 20.729
+  },
+  {
+   "step": "deck-decision",
+   "who": "wouter",
+   "seconds": 48.702
+  },
+  {
+   "step": "advice-login",
+   "who": "daan",
+   "seconds": 24.482
+  },
+  {
+   "step": "decision",
+   "who": "wouter",
+   "seconds": 58.598
+  },
+  {
+   "step": "advice-notified",
+   "who": "daan",
+   "seconds": 22.436
+  },
+  {
+   "step": "advice",
+   "who": "daan",
+   "seconds": 18.479
+  },
+  {
+   "step": "decide-login",
+   "who": "hans",
+   "seconds": 21.081
+  },
+  {
+   "step": "decide",
+   "who": "hans",
+   "seconds": 19.007
+  },
+  {
+   "step": "decision-done",
+   "who": "wouter",
+   "seconds": 5.242
+  },
+  {
+   "step": "deck-done",
+   "who": "wouter",
+   "seconds": 39.015
+  },
+  {
+   "step": "today",
+   "who": "wouter",
+   "seconds": 36.07
+  },
+  {
+   "step": "team",
+   "who": "hans",
+   "seconds": 44.091
+  }
+ ],
+ "slow": [
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 9127,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/notes/nc-note?_limit=1"
+  },
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 6325,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/reads?_lang=nl"
+  },
+  {
+   "who": "daan",
+   "step": "advice-login",
+   "ms": 4383,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 4274,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/relations"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 4008,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/relations"
+  },
+  {
+   "who": "wouter",
+   "step": "link",
+   "ms": 2630,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/15e865df-bc58-481a-a7ef-3bc140584a0f/_linked/mail"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 2396,
+   "method": "GET",
+   "path": "/core/preview?fileId=359&x=250&y=250"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 1407,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/1a4f2598-b93f-53a5-a2c0-f209e6cb8a92/blueprint?case=15e865df-bc58-481a-a7ef-3bc140584a0f"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 1370,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/15e865df-bc58-481a-a7ef-3bc140584a0f/available-actions"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 1251,
+   "method": "POST",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/starting-documents/84ba02da-7bc1-52e2-818d-130ed3f83fa2"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 1203,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnStatusExplainerWidget_CnStatusExp-2add4d.js?v=5a1f97eb8dd662203062"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 1203,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnAttentionFlagWidget_CnAttentionFl-1a782e.js?v=b366173531a187960511"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 1182,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnBannerWidget_CnBannerWidget_vue_js.js?v=851b5d5c2ae79f19a63b"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 1169,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/15e865df-bc58-481a-a7ef-3bc140584a0f/timeline"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 1147,
+   "method": "GET",
+   "path": "/core/preview?fileId=334&x=250&y=250"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 1146,
+   "method": "GET",
+   "path": "/apps/recommendations/js/recommendations-main.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 1119,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/dossier"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 1096,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/statusType?_ids=d972ec5e-aea1-5a72-bf04-d4c763aea1b6&_limit=1&_fields=name%2Ctitle%2Ccolou..."
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 1081,
+   "method": "GET",
+   "path": "/custom_apps/dossiq/js/dossiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnObjectSidebar_CnFilesTab_vue_js.js?v=d42f1799162a218a87c6"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 1004,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/15e865df-bc58-481a-a7ef-3bc140584a0f/available-actions"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 1000,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/counts"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 984,
+   "method": "GET",
+   "path": "/custom_apps/deck/js/deck-reference.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 977,
+   "method": "GET",
+   "path": "/apps/profile/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 956,
+   "method": "GET",
+   "path": "/custom_apps/deck/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 953,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/15e865df-bc58-481a-a7ef-3bc140584a0f/files"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 951,
+   "method": "GET",
+   "path": "/apps/files_pdfviewer/js/files_pdfviewer-main.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 937,
+   "method": "GET",
+   "path": "/custom_apps/calendar/js/calendar-reference.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 937,
+   "method": "GET",
+   "path": "/custom_apps/openregister/js/openregister-filesSidebar.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 937,
+   "method": "GET",
+   "path": "/apps/recommendations/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 937,
+   "method": "GET",
+   "path": "/apps/files_pdfviewer/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 936,
+   "method": "GET",
+   "path": "/apps/systemtags/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 936,
+   "method": "GET",
+   "path": "/apps/text/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 936,
+   "method": "GET",
+   "path": "/apps/viewer/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 935,
+   "method": "GET",
+   "path": "/apps/files_trashbin/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 935,
+   "method": "GET",
+   "path": "/apps/files_versions/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 934,
+   "method": "GET",
+   "path": "/custom_apps/openregister/js/openregister-vendors-node_modules_nextcloud_files_dist_globalScope_mjs-node_modules_nextcloud_files_dist_p-a50a8e.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 933,
+   "method": "GET",
+   "path": "/custom_apps/openregister/js/openregister-vendors-node_modules_nextcloud_files_dist_ui_actions_fileAction_mjs-node_modules_nextcloud_fi-7ad578.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 932,
+   "method": "GET",
+   "path": "/dist/files_sharing-init.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 931,
+   "method": "GET",
+   "path": "/apps/federatedfilesharing/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 931,
+   "method": "GET",
+   "path": "/apps/files_lock/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 931,
+   "method": "GET",
+   "path": "/dist/files_sharing-additionalScripts.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 931,
+   "method": "GET",
+   "path": "/dist/files-init.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 930,
+   "method": "GET",
+   "path": "/apps/comments/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 928,
+   "method": "GET",
+   "path": "/custom_apps/eurooffice/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 927,
+   "method": "GET",
+   "path": "/apps/files/l10n/nl.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 927,
+   "method": "GET",
+   "path": "/dist/files-reference-files.js?v=e89b6555-12"
+  },
+  {
+   "who": "wouter",
+   "step": "mail",
+   "ms": 924,
+   "method": "GET",
+   "path": "/apps/mail/api/messages?mailboxId=10&filter=is:pi-other&limit=20&sort=newest&view=threaded"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 916,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/completeness"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 890,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/member-offboarding/value?metric=count&filter%5Blifecycle%5D=started"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 888,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/related-facts"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 868,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/approval-route"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 863,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/15e865df-bc58-481a-a7ef-3bc140584a0f/timeline"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 837,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-node_modules_conduction_nextcloud-vue_dist_esm_components_CnIndexPage_rowsToCsv_js-node_modul-97d6e1.js?v=4d4939568b5157a9edd3"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 836,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-vendors-node_modules_conduction_nextcloud-vue_dist_esm_components_CnWidgetObjectTable_CnWidge-ffacfc.js?v=d00199adb96c8873a969"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 835,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/member-onboarding/value?metric=count&filter%5Blifecycle%5D=in-execution"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 833,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/15e865df-bc58-481a-a7ef-3bc140584a0f/available-transitions"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 832,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/member-offboarding/value?metric=count&filter%5Blifecycle%5D=in-execution"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 831,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-vendors-node_modules_conduction_nextcloud-vue_dist_esm_components_CnRecordListWidget_CnRecord-1b45f0.js?v=a6fba9772f6daaf1ed8c"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 818,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-vendors-node_modules_conduction_nextcloud-vue_dist_esm_components_CnStackedBarWidget_CnStacke-d7dc61.js?v=1406b321681d862dc895"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 818,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/member-onboarding/value?metric=count&filter%5Blifecycle%5D=started"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 816,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-vendors-node_modules_conduction_nextcloud-vue_dist_esm_components_CnHeaderWidget_CnHeaderWidg-9e5640.js?v=a761420f13b789261617"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 815,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-tasks?scope=all&sort=dueAt&limit=6&objectUuid=15e865df-bc58-481a-a7ef-3bc140584a0f"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 795,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/participant?nextcloudUserId=wouter.dijkstra"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 792,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/15e865df-bc58-481a-a7ef-3bc140584a0f/files"
+  },
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 789,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "hans",
+   "step": "decide-login",
+   "ms": 788,
+   "method": "POST",
+   "path": "/login"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 772,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/voting-round?lifecycle=open"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 747,
+   "method": "GET",
+   "path": "/core/preview?fileId=327&x=250&y=250"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 744,
+   "method": "GET",
+   "path": "/custom_apps/decidiq/js/decidiq-vendors-node_modules_conduction_nextcloud-vue_dist_esm_components_CnWalkthrough_CnWalkthrough-8639e5.js?v=602907711f0c24adb0e3"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 739,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/15e865df-bc58-481a-a7ef-3bc140584a0f/available-transitions"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 724,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case-types/1a4f2598-b93f-53a5-a2c0-f209e6cb8a92/terms"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 722,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/aanvullingsverzoeken"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 718,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/29/61/15e865df-bc58-481a-a7ef-3bc140584a0f"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 711,
+   "method": "POST",
+   "path": "/apps/decidiq/api/approval-routes/instantiate"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 701,
+   "method": "PUT",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/15e865df-bc58-481a-a7ef-3bc140584a0f/read-state"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 696,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/meeting"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 691,
+   "method": "GET",
+   "path": "/apps/dossiq/files-surfaces"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 684,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/aggregations/decidiq/minutes/value?metric=count&filter%5Blifecycle%5D=review"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 670,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/15e865df-bc58-481a-a7ef-3bc140584a0f/lifecycle"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 630,
+   "method": "GET",
+   "path": "/apps/dossiq/api/rebind/permission"
+  },
+  {
+   "who": "wouter",
+   "step": "mail",
+   "ms": 621,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/10/sync"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 619,
+   "method": "GET",
+   "path": "/core/preview?fileId=328&x=250&y=250"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 619,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/decision?lifecycle%5B%5D=proposed&lifecycle%5B%5D=deliberating&lifecycle%5B%5D=voting"
+  },
+  {
+   "who": "wouter",
+   "step": "login",
+   "ms": 610,
+   "method": "POST",
+   "path": "/apps/openregister/api/v1/objects/reads"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 593,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/15e865df-bc58-481a-a7ef-3bc140584a0f/folder?path="
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 591,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/15e865df-bc58-481a-a7ef-3bc140584a0f/integrations/buildiq-page-layout"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 589,
+   "method": "GET",
+   "path": "/apps/dossiq/api/case/15e865df-bc58-481a-a7ef-3bc140584a0f/attention"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 582,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/planned-agenda-item?lifecycle%5B%5D=planned&lifecycle%5B%5D=postponed"
+  },
+  {
+   "who": "wouter",
+   "step": "note",
+   "ms": 577,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/10/sync"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 572,
+   "method": "GET",
+   "path": "/9.3.8-efa0b13cca5b30b8d3706c5b76b5d453/fonts/018"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 570,
+   "method": "GET",
+   "path": "/9.3.8-efa0b13cca5b30b8d3706c5b76b5d453/fonts/017"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 567,
+   "method": "GET",
+   "path": "/9.3.8-efa0b13cca5b30b8d3706c5b76b5d453/fonts/019"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 566,
+   "method": "GET",
+   "path": "/9.3.8-efa0b13cca5b30b8d3706c5b76b5d453/fonts/020"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 565,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/flow-tasks?objectUuid=15e865df-bc58-481a-a7ef-3bc140584a0f&scope=all"
+  },
+  {
+   "who": "wouter",
+   "step": "mail",
+   "ms": 553,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/10/sync"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 545,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/statusType?caseType=1a4f2598-b93f-53a5-a2c0-f209e6cb8a92&_limit=50&_order%5Border%5D=asc"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 544,
+   "method": "GET",
+   "path": "/9.3.8-efa0b13cca5b30b8d3706c5b76b5d453/sdkjs/word/sdk-all.js"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 540,
+   "method": "GET",
+   "path": "/apps/dossiq/api/dashboard/kpis"
+  },
+  {
+   "who": "wouter",
+   "step": "deck",
+   "ms": 539,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/10/sync"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 539,
+   "method": "GET",
+   "path": "/ocs/v2.php/core/autocomplete/get?search=femke.dewit&itemType=+&itemId=+&shareTypes%5B%5D=0&limit=25"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 531,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/dossier/linked"
+  },
+  {
+   "who": "wouter",
+   "step": "deck-decision",
+   "ms": 529,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/dossiq/case/15e865df-bc58-481a-a7ef-3bc140584a0f?_extend%5B%5D=%40self.can"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 527,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/action-item?assignee=wouter.dijkstra&taskStatus%5B%5D=open&taskStatus%5B%5D=in-progress"
+  },
+  {
+   "who": "wouter",
+   "step": "document-open",
+   "ms": 525,
+   "method": "GET",
+   "path": "/9.3.8-efa0b13cca5b30b8d3706c5b76b5d453/fonts/103"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "ms": 515,
+   "method": "GET",
+   "path": "/apps/openregister/api/v1/objects/decidiq/action-item?taskStatus%5B%5D=open&taskStatus%5B%5D=in-progress"
+  },
+  {
+   "who": "wouter",
+   "step": "task",
+   "ms": 513,
+   "method": "POST",
+   "path": "/apps/mail/api/mailboxes/10/sync"
+  },
+  {
+   "who": "wouter",
+   "step": "case",
+   "ms": 507,
+   "method": "GET",
+   "path": "/apps/dossiq/api/cases/15e865df-bc58-481a-a7ef-3bc140584a0f/related-facts"
+  }
+ ],
+ "failed": [
+  {
+   "who": "wouter",
+   "step": "mail",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/mail/api/messages",
+   "body": "[]"
+  },
+  {
+   "who": "wouter",
+   "step": "decision",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/decidiq/api/setup/status",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen\"}"
+  },
+  {
+   "who": "hans",
+   "step": "decide-login",
+   "status": 404,
+   "method": "GET",
+   "path": "/ocs/v2.php/apps/user_status/api/v1/user_status",
+   "body": "{\"ocs\":{\"meta\":{\"status\":\"failure\",\"statuscode\":404,\"message\":\"No status for the current user\"},\"data\":[]}}"
+  },
+  {
+   "who": "wouter",
+   "step": "decide",
+   "status": 403,
+   "method": "GET",
+   "path": "/apps/decidiq/api/setup/status",
+   "body": "{\"message\":\"Aangemeld account moet een beheerder, sub-beheerder zijn of specifieke rechten hebben om deze instelling te benaderen\"}"
+  },
+  {
+   "who": "wouter",
+   "step": "decide",
+   "status": 404,
+   "method": "GET",
+   "path": "/ocs/v2.php/cloud/users/hans.koster",
+   "body": "{\"ocs\":{\"meta\":{\"status\":\"failure\",\"statuscode\":998,\"message\":\"\"},\"data\":[]}}"
+  },
+  {
+   "who": "wouter",
+   "step": "decide",
+   "status": 404,
+   "method": "GET",
+   "path": "/ocs/v2.php/cloud/users/daan.mulder",
+   "body": "{\"ocs\":{\"meta\":{\"status\":\"failure\",\"statuscode\":998,\"message\":\"\"},\"data\":[]}}"
+  }
+ ]
+}
