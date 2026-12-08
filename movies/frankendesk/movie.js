@@ -457,8 +457,8 @@ async function waitForEditor(page) {
     for (let i = 0; i < 180; i++) {
       await movie.pause(page, 1000);
       const editor = page.frames().find((f) => f.name() === 'frameEditor');
-      const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full') && ![...document.querySelectorAll('.asc-loadmask, .asc-loadmask-body, #loadmask, .loadmask')].some((el) => el.offsetParent !== null)).catch(() => false);
-      if (ready) return editor;
+      const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full') && ![...document.querySelectorAll('.asc-loadmask, .asc-loadmask-body, #loadmask, .loadmask')].some((el) => el.offsetParent !== null) && ![...document.querySelectorAll('div, span')].some((el) => el.offsetParent !== null && el.children.length === 0 && /(wordt geladen|Loading document|Document laden)/i.test(el.textContent || ''))).catch(() => false);
+      if (ready) { await movie.pause(page, 800); await movie.hideEditorTips(editor); return editor; }
     }
     log('the editor did not show its toolbar, reloading');
     await page.reload();
