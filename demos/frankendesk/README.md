@@ -9,6 +9,8 @@ La Frankendesk is one Nextcloud 34 wearing the design language of France's [La S
 
 Open <http://localhost:8700> and log in as `ines` with password `Frankendesk-demo-2026!`.
 
+Mijn Lindenmark, the citizen portal of the Ministerie van Burgerzaken en Binnenland of the Republic of Lindenmark, is at <http://localhost:8700/index.php/apps/portaliq/site?portal=mijn-lindenmark>. Sign in as Noor Lindqvist with one click and follow her move, her daughter's passport and her messages.
+
 ## What is in it
 
 | Part | What it does | Where it comes from |
@@ -20,6 +22,8 @@ Open <http://localhost:8700> and log in as `ines` with password `Frankendesk-dem
 | [dossiq](https://github.com/ConductionNL/dossiq) | Case handling: cases, tasks and deadlines | Conduction |
 | [pipelinq](https://github.com/ConductionNL/pipelinq) | Customer contact: clients, contacts and leads | Conduction |
 | [decidiq](https://github.com/ConductionNL/decidiq) | Decisions and their approval routes | Conduction |
+| [PortalIQ](https://github.com/ConductionNL/portaliq) | Mijn Lindenmark, the citizen portal, in Dutch, English, French and German | Conduction |
+| [buildiq](https://github.com/ConductionNL/buildiq) | Draws the portal's forms, such as Verhuizing doorgeven | Conduction |
 | [Keycloak](https://www.keycloak.org) | Holds the demo users. Nextcloud, Element, XWiki and Docs log in through it. | MijnBureau |
 
 The `frankendesk` token set uses La Suite's colours, type and shapes, with its own layout and the La Frankendesk logo. It carries no government logos.
@@ -57,6 +61,7 @@ The administrator is `admin` with password `admin`.
 | Service | How you log in |
 |---|---|
 | Nextcloud | **Sign in with your account** (through Keycloak), or user name and password |
+| Mijn Lindenmark | The portal's demo sign-in signs Noor Lindqvist in with one click. There is no real European digital identity or wallet behind it. |
 | Element | Element sends you to Keycloak straight away. Your Matrix ID is `@ines:frankendesk.example`. |
 | XWiki | XWiki sends you to Keycloak. |
 | Docs | Docs sends you to Keycloak. |

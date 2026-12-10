@@ -10,7 +10,7 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Frankendesk-demo-2026!'
 
-enabled thematiq launchpad openregister dossiq decidiq pipelinq eurooffice user_oidc calendar contacts deck tasks spreed mail
+enabled thematiq launchpad openregister dossiq decidiq pipelinq portaliq buildiq eurooffice user_oidc calendar contacts deck tasks spreed mail
 occ config:app:get thematiq token_set | grep -qx frankendesk || fail "token set frankendesk"; ok "token set frankendesk"
 occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
 get "" "$base/login" | grep -q frankendesk || fail "login page"; ok "login page"
@@ -23,6 +23,9 @@ done
 # The movie's project board, which the example set writes into Deck.
 get "ines:$pw" "$base/index.php/apps/deck/api/v1.0/boards" | grep -q '"title":"Hot-desking policy"' \
     || fail "ines has the Hot-desking policy board in Deck"; ok "ines has the Hot-desking policy board in Deck"
+# Mijn Lindenmark, the citizen portal.
+get "" "$base/index.php/apps/portaliq/site?portal=mijn-lindenmark" | grep -q 'Mijn Lindenmark' \
+    || fail "Mijn Lindenmark answers"; ok "Mijn Lindenmark answers"
 occ user_oidc:provider | grep -q Keycloak || fail "Keycloak is the OpenID Connect provider"; ok "Keycloak is the OpenID Connect provider"
 kc=$(published keycloak 8080)
 get "" "$kc/realms/frankendesk/.well-known/openid-configuration" | grep -q '"issuer"' || fail "Keycloak realm frankendesk"; ok "Keycloak realm frankendesk"

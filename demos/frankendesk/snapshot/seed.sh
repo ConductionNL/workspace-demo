@@ -65,12 +65,13 @@ occ theming:config slogan "Joint Office for Shared Workplaces"
 occ config:app:set thematiq menu.externalApps --value='[{"id":"keycloak","title":"Keycloak","payoff":"accounts en realms","url":"http://localhost:8702/admin/","icon":{"library":"shield-line"},"order":0},{"id":"personeel","title":"Personeelsportaal","payoff":"verlof en declaraties","url":"https://personeel.frankendesk.example/","icon":{"library":"person-line"},"order":1},{"id":"uren","title":"Urenregistratie","payoff":"uren per werkplek","url":"https://uren.frankendesk.example/","icon":{"library":"chart"},"order":2},{"id":"status","title":"Statuspagina","payoff":"storing en onderhoud","url":"http://localhost:8700/status.php","icon":{"library":"support"},"order":3}]'
 
 # Boards AppMenu and Header draw no Create row, no quick add button and no
-# contacts button, and the Dashboard, Photos and Activity apps are not part of the menu (thematiq's
-# menu settings, the defaults an administrator sets in Menu settings).
+# contacts button, and the Dashboard, Photos and Activity apps are not part of the menu, nor
+# are PortalIQ and buildiq, which serve the citizen portal (thematiq's menu
+# settings, the defaults an administrator sets in Menu settings).
 occ config:app:set thematiq menu.showCreateRow --value=false
 occ config:app:set thematiq menu.showCreateButton --value=false
 occ config:app:set thematiq menu.showContactsMenu --value=false
-occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","mail"]'
+occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","mail","portaliq","buildiq"]'
 # Nextcloud 34 ends the apps menu with an "App store" tile for accounts
 # without admin rights; board AppMenu has none. Core's own switch hides it.
 occ config:app:set core appstore_link_shown --value=false --type=boolean
@@ -90,13 +91,13 @@ occ config:app:set thematiq app_menu_config --value='{
     {"id": "dossiq", "description": {"nl": "zaken gedeelde werkplekken", "en": "shared workplace cases"}},
     {"id": "pipelinq", "description": {"nl": "organisaties en contact", "en": "organisations and contact"}},
     {"id": "files", "title": {"nl": "Bestanden", "en": "Files"}, "description": {"nl": "documenten en mappen", "en": "documents and folders"}},
-    {"id": "docs", "title": {"nl": "Docs", "en": "Docs"}, "description": {"nl": "samen schrijven", "en": "writing together"}, "href": "/docs/"},
-    {"id": "eurooffice", "title": {"nl": "Euro-Office", "en": "Euro-Office"}, "description": {"nl": "tekst, rekenblad, presentatie", "en": "text, spreadsheet, presentation"}, "href": "/apps/files/"},
+    {"id": "docs", "title": "Docs", "description": {"nl": "samen schrijven", "en": "writing together"}, "href": "/docs/"},
+    {"id": "eurooffice", "title": "Euro-Office", "description": {"nl": "tekst, rekenblad, presentatie", "en": "text, spreadsheet, presentation"}, "href": "/apps/files/"},
     {"id": "calendar", "title": {"nl": "Agenda", "en": "Calendar"}, "description": {"nl": "afspraken en zalen", "en": "appointments and rooms"}},
-    {"id": "element", "title": {"nl": "Element", "en": "Element"}, "description": {"nl": "gesprekken en kanalen", "en": "conversations and channels"}, "href": "/element/"},
+    {"id": "element", "title": "Element", "description": {"nl": "gesprekken en kanalen", "en": "conversations and channels"}, "href": "/element/"},
     {"id": "spreed", "title": {"nl": "Meet", "en": "Meet"}, "description": {"nl": "videogesprekken", "en": "video calls"}},
-    {"id": "openproject", "title": {"nl": "OpenProject", "en": "OpenProject"}, "description": {"nl": "projecten en planning", "en": "projects and planning"}, "href": "/openproject/"},
-    {"id": "xwiki", "title": {"nl": "XWiki", "en": "XWiki"}, "description": {"nl": "runbooks en kennis", "en": "runbooks and knowledge"}, "href": "/xwiki/"},
+    {"id": "openproject", "title": "OpenProject", "description": {"nl": "projecten en planning", "en": "projects and planning"}, "href": "/openproject/"},
+    {"id": "xwiki", "title": "XWiki", "description": {"nl": "runbooks en kennis", "en": "runbooks and knowledge"}, "href": "/xwiki/"},
     {"id": "contacts", "title": {"nl": "Contacten", "en": "Contacts"}, "description": {"nl": "collega'"'"'s van het bureau", "en": "colleagues at the office"}}
   ]}],
   "app_icons": {
@@ -109,6 +110,12 @@ occ config:app:set thematiq app_menu_config --value='{
 
 # Demo users, groups and boards, with their texts in English and Dutch.
 occ launchpad:demo:load --seed=frankendesk-boards --retire-showcases --password="$password"
+# Deck gives every account a "Welcome to Nextcloud Deck!" board on its first
+# visit, and its cards then fill the Documents widget. The demo's boards come
+# from the example set instead.
+for u in ines anneli lukas matteo aoife; do
+    occ user:setting "$u" deck firstRun no
+done
 
 # Demo cases, tasks, clients and leads. The digital policy unit handles cases
 # and sees the customers; snapshot/demo.sql hands them the cases.
@@ -123,6 +130,16 @@ occ pipelinq:demo:seed
 # and draft decision). Ines, Anneli, Lukas and Matteo come from the Launchpad
 # seed, so the set adopts them; its dates follow the day the demo is viewed.
 occ dossiq:package:install organisatie-onboarding werkplek-beheer beleidsnota burgerzaken woo-verzoek
+# Mijn Lindenmark, the citizen portal of boards frankendesk/PtHeader to
+# PtMyData, goes in after the burgerzaken case types and before the example
+# set: the set adds Noor Lindqvist's portal account, her mandates and messages
+# and the Verhuizing doorgeven form (drawn by buildiq) to it. It is the demo's
+# only portal: PortalIQ's own "Open Catalogi" sample portal stays out. Noor
+# signs in with one click (the example resident's demo login).
+occ config:app:set portaliq demo_portal --value=no
+occ app:enable buildiq portaliq
+occ portaliq:example-site:install mijn-lindenmark
+occ config:app:set portaliq example_resident_demo_login --value=yes
 export OC_PASS="$password"
 occ openregister:example-set:install frankendesk --adopt ines --adopt anneli --adopt lukas --adopt matteo --password-from-env --daily
 unset OC_PASS
