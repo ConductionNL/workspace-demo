@@ -91,13 +91,13 @@ occ config:app:set thematiq app_menu_config --value='{
     {"id": "dossiq", "description": {"nl": "zaken gedeelde werkplekken", "en": "shared workplace cases"}},
     {"id": "pipelinq", "description": {"nl": "organisaties en contact", "en": "organisations and contact"}},
     {"id": "files", "title": {"nl": "Bestanden", "en": "Files"}, "description": {"nl": "documenten en mappen", "en": "documents and folders"}},
-    {"id": "docs", "title": {"nl": "Docs", "en": "Docs"}, "description": {"nl": "samen schrijven", "en": "writing together"}, "href": "/docs/"},
-    {"id": "eurooffice", "title": {"nl": "Euro-Office", "en": "Euro-Office"}, "description": {"nl": "tekst, rekenblad, presentatie", "en": "text, spreadsheet, presentation"}, "href": "/apps/files/"},
+    {"id": "docs", "title": "Docs", "description": {"nl": "samen schrijven", "en": "writing together"}, "href": "/docs/"},
+    {"id": "eurooffice", "title": "Euro-Office", "description": {"nl": "tekst, rekenblad, presentatie", "en": "text, spreadsheet, presentation"}, "href": "/apps/files/"},
     {"id": "calendar", "title": {"nl": "Agenda", "en": "Calendar"}, "description": {"nl": "afspraken en zalen", "en": "appointments and rooms"}},
-    {"id": "element", "title": {"nl": "Element", "en": "Element"}, "description": {"nl": "gesprekken en kanalen", "en": "conversations and channels"}, "href": "/element/"},
+    {"id": "element", "title": "Element", "description": {"nl": "gesprekken en kanalen", "en": "conversations and channels"}, "href": "/element/"},
     {"id": "spreed", "title": {"nl": "Meet", "en": "Meet"}, "description": {"nl": "videogesprekken", "en": "video calls"}},
-    {"id": "openproject", "title": {"nl": "OpenProject", "en": "OpenProject"}, "description": {"nl": "projecten en planning", "en": "projects and planning"}, "href": "/openproject/"},
-    {"id": "xwiki", "title": {"nl": "XWiki", "en": "XWiki"}, "description": {"nl": "runbooks en kennis", "en": "runbooks and knowledge"}, "href": "/xwiki/"},
+    {"id": "openproject", "title": "OpenProject", "description": {"nl": "projecten en planning", "en": "projects and planning"}, "href": "/openproject/"},
+    {"id": "xwiki", "title": "XWiki", "description": {"nl": "runbooks en kennis", "en": "runbooks and knowledge"}, "href": "/xwiki/"},
     {"id": "contacts", "title": {"nl": "Contacten", "en": "Contacts"}, "description": {"nl": "collega'"'"'s van het bureau", "en": "colleagues at the office"}}
   ]}],
   "app_icons": {
@@ -110,6 +110,12 @@ occ config:app:set thematiq app_menu_config --value='{
 
 # Demo users, groups and boards, with their texts in English and Dutch.
 occ launchpad:demo:load --seed=frankendesk-boards --retire-showcases --password="$password"
+# Deck gives every account a "Welcome to Nextcloud Deck!" board on its first
+# visit, and its cards then fill the Documents widget. The demo's boards come
+# from the example set instead.
+for u in ines anneli lukas matteo aoife; do
+    occ user:setting "$u" deck firstRun no
+done
 
 # Demo cases, tasks, clients and leads. The digital policy unit handles cases
 # and sees the customers; snapshot/demo.sql hands them the cases.
