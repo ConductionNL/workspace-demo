@@ -1,0 +1,6 @@
+# The public portal of a demo whose portal has no board in design-system:
+# take.sh takes it signed out, at this size, as <name>-portal.png. A demo whose
+# compdiff spec has a PtStart row takes the portal by that board instead.
+# demo	route	width x height
+business	/apps/portaliq/site?portal=mijn-zuidwaard	1440x1000
+frankendesk	/apps/portaliq/site?portal=mijn-lindenmark	1440x1000

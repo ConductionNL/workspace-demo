@@ -27,17 +27,19 @@ Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, 
 | Example: [La Frankendesk](demos/frankendesk/README.md) | The ministry in the design language of La Suite numérique | `frankendesk` | `./demo up frankendesk` |
 | Example: [Gemeente Baarn and every other house style](#house-style) | Any setup in another organisation's house style. The people, cases and start pages stay the setup's own. | `baarn` | `./demo up municipality --style baarn --confirm` |
 
-Every setup starts in English. The old names `zuiddrecht` and `kvk` start the same setups.
+Every setup starts in English. KVK's own content, its start page, news and Mijn KVK, is written in Dutch only, so that demo shows Dutch pages in an English workspace. The old names `zuiddrecht` and `kvk` start the same setups.
 
 > **About the KVK demo.** The KVK house style and logo belong to KVK, the Netherlands Chamber of Commerce. They are used with KVK's permission, for a hackathon. All names, numbers and data in the demo are made up.
 
-| | Login | Start page | Movie |
-|---|---|---|---|
-| **Municipality**: Zuiddrecht | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) | [![The closed case in the Zuiddrecht movie](docs/movies/zuiddrecht-movie.png)](docs/movies/zuiddrecht-movie.mp4)<br>7 minutes, in Dutch: Lars turns the alderman's mail into a case, writes the advice, and the college decides |
-| **Example: La Frankendesk**, the ministry in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) | |
-| **Public body**: KVK | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) | [![Fenna's overview in Mijn KVK, from the KVK movie](docs/movies/kvk-movie.png)](docs/movies/kvk-movie.mp4)<br>5 minutes, in Dutch: Sanne registers Fenna's bakery from her mail, and Fenna reports the bakery's move in Mijn KVK |
-| **Ministry**: Ministerie van Voorbeeldzaken, in its own style (Rijkshuisstijl) | ![The ministry's login page](docs/screenshots/ministry-login.png) | ![Wouter's Today page in the ministry](docs/screenshots/ministry-start.png) | [![Daan gets the task as a browser notification, in the ministry movie](docs/movies/ministry-movie.png)](docs/movies/ministry-movie.mp4)<br>7 minutes, in Dutch: Wouter works from his mailbox: a note, a task and a Deck card from one mail, a new nota from the template, and a decision through Decidiq; Daan gets the task as a browser notification |
-| **Example: Gemeente Baarn**, on the municipality | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) | [![The decision movie in the Baarn house style](docs/movies/baarn-movie.png)](docs/movies/baarn-movie.mp4)<br>7 minutes, in Dutch: the Zuiddrecht decision movie in Baarn's house style |
+| | Login | Start page | Portal | Movie |
+|---|---|---|---|---|
+| **Municipality**: Zuiddrecht | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) |  | [![The closed case in the Zuiddrecht movie](docs/movies/zuiddrecht-movie.png)](docs/movies/zuiddrecht-movie.mp4)<br>7 minutes, in Dutch: Lars turns the alderman's mail into a case, writes the advice, and the college decides |
+| **Example: La Frankendesk**, the ministry in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) |  | |
+| **Public body**: KVK | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) | ![Mijn KVK, the business portal](docs/screenshots/kvk-portal.png) | [![Fenna's overview in Mijn KVK, from the KVK movie](docs/movies/kvk-movie.png)](docs/movies/kvk-movie.mp4)<br>5 minutes, in Dutch: Sanne registers Fenna's bakery from her mail, and Fenna reports the bakery's move in Mijn KVK |
+| **Ministry**: Ministerie van Voorbeeldzaken, in its own style (Rijkshuisstijl) | ![The ministry's login page](docs/screenshots/ministry-login.png) | ![Wouter's Today page in the ministry](docs/screenshots/ministry-start.png) | ![MijnOverheid (voorbeeld), the citizen portal](docs/screenshots/ministry-portal.png) | [![Daan gets the task as a browser notification, in the ministry movie](docs/movies/ministry-movie.png)](docs/movies/ministry-movie.mp4)<br>7 minutes, in Dutch: Wouter works from his mailbox: a note, a task and a Deck card from one mail, a new nota from the template, and a decision through Decidiq; Daan gets the task as a browser notification |
+| **Example: Gemeente Baarn**, on the municipality | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) |  | [![The decision movie in the Baarn house style](docs/movies/baarn-movie.png)](docs/movies/baarn-movie.mp4)<br>7 minutes, in Dutch: the Zuiddrecht decision movie in Baarn's house style |
+| **Business**: Zuidwaard Installatietechniek | | | ![Mijn Zuidwaard, the customer portal](docs/screenshots/business-portal.png) | |
+| **Woo**: Gemeente Zuiddrecht | | | ![The Woo portal, built from an empty page in the Woo movie](docs/screenshots/woo-portal.png) | [![The Woo portal movie](docs/movies/woo-portal-movie.png)](docs/movies/woo-portal-movie.mp4)<br>In Dutch: an editor builds a public Woo portal on OpenCatalogi from an empty page |
 
 thematiq carries about seventy token sets: municipalities such as Baarn, schools, La Suite and the Dutch central government's `rijkshuisstijl`. `--style` puts a demo in any of them; [House styles](docs/SETUPS.md#house-styles) shows how each one comes up. A set that is another organisation's house style needs `--confirm`, and only with that organisation's permission.
 
@@ -83,7 +85,7 @@ DEMO=zuiddrecht docker compose up -d
 DEMO=frankendesk docker compose --profile chat --profile wiki up -d
 ```
 
-The images are published by hand. Until a demo's images are on ghcr.io, build them on your machine first with `./demo build <demo>` (see [docs/SETUPS.md](docs/SETUPS.md#building-your-own-images)).
+The images of every demo are public on ghcr.io, as `ghcr.io/conductionnl/workspace-demo-<demo>`, and `./demo up` pulls them. To change a demo, build its images on your machine with `./demo build <demo>` (see [docs/SETUPS.md](docs/SETUPS.md#building-your-own-images)).
 
 Every setup, with its memory, disk and start time, is in [docs/SETUPS.md](docs/SETUPS.md). How the demos are built and why they start fast is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md). How the movies are recorded and how to remake one with `./demo movie <name>` is in [docs/MOVIES.md](docs/MOVIES.md).
 
@@ -183,12 +185,14 @@ flowchart LR
 
     subgraph nc["Nextcloud 34, one per demo (openDesk, MijnBureau)"]
         launchpad["Launchpad<br/>start page and widgets"]:::ours
-        thematiq["thematiq<br/>house style: zuiddrecht, kvk,<br/>frankendesk on La Suite's design"]:::ours
+        thematiq["thematiq<br/>house style: every token set, from zuiddrecht,<br/>kvk and rijkshuisstijl to frankendesk<br/>on La Suite's design"]:::ours
         openregister["OpenRegister<br/>registers, BRP and KVK demo data"]:::ours
         dossiq["dossiq<br/>cases"]:::ours
         pipelinq["pipelinq<br/>customer contact"]:::ours
         opencatalogi["OpenCatalogi<br/>publications (Zuiddrecht)"]:::ours
         learniq["learniq and decidiq<br/>(KVK)"]:::ours
+        portaliq["PortalIQ<br/>public portals: Mijn KVK, MijnOverheid,<br/>Mijn Zuidwaard, the Woo portal"]:::ours
+        business["shillinq, humaniq and planninq<br/>finance, staff and field planning<br/>(Zuidwaard)"]:::ours
         useroidc["user_oidc<br/>login through Keycloak"]:::ncapp
         mailapp["Nextcloud Mail app<br/>a mailbox for every user"]:::ncapp
         iop["integration_openproject<br/>(Zuiddrecht)"]:::ncapp
@@ -207,6 +211,7 @@ flowchart LR
     greenmail["GreenMail<br/>mail server inside the demo<br/>(openDesk: OX App Suite)"]:::choice
 
     browser --> launchpad
+    browser --> portaliq
     browser --> keycloak
     useroidc --> keycloak
     matrix --> keycloak
@@ -223,6 +228,9 @@ flowchart LR
     opencatalogi --> openregister
     launchpad --> dossiq
     launchpad --> pipelinq
+    launchpad --> business
+    portaliq --> openregister
+    business --> openregister
 
     subgraph legend["Legend"]
         direction LR
