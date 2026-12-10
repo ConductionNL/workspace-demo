@@ -34,7 +34,7 @@ Every setup starts in English. KVK's own content, its start page, news and Mijn 
 | | Login | Start page | Portal | Movie |
 |---|---|---|---|---|
 | **Municipality**: Zuiddrecht | ![Zuiddrecht login page](docs/screenshots/zuiddrecht-login.png) | ![Pieter's Today page in Zuiddrecht](docs/screenshots/zuiddrecht-start.png) |  | [![The closed case in the Zuiddrecht movie](docs/movies/zuiddrecht-movie.png)](docs/movies/zuiddrecht-movie.mp4)<br>7 minutes, in Dutch: Lars turns the alderman's mail into a case, writes the advice, and the college decides |
-| **Example: La Frankendesk**, the ministry in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) |  | |
+| **Example: La Frankendesk**, the ministry in La Suite's design language | ![La Frankendesk login page](docs/screenshots/frankendesk-login.png) | ![Inês's Today page in La Frankendesk](docs/screenshots/frankendesk-start.png) | ![Mijn Lindenmark, the citizen portal](docs/screenshots/frankendesk-portal.png) | |
 | **Public body**: KVK | ![KVK login page](docs/screenshots/kvk-login.png) | ![Sanne's start page in the KVK demo](docs/screenshots/kvk-start.png) | ![Mijn KVK, the business portal](docs/screenshots/kvk-portal.png) | [![Fenna's overview in Mijn KVK, from the KVK movie](docs/movies/kvk-movie.png)](docs/movies/kvk-movie.mp4)<br>5 minutes, in Dutch: Sanne registers Fenna's bakery from her mail, and Fenna reports the bakery's move in Mijn KVK |
 | **Ministry**: Ministerie van Voorbeeldzaken, in its own style (Rijkshuisstijl) | ![The ministry's login page](docs/screenshots/ministry-login.png) | ![Wouter's Today page in the ministry](docs/screenshots/ministry-start.png) | ![MijnOverheid (voorbeeld), the citizen portal](docs/screenshots/ministry-portal.png) | [![Daan gets the task as a browser notification, in the ministry movie](docs/movies/ministry-movie.png)](docs/movies/ministry-movie.mp4)<br>7 minutes, in Dutch: Wouter works from his mailbox: a note, a task and a Deck card from one mail, a new nota from the template, and a decision through Decidiq; Daan gets the task as a browser notification |
 | **Example: Gemeente Baarn**, on the municipality | ![Login page in the Baarn house style](docs/screenshots/baarn-login.png) | ![Pieter's Today page in the Baarn house style](docs/screenshots/baarn-start.png) |  | [![The decision movie in the Baarn house style](docs/movies/baarn-movie.png)](docs/movies/baarn-movie.mp4)<br>7 minutes, in Dutch: the Zuiddrecht decision movie in Baarn's house style |
@@ -191,7 +191,7 @@ flowchart LR
         pipelinq["pipelinq<br/>customer contact"]:::ours
         opencatalogi["OpenCatalogi<br/>publications (Zuiddrecht)"]:::ours
         learniq["learniq and decidiq<br/>(KVK)"]:::ours
-        portaliq["PortalIQ<br/>public portals: Mijn KVK, MijnOverheid,<br/>Mijn Zuidwaard, the Woo portal"]:::ours
+        portaliq["PortalIQ<br/>public portals: Mijn KVK, MijnOverheid,<br/>Mijn Zuidwaard, Mijn Lindenmark, the Woo portal"]:::ours
         business["shillinq, humaniq and planninq<br/>finance, staff and field planning<br/>(Zuidwaard)"]:::ours
         useroidc["user_oidc<br/>login through Keycloak"]:::ncapp
         mailapp["Nextcloud Mail app<br/>a mailbox for every user"]:::ncapp
