@@ -64,7 +64,7 @@ on:
         type: boolean
         default: false
       screenshots:
-        description: 'Retake the README screenshots (login and start page, by their boards); on main with push, open a pull request with them'
+        description: 'Retake the README screenshots (login page, start page and portal, by their boards); on main with push, open a pull request with them'
         required: false
         type: boolean
         default: true
@@ -247,8 +247,8 @@ jobs:
           path: compdiff-out/
           if-no-files-found: ignore
 
-      # The README screenshots, docs/screenshots/<name>-login.png and
-      # <name>-start.png, in the view and at the size of their boards (see
+      # The README screenshots, docs/screenshots/<name>-login.png,
+      # <name>-start.png and <name>-portal.png, in the view and at the size of their boards (see
       # .github/screenshots/take.sh). Taken before a movie resets the demo; a
       # failure here stops neither the movie nor the publishing.
       - name: Screenshots
@@ -274,7 +274,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NAME: ${{ steps.screenshots.outputs.name }}
         run: |
-          files=("docs/screenshots/$NAME-login.png" "docs/screenshots/$NAME-start.png")
+          files=()
+          for kind in login start portal; do
+              if [ -f "docs/screenshots/$NAME-$kind.png" ]; then files+=("docs/screenshots/$NAME-$kind.png"); fi
+          done
           if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
               echo "The $NAME screenshots did not change: no pull request." >> "$GITHUB_STEP_SUMMARY"
               exit 0

@@ -3,14 +3,19 @@
 // SPDX-License-Identifier: EUPL-1.2
 //
 // Takes the README screenshots of a running demo by the boards of a compdiff
-// spec: <name>-login.png (the row whose route is /login) and <name>-start.png
-// (the row of board LpToday, else LpStart). Each is taken the way compdiff
+// spec: <name>-login.png (the row whose route is /login), <name>-start.png
+// (the row of board LpToday, else LpStart) and <name>-portal.png (the row of
+// board PtStart, else --portal: a route taken signed out at --portal-size,
+// for a demo whose portal has no board). Each is taken the way compdiff
 // opens the live page for that board: the row's route, account (--login),
 // language (--lang), width (--width), clock and steps, the board's height,
 // first-run dialogs suppressed, and only once no widget is still loading.
-// take.sh sets up the environment; run it through take.sh.
+// --lang overrides the language of every row, so the README shows the demo in
+// the language it starts in. take.sh sets up the environment; run it through
+// take.sh.
 //
-//   node take.mjs --spec <spec.tsv> --ds <design-system> --base <url> --name <name> --out <dir>
+//   node take.mjs [--spec <spec.tsv>] --ds <design-system> --base <url> --name <name> --out <dir>
+//                 [--lang <code>] [--portal <route> --portal-size <width>x<height>]
 //
 // Environment: the spec's accounts (COMPDIFF_USER, COMPDIFF_<ROLE>_USER and
 // their passwords), COMPDIFF_SKIP_FIRST_RUN, CHROME and PLAYWRIGHT_MODULE.
@@ -23,9 +28,9 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) =>
 	if (a.startsWith('--')) acc.push([a.slice(2), all[i + 1]])
 	return acc
 }, []))
-for (const key of ['spec', 'ds', 'base', 'name', 'out']) {
-	if (!args[key]) {
-		console.error('usage: node take.mjs --spec <spec.tsv> --ds <design-system> --base <url> --name <name> --out <dir>')
+for (const key of ['ds', 'base', 'name', 'out']) {
+	if (!args[key] || (!args.spec && !args.portal)) {
+		console.error('usage: node take.mjs [--spec <spec.tsv>] --ds <design-system> --base <url> --name <name> --out <dir> [--lang <code>] [--portal <route> --portal-size <width>x<height>]')
 		process.exit(2)
 	}
 }
@@ -56,11 +61,17 @@ function readSpec(file) {
 	})
 }
 
-const rows = readSpec(args.spec)
+const rows = args.spec ? readSpec(args.spec) : []
+if (args.lang) rows.forEach((r) => { r.flags.lang = args.lang })
 const byBoard = (name) => rows.find((r) => r.board === name || r.board.endsWith(`-${name}`))
+const [portalWidth, portalHeight] = (args['portal-size'] || '1440x1000').split('x').map(Number)
+const portalRow = args.portal ? { board: null, route: args.portal, height: portalHeight, flags: { login: 'none', width: String(portalWidth), ...(args.lang ? { lang: args.lang } : {}) } } : null
 const shots = [
-	{ kind: 'login', row: rows.find((r) => r.route.split('?')[0] === '/login') },
-	{ kind: 'start', row: byBoard('LpToday') || byBoard('LpStart') },
+	...(args.spec ? [
+		{ kind: 'login', row: rows.find((r) => r.route.split('?')[0] === '/login') },
+		{ kind: 'start', row: byBoard('LpToday') || byBoard('LpStart') },
+	] : []),
+	...(byBoard('PtStart') || portalRow ? [{ kind: 'portal', row: byBoard('PtStart') || portalRow }] : []),
 ]
 
 /**
@@ -107,7 +118,7 @@ async function take(row, file) {
 		env: browserEnv(process.env),
 	})
 	try {
-		const height = await boardHeight(browser, row, width)
+		const height = row.board ? await boardHeight(browser, row, width) : row.height
 		const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, locale })
 		if (clock) await ctx.clock.setFixedTime(clock)
 		const skip = (process.env.COMPDIFF_SKIP_FIRST_RUN || '').split(',').filter(Boolean)
@@ -136,7 +147,7 @@ async function take(row, file) {
 		await page.evaluate(focusRingsOff).catch(() => 0)
 		await waitForTransitions(page).catch(() => {})
 		await page.screenshot({ path: file, clip: { x: 0, y: 0, width, height } })
-		console.log(`${path.basename(file)}: board ${row.board}, ${row.route}, ${account ? account.user : 'signed out'}, ${row.flags.lang || 'nl'}, ${width}x${height}`)
+		console.log(`${path.basename(file)}: board ${row.board || '(none)'}, ${row.route}, ${account ? account.user : 'signed out'}, ${row.flags.lang || 'nl'}, ${width}x${height}`)
 	} finally {
 		await browser.close()
 	}
@@ -146,7 +157,7 @@ fs.mkdirSync(args.out, { recursive: true })
 let failed = 0
 for (const { kind, row } of shots) {
 	if (!row) {
-		console.error(`${args.spec} has no board for the ${kind} page; ${args.name}-${kind}.png not taken`)
+		console.error(`${args.spec || 'no spec'}: no board for the ${kind} page; ${args.name}-${kind}.png not taken`)
 		failed++
 		continue
 	}
