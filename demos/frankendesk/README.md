@@ -67,7 +67,7 @@ The administrator is `admin` with password `admin`.
 | Docs | Docs sends you to Keycloak. |
 | OpenProject | User name and password only: single sign-on in OpenProject needs an Enterprise token. The demo gives OpenProject the same users with the same password. |
 
-Inês, Lukas, Aoife and Matteo handle cases in dossiq and see the customers in pipelinq. The cases, clients and leads are the demo data of those apps, which describes a Dutch municipality. dossiq's navigation follows board Sidebar through its `menu_overlay` setting.
+Inês, Lukas, Aoife and Matteo handle cases in dossiq and see the customers in pipelinq. The cases, clients and leads are the demo data of those apps, which describes a Dutch municipality. Inês's own Today is the office's: her documents (the hot-desking policy draft, the onboarding checklist for Stadt Freiburg, the occupancy figures of November and notes on the desk sensors), four English questions from the organisations the office works for, and three papers for decision on their approval route. `snapshot/start-page.php` writes them, and the files are in `snapshot/documents/`. New accounts start with an empty home, without Nextcloud's sample files. dossiq's navigation follows board Sidebar through its `menu_overlay` setting.
 
 ## Another house style
 
