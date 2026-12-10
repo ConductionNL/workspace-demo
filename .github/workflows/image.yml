@@ -77,6 +77,8 @@ permissions:
 env:
   DEMO: ${{ inputs.demo }}
   IMAGE: ghcr.io/conductionnl/workspace-demo-${{ inputs.demo }}
+  # The central image every demo image is built on (base/central-image.sh).
+  APPS_REPO: ghcr.io/conductionnl/workspace-demo-apps
 
 jobs:
   image:
@@ -124,9 +126,10 @@ jobs:
               echo EOF
           } >> "$GITHUB_OUTPUT"
 
-      # The key of every build input (base/build-key.sh): the resolved pins,
-      # base/, demos/<demo>/ and ./demo. Images pushed under it are reused, so
-      # a run whose inputs did not change neither builds nor seeds.
+      # The key of every build input (base/build-key.sh): the central image's
+      # key, the demo's resolved pins, base/, demos/<demo>/ and ./demo. Images
+      # pushed under it are reused, so a run whose inputs did not change
+      # neither builds nor seeds.
       - name: Input key
         id: key
         run: |
@@ -183,8 +186,10 @@ jobs:
           restore-keys: app-downloads-
 
       # Installs the demo once, natively, and builds both images for the smoke
-      # test. The snapshot is independent of the CPU architecture, so the
-      # multi-platform push below reuses it.
+      # test. The central image comes first: from ghcr.io when its key is
+      # there, else built once here (base/central-image.sh); the demo image is
+      # its own layer on top. The snapshot is independent of the CPU
+      # architecture, so the multi-platform push below reuses it.
       - name: Build
         if: steps.key.outputs.hit != 'yes'
         env:
@@ -193,7 +198,12 @@ jobs:
           DOWNLOAD_CACHE: ${{ runner.temp }}/downloads
         run: |
           ./demo build "$DEMO"
-          echo "Apps built from source in this run: $(cat "out/apps/$DEMO.built")" >> "$GITHUB_STEP_SUMMARY"
+          echo "Central image: $(cat out/apps-central/image) ($(cat out/apps-central/source))" >> "$GITHUB_STEP_SUMMARY"
+          echo "Exception apps built from source in this run: $(cat "out/apps/$DEMO.built")" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f out/apps-central/base.built ]; then
+              echo "Central apps built from source in this run: $(cat out/apps-central/base.built)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -E "workspace-demo-(apps|$DEMO)" >> "$GITHUB_STEP_SUMMARY" || true
           echo "built=$(cat "out/apps/$DEMO.built")" >> "$GITHUB_OUTPUT"
         id: build
 
@@ -393,11 +403,21 @@ jobs:
         if: failure()
         run: DEMO="$DEMO" docker compose logs
 
-      # Without arm64 the images built and tested above are the ones published.
+      # Without arm64 the images built and tested above are the ones published,
+      # the central image they are built on first, so the demo image's lower
+      # layers are already on ghcr.io and every demo shares them.
       - name: Push the tested images
         if: inputs.push && !inputs.arm64 && steps.smoke.outcome == 'success'
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          if [ -f out/apps-central/image ]; then
+              apps=$(cat out/apps-central/image)
+              docker push "$apps"
+              if [ "${{ github.ref }}" = refs/heads/main ]; then
+                  docker tag "$apps" "$APPS_REPO:latest"
+                  docker push "$APPS_REPO:latest"
+              fi
+          fi
           sha=sha-$(git rev-parse --short HEAD)
           key=${{ steps.key.outputs.key }}
           for image in "$IMAGE" "$IMAGE-db"; do
@@ -436,6 +456,20 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha,format=short
 
+      # The demo image is built on the central image, so that goes up for both
+      # platforms first, under its key.
+      - name: Push the central image
+        id: central
+        if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          base/prebuild-apps.sh base
+          image=$APPS_REPO:$(base/build-key.sh base)
+          docker buildx build -f base/Dockerfile --target central --platform linux/amd64,linux/arm64 \
+              --secret id=github_token,env=GITHUB_TOKEN --push -t "$image" .
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
       # The arm64 database image restores the dump under QEMU, so its data
       # directory is written by arm64 PostgreSQL itself.
       - name: Push the database image
@@ -460,7 +494,9 @@ jobs:
           target: nextcloud
           platforms: linux/amd64,linux/arm64
           push: true
-          build-args: ${{ steps.pins.outputs.args }}
+          build-args: |
+            ${{ steps.pins.outputs.args }}
+            APPS_IMAGE=${{ steps.central.outputs.image }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           secrets: github_token=${{ secrets.GITHUB_TOKEN }}

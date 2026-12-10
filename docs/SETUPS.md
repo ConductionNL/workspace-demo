@@ -141,7 +141,7 @@ The images are published to ghcr.io by the `Image` workflow, which runs only whe
 
 ### Pinning an app to a commit
 
-The pins of each demo are in `demos/<demo>/apps.env`. Change one there, or give it for one build:
+The pins shared by every demo are in `base/apps.env`; a demo's own exceptions are in `demos/<demo>/apps.env` (see [Apps and pins](HOW-IT-WORKS.md#apps-and-pins)). Change one there, or give it for one build of one demo:
 
 ```bash
 THEMATIQ_REF=feat/my-change ./demo build kvk        # a branch
@@ -149,7 +149,7 @@ LAUNCHPAD_REF=a515f775b09ad7ff98979cf50030f55fa99dbfa6 ./demo build zuiddrecht
 THEMATIQ_REF=v1.2.55-unstable.20261201170057 ./demo build frankendesk   # back to a release
 ```
 
-A ref that starts with `v` is a release package. Any other ref is built from source the way the app's release does. Pins work for thematiq, launchpad, OpenRegister, dossiq, pipelinq, OpenCatalogi, learniq and decidiq.
+A ref that starts with `v` is a release package. Any other ref is built from source the way the app's release does. A pin given this way is an exception for that build only: the central image keeps its own pins. Pins work for thematiq, launchpad, OpenRegister, dossiq, pipelinq, OpenCatalogi, learniq, decidiq, portaliq, buildiq, shillinq, humaniq and planninq.
 
 The `Image` workflow takes the same pins as inputs, resolves a branch to its commit, builds, starts the demo, runs its smoke test and compdiff, and publishes both images for amd64 and arm64.
 

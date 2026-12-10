@@ -6,6 +6,7 @@
 # image build, and keeps each build for reuse:
 #
 #   base/prebuild-apps.sh <demo>
+#   base/prebuild-apps.sh base      # the apps of the central image
 #
 # An app built from one commit with one recipe (base/build-app.sh and the
 # build environment in base/Dockerfile) is the same everywhere, so it is
@@ -17,7 +18,10 @@
 # It writes out/apps/<app>/ for every app built from source, which the
 # Dockerfile's build stage copies instead of building (base/build-app.sh),
 # and out/apps/<demo>.refs with an <APP>_REF=<commit> line per app, which
-# ./demo build passes on as build arguments so the two agree.
+# ./demo build passes on as build arguments so the two agree. For base, the
+# apps of base/apps.env, it writes out/apps-central/ and base.refs there,
+# which the central-build stage reads: a demo's exception can pin the same
+# app at another commit, so the two sets never share a folder.
 #
 # APP_CACHE        the image repository of the cache (default
 #                  ghcr.io/conductionnl/workspace-demo-app-cache); empty: none
@@ -28,9 +32,10 @@
 # GITHUB_TOKEN     lifts composer's GitHub API limit, as in ./demo build
 set -euo pipefail
 
-demo=${1:?usage: base/prebuild-apps.sh <demo>}
+demo=${1:?usage: base/prebuild-apps.sh <demo>|base}
 cd "$(dirname "$0")/.."
 out=out/apps
+[ "$demo" = base ] && out=out/apps-central
 cache_repo=${APP_CACHE-ghcr.io/conductionnl/workspace-demo-app-cache}
 downloads=${DOWNLOAD_CACHE:-$HOME/.cache/workspace-demo}
 buildenv=workspace-demo-buildenv
@@ -39,7 +44,8 @@ downloads=$(cd "$downloads" && pwd)
 
 # The recipe: the build environment (everything in the Dockerfile up to the
 # build stage) and the build script. Changing either builds every app anew.
-recipe=$( { sed -n '1,/^FROM buildenv AS build$/p' base/Dockerfile; cat base/build-app.sh; } | sha256sum | cut -c1-12)
+# The APPS_IMAGE argument only names the demo stages' base image.
+recipe=$( { sed -n '1,/^FROM buildenv AS build$/p' base/Dockerfile | grep -v '^ARG APPS_IMAGE='; cat base/build-app.sh; } | sha256sum | cut -c1-12)
 
 if [ -z "${APP_BUILD_JOBS:-}" ]; then
     mem_gb=$(awk '/^MemTotal:/ { print int($2 / 1048576) }' /proc/meminfo)

@@ -62,17 +62,26 @@ awk -v base="$base" -v only="${BOARDS:-}" 'BEGIN { FS = OFS = "\t"; n = split(on
     "$here/$spec.tsv" > "$specs"
 
 # What was measured, next to the report: the workspace-demo and design-system
-# commits and every app pin of the demo (a *_REF or *_VERSION in the
-# environment, as the Image workflow's Pins step sets it, wins over apps.env).
+# commits and every app pin of the demo: the central pins of base/apps.env for
+# the apps it carries, then its own exceptions (a *_REF or *_VERSION in the
+# environment, as the Image workflow's Pins step sets it, wins over both).
 mkdir -p "$out"
 {
     echo "measured $(date -u +%Y-%m-%dT%H:%M:%SZ) demo=$demo spec=$spec${style:+ style=$style}${BOARDS:+ boards=$BOARDS}"
     echo "workspace-demo $(git rev-parse HEAD 2>/dev/null || echo unknown)"
     echo "design-system $(git -C "$ds" rev-parse HEAD 2>/dev/null || echo unknown)"
     if [ -f "demos/$demo/apps.env" ]; then
-        grep -oE '^[A-Z][A-Z0-9_]*_(REF|VERSION)=' "demos/$demo/apps.env" | tr -d = | awk '!seen[$0]++' | while read -r var; do
-            pinned=$(grep -E "^$var=" "demos/$demo/apps.env" | tail -1 | cut -d= -f2-)
-            echo "$var=${!var:-$pinned}"
+        carries=$(sed -n 's/^APPS="\(.*\)"$/ \1 /p' "demos/$demo/apps.env")
+        for file in base/apps.env "demos/$demo/apps.env"; do
+            grep -oE '^[A-Z][A-Z0-9_]*_(REF|VERSION)=' "$file" | tr -d = | awk '!seen[$0]++' | while read -r var; do
+                app=$(echo "${var%_*}" | tr A-Z a-z)
+                if [ "$file" = base/apps.env ]; then
+                    grep -qE "^$var=" "demos/$demo/apps.env" && continue
+                    [ -z "$carries" ] || [[ $carries == *" $app "* ]] || continue
+                fi
+                pinned=$(grep -E "^$var=" "$file" | tail -1 | cut -d= -f2-)
+                echo "$var=${!var:-$pinned}"
+            done
         done
     fi
 } > "$out/refs.txt"

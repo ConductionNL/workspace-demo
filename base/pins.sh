@@ -2,25 +2,31 @@
 # SPDX-FileCopyrightText: 2026 Conduction B.V.
 # SPDX-License-Identifier: EUPL-1.2
 #
-# Prints the ConductionNL apps of a demo with the ref each is built from, one
-# line per app:
+# Prints the ConductionNL apps a build puts in place with the ref each is
+# built from, one line per app:
 #
-#   base/pins.sh <demo>
+#   base/pins.sh base       # the central image, base/apps.env
+#   base/pins.sh <demo>     # the demo's exceptions on top of it
 #   openregister 7ee61dce5101d1f43a4493b44bc7fd66920fd420
 #   thematiq v1.2.55-unstable.20261201170057
 #
-# The same rules as base/build-apps.sh: an <APP>_REF in the environment wins
-# over apps.env, a ref wins over a version, and v<version> is a release
-# package. A branch, tag or short commit is resolved to its full commit, so
+# The same rules as base/build-apps.sh: an app with an <APP>_REF or
+# <APP>_VERSION in the file is built, an <APP>_REF in the environment wins
+# over the file and, for a demo, adds that app to its exceptions; a ref wins
+# over a version, and v<version> is a release package. The environment never
+# changes the central image. A branch, tag or short commit is resolved to its full commit, so
 # the line names exactly what gets built.
 set -euo pipefail
 
-demo=${1:?usage: base/pins.sh <demo>}
+demo=${1:?usage: base/pins.sh <demo>|base}
 cd "$(dirname "$0")/.."
 env_file=demos/$demo/apps.env
+overrides=$(env | grep -E '^[A-Z]+_REF=.' || true)
+if [ "$demo" = base ]; then
+    env_file=base/apps.env overrides=
+fi
 [ -f "$env_file" ] || { echo "No demo $demo in demos/" >&2; exit 2; }
 
-overrides=$(env | grep -E '^[A-Z]+_REF=.' || true)
 # shellcheck disable=SC1090
 . "$env_file"
 while IFS='=' read -r var value; do
@@ -52,7 +58,11 @@ resolve() {
     echo "$sha"
 }
 
-for app in $CONDUCTION_APPS; do
+apps=$(
+    grep -oE '^[A-Z]+_(REF|VERSION)=' "$env_file" | sed -E 's/_(REF|VERSION)=$//'
+    printf '%s\n' "$overrides" | sed -nE 's/^([A-Z]+)_REF=.*/\1/p'
+)
+for app in $(tr A-Z a-z <<< "$apps" | awk 'NF && !seen[$0]++'); do
     var=$(echo "$app" | tr a-z A-Z)
     ref_var=${var}_REF version_var=${var}_VERSION
     ref=${!ref_var:-} version=${!version_var:-}

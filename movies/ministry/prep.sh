@@ -74,6 +74,7 @@ wait "$warm" || true
 nota="Nota hoofdlijnen Wdto v3.docx"
 if [ -n "$case_id" ] && ! curl -fs -u "$wouter" -H 'OCS-APIRequest: true' "$api/dossiq/case/$case_id/files" | grep -q "$nota"; then
     ref=$(sed -n 's/^DOSSIQ_REF=//p' "$repo/demos/ministry/apps.env")
+    [ -n "$ref" ] || ref=$(sed -n 's/^DOSSIQ_REF=//p' "$repo/base/apps.env")
     copy=$repo/out/movies/ministry-nota.docx
     mkdir -p "$(dirname "$copy")"
     curl -fsL -o "$copy" "https://raw.githubusercontent.com/ConductionNL/dossiq/$ref/lib/Settings/example-sets/voorbeeldzaken/Nota%20hoofdlijnen%20Wdto%20v3.docx" || true
