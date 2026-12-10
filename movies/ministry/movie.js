@@ -157,8 +157,10 @@ async function wouterMail(page) {
         }
       },
     });
-    await movie.card(page, 'mail.inbox');
+    // The pointer glides to the mail and opens it at once; both captions
+    // stand on the opened mail, not on the empty reader pane.
     await movie.ready(page, { go: () => mail.click() });
+    await movie.card(page, 'mail.inbox');
     await movie.card(page, 'mail.read');
   });
   await movie.step('link', page, async () => {
