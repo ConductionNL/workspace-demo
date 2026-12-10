@@ -3,3 +3,4 @@
 # compdiff spec has a PtStart row takes the portal by that board instead.
 # demo	route	width x height
 business	/apps/portaliq/site?portal=mijn-zuidwaard	1440x1000
+frankendesk	/apps/portaliq/site?portal=mijn-lindenmark	1440x1000
