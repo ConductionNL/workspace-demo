@@ -2,7 +2,7 @@
 
 > Where this led: the La Frankendesk public portal became **Mijn Lindenmark**, built in PortalIQ and drawn on identity.conduction.nl/screens (the `frankendesk-Pt*` boards). Ruben later chose services modelled on what a citizen asks of a ministry of the interior (moving, a passport), with both a fictitious EU wallet and the demo Keycloak account as sign-in, and the My data page in the first round. Those choices replace the suggested services and open points at the end of this report.
 
-Research for Conduction, 2 December 2026. Read only: no repository was changed.
+Research for Conduction, 2 December 2026.
 
 Every claim carries its source. Where a fact comes from a search snippet or a secondary source instead of the primary text, it says so. "Not verified" means we looked and could not confirm it.
 
