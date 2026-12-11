@@ -14,7 +14,7 @@ services:
       start_interval: 1s
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.9-alpine
     restart: unless-stopped
 
   nextcloud:
