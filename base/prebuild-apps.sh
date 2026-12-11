@@ -59,6 +59,8 @@ refs=$out/$demo.refs
 : > "$refs"
 sources=()
 while read -r app ref; do
+    # A demo without exceptions has no pins; <<< still feeds one empty line.
+    [ -n "$app" ] || continue
     echo "$(echo "$app" | tr a-z A-Z)_REF=$ref" >> "$refs"
     case "$ref" in v*) ;; *) sources+=("$app=$ref") ;; esac
 done <<< "$pins"
