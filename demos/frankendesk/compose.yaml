@@ -124,7 +124,7 @@ services:
   # flavor and the OpenID Connect authenticator from extensions.xwiki.org,
   # which needs internet and takes several minutes, then restarts once.
   xwiki-db:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine
     profiles: [wiki]
     restart: unless-stopped
     environment:
@@ -169,7 +169,7 @@ services:
   # users and password as Keycloak. The first start loads the database, which
   # takes a few minutes.
   openproject-db:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine
     profiles: [projects]
     restart: unless-stopped
     environment:
@@ -226,7 +226,7 @@ services:
   # of suitenumerique/docs v6.1.1. Users log in through Keycloak. docs-init
   # creates the signing keys, the bucket and the databases on the first start.
   docs-db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine
     profiles: [docs]
     restart: unless-stopped
     environment:
@@ -240,12 +240,12 @@ services:
       start_interval: 1s
 
   docs-redis:
-    image: redis:7-alpine
+    image: redis:7.4.9-alpine
     profiles: [docs]
     restart: unless-stopped
 
   docs-valkey:
-    image: valkey/valkey:8-alpine
+    image: valkey/valkey:8.1.13-alpine
     profiles: [docs]
     restart: unless-stopped
     command: ["valkey-server", "--maxmemory-policy", "volatile-lru", "--appendonly", "yes", "--appendfsync", "everysec"]
