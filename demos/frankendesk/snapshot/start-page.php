@@ -95,11 +95,24 @@ function create(string $url, array $who, array $data): string
     [$status, $body] = call('POST', $url, $who, $data);
     $id = idOf($body);
     if ($status >= 300 || $id === '') {
-        fwrite(STDERR, "Could not create $url: $status ".json_encode($body)."\n");
+        echo "Could not create $url: $status ".json_encode($body)."\n";
         exit(1);
     }
 
     return $id;
+}
+
+/** Moves an object to another status; a ticket's lifecycle only lets it be created as new. */
+function move(string $url, array $who, array $data, string $status): void
+{
+    [$code, $body] = call('PATCH', $url, $who, ['status' => $status]);
+    if ($code >= 300) {
+        [$code, $body] = call('PUT', $url, $who, ['status' => $status] + $data);
+    }
+    if ($code >= 300) {
+        echo "Could not move $url to $status: $code ".json_encode($body)."\n";
+        exit(1);
+    }
 }
 
 // Documents. The last upload is the newest, so the policy draft heads the widget.
@@ -113,7 +126,7 @@ foreach ($documents as $name) {
     $content = file_get_contents('/snapshot/documents/'.$name);
     [$status] = call('PUT', $base.'/remote.php/dav/files/ines/'.rawurlencode($name), $ines, $content, 'application/octet-stream');
     if ($status >= 300) {
-        fwrite(STDERR, "Could not upload $name for ines: $status\n");
+        echo ("Could not upload $name for ines: $status\n");
         exit(1);
     }
 
@@ -169,8 +182,13 @@ foreach ($questions as $question) {
         $question + ['ticketType' => 'request', 'assignee' => 'ines', 'direction' => 'inbound'],
         static fn ($value): bool => $value !== null
     );
-    create($api.'/pipelinq/ticket', $admin, $data);
-    echo "Customer question for ines: {$question['title']}\n";
+    $target = $data['status'];
+    $data['status'] = 'new';
+    $id = create($api.'/pipelinq/ticket', $admin, $data);
+    if ($target !== 'new') {
+        move($api.'/pipelinq/ticket/'.$id, $admin, $data, $target);
+    }
+    echo "Customer question for ines: {$question['title']} ($target)\n";
 }
 
 // Papers for decision, on a route of their own.
@@ -241,10 +259,10 @@ foreach ($papers as $paper) {
 
     // The widget reads the decision's route status; without a run it still
     // shows the paper as in the route.
-    fwrite(STDERR, "Could not send {$paper['title']} along the route ($status ".json_encode($body)."); marking it as in the route.\n");
+    echo ("Could not send {$paper['title']} along the route ($status ".json_encode($body)."); marking it as in the route.\n");
     [$status] = call('PATCH', $api.'/decidiq/decision/'.$decision, $admin, ['approvalRouteStatus' => 'running', 'approvalRoute' => $routeId, 'approvalCurrentOrder' => 1]);
     if ($status >= 300) {
-        fwrite(STDERR, "Could not mark {$paper['title']} as in the route: $status\n");
+        echo ("Could not mark {$paper['title']} as in the route: $status\n");
         exit(1);
     }
 }
