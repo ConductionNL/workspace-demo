@@ -236,7 +236,6 @@ foreach ($papers as $paper) {
         'text'                   => $paper['text'],
         'decisionType'           => 'policy',
         'lifecycle'              => 'draft',
-        'isPublished'            => 'internal',
         'securityClassification' => 'intern',
         'subjectLabel'           => $paper['label'],
         'legalBasis'             => 'Joint Office house rules for shared workplaces',
