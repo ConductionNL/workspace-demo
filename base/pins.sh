@@ -21,7 +21,10 @@ set -euo pipefail
 demo=${1:?usage: base/pins.sh <demo>|base}
 cd "$(dirname "$0")/.."
 env_file=demos/$demo/apps.env
-overrides=$(env | grep -E '^[A-Z]+_REF=.' || true)
+# Only an app pinned in base/apps.env or the demo's file can be overridden:
+# CI sets GITHUB_REF and friends, which are not apps.
+known=$(grep -ohE '^[A-Z]+_(REF|VERSION)=' base/apps.env "$env_file" 2>/dev/null | sed -E 's/_(REF|VERSION)=$//' | sort -u | paste -sd'|' -)
+overrides=$(env | grep -E "^(${known:-NONE})_REF=." || true)
 if [ "$demo" = base ]; then
     env_file=base/apps.env overrides=
 fi

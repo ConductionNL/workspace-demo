@@ -14,7 +14,10 @@
 # over both and adds that app when apps.env has no pin for it.
 set -eu
 
-overrides=$(env | grep -E '^[A-Z]+_REF=.' || true)
+# Only an app pinned in apps.env or the refs file can be overridden: CI sets
+# GITHUB_REF and friends, which are not apps.
+known=$(grep -ohE '^[A-Z]+_(REF|VERSION)=' "$1" ${2:+"$2"} 2>/dev/null | sed -E 's/_(REF|VERSION)=$//' | sort -u | paste -sd'|' -)
+overrides=$(env | grep -E "^(${known:-NONE})_REF=." || true)
 # shellcheck disable=SC1090
 . "$1"
 if [ -n "${2:-}" ] && [ -f "$2" ]; then
