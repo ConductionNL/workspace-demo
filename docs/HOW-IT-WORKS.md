@@ -6,8 +6,8 @@
 |---|---|
 | [`demo`](../demo) | The script you start, stop, build and check demos with. Every command is a thin layer over `docker compose`. |
 | [`compose.yaml`](../compose.yaml) | The one entry point. `DEMO` picks the demo; each demo is its own Compose project, `workspace-demo-<demo>`. |
-| [`base/`](../base) | What every demo shares: the [Dockerfile](../base/Dockerfile), the app builders, the [entrypoint](../base/entrypoint.sh), the [snapshot script](../base/snapshot.sh) and the [Compose services](../base/compose.yaml) for the database, Redis, Nextcloud and Keycloak. |
-| `demos/<demo>/` | What makes a demo: `apps.env` (apps and pins), `compose.yaml` (services, ports, profiles), `snapshot/` (seed and hooks), `image/` (files the image carries), `keycloak/realm.json` (users), `smoke.sh` and a README. |
+| [`base/`](../base) | What every demo shares: [`apps.env`](../base/apps.env) (the apps and pins of the central image), the [Dockerfile](../base/Dockerfile), the app builders, the [entrypoint](../base/entrypoint.sh), the [snapshot script](../base/snapshot.sh) and the [Compose services](../base/compose.yaml) for the database, Redis, Nextcloud and Keycloak. |
+| `demos/<demo>/` | What makes a demo: `apps.env` (which central apps it carries, and its exceptions), `compose.yaml` (services, ports, profiles), `snapshot/` (seed and hooks), `image/` (files the image carries), `keycloak/realm.json` (users), `smoke.sh` and a README. |
 | [`.github/compdiff/`](../.github/compdiff) | The boards each demo is measured against, the accounts compdiff logs in with, and the baselines. |
 | [`.github/workflows/image.yml`](../.github/workflows/image.yml) | Publishes one demo's images. It runs only when started by hand. |
 | `out/<demo>/` | The snapshot a build writes. Not in git. |
@@ -16,27 +16,58 @@
 
 Installing Nextcloud, enabling a dozen apps and loading a demo story takes many minutes; with the apps built from source, a whole demo build took 28 to 88 minutes here. The demos do that once, when the images are built, not when you start them.
 
-[`base/snapshot.sh`](../base/snapshot.sh) builds the `apps` stage of the Dockerfile: Nextcloud with every app of the demo in place, nothing installed. It starts that image next to an empty PostgreSQL, sharing its network namespace, installs Nextcloud and runs the demo's `snapshot/seed.sh` inside it. The seed enables the apps, sets the thematiq token set, loads the example set and the Launchpad boards. Hooks in `snapshot/hooks.sh` run on the host before and after the seed; Zuiddrecht's start OpenProject next to Nextcloud, fill it and link the two.
+[`base/snapshot.sh`](../base/snapshot.sh) builds the `apps` stage of the Dockerfile: the central image (see [The central image](#the-central-image)) with the demo's exceptions on top, so every app of the demo is in place and nothing is installed. It starts that image next to an empty PostgreSQL, sharing its network namespace, installs Nextcloud and runs the demo's `snapshot/seed.sh` inside it. The seed enables the apps, sets the thematiq token set, loads the example set and the Launchpad boards. Hooks in `snapshot/hooks.sh` run on the host before and after the seed; Zuiddrecht's start OpenProject next to Nextcloud, fill it and link the two.
 
 The result goes to `out/<demo>/`: the database as an SQL dump, and Nextcloud's `config.php`, data directory and `.htaccess`. None of it depends on the processor, so one snapshot serves amd64 and arm64.
 
 Then two images are built from it:
 
 - `ghcr.io/conductionnl/workspace-demo-<demo>-db` is PostgreSQL 17 with the dump already restored, in a data directory outside the image's volume. A new container starts on it at once.
-- `ghcr.io/conductionnl/workspace-demo-<demo>` is the official Nextcloud image with the apps, the config and the data directory. Nextcloud is served from `/usr/src/nextcloud`, so nothing is copied into a volume at start.
+- `ghcr.io/conductionnl/workspace-demo-<demo>` is the central image with the demo's own layers: its exceptions, the config and the data directory. Nextcloud is served from `/usr/src/nextcloud`, so nothing is copied into a volume at start.
 
-That is one image pair per demo. Every container starts from the same installed state, and `down` followed by `up` gives a clean demo again.
+That is one image pair per demo, on one shared base. Every container starts from the same installed state, and `down` followed by `up` gives a clean demo again.
 
 ## Apps and pins
 
-Each demo lists its apps in `demos/<demo>/apps.env`:
+The apps and their pins live in one place, [`base/apps.env`](../base/apps.env). Each demo's `demos/<demo>/apps.env` holds only what is different about that demo.
 
-- `CONDUCTION_APPS`: the ConductionNL apps. `<APP>_VERSION` is a release package. A non-empty `<APP>_REF` builds that commit or branch from source instead, the way the app's release workflow does: `npm ci`, `npm run build`, `composer install --no-dev` and the same file selection ([`base/build-app.sh`](../base/build-app.sh)). That puts a merged change in the demo before the app's next release.
+In `base/apps.env`:
+
+- `<APP>_VERSION` is a ConductionNL release package. A non-empty `<APP>_REF` builds that commit or branch from source instead, the way the app's release workflow does: `npm ci`, `npm run build`, `composer install --no-dev` and the same file selection ([`base/build-app.sh`](../base/build-app.sh)). That puts a merged change in the demos before the app's next release. Every app with a pin is in the central image.
 - `RELEASE_APPS` and `RELEASE_URLS`: other Nextcloud apps, from their GitHub releases.
-- `APPSTORE_APPS`: apps from the Nextcloud app store, at their newest release for this Nextcloud ([`base/appstore-apps.sh`](../base/appstore-apps.sh)). The KVK demo takes Mail, Talk and Contacts this way.
-- `REQUIRED_FILES`: files the seed needs. The build stops when one is missing.
+- `APPSTORE_APPS`: apps from the Nextcloud app store, at their newest release for this Nextcloud ([`base/appstore-apps.sh`](../base/appstore-apps.sh)).
 
-The ConductionNL apps are built in one step, one app at a time, in the `build` stage. A pin change rebuilds them all.
+In `demos/<demo>/apps.env`, the exceptions:
+
+- `APPS`: the apps of the central image this demo carries. The others are taken out of the demo's image, so a demo enables, scans and shows what it did before. Without an `APPS` line a demo carries every central app.
+- An `<APP>_REF` or `<APP>_VERSION`: this demo needs that app at another pin, or an app the central image does not have. It is built for this demo and replaces the central copy. La Frankendesk, KVK and the ministry keep the pins their movies and boards were measured on this way.
+- `RELEASE_APPS`, `RELEASE_URLS` and `APPSTORE_APPS`: other apps, or another version of a central one. Northwind keeps Contacts 8.5.1; KVK takes Mail, Talk and Contacts from the app store.
+- `REQUIRED_FILES`: files the seed needs. The build stops when one is missing, or when an app named in `APPS` is not there.
+
+An app update is one line in `base/apps.env`, then a new build of each demo. A demo whose exception is no longer needed loses that line, and then follows the central pin.
+
+## The central image
+
+`ghcr.io/conductionnl/workspace-demo-apps` is Nextcloud with every app of `base/apps.env` in place, nothing installed: the `central` stage of the [Dockerfile](../base/Dockerfile). Every demo image starts from it.
+
+```
+workspace-demo-apps:<key>           Nextcloud + every app of base/apps.env (shared)
+ └─ workspace-demo-<demo>:latest    minus the apps not in APPS
+                                    + the demo's exception apps
+                                    + its image/ files, config and snapshot data
+```
+
+The tag is the key of its inputs ([`base/build-key.sh`](../base/build-key.sh) `base`): the resolved pins of `base/apps.env`, the Dockerfile, the app scripts and today's app store releases. The same inputs give the same key, so the image is built once per change of the app set and then reused by every demo.
+
+[`base/central-image.sh`](../base/central-image.sh) gets it for a build. It takes the image from this machine when it is there, else from ghcr.io, else builds it. The apps from source come from the per-app build cache, `workspace-demo-app-cache` ([`base/prebuild-apps.sh`](../base/prebuild-apps.sh) `base`), into `out/apps-central/`. A demo's exceptions go to `out/apps/`, so a demo can pin an app at another commit than the central image.
+
+`./demo build <demo>` runs `base/central-image.sh` first and builds the demo on it (`--build-arg APPS_IMAGE=...`). The Image workflow does the same, through `./demo build`. When it publishes, it pushes the central image under its key before the demo images, and on `main` also as `latest`. A publish from `main` then opens a pull request that moves the demo's compose default to the run's `sha-<commit>` tag; once merged, `./demo up` starts exactly those images, never a moving `latest`. A demo run whose central key is already on ghcr.io pulls it and builds only the demo's own layers. Nothing changes for `./demo up <setup>`: it still pulls `workspace-demo-<demo>` and `workspace-demo-<demo>-db`, and Docker fetches the central layers with them.
+
+What it costs on disk:
+
+- Two demos on one machine share the central layers, the larger part of each image. Before, each demo carried its own copy. The Image run summary lists the sizes.
+- A demo with exceptions carries the central copy of each replaced app too, in a lower layer. Taking an app out of the image does not shrink it either. A demo with many exceptions, such as La Frankendesk, is somewhat larger on its own than before. It shrinks back as its exceptions move onto the central pins.
+- On ghcr.io each layer is stored once, so every demo built on the same central key adds only its own layers.
 
 ## The first start of a container
 
@@ -101,4 +132,4 @@ The demos ship English and Dutch. Each user reads the language set under **Perso
 - **Fixed ports in La Frankendesk's optional parts.** OpenProject, XWiki, Element, Synapse and Docs run on 8703 to 8707, because the Keycloak clients and the Matrix configuration name those addresses.
 - **XWiki needs internet on its first start.** It downloads its standard flavor and the OpenID Connect extension, then restarts once.
 - **Docs keeps its signing keys in a volume**, `docs-keys`. `./demo down frankendesk` keeps it; `./demo down frankendesk -v` removes it.
-- **Large images.** Every demo image carries a complete Nextcloud with its apps: 3 to 5 GB each, see [SETUPS.md](SETUPS.md#what-it-costs).
+- **Large images.** Every demo image carries a complete Nextcloud with its apps: 3 to 5 GB each, see [SETUPS.md](SETUPS.md#what-it-costs). Demos built on the same central image share most of that, see [The central image](#the-central-image).

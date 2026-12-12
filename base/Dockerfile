@@ -15,6 +15,7 @@
 #       -t ghcr.io/conductionnl/workspace-demo-zuiddrecht .
 
 ARG NEXTCLOUD_VERSION=34.0.6-apache
+ARG APPS_IMAGE=ghcr.io/conductionnl/workspace-demo-apps:latest
 
 FROM --platform=$BUILDPLATFORM node:22.23.5-bookworm-slim AS node
 FROM --platform=$BUILDPLATFORM composer:2.11.3 AS composer
@@ -45,7 +46,8 @@ FROM buildenv AS build
 
 ARG DEMO
 # A pin given as a build argument wins over apps.env: a commit or branch, or
-# v<version> for a release.
+# v<version> for a release. It builds that app for this demo, on top of the
+# central image.
 ARG THEMATIQ_REF
 ARG LAUNCHPAD_REF
 ARG OPENREGISTER_REF
@@ -59,11 +61,44 @@ ARG BUILDIQ_REF
 ARG SHILLINQ_REF
 ARG HUMANIQ_REF
 ARG PLANNINQ_REF
+# Only the demo's exceptions: the apps whose pin differs from base/apps.env.
 COPY demos/${DEMO}/apps.env /apps.env
 RUN --mount=type=secret,id=github_token --mount=type=bind,source=out/apps,target=/prebuilt \
     build-apps.sh /apps.env
 
-FROM nextcloud:${NEXTCLOUD_VERSION} AS apps
+# The central image, ghcr.io/conductionnl/workspace-demo-apps: Nextcloud with
+# every app of base/apps.env, shared by all demos. Its ConductionNL apps come
+# from out/apps-central/, which base/prebuild-apps.sh base fills, at the
+# commits it resolved (base.refs).
+FROM buildenv AS central-build
+
+COPY base/apps.env /apps.env
+RUN --mount=type=secret,id=github_token --mount=type=bind,source=out/apps-central,target=/prebuilt \
+    build-apps.sh /apps.env /prebuilt/base.refs
+
+FROM nextcloud:${NEXTCLOUD_VERSION} AS central
+
+ARG NEXTCLOUD_VERSION
+COPY --chmod=0755 base/appstore-apps.sh base/install-apps.sh /usr/local/bin/
+COPY base/apps.env /opt/demo-base/apps.env
+RUN install-apps.sh /opt/demo-base/apps.env "${NEXTCLOUD_VERSION%%-*}"
+COPY --from=central-build /usr/src/nextcloud/custom_apps/ /usr/src/nextcloud/custom_apps/
+
+# Nextcloud is served from /usr/src/nextcloud, on every port Apache listens on.
+RUN set -eux; \
+    chown -R www-data:www-data /usr/src/nextcloud/custom_apps; \
+    chown www-data:www-data /usr/src/nextcloud/config /usr/src/nextcloud/data /usr/src/nextcloud/.htaccess; \
+    sed -i 's#/var/www/html#/usr/src/nextcloud#' \
+        /etc/apache2/sites-available/000-default.conf /var/spool/cron/crontabs/www-data; \
+    sed -i 's#<VirtualHost \*:80>#<VirtualHost *:*>#' /etc/apache2/sites-available/000-default.conf
+
+LABEL org.opencontainers.image.source="https://github.com/ConductionNL/workspace-demo" \
+      org.opencontainers.image.description="Nextcloud with the apps every workspace demo starts from, not installed" \
+      org.opencontainers.image.licenses="EUPL-1.2"
+
+# The demo's other Nextcloud apps (RELEASE_APPS, RELEASE_URLS, APPSTORE_APPS
+# in its apps.env), apart, so they replace the central copy as a whole.
+FROM nextcloud:${NEXTCLOUD_VERSION} AS extras
 
 ARG DEMO
 ARG NEXTCLOUD_VERSION
@@ -71,24 +106,38 @@ COPY --chmod=0755 base/appstore-apps.sh base/install-apps.sh /usr/local/bin/
 COPY demos/${DEMO}/apps.env /apps.env
 RUN install-apps.sh /apps.env "${NEXTCLOUD_VERSION%%-*}"
 
-COPY --from=build /usr/src/nextcloud/custom_apps/ /usr/src/nextcloud/custom_apps/
+# The demo: the central image (APPS_IMAGE, see ./demo build), without the
+# central apps the demo does not carry (APPS), with its exceptions in their
+# place. Only what changes is written, so the central layers stay shared.
+FROM ${APPS_IMAGE} AS apps
+
+ARG DEMO
+COPY demos/${DEMO}/apps.env /apps.env
+RUN --mount=type=bind,from=extras,source=/usr/src/nextcloud/custom_apps,target=/extras \
+    --mount=type=bind,from=build,source=/usr/src/nextcloud/custom_apps,target=/built \
+    set -eu; \
+    . /apps.env; \
+    cd /usr/src/nextcloud/custom_apps; \
+    for app in *; do \
+        if [ -e "/extras/$app" ] || [ -e "/built/$app" ]; then rm -rf "$app"; continue; fi; \
+        if [ -n "${APPS:-}" ]; then \
+            case " $(echo $APPS) " in *" $app "*) ;; *) rm -rf "$app" ;; esac; \
+        fi; \
+    done
+COPY --from=extras --chown=www-data:www-data /usr/src/nextcloud/custom_apps/ /usr/src/nextcloud/custom_apps/
+COPY --from=build --chown=www-data:www-data /usr/src/nextcloud/custom_apps/ /usr/src/nextcloud/custom_apps/
 COPY demos/${DEMO}/image/ /opt/demo/
 # The calendar, weather and mail of the day (base/workday.php), for the seed
 # and the first start.
 COPY base/workday.php /opt/demo-base/workday.php
 
 # The demo's own config (*.config.php) and Apache rules (apache.conf) go next
-# to the shared ones. Nextcloud is served from /usr/src/nextcloud, on every
-# port Apache listens on.
+# to the shared ones.
 RUN set -eux; \
     . /apps.env; \
     cd /usr/src/nextcloud/custom_apps; \
+    for app in ${APPS:-}; do test -f "$app/appinfo/info.xml"; done; \
     for file in ${REQUIRED_FILES:-}; do test -e "$file"; done; \
-    chown -R www-data:www-data /usr/src/nextcloud/custom_apps; \
-    chown www-data:www-data /usr/src/nextcloud/config /usr/src/nextcloud/data /usr/src/nextcloud/.htaccess; \
-    sed -i 's#/var/www/html#/usr/src/nextcloud#' \
-        /etc/apache2/sites-available/000-default.conf /var/spool/cron/crontabs/www-data; \
-    sed -i 's#<VirtualHost \*:80>#<VirtualHost *:*>#' /etc/apache2/sites-available/000-default.conf; \
     for config in /opt/demo/*.config.php; do \
         [ -e "$config" ] && cp "$config" /usr/src/nextcloud/config/; \
     done; \

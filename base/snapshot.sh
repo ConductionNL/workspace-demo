@@ -58,7 +58,8 @@ pg=$(docker run -d -e POSTGRES_DB=nextcloud -e POSTGRES_USER=nextcloud \
 # build's Nextcloud (same network, localhost), started now so it loads its
 # signatures while the image builds. The stack's own ClamAV
 # (base/compose.yaml) takes over after the seed.
-if grep -q files_antivirus "$dir/apps.env"; then
+# A demo without an APPS line carries every app of the central image.
+if grep -q files_antivirus "$dir/apps.env" || ! grep -q '^APPS=' "$dir/apps.env"; then
     av=$(docker run -d --network "container:$pg" clamav/clamav:1.4.7)
 fi
 until docker exec "$pg" pg_isready -q -h localhost -U nextcloud -d nextcloud; do sleep 1; done
