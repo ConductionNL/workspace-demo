@@ -137,7 +137,7 @@ The images are published to ghcr.io by the `Image` workflow, which runs only whe
 ./demo up municipality
 ```
 
-`./demo build` runs [`base/snapshot.sh`](../base/snapshot.sh) and builds `ghcr.io/conductionnl/workspace-demo-<demo>` and `-<demo>-db` with the tag `latest`. `up` then uses those local images. A build needs internet and, for apps built from source, a GitHub token: the script takes `GITHUB_TOKEN` or the token of `gh auth`, so composer is not rate limited.
+`./demo build` runs [`base/snapshot.sh`](../base/snapshot.sh) and builds `ghcr.io/conductionnl/workspace-demo-<demo>` and `-<demo>-db` with the tags `latest` and `local`. `up` then starts your local build; without one it starts the published images the compose file pins (a `sha-<commit>` tag, moved by the Image workflow on every publish from main). `TAG=<tag> ./demo up <setup>` starts any other published tag. A build needs internet and, for apps built from source, a GitHub token: the script takes `GITHUB_TOKEN` or the token of `gh auth`, so composer is not rate limited.
 
 ### Pinning an app to a commit
 

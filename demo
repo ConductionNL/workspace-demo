@@ -76,7 +76,15 @@ need_demo() {
     fi
 }
 
-dc() { DEMO=$demo docker compose "$@"; }
+# The compose files start the published pin; a demo built on this machine
+# (./demo build tags it local) starts that build instead, unless TAG says otherwise.
+dc() {
+    local tag=${TAG:-}
+    if [ -z "$tag" ] && docker image inspect "ghcr.io/conductionnl/workspace-demo-$demo:local" >/dev/null 2>&1; then
+        tag=local
+    fi
+    DEMO=$demo TAG=$tag docker compose "$@"
+}
 occ() { dc exec -T -u www-data nextcloud php occ "$@"; }
 
 # Puts the running demo in thematiq's token set $1. A set that is another
@@ -440,8 +448,8 @@ build)
     [ -n "$token" ] && flags+=(--secret id=github_token,env=GITHUB_TOKEN)
     BUILD_FLAGS="${flags[*]}" base/snapshot.sh "$demo"
     image=ghcr.io/conductionnl/workspace-demo-$demo
-    docker build -f base/Dockerfile --build-arg DEMO="$demo" --target db -t "$image-db:latest" .
-    docker build -f base/Dockerfile --build-arg DEMO="$demo" "${flags[@]}" -t "$image:latest" .
+    docker build -f base/Dockerfile --build-arg DEMO="$demo" --target db -t "$image-db:latest" -t "$image-db:local" .
+    docker build -f base/Dockerfile --build-arg DEMO="$demo" "${flags[@]}" -t "$image:latest" -t "$image:local" .
     echo "Built $image and $image-db in $(( $(date +%s) - start )) s."
     ;;
 check)

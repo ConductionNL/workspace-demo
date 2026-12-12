@@ -79,6 +79,9 @@ env:
   IMAGE: ghcr.io/conductionnl/workspace-demo-${{ inputs.demo }}
   # The central image every demo image is built on (base/central-image.sh).
   APPS_REPO: ghcr.io/conductionnl/workspace-demo-apps
+  # The images this run built or pulled carry latest; the compose files
+  # default to the published pin, so the run starts its own images by name.
+  TAG: latest
 
 jobs:
   image:
