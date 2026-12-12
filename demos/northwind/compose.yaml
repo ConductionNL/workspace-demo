@@ -12,14 +12,14 @@
 services:
   db:
     extends: {file: ../../base/compose.yaml, service: db}
-    image: ghcr.io/conductionnl/workspace-demo-northwind-db:${TAG:-latest}
+    image: ghcr.io/conductionnl/workspace-demo-northwind-db:${TAG:-sha-389419c}
 
   redis:
     extends: {file: ../../base/compose.yaml, service: redis}
 
   nextcloud:
     extends: {file: ../../base/compose.yaml, service: nextcloud}
-    image: ghcr.io/conductionnl/workspace-demo-northwind:${TAG:-latest}
+    image: ghcr.io/conductionnl/workspace-demo-northwind:${TAG:-sha-389419c}
     depends_on:
       db:
         condition: service_healthy
