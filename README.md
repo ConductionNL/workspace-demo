@@ -27,7 +27,7 @@ Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, 
 | Example: [La Frankendesk](demos/frankendesk/README.md) | The ministry in the design language of La Suite numérique | `frankendesk` | `./demo up frankendesk` |
 | Example: [Gemeente Baarn and every other house style](#house-style) | Any setup in another organisation's house style. The people, cases and start pages stay the setup's own. | `baarn` | `./demo up municipality --style baarn --confirm` |
 
-Every setup starts in English. KVK's own content, its start page, news and Mijn KVK, is written in Dutch only, so that demo shows Dutch pages in an English workspace. The old names `zuiddrecht` and `kvk` start the same setups.
+Every setup starts in English. KVK's own content, its start page, news, work instructions and Mijn KVK, is written in Dutch and English, so a Dutch user still sees it in Dutch. The old names `zuiddrecht` and `kvk` start the same setups.
 
 > **About the KVK demo.** The KVK house style and logo belong to KVK, the Netherlands Chamber of Commerce. They are used with KVK's permission, for a hackathon. All names, numbers and data in the demo are made up.
 
