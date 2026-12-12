@@ -501,6 +501,37 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           secrets: github_token=${{ secrets.GITHUB_TOKEN }}
 
+      # A published demo is started by an immutable tag, not by latest: on main
+      # the compose file's default moves to this run's sha tag in a pull
+      # request, and merging it is what publishes the new demo to ./demo up.
+      - name: Pin the published images
+        if: inputs.push && github.ref == 'refs/heads/main' && steps.smoke.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag=sha-$(git rev-parse --short HEAD)
+          file=demos/$DEMO/compose.yaml
+          sed -i -E "s#(workspace-demo-$DEMO(-db)?):\\\$\\{TAG:-[^}]+\\}#\\1:\${TAG:-$tag}#" "$file"
+          if git diff --quiet -- "$file"; then
+              echo "$DEMO already starts $tag: no pull request." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+          fi
+          branch=pin/$DEMO-$tag
+          git config user.name 'Ruben van der Linde'
+          git config user.email 'ruben@conduction.nl'
+          git switch -c "$branch"
+          git add -- "$file"
+          git commit -m "chore($DEMO): start the images of run $GITHUB_RUN_ID ($tag) [skip ci]" -m 'Assisted-by: ClaudeCode:claude-opus-5-5'
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+              run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              gh pr create --base main --head "$branch" \
+                  --title "chore($DEMO): start the images of run $GITHUB_RUN_ID ($tag) [skip ci]" \
+                  --body "\`./demo up\` starts \`$DEMO\` from the images published by [run $GITHUB_RUN_ID]($run_url) after a green smoke test: \`$tag\`, instead of the previous pin. Merge to publish them; \`TAG=<tag>\` still picks another."
+          fi
+          echo "Pin of $DEMO to $tag on branch $branch" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Fail when the smoke test failed
         if: steps.smoke.outcome != 'success'
         run: |
