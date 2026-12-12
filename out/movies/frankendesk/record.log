@@ -1,0 +1,72 @@
+21:42:23 step login
+21:42:50 step mail
+21:42:53 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+21:43:19 ines: 403 GET /apps/mail/api/messages
+21:43:19 console error (ines) Failed to load resource: the server responded with a status of 403 (Forbidden)
+21:43:19 console error (ines) AxiosError: Request failed with status code 403 at nt (http://localhost:8700/custom_apps/mail/js/mail.js?v=7bbb2d16-6:2:672416) at XMLHttpRequest.v (http://localhost:8700/custom_apps/mail/js/mail.js?v=7bbb2d16-6:2:679554) at Ht.request (http://localhost:8700/custom_apps/mail/js/mail.js?v=7bbb2d16-6:
+21:43:19 request failed 403 GET /apps/mail/api/messages []
+21:43:27 step link
+21:43:46 step note
+21:44:04 step task
+21:44:28 step card
+21:44:45 step deck
+21:44:53 apps menu: clicked More "Fewer" expanded=true
+21:44:55 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+21:45:26 console error (ines) Error: [tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet. at Object.get (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:84:4314) at s.beforeDestroy (http://localhost:8700/apps/text/js/Wrapper-D9lYEiI5.chunk.mjs:1135:95085) a
+21:45:39 step case
+21:45:49 bell: clicked the notification; moved=false (/apps/deck/board/1) arrived=true
+21:45:52 console error (ines) Refused to execute script from 'http://localhost:8700/apps/dossiq/js/dossiq-nextcloud-dialogs-l10n-en_GB.js?v=d03008587dff56ab349d' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled.
+21:45:53 ines: 404 GET /apps/dossiq/api/configs/default_case_type
+21:45:53 console error (ines) Failed to load resource: the server responded with a status of 404 (Not Found)
+21:45:53 request failed 404 GET /apps/dossiq/api/configs/default_case_type <!DOCTYPE html> <html class="ng-csp" data-placeholder-focus="false" lang="en-GB" data-locale="en_GB" translate="no" > <head data-requesttoken=""> <meta charset="utf-8"> <title> La Frankendesk </title>
+21:46:48 step document-open
+21:47:15 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+21:47:24 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+21:47:25 step document
+21:47:28 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+21:47:43 step deck-decision
+21:47:48 console error (ines) Refused to execute script from 'http://localhost:8700/apps/dossiq/js/dossiq-nextcloud-dialogs-l10n-en_GB.js?v=d03008587dff56ab349d' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled.
+21:47:49 ines: 404 GET /apps/dossiq/api/configs/default_case_type
+21:47:49 console error (ines) Failed to load resource: the server responded with a status of 404 (Not Found)
+21:47:49 request failed 404 GET /apps/dossiq/api/configs/default_case_type <!DOCTYPE html> <html class="ng-csp" data-placeholder-focus="false" lang="en-GB" data-locale="en_GB" translate="no" > <head data-requesttoken=""> <meta charset="utf-8"> <title> La Frankendesk </title>
+21:48:01 apps menu: clicked More "Fewer" expanded=true
+21:48:03 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+21:48:33 step advice-login
+21:48:41 matteo: 503 GET /apps/openregister/api/v1/integrations/xwiki/search
+21:48:41 console error (matteo) Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+21:48:41 request failed 503 GET /apps/openregister/api/v1/integrations/xwiki/search {"type":"about:blank","title":"Service Unavailable","status":503,"detail":"xWiki source is not available","instance":"\/apps\/openregister\/api\/v1\/integrations\/xwiki\/search","error":"xWiki source 
+21:48:52 step decision
+21:48:58 apps menu: clicked More "Fewer" expanded=true
+21:49:01 ines: 403 GET /apps/decidiq/api/setup/status
+21:49:01 console error (ines) Failed to load resource: the server responded with a status of 403 (Forbidden)
+21:49:01 request failed 403 GET /apps/decidiq/api/setup/status {"message":"Logged in account must be an admin, a sub admin or gotten special right to access this setting"}
+21:49:50 notification for matteo: Assigned to you: Legal advice
+21:49:50 step advice-notified
+21:50:34 step advice
+21:50:53 step decide-login
+21:51:00 lukas: 503 GET /apps/openregister/api/v1/integrations/xwiki/search
+21:51:00 console error (lukas) Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+21:51:00 request failed 503 GET /apps/openregister/api/v1/integrations/xwiki/search {"type":"about:blank","title":"Service Unavailable","status":503,"detail":"xWiki source is not available","instance":"\/apps\/openregister\/api\/v1\/integrations\/xwiki\/search","error":"xWiki source 
+21:51:14 notification for lukas: Assigned to you: Sign-off by the head of unit
+21:51:14 step decide-notified
+21:52:01 step decide
+21:52:22 ines: 403 GET /apps/decidiq/api/setup/status
+21:52:22 console error (ines) Failed to load resource: the server responded with a status of 403 (Forbidden)
+21:52:23 request failed 403 GET /apps/decidiq/api/setup/status {"message":"Logged in account must be an admin, a sub admin or gotten special right to access this setting"}
+21:52:24 ines: 404 GET /ocs/v2.php/cloud/users/matteo
+21:52:24 console error (ines) Failed to load resource: the server responded with a status of 404 (Not Found)
+21:52:24 request failed 404 GET /ocs/v2.php/cloud/users/matteo {"ocs":{"meta":{"status":"failure","statuscode":998,"message":""},"data":[]}}
+21:52:25 ines: 404 GET /ocs/v2.php/cloud/users/lukas
+21:52:25 console error (ines) Failed to load resource: the server responded with a status of 404 (Not Found)
+21:52:25 request failed 404 GET /ocs/v2.php/cloud/users/lukas {"ocs":{"meta":{"status":"failure","statuscode":998,"message":""},"data":[]}}
+21:52:27 step decision-done
+21:52:32 step deck-done
+21:52:39 apps menu: clicked More "Fewer" expanded=true
+21:52:41 console error (ines) [ERROR] viewer: The following mime is already registered {app: viewer, uid: ines, level: 2, mime: application/pdf, handler: Object}
+21:53:16 step today
+21:53:42 lukas: 503 GET /apps/openregister/api/v1/integrations/xwiki/search
+21:53:42 console error (lukas) Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+21:53:42 request failed 503 GET /apps/openregister/api/v1/integrations/xwiki/search {"type":"about:blank","title":"Service Unavailable","status":503,"detail":"xWiki source is not available","instance":"\/apps\/openregister\/api\/v1\/integrations\/xwiki\/search","error":"xWiki source 
+21:53:44 step team
+21:54:08 marks 41 cards 45 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/frankendesk/marks.json
+21:54:08 perf 74 requests over 500 ms; slowest 6071 ms GET /apps/openregister/api/v1/objects/notes/nc-note?_limit=1 | 4975 ms GET /core/preview?fileId=194&x=250&y=250 | 4586 ms GET /core/preview?fileId=196&x=250&y=250 | 4531 ms GET /core/preview?fileId=336&x=250&y=250 | 4228 ms POST /apps/openregister/api/v1/objects/d5840007-f5d6-4020-9aa6-1a25d2f8be18/_linked/mail
