@@ -580,7 +580,7 @@ async function approve(page, who, scene, text, signedIn = false) {
     await movie.card(page, `${scene}.open`);
     await movie.uncard(page);
     // A step with its own outcomes (an advice) opens the task to answer it.
-    const finish = page.getByRole('button', { name: /^\s*Afronden/ }).first();
+    const finish = page.getByRole('button', { name: /^\s*(Advies geven|Give advice|Afronden|Complete)/ }).first();
     const goed = item.getByRole('button', { name: 'Goedkeuren' }).or(item.getByRole('link', { name: 'Goedkeuren' })).first();
     await movie.ready(page, { go: () => goed.click(), until: () => movie.appears(finish, 8000) });
     if (await finish.isVisible().catch(() => false)) {

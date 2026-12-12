@@ -128,10 +128,10 @@ occ config:app:set thematiq app_menu_config --value='{
   "manage_label": {"nl": "Appmenu instellen", "en": "Set up the apps menu"}
 }'
 occ config:app:set thematiq menu.externalApps --value='[
-  {"id": "handelsregister", "title": "Handelsregister", "payoff": "HR-kernregistratie", "url": "https://www.kvk.nl/zoeken/", "icon": {"library": "building"}, "visible": true, "order": 0},
-  {"id": "mijn-kvk", "title": "Mijn KVK", "payoff": "de klantomgeving", "url": "https://mijn.kvk.nl/", "icon": {"library": "people"}, "visible": true, "order": 1},
-  {"id": "ubo-register", "title": "UBO-register", "payoff": "belanghebbenden", "url": "https://www.kvk.nl/ubo/", "icon": {"library": "key"}, "visible": true, "order": 2},
-  {"id": "deponeringen", "title": "Deponeringen", "payoff": "jaarrekeningen", "url": "https://www.kvk.nl/deponeren/", "icon": {"library": "book"}, "visible": true, "order": 3}
+  {"id": "handelsregister", "title": {"nl": "Handelsregister", "en": "Business Register"}, "payoff": {"nl": "HR-kernregistratie", "en": "the core register"}, "url": "https://www.kvk.nl/zoeken/", "icon": {"library": "building"}, "visible": true, "order": 0},
+  {"id": "mijn-kvk", "title": "Mijn KVK", "payoff": {"nl": "de klantomgeving", "en": "the customer portal"}, "url": "https://mijn.kvk.nl/", "icon": {"library": "people"}, "visible": true, "order": 1},
+  {"id": "ubo-register", "title": {"nl": "UBO-register", "en": "UBO register"}, "payoff": {"nl": "belanghebbenden", "en": "beneficial owners"}, "url": "https://www.kvk.nl/ubo/", "icon": {"library": "key"}, "visible": true, "order": 2},
+  {"id": "deponeringen", "title": {"nl": "Deponeringen", "en": "Filings"}, "payoff": {"nl": "jaarrekeningen", "en": "annual accounts"}, "url": "https://www.kvk.nl/deponeren/", "icon": {"library": "book"}, "visible": true, "order": 3}
 ]'
 
 # The words in the top bar's search field (boards kvk/Header, kvk/LpStart and

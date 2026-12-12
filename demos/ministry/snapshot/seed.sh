@@ -107,13 +107,15 @@ occ config:app:set thematiq app_menu_config --value='{
   }
 }'
 occ config:app:set thematiq menu.externalApps --value='[
-  {"id": "kamerstukken", "title": "Kamerstukken", "payoff": "parlementaire documenten", "url": "https://www.tweedekamer.nl/kamerstukken", "icon": {"library": "book"}, "visible": true, "order": 0},
-  {"id": "wetgevingsagenda", "title": "Wetgevingsagenda", "payoff": "planning van wetsvoorstellen", "url": "https://wetgevingskalender.overheid.nl/", "icon": {"library": "key"}, "visible": true, "order": 1},
-  {"id": "documentair-systeem", "title": "Documentair systeem", "payoff": "archief van het ministerie", "url": "https://example.org/documentair-systeem", "icon": {"library": "building"}, "visible": true, "order": 2},
-  {"id": "personeelsportaal", "title": "Personeelsportaal", "payoff": "verlof, declaraties, rooster", "url": "https://example.org/personeelsportaal", "icon": {"library": "people"}, "visible": true, "order": 3}
+  {"id": "kamerstukken", "title": {"nl": "Kamerstukken", "en": "Parliamentary papers"}, "payoff": {"nl": "parlementaire documenten", "en": "parliamentary documents"}, "url": "https://www.tweedekamer.nl/kamerstukken", "icon": {"library": "book"}, "visible": true, "order": 0},
+  {"id": "wetgevingsagenda", "title": {"nl": "Wetgevingsagenda", "en": "Legislative agenda"}, "payoff": {"nl": "planning van wetsvoorstellen", "en": "planning of bills"}, "url": "https://wetgevingskalender.overheid.nl/", "icon": {"library": "key"}, "visible": true, "order": 1},
+  {"id": "documentair-systeem", "title": {"nl": "Documentair systeem", "en": "Records system"}, "payoff": {"nl": "archief van het ministerie", "en": "the ministry’s archive"}, "url": "https://example.org/documentair-systeem", "icon": {"library": "building"}, "visible": true, "order": 2},
+  {"id": "personeelsportaal", "title": {"nl": "Personeelsportaal", "en": "HR portal"}, "payoff": {"nl": "verlof, declaraties, rooster", "en": "leave, expenses, roster"}, "url": "https://example.org/personeelsportaal", "icon": {"library": "people"}, "visible": true, "order": 3}
 ]'
-# The words in the top bar's search field (board rijkshuisstijl/Header).
-occ config:app:set thematiq search_placeholders --value='{"dossiq": "Zoek op dossier of nota", "pipelinq": "Zoek een organisatie of persoon", "launchpad": "Zoek op het intranet"}'
+# The words in the top bar's search field (board rijkshuisstijl/Header), per
+# language: a plain entry is an English source string for the app's catalogue,
+# so Dutch words would show on an English page too.
+occ config:app:set thematiq search_placeholders --value='{"dossiq": {"nl": "Zoek op dossier of nota", "en": "Search by file or memo"}, "pipelinq": {"nl": "Zoek een organisatie of persoon", "en": "Search for an organisation or person"}, "launchpad": {"nl": "Zoek op het intranet", "en": "Search the intranet"}}'
 
 # MijnOverheid (voorbeeld), the citizens' portal, goes in before the example
 # set: the set adds Esther van Dam's portal account and her messages to it.
