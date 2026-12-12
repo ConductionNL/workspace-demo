@@ -371,18 +371,14 @@ async function karinDecides(movie, page, caseUrl) {
     await act(movie, page, 'Besluit van het college vastleggen', 'Het college stemt in met de verlichting van het fietspad.', 'decide.confirm', 'Besluit genomen');
   });
   await movie.step('decision', page, async () => {
-    await movie.ready(page, { go: () => page.reload(), until: page.getByText(TITLE) });
-    await movie.card(page, 'decision.closed');
-    // The decision: on the case page, else under its Besluiten tab.
+    // The closed case opens on its Besluiten tab, which holds the decision.
     const decision = page.getByText(/Collegebesluit:/).first();
-    if (!(await movie.appears(decision, 5000))) {
+    await movie.ready(page, { go: () => page.goto(`${caseUrl}?_tab=case-decisions-panel`), until: page.getByText(TITLE) });
+    if (!(await decision.isVisible().catch(() => false))) {
       const tab = page.locator('#app-content, #app-content-vue, main').getByRole('tab', { name: /^\s*Besluiten/ }).first();
-      if (await movie.appears(tab, 5000)) {
-        await tab.click();
-      } else {
-        await page.goto(`${caseUrl}?_tab=case-decisions-panel`);
-      }
+      if (await movie.appears(tab, 5000)) await movie.ready(page, { go: () => tab.click(), until: decision });
     }
+    await movie.card(page, 'decision.closed');
     if (await movie.appears(decision, 20000)) {
       await decision.scrollIntoViewIfNeeded().catch(() => {});
     } else {

@@ -120,10 +120,6 @@ occ config:app:set thematiq search_placeholders --value='{"dossiq": "Zoek op dos
 occ portaliq:example-site:install mijnoverheid-voorbeeld
 occ config:app:set portaliq example_resident_demo_login --value=yes
 
-# The staff and their start pages: Vandaag for the case workers, Mijn team for
-# Hans Koster. Before the example set, which adopts these accounts.
-occ launchpad:demo:load --seed=voorbeeldzaken-boards --retire-showcases --password="$password"
-
 # The case types: subsidies, Kamervragen, policy notes and the policy dossier (Woo comes with dossiq).
 occ dossiq:package:install subsidie kamervragen beleidsnota beleidsdossier
 
@@ -135,9 +131,17 @@ OC_PASS="$password" occ openregister:example-set:install voorbeeldzaken \
     --adopt=lieke.brouwer --adopt=hans.koster --adopt=annemiek.vos --adopt=sophie.vanleeuwen \
     --password-from-env --daily
 
-# decidiq's first-visit support dialog stays closed for the movie's cast.
+# The staff's start pages: Vandaag for the case workers, Mijn team for Hans
+# Koster. After the example set: an example set grants sub-admin rights only on
+# groups it created itself, so the mvz-* groups must come from the set, not from
+# this seed. The set creates the accounts; this seed adds the rest.
+occ launchpad:demo:load --seed=voorbeeldzaken-boards --retire-showcases --password="$password"
+
+# The first-visit support dialogs of decidiq and openregister stay closed for
+# the movie's cast.
 for user in wouter.dijkstra daan.mulder hans.koster; do
     occ user:setting "$user" decidiq pref_support-dialog-seen 1
+    occ user:setting "$user" openregister pref_support-dialog-seen 1
 done
 
 # Pipelinq's background job writes the CRM groups into the register access;

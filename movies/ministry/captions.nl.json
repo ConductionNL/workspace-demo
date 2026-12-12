@@ -148,8 +148,12 @@
       "icon": "person",
       "target": ".notification"
     },
+    "form": {
+      "text": "Het advies vraagt een reactie: Daan schrijft het in de taak",
+      "icon": "document"
+    },
     "done": {
-      "text": "Daan keurt goed, rechtstreeks vanuit de melding",
+      "text": "Daan geeft zijn advies, vanuit de melding",
       "icon": "approve"
     },
     "notified": {

@@ -33,6 +33,7 @@ const DECISION = 'Nota hoofdlijnen Wet digitale toegang overheid';
 const ROUTE = 'Nota: juridisch advies en vaststelling';
 const NOTE = 'Koepel: 41 gemeenten kunnen eerder aansluiten. Vraagt om een startbijdrage en het concept van de nota.';
 const TASK = 'Koepel antwoorden over de startbijdrage';
+const ADVICE = 'Juridisch akkoord. De nota past binnen de Wdto; let op de termijn voor de koepel.';
 const LINE = 'Vroege aansluiters: 41 gemeenten in drie regio\'s kunnen de Wdto eerder invoeren.';
 
 // The demo password of an actor: DEMO_PASSWORD (prep.sh passes the demo's
@@ -578,7 +579,17 @@ async function approve(page, who, scene, text, signedIn = false) {
     await item.waitFor({ timeout: 30000 });
     await movie.card(page, `${scene}.open`);
     await movie.uncard(page);
-    await item.getByRole('button', { name: 'Goedkeuren' }).or(item.getByRole('link', { name: 'Goedkeuren' })).first().click();
+    // A step with its own outcomes (an advice) opens the task to answer it.
+    const finish = page.getByRole('button', { name: /^\s*Afronden/ }).first();
+    const goed = item.getByRole('button', { name: 'Goedkeuren' }).or(item.getByRole('link', { name: 'Goedkeuren' })).first();
+    await movie.ready(page, { go: () => goed.click(), until: () => movie.appears(finish, 8000) });
+    if (await finish.isVisible().catch(() => false)) {
+      await movie.card(page, `${scene}.form`);
+      await movie.uncard(page);
+      await page.getByRole('textbox', { name: /Reactie|Response/ }).or(page.locator('textarea')).first()
+        .pressSequentially(ADVICE, { delay: 25 });
+      await finish.click();
+    }
     await movie.settle(page, 5000, 1500);
     await movie.card(page, `${scene}.done`);
   });
