@@ -102,10 +102,11 @@ BEGIN
 END
 $$;
 
--- Pipelinq's demo seed leaves its customer questions unassigned or on admin.
--- Inês gets the first four open ones by priority, as her Today board shows
--- four; the rest go round Lukas, Aoife and Matteo. The tickets of the seed's
--- "[Demo]" walkthrough stay where they are.
+-- Pipelinq's demo seed leaves its customer questions unassigned or on admin,
+-- and they are a Dutch municipality's. They go round Lukas, Aoife and Matteo;
+-- Inês's four on her Today board are the office's own English questions
+-- (start-page.php). The tickets of the seed's "[Demo]" walkthrough stay where
+-- they are.
 DO $$
 DECLARE
     tickets text;
@@ -124,8 +125,7 @@ BEGIN
     END IF;
 
     EXECUTE format($sql$
-        UPDATE %1$I t SET assignee = CASE WHEN n.rank < 4 THEN 'ines'
-                                          ELSE (ARRAY['lukas', 'aoife', 'matteo'])[1 + ((n.rank - 4) %% 3)] END
+        UPDATE %1$I t SET assignee = (ARRAY['lukas', 'aoife', 'matteo'])[1 + (n.rank %% 3)]
         FROM (SELECT _id, row_number() OVER (
                   ORDER BY array_position(ARRAY['urgent', 'high', 'normal', 'low'], priority::text) NULLS LAST, _id) - 1 AS rank
               FROM %1$I

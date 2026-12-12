@@ -23,6 +23,13 @@ done
 # The movie's project board, which the example set writes into Deck.
 get "ines:$pw" "$base/index.php/apps/deck/api/v1.0/boards" | grep -q '"title":"Hot-desking policy"' \
     || fail "ines has the Hot-desking policy board in Deck"; ok "ines has the Hot-desking policy board in Deck"
+# Ines's Today: the office's own documents, questions and papers (snapshot/start-page.php).
+get "ines:$pw" -o /dev/null "$base/remote.php/dav/files/ines/Hot-desking%20policy%20draft%203.docx" \
+    || fail "ines has the hot-desking policy draft in Files"; ok "ines has the hot-desking policy draft in Files"
+get "ines:$pw" "$base/apps/openregister/api/v1/objects/pipelinq/ticket?assignee=ines&_limit=50" | grep -q 'Backup location for Stadt Freiburg' \
+    || fail "ines has the English customer questions"; ok "ines has the English customer questions"
+get "ines:$pw" "$base/apps/openregister/api/v1/objects/decidiq/decision?_limit=50" | grep -q 'Data processing agreement with Stadt Freiburg' \
+    || fail "ines has papers for decision"; ok "ines has papers for decision"
 # Mijn Lindenmark, the citizen portal.
 get "" "$base/index.php/apps/portaliq/site?portal=mijn-lindenmark" | grep -q 'Mijn Lindenmark' \
     || fail "Mijn Lindenmark answers"; ok "Mijn Lindenmark answers"

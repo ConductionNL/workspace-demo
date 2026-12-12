@@ -42,6 +42,12 @@ occ config:system:set defaultapp --value=launchpad
 # approval route, from this address. The default port; a container started
 # with NEXTCLOUD_URL uses that instead (image/frankendesk.config.php).
 occ config:system:set overwrite.cli.url --value=http://localhost:8700
+# A new account starts with an empty home, not with Nextcloud's sample files
+# (Mother's day.odt, Pitch deck.odp, ...), so the Documents widget on Today
+# shows the office's own documents (start-page.php). Set before the Launchpad
+# seed makes the accounts: a home folder is filled once.
+occ config:system:set skeletondirectory --value=''
+occ config:system:set templatedirectory --value=''
 
 # The office server and the identity provider run next to Nextcloud, on the
 # demo's own Docker network.
@@ -184,6 +190,20 @@ occ config:app:set pipelinq setup_dismissed_version --value=1
 # day the demo starts and gives every person a Mail account on the demo's
 # mail server.
 setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json
+
+# Ines's Today: her documents, four English customer questions from the
+# organisations the office works for, and three papers for decision on their
+# route, through the apps' own APIs on a web server that lives for this step
+# only. Before the bell's two notifications: the questions and the route
+# notify too, and snapshot/demo.sql keeps only the last two of hers.
+setpriv --reuid=www-data --regid=www-data --init-groups php -S 127.0.0.1:8099 -t /usr/src/nextcloud >/tmp/php-server.log 2>&1 &
+server=$!
+tries=0
+until curl -fs http://127.0.0.1:8099/status.php >/dev/null; do
+    tries=$((tries + 1)); [ "$tries" -lt 30 ] || { cat /tmp/php-server.log >&2; exit 1; }; sleep 1
+done
+php /snapshot/start-page.php http://127.0.0.1:8099 "$password" || { kill "$server"; cat /tmp/php-server.log >&2; exit 1; }
+kill "$server"
 
 # Board Header: the bell in Ines's top bar carries 2. These are the two;
 # snapshot/demo.sql clears the notifications earlier steps gave her (the
