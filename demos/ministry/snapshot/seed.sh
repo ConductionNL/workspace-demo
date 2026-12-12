@@ -137,9 +137,11 @@ OC_PASS="$password" occ openregister:example-set:install voorbeeldzaken \
 # this seed. The set creates the accounts; this seed adds the rest.
 occ launchpad:demo:load --seed=voorbeeldzaken-boards --retire-showcases --password="$password"
 
-# decidiq's first-visit support dialog stays closed for the movie's cast.
+# The first-visit support dialogs of decidiq and openregister stay closed for
+# the movie's cast.
 for user in wouter.dijkstra daan.mulder hans.koster; do
     occ user:setting "$user" decidiq pref_support-dialog-seen 1
+    occ user:setting "$user" openregister pref_support-dialog-seen 1
 done
 
 # Pipelinq's background job writes the CRM groups into the register access;

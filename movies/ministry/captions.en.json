@@ -148,8 +148,12 @@
       "icon": "person",
       "target": ".notification"
     },
+    "form": {
+      "text": "The advice needs a response: Daan writes it in the task",
+      "icon": "document"
+    },
     "done": {
-      "text": "Daan approves, straight from the notification",
+      "text": "Daan gives his advice, from the notification",
       "icon": "approve"
     },
     "notified": {
