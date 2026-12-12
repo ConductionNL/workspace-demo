@@ -112,8 +112,10 @@ occ config:app:set thematiq menu.externalApps --value='[
   {"id": "documentair-systeem", "title": "Documentair systeem", "payoff": "archief van het ministerie", "url": "https://example.org/documentair-systeem", "icon": {"library": "building"}, "visible": true, "order": 2},
   {"id": "personeelsportaal", "title": "Personeelsportaal", "payoff": "verlof, declaraties, rooster", "url": "https://example.org/personeelsportaal", "icon": {"library": "people"}, "visible": true, "order": 3}
 ]'
-# The words in the top bar's search field (board rijkshuisstijl/Header).
-occ config:app:set thematiq search_placeholders --value='{"dossiq": "Zoek op dossier of nota", "pipelinq": "Zoek een organisatie of persoon", "launchpad": "Zoek op het intranet"}'
+# The words in the top bar's search field (board rijkshuisstijl/Header), per
+# language: a plain entry is an English source string for the app's catalogue,
+# so Dutch words would show on an English page too.
+occ config:app:set thematiq search_placeholders --value='{"dossiq": {"nl": "Zoek op dossier of nota", "en": "Search by file or memo"}, "pipelinq": {"nl": "Zoek een organisatie of persoon", "en": "Search for an organisation or person"}, "launchpad": {"nl": "Zoek op het intranet", "en": "Search the intranet"}}'
 
 # MijnOverheid (voorbeeld), the citizens' portal, goes in before the example
 # set: the set adds Esther van Dam's portal account and her messages to it.
