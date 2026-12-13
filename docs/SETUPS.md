@@ -9,6 +9,7 @@ Every way to run the demos, what each one costs and how to change it.
 | `./demo up municipality` | Nextcloud, PostgreSQL, Redis, OpenProject, Keycloak, GreenMail | <http://localhost:8080> |
 | `./demo up frankendesk` | Nextcloud, PostgreSQL, Redis, Keycloak, GreenMail | <http://localhost:8700> |
 | `./demo up public-body` | Nextcloud, PostgreSQL, Redis, Keycloak, GreenMail | <http://localhost:8750> |
+| `./demo up conduction` | Nextcloud, PostgreSQL, Redis | <http://localhost:8810> |
 
 Without the script: `DEMO=zuiddrecht docker compose up -d`. Put `DEMO=zuiddrecht` in `./.env` and a plain `docker compose up -d` starts it.
 

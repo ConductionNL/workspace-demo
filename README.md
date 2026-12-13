@@ -24,6 +24,7 @@ Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, 
 | Public body | [KVK](demos/kvk/README.md), a mock-up workplace for the Business Register | `kvk` | `./demo up public-body` |
 | Business | Zuidwaard Installatietechniek, an installer of heat pumps and solar panels, with Mijn Zuidwaard for its customers. | `zuidwaard` | `./demo up business` |
 | Woo | [Gemeente Zuiddrecht](demos/woo/README.md) with its Woo publications in OpenCatalogi, and PortalIQ to build a public Woo portal on them from an empty page. | `zuiddrecht` | `./demo up woo` |
+| Conduction | [Conduction](demos/conduction/README.md)'s own services team with its client boards and tickets, and two client portals, Mijn Conduction and Mijn commonground.nu. Starts in Dutch; build it locally first with `./demo build conduction`. | `conduction-new` | `./demo up conduction` |
 | Example: [La Frankendesk](demos/frankendesk/README.md) | The ministry in the design language of La Suite numérique | `frankendesk` | `./demo up frankendesk` |
 | Example: [Gemeente Baarn and every other house style](#house-style) | Any setup in another organisation's house style. The people, cases and start pages stay the setup's own. | `baarn` | `./demo up municipality --style baarn --confirm` |
 

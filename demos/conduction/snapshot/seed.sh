@@ -1,0 +1,85 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Loads the conduction setup (Conduction's services team, its client boards and
+# the client portals Mijn Conduction and Mijn commonground.nu) into a freshly
+# installed Nextcloud, once, for the snapshot. base/snapshot.sh runs it as root
+# in a container of the image's `apps` stage, with the demo password as its
+# argument.
+#
+#   seed.sh <demo password>
+set -eu
+
+password=$1
+cd /usr/src/nextcloud
+occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
+
+for app in thematiq openregister launchpad pipelinq portaliq dashboard; do
+    occ app:enable "$app"
+done
+occ app:disable firstrunwizard
+occ background:cron
+
+occ config:system:set default_language --value=nl
+occ config:system:set default_locale --value=nl_NL
+occ config:system:set default_phone_region --value=NL
+occ config:system:set defaultapp --value=launchpad
+
+# Conduction's house style (cobalt workplace bar, sidebar rail), before the
+# apps load their data. --sync-core does not set the name.
+occ thematiq:theme:set conduction-new --sync-core
+occ theming:config name "Conduction"
+occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
+occ theming:config url "https://github.com/ConductionNL/workspace-demo"
+
+# The two client portals, before the example set: the set's client contacts
+# sign in to them. PortalIQ's own "Open Catalogi" sample portal stays out.
+# No host is claimed: locally each portal is opened by its slug, Mijn
+# Conduction on localhost and Mijn commonground.nu on 127.0.0.1, so each has
+# its own origin and so its own client session (see the README).
+occ config:app:set portaliq demo_portal --value=no
+occ portaliq:example-site:install mijn-conduction
+occ portaliq:example-site:install mijn-commonground
+occ config:app:set portaliq email_link_signin --value=1
+# keepiq's credential handover stays off (no hardening gate, no demo flag):
+# the credentials pages show their designed 'not available yet' state.
+
+# The services team's start pages (board conduction/LpToday). The seed makes
+# noor, jules, sam, fenna and daan.visser with the demo password; the example
+# set adopts the first four.
+occ launchpad:demo:load --seed conduction-boards
+
+# The cast and the client data: OpenRegister's cast (joris and the client
+# accounts fatima.elidrissi, bram.koster and sanne.devries.nw) and pipelinq's
+# clients, contacts, tickets (T-2026-0871 among them), contracts, SLA policies
+# and leads. --daily keeps the dates relative to the day the demo is viewed.
+OC_PASS="$password" occ openregister:example-set:install conduction \
+    --adopt noor --adopt jules --adopt sam --adopt fenna --password-from-env --daily
+# One cron run fills what the apps derive from the set.
+setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
+
+# The start page of Team Dienstverlening.
+occ launchpad:template:install conduction --group conduction-dienstverlening
+
+# The portals link a client's account to their pipelinq contact by verified
+# e-mail (the sites' clientLink). Stop here when a client account lacks the
+# address its contact carries, rather than ship a portal that shows nothing.
+for uid in fatima.elidrissi bram.koster sanne.devries.nw; do
+    email=$(occ user:info "$uid" --output=json | php -r 'echo json_decode(stream_get_contents(STDIN), true)["email"] ?? "";')
+    if [ -z "$email" ]; then
+        echo "Client account $uid has no e-mail address; its portal cannot link it to its pipelinq contact." >&2
+        exit 1
+    fi
+done
+
+# The top bar's tabs are per person: the services team's own apps.
+while read -r uid; do
+    occ user:setting "$uid" thematiq menu.pinned '["launchpad","pipelinq","portaliq"]'
+done < /snapshot/staff.txt
+
+# OpenRegister caches schema permissions per web server. Nothing serves
+# requests during the seed, and the demo starts from the snapshot with a fresh
+# web server and an empty Redis, so the set's permissions apply from the first
+# request. After changing permissions on a running demo, restart it:
+# ./demo down conduction && ./demo up conduction.
