@@ -37,6 +37,8 @@ occ config:app:set user_oidc allow_insecure_http --value=1 --type=boolean --lazy
 
 # Zuiddrecht College's house style, also applied to Nextcloud's own theming.
 occ thematiq:theme:set vaartveld --sync-core
+# One create menu: the top bar's + New button stays, the apps menu's create row is off.
+occ config:app:set thematiq menu.showCreateRow --value=false
 occ theming:config name "Zuiddrecht College"
 occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
 occ theming:config url "https://github.com/ConductionNL/workspace-demo"

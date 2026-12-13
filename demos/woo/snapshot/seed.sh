@@ -39,6 +39,8 @@ occ config:system:set default_phone_region --value=NL
 occ config:system:set defaultapp --value=launchpad
 
 occ thematiq:theme:set zuiddrecht --sync-core
+# One create menu: the top bar's + New button stays, the apps menu's create row is off.
+occ config:app:set thematiq menu.showCreateRow --value=false
 occ config:app:set thematiq menu.pinned --value='["mail","calendar","opencatalogi","portaliq"]'
 occ config:app:set thematiq menu.hidden --value='["dashboard"]'
 

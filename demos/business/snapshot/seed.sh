@@ -29,6 +29,8 @@ occ config:app:set user_oidc allow_insecure_http --value=1 --type=boolean --lazy
 # Zuidwaard's own house style, before the apps load their data. --sync-core
 # does not set the name; the brand block and the login footer read it.
 occ thematiq:theme:set zuidwaard --sync-core
+# One create menu: the top bar's + New button stays, the apps menu's create row is off.
+occ config:app:set thematiq menu.showCreateRow --value=false
 occ theming:config name "Zuidwaard Installatietechniek"
 occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
 occ theming:config url "https://github.com/ConductionNL/workspace-demo"
