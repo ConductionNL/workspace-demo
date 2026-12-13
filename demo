@@ -250,10 +250,19 @@ apply_style() {
         done < <(dc exec -T nextcloud php -r 'foreach (json_decode(stream_get_contents(STDIN), true) ?: [] as $k => $v) { echo $k, "\t", is_string($v) ? $v : json_encode($v), "\n"; }' < styles/"$set"/menu.json)
     fi
     # The PortalIQ portals wear the same house style: with this switch every
-    # portal follows thematiq's active set on its next page load.
+    # portal follows thematiq's active set on its next page load. A setup whose
+    # portals wear sets of their own lists them in demos/<demo>/portal-sets
+    # (<slug> <set> per line, Mijn commonground.nu in commonground): then the
+    # switch stays off, a portal keeps the set it names, and one that names
+    # none still follows the house style.
     if occ config:app:get portaliq installed_version > /dev/null 2>&1; then
-        occ config:app:set portaliq theme_follows_house_style --value=1 > /dev/null
-        echo "The portals follow $set."
+        if [ -s "demos/$demo/portal-sets" ]; then
+            occ config:app:set portaliq theme_follows_house_style --value=0 > /dev/null
+            echo "The portals of demos/$demo/portal-sets keep their own sets; the others follow $set."
+        else
+            occ config:app:set portaliq theme_follows_house_style --value=1 > /dev/null
+            echo "The portals follow $set."
+        fi
     fi
     # Starting documents wear it too: a new Collegeadvies takes theming's name,
     # primary colour and PNG logo in place of the ones it ships with (dossiq's
@@ -264,15 +273,20 @@ apply_style() {
     fi
 }
 
-# Checks that every PortalIQ portal of the running demo wears the active set.
+# Checks that every PortalIQ portal of the running demo wears its set: the one
+# demos/<demo>/portal-sets names for it, else the active set.
 check_portals() {
-    local set slug slugs failed=0
+    local set active slug slugs failed=0
     occ config:app:get portaliq installed_version > /dev/null 2>&1 || return 0
-    set=$(occ config:app:get thematiq token_set)
+    active=$(occ config:app:get thematiq token_set)
     slugs=$(dc exec -T -u www-data nextcloud curl -fs -u admin:"${ADMIN_PASSWORD:-admin}" \
         "http://localhost/index.php/apps/openregister/api/objects/portaliq/portal?_limit=50" \
         | dc exec -T nextcloud php -r 'foreach (json_decode(stream_get_contents(STDIN), true)["results"] ?? [] as $p) { if (!empty($p["slug"])) echo $p["slug"], "\n"; }')
     for slug in $slugs; do
+        set=$active
+        if [ -f "demos/$demo/portal-sets" ]; then
+            set=$(awk -v slug="$slug" -v set="$active" '$1 == slug { set = $2 } END { print set }' "demos/$demo/portal-sets")
+        fi
         if dc exec -T nextcloud curl -fs "http://localhost/index.php/apps/portaliq/api/content/site?portal=$slug" | grep -q "\"theme\":\"$set\""; then
             echo "ok   portal $slug wears $set"
         else
