@@ -78,6 +78,14 @@ while read -r uid; do
     occ user:setting "$uid" thematiq menu.pinned '["launchpad","pipelinq","portaliq"]'
 done < /snapshot/staff.txt
 
+# A demo shows no donation request: pipelinq's first-open support note counts
+# as seen for every account (the per-user flag its preferences endpoint keeps,
+# /api/preferences/support-dialog-seen).
+occ user:list --output=json | php -r 'foreach (array_keys(json_decode(stream_get_contents(STDIN), true)) as $uid) { echo $uid, "\n"; }' \
+    | while read -r uid; do
+        occ user:setting "$uid" pipelinq pref_support-dialog-seen 1 </dev/null
+    done
+
 # OpenRegister caches schema permissions per web server. Nothing serves
 # requests during the seed, and the demo starts from the snapshot with a fresh
 # web server and an empty Redis, so the set's permissions apply from the first

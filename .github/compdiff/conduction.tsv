@@ -1,0 +1,64 @@
+# compdiff specs: the conduction and commonground boards against the setup conduction.
+# Copied from ConductionNL/design-system scripts/screens/compdiff/specs/conduction.tsv and
+# commonground.tsv (branch feat/compdiff-specs-conduction, 9c41ebb). Accounts in conduction.env.
+# The workplace and Mijn Conduction rows carry no --base: measure.sh adds the demo's own address.
+# The Mijn commonground.nu rows keep --base http://127.0.0.1:<port>, because a client's session
+# belongs to one origin and the two portals need two; measure.sh puts the demo's port in it.
+#
+# Staff workplace
+conduction-LpToday	/apps/launchpad/
+conduction-Shell	/apps/pipelinq/clients	--chrome	header,nav
+conduction-PqCustomer	/apps/pipelinq/clients	--steps	[{"click":"text=Gemeente Zuiddrecht"},{"wait":1500}]
+# FirstRun needs an account that never opened the workplace; the demo has none that stays so after one
+# measurement. Parked until the seed keeps such an account.
+#conduction-FirstRun	/apps/launchpad/	--login	firstrun
+# keepiq credential handover is OFF in the demo (Ruben, 13 Dec): no hardening gate, no demo flag, so these
+# pages are not there yet. Uncomment when the gate opens; check the routes against keepiq's manifest then.
+#conduction-CnKqHandover	/apps/keepiq/handovers/new
+#conduction-CnKqHandovers	/apps/keepiq/handovers
+#conduction-CnKqRotationRequest	/apps/keepiq/handovers	--steps	[{"click":"text=Rotatieverzoek"},{"wait":1500}]
+#
+# Mijn Conduction (portaliq site mijn-conduction; signed-in pages live under /mijn, contributed pages under /mijn/<app>/<page>)
+conduction-PtSignIn	/apps/portaliq/site/mijn?portal=mijn-conduction	--login	none
+conduction-PtHome	/apps/portaliq/site/mijn?portal=mijn-conduction	--login	fatima
+conduction-PtHomeMkb	/apps/portaliq/site/mijn?portal=mijn-conduction	--login	bram
+conduction-PtTickets	/apps/portaliq/site/mijn/pipelinq/organisationRequests?portal=mijn-conduction	--login	fatima
+conduction-PtTicket	/apps/portaliq/site/mijn/pipelinq/organisationRequests?portal=mijn-conduction	--login	fatima	--steps	[{"click":"text=T-2026-0871"},{"wait":1500}]
+conduction-PtDocuments	/apps/portaliq/site/mijn/pipelinq/contracts?portal=mijn-conduction	--login	fatima
+conduction-PtMessages	/apps/portaliq/site/mijn/inbox?portal=mijn-conduction	--login	fatima
+conduction-PtEnvironment	/apps/portaliq/site/mijn/stackiq/clientEnvironments?portal=mijn-conduction	--login	fatima
+conduction-PtTeam	/apps/portaliq/site/mijn/details?portal=mijn-conduction	--login	fatima
+conduction-PtRequest	/apps/portaliq/site/aanvragen?portal=mijn-conduction	--login	fatima
+# The credentials pages show their designed 'not available yet' state while the keepiq handover is off;
+# the boards draw the open state. Uncomment when the gate opens.
+#conduction-PtCredentials	/apps/portaliq/site/mijn/keepiq/credentialHandovers?portal=mijn-conduction	--login	fatima
+#conduction-PtCredentialReveal	/apps/portaliq/site/mijn/keepiq/credentialHandovers?portal=mijn-conduction	--login	fatima
+#conduction-PtCredentialRotate	/apps/portaliq/site/mijn/keepiq/credentialHandovers?portal=mijn-conduction	--login	fatima
+#conduction-PtCredentialDone	/apps/portaliq/site/mijn/keepiq/credentialHandovers?portal=mijn-conduction	--login	fatima
+#
+# Skipped, no live counterpart:
+#   conduction-Components, Header, Sidebar, AppMenu, PtHeader, PtFooter: parts sheets; their parts are measured inside the pages above
+#   conduction-SiteHeader, SiteFooter, Hero, Landing: the static website, not the workplace or a portal
+#   conduction-TodayFirst: the today-first hero, measured as part of LpToday
+#
+# Mijn commonground.nu (portaliq site mijn-commonground), on its own origin
+commonground-PtSignIn	/apps/portaliq/site/mijn?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	none
+commonground-PtStart	/apps/portaliq/site/mijn?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+commonground-PtEnvironment	/apps/portaliq/site/mijn/stackiq/clientEnvironments?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+commonground-PtUsers	/apps/portaliq/site/gebruikers-en-groepen?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+commonground-PtTickets	/apps/portaliq/site/mijn/pipelinq/organisationRequests?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+commonground-PtInvoices	/apps/portaliq/site/mijn/shillinq/salesInvoices?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+commonground-PtOrder	/apps/portaliq/site/bestellen?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+# keepiq credential handover is OFF in the demo (Ruben, 13 Dec). Uncomment when the gate opens.
+#commonground-PtCredentials	/apps/portaliq/site/mijn/keepiq/credentialHandovers?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+#commonground-PtCredentialReveal	/apps/portaliq/site/mijn/keepiq/credentialHandovers?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+#commonground-PtCredentialRotate	/apps/portaliq/site/mijn/keepiq/credentialHandovers?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+#commonground-PtCredentialDone	/apps/portaliq/site/mijn/keepiq/credentialHandovers?portal=mijn-commonground	--base	http://127.0.0.1:8810	--login	sanne
+# A client's Common Ground workplace (a Burgerzaken employee's start page in the commonground style) is not
+# in the conduction demo, whose workplace wears conduction-new. Uncomment against an instance that has one.
+#commonground-LpWorkspace	/apps/launchpad/	--base	http://127.0.0.1:8810
+#
+# Skipped, no live counterpart:
+#   commonground-Main, Landing, Plans, Start, SignIn: the static website commonground.nu
+#   commonground-Header, Sidebar, AppMenu, PtHeader, PtFooter: parts sheets, measured inside the pages above
+#   commonground-FirstRun, DqCases: a client's own workplace, not in the conduction demo
