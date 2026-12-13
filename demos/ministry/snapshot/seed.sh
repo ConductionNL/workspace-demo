@@ -24,6 +24,11 @@ done
 # apps' repair steps again so buildiq's InitializeSettings imports the
 # register, and show what it says about buildiq.
 occ maintenance:repair 2>&1 | grep -i -B1 -A3 buildiq || true
+# Diagnostics (dry runs, change nothing): a duplicate 'buildiq' register or
+# a buildiq register whose schemas list is empty both hide registrationForm
+# from a register-scoped lookup.
+occ openregister:registers:dedupe --dry-run 2>&1 | grep -i -B2 -A6 buildiq || true
+occ openregister:registers:relink-schemas 2>&1 | grep -i -B2 -A6 buildiq || true
 occ app:disable firstrunwizard
 occ background:cron
 # A demo shows no donation request: dossiq's support note stays off for everyone.
