@@ -146,6 +146,23 @@ for user in wouter.dijkstra daan.mulder hans.koster; do
     occ user:setting "$user" openregister pref_support-dialog-seen 1
 done
 
+# English job titles for the cast. The voorbeeldzaken set writes each function
+# in Dutch; thematiq shows the role_translations entry for the reader's
+# language in the header, so an English reader sees "Senior policy officer",
+# not "Senior beleidsmedewerker".
+while IFS='|' read -r uid role; do
+    occ user:setting "$uid" thematiq role_translations "{\"en\":\"$role\"}" </dev/null
+done <<'ROLES'
+wouter.dijkstra|Senior policy officer
+daan.mulder|Legal adviser, Open Government Act
+hans.koster|Head of Information and Parliament
+femke.dewit|Open Government Act coordinator
+yasmin.bouzid|Parliamentary adviser
+lieke.brouwer|Grants adviser
+annemiek.vos|Director of Policy
+sophie.vanleeuwen|Communications adviser
+ROLES
+
 # Pipelinq's background job writes the CRM groups into the register access;
 # without it the staff read none of the relations. Run it now for the snapshot.
 job=$(occ background-job:list --class='OCA\Pipelinq\BackgroundJob\SyncRegisterAccessJob' --output=json \

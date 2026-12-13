@@ -173,11 +173,11 @@ occ group:adduser controllers anneli
 occ config:app:set thematiq menu.topBarTitles --value=true
 # Docs is a link tile; thematiq#2937 draws a pin for one.
 occ user:setting ines thematiq menu.pinned '["launchpad","files","docs","dossiq","calendar"]'
-occ user:profile ines role 'Adviseur gedeelde werkplekken'
+occ user:profile ines role 'Shared workplace adviser'
 # Board Sidebar: Ines pinned two views of Dossiq's case list under My views
 # (Dossiq's frankendesk example set ships them as default views); the list is
 # her own preference, the one Add to menu in the Filters panel saves.
-occ user:setting ines dossiq pref_cn_saved_view_menu '[{"id":"default:onboardings-this-month","page":"Cases","name":"Onboardings deze maand"},{"id":"default:awaiting-organisation","page":"Cases","name":"Wacht op de organisatie"}]'
+occ user:setting ines dossiq pref_cn_saved_view_menu '[{"id":"default:onboardings-this-month","page":"Cases","name":"Onboardings this month"},{"id":"default:awaiting-organisation","page":"Cases","name":"Waiting on the organisation"}]'
 # Pipelinq's first-run wizard asks for a currency and an organisation; the
 # demo answers it.
 occ config:app:set pipelinq currency --value=EUR
@@ -211,8 +211,8 @@ kill "$server"
 # release without the notifications app's admin command leaves the bell
 # empty; the seed goes on.
 for msg in \
-    "Stadt Freiburg heeft de documenten voor 2026-0412 aangeleverd" \
-    "Anneli vraagt je de beleidsnota 2026-0421 vandaag te lezen"; do
+    "Stadt Freiburg has delivered the documents for 2026-0412" \
+    "Anneli asks you to read policy note 2026-0421 today"; do
     occ notification:generate ines "$msg" </dev/null \
         || echo "Could not notify ines; the bell stays empty." >&2
 done

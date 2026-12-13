@@ -180,6 +180,26 @@ occ user:list --output=json | php -r 'foreach (array_keys(json_decode(stream_get
         occ user:setting "$uid" thematiq apps_menu_walkthrough_seen_version "$thematiq_version" </dev/null
     done
 
+# English job titles for the cast. The example set writes each role in Dutch;
+# thematiq shows the role_translations entry for the reader's language in the
+# header, so an English reader sees "Registration officer", not
+# "Registratiemedewerker".
+while IFS='|' read -r uid role; do
+    occ user:setting "$uid" thematiq role_translations "{\"en\":\"$role\"}" </dev/null
+done <<'ROLES'
+sanne.verhoeven|Registration officer
+yusuf.demir|Registration officer
+iris.brouwer|UBO register officer
+marco.hendriks|Business Register quality officer
+petra.kwakman|Business Register enforcement officer
+thomas.akkerman|Legal officer
+noor.elidrissi|Shielding and privacy officer
+ruud.hofstede|Registration team lead
+lotte.degraaf|Filings officer
+esmee.vos|Customer adviser
+bas.wolters|Customer adviser
+ROLES
+
 # The set names the CRM groups in Pipelinq's app config: the KCC works the CRM,
 # every colleague reads its parties and contact moments. Pipelinq's background
 # job writes them into the register access; run it now so the snapshot has them.
