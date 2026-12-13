@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Conduction setup (Conduction's workplace and two client portals): ./demo up
+# conduction, then open http://localhost:8810. Settings go in
+# demos/conduction/.env (see .env.example there). No image is published yet:
+# ./demo build conduction builds it on this machine and tags it local.
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down conduction` throws it away and the
+# next `up` starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-conduction-db:${TAG:-local}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-conduction:${TAG:-local}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8810}:80"
+    environment:
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1}
+      SNAPSHOT_LANGUAGE: nl
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-nl}
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}
