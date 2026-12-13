@@ -30,6 +30,8 @@ occ config:system:set defaultapp --value=dashboard
 # The Conduction look the stage's boards are drawn in (design-system's
 # "conduction" system is thematiq's conduction-new set), under Northwind's name.
 occ thematiq:theme:set conduction-new --sync-core
+# One create menu: the top bar's + New button stays, the apps menu's create row is off.
+occ config:app:set thematiq menu.showCreateRow --value=false
 occ theming:config name "Northwind"
 occ theming:config slogan "Demo environment, all data is made up"
 occ theming:config url "https://github.com/ConductionNL/workspace-demo"
