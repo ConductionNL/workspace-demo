@@ -10,7 +10,9 @@
 # Reads <spec>.tsv (board, route, flags), <spec>.env (the accounts) and, when
 # it exists, <spec>.baseline.json: then it exits 1 when a board's high or
 # medium flag count rises above the baseline. The demo's address is the port
-# its nextcloud container publishes, so the specs carry no --base.
+# its nextcloud container publishes, so the specs carry no --base. A row that
+# needs another host for the same demo (a second portal on its own origin,
+# http://127.0.0.1:<port>) keeps its --base, and gets the demo's port in it.
 #
 # <spec> is <demo>-<STYLE> when STYLE names the house style the demo wears
 # and that spec exists (zuiddrecht-baarn, frankendesk-rijkshuisstijl), else
@@ -58,7 +60,9 @@ specs=$tmp/$spec.tsv
 awk -v base="$base" -v only="${BOARDS:-}" 'BEGIN { FS = OFS = "\t"; n = split(only, list, /[ ,]+/); for (i = 1; i <= n; i++) if (list[i] != "") keep[list[i]] = 1 }
     NF == 0 { print; next }
     only != "" && !($1 in keep) { next }
-    { print $0, "--base", base }' \
+    { own = 0
+      for (i = 2; i < NF; i++) if ($i == "--base") { own = 1; port = base; sub(/.*:/, "", port); sub(/:[0-9]+$/, ":" port, $(i + 1)) }
+      if (own) print; else print $0, "--base", base }' \
     "$here/$spec.tsv" > "$specs"
 
 # What was measured, next to the report: the workspace-demo and design-system
