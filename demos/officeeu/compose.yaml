@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Office EU: ./demo up officeeu, then open http://localhost:8820. Euro-Office
+# is always on: this demo is an office suite. It is the one all demos share
+# (base/shared, :8090); ./demo up officeeu starts it. Settings go in
+# demos/officeeu/.env. No image is published yet: ./demo build
+# officeeu builds it on this machine and tags it local.
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down officeeu` throws it away and the next
+# `up` starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-officeeu-db:${TAG:-local}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    networks:
+      default:
+      shared:
+        aliases: [officeeu-nextcloud]
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-officeeu:${TAG:-local}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8820}:80"
+    environment:
+      # The shared Euro-Office (base/shared) reaches Nextcloud as officeeu-nextcloud.
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud officeeu-nextcloud}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8820}}
+      SNAPSHOT_LANGUAGE: en
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
+      # Euro-Office is shared by all demos and always on for this one:
+      # ./demo up officeeu starts it and passes its JWT secret from base/shared/.env.
+      OFFICE_URL: ${OFFICE_URL:-http://localhost:${SHARED_OFFICE_PORT:-8090}/}
+      OFFICE_INTERNAL_URL: http://euro-office/
+      OFFICE_STORAGE_URL: http://officeeu-nextcloud/
+      OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:?run ./demo up officeeu, it starts the shared office and sets the secret}
+
+  clamav:
+    extends: {file: ../../base/compose.yaml, service: clamav}
+
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}
+  # The shared infra's network (base/shared), made by ./demo up and ./demo infra up.
+  shared:
+    name: workspace-demo-shared
+    external: true
