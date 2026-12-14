@@ -32,6 +32,7 @@ A client's portal session belongs to one host, so each portal has its own: Mijn 
 
 - **OpenRegister** example set `conduction`: the services team and the client accounts.
 - **pipelinq**, same set: clients, contacts, tickets (among them `T-2026-0871`), contracts, SLA policies and leads.
+- **stackiq**, same set: the client environments, their checks and back-ups. The seed turns the back-up check of Gemeente Zuiddrecht into a warning, so the widget Omgevingen met storing on the start page shows one environment.
 - **launchpad**: template `conduction` for group Team Dienstverlening (`conduction-dienstverlening`) and the seed `conduction-boards`; launchpad is the start page.
 - **PortalIQ**: sites `mijn-conduction` and `mijn-commonground`. A client account is linked to its pipelinq contact by its verified e-mail address. Mijn commonground.nu keeps its own `commonground` set whatever style the workplace wears ([portal-sets](portal-sets)); `./demo check conduction` fails when a portal does not wear its set.
 - **thematiq** with the `conduction-new` token set: cobalt workplace bar and sidebar rail.

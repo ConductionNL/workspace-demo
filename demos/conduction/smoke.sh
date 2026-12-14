@@ -9,7 +9,7 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Conduction-demo-2026!'
 
-enabled thematiq launchpad openregister pipelinq portaliq
+enabled thematiq launchpad openregister pipelinq portaliq stackiq
 occ config:app:get thematiq token_set | grep -qx conduction-new || fail "token set conduction-new"; ok "token set conduction-new"
 occ config:app:get theming name | grep -qx 'Conduction' || fail "theming name"; ok "theming name"
 occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
