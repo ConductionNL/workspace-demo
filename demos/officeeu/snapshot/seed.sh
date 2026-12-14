@@ -25,6 +25,12 @@ occ background:cron
 occ config:system:set default_language --value=nl
 occ config:system:set default_locale --value=nl_NL
 occ config:system:set defaultapp --value=files
+# A new account starts with an empty home, not with Nextcloud's sample files
+# (Readme.md, Nextcloud intro.mp4, Documents, Photos, ...), so Files shows only
+# the office's own content. Set before the accounts are made: a home folder is
+# filled once, at the first sign-in or user:add.
+occ config:system:set skeletondirectory --value=''
+occ config:system:set templatedirectory --value=''
 
 # The officeeu house style; --sync-core does not set the name. It is another
 # organisation's style, so the demo confirms it first, as an administrator
@@ -41,7 +47,13 @@ occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
 add_user() { # uid, display name, team
     OC_PASS="$password" occ user:add --password-from-env --display-name "$2" --group "$3" "$1"
     occ user:setting "$1" settings email "$1@officeeu.demo.example"
+    # Euro-Office opens a document in the account's language, and its spellcheck
+    # follows it: Dutch accounts, so Dutch documents are not checked as English (US).
+    occ user:setting "$1" core lang nl
+    occ user:setting "$1" core locale nl_NL
 }
+occ user:setting admin core lang nl
+occ user:setting admin core locale nl_NL
 occ group:add klantsucces --display-name "Team klantsucces"
 occ group:add financien --display-name "Team financiën"
 add_user youssef.achahbar "Youssef Achahbar" klantsucces
