@@ -21,6 +21,8 @@
 #                                            compdiff against the boards; with
 #                                            --style (or STYLE=<set>) the boards
 #                                            of the style the demo wears
+#   ./demo infra up|down|status|logs        the Euro-Office and GreenMail all
+#                                            demos share, see base/shared/README.md
 #   ./demo movie <name> [--lang <code>] [--no-reset] [--cut-only] [--no-tighten]
 #                                            reset the demo, record the movie in
 #                                            movies/<name> and cut it to
@@ -297,11 +299,35 @@ check_portals() {
     return $failed
 }
 
+# The shared infrastructure (base/shared): one Euro-Office, one GreenMail, on
+# the external network workspace-demo-shared. `up` is idempotent: it creates
+# the network and the JWT secret only when they are missing.
+infra_dc() { docker compose --project-directory base/shared -f base/shared/compose.yaml --env-file base/shared/.env "$@"; }
+infra_up() {
+    docker network inspect workspace-demo-shared > /dev/null 2>&1 \
+        || docker network create workspace-demo-shared > /dev/null
+    if [ ! -s base/shared/.env ] || ! grep -q '^OFFICE_JWT_SECRET=' base/shared/.env; then
+        umask 077
+        echo "OFFICE_JWT_SECRET=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" >> base/shared/.env
+    fi
+    infra_dc up -d "$@"
+}
+
 cmd=${1:-}
 [ -n "$cmd" ] || usage
 shift
 case "$cmd" in
 help|-h|--help) usage 0 ;;
+infra)
+    sub=${1:-status}; shift || true
+    case "$sub" in
+    up) infra_up "$@" ;;
+    down) [ -s base/shared/.env ] && infra_dc down "$@" ;;
+    status) [ -s base/shared/.env ] && infra_dc ps || echo "The shared infra is not set up; run ./demo infra up." ;;
+    logs) infra_dc logs -f "$@" ;;
+    *) echo "Unknown: ./demo infra $sub (up, down, status, logs)" >&2; exit 2 ;;
+    esac
+    exit 0 ;;
 status)
     if [ -n "${1:-}" ]; then
         demo=$1; need_demo "$demo"; dc --profile '*' ps
