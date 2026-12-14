@@ -14,7 +14,7 @@ Open <http://localhost:8780> and log in with password `Voorbeeldzaken-demo-2026!
 | `femke.dewit` | Femke de Wit, Woo | the Woo requests, Esther van Dam's among them |
 | `hans.koster` | Hans Koster, team lead | Mijn team with his sign-offs (Te paraferen) |
 
-MijnOverheid (voorbeeld), the citizens' portal, is at <http://localhost:8780/index.php/apps/portaliq/site?portal=mijnoverheid-voorbeeld>; sign in as Esther van Dam with one click and follow her Woo request. Keycloak runs on <http://localhost:8782>, Euro-Office on <http://localhost:8781> with `--with office`.
+MijnOverheid (voorbeeld), the citizens' portal, is at <http://localhost:8780/index.php/apps/portaliq/site?portal=mijnoverheid-voorbeeld>; sign in as Esther van Dam with one click and follow her Woo request. Keycloak runs on <http://localhost:8782>, the shared Euro-Office on <http://localhost:8090> with `--with office` (see base/shared).
 
 ## What is in it
 

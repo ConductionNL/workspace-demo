@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# The infrastructure every demo shares: ONE Euro-Office document server and
+# ONE GreenMail, on the external network workspace-demo-shared. A demo's
+# Nextcloud joins that network under the alias <demo>-nextcloud and reaches
+# them as `euro-office` and `mail`. Start it with `./demo infra up`; the JWT
+# secret lives in base/shared/.env, which `./demo infra up` generates once and
+# git ignores.
+name: workspace-demo-shared
+
+services:
+  # Euro-Office, the office suite of Nextcloud and IONOS. The browser opens
+  # it on http://localhost:${SHARED_OFFICE_PORT:-8090}/; Nextcloud talks to it
+  # as http://euro-office/.
+  euro-office:
+    image: ghcr.io/euro-office/documentserver:${OFFICE_TAG:-v9.3.8}
+    restart: unless-stopped
+    ports:
+      - "${SHARED_OFFICE_PORT:-8090}:80"
+    environment:
+      JWT_ENABLED: "true"
+      JWT_SECRET: ${OFFICE_JWT_SECRET:?run ./demo infra up, it writes base/shared/.env}
+      ALLOW_PRIVATE_IP_ADDRESS: "true"
+      EXAMPLE_ENABLED: "false"
+    volumes:
+      - office-data:/var/lib/euro-office/documentserver
+      - office-runtime:/var/www/euro-office/Data
+      - office-logs:/var/log/euro-office/documentserver
+      - office-db:/var/lib/postgresql
+    # Let the document server save open documents before it stops.
+    stop_signal: SIGTERM
+    stop_grace_period: 60s
+    mem_limit: 4g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost/healthcheck | grep -q true"]
+      interval: 30s
+      start_period: 180s
+      start_interval: 2s
+    networks:
+      shared:
+        aliases: [euro-office]
+
+  # GreenMail for every demo (base/mail). Each demo has its own mail domain
+  # (<demo>.demo.example), so inboxes stay apart. Mailboxes to preload go in
+  # base/shared/mail/<address>/<folder>/*.eml; the demos add theirs there.
+  mail:
+    extends: {file: ../mail/compose.yaml, service: mail}
+    volumes:
+      - ${SHARED_MAILBOXES:-./mail}:/demo-mail/mailboxes:ro
+    ports:
+      # GreenMail's API and web page, for the smoke tests and for a look.
+      - "${SHARED_MAIL_API_PORT:-8091}:8080"
+    environment:
+      JAVA_OPTS: -Djava.net.preferIPv4Stack=true -Xms16m -Xmx256m -Dgreenmail.api.port=8080 -Dgreenmail.api.hostname=0.0.0.0
+    networks:
+      shared:
+        aliases: [mail]
+
+volumes:
+  office-data:
+  office-runtime:
+  office-logs:
+  office-db:
+
+networks:
+  shared:
+    name: workspace-demo-shared
+    external: true

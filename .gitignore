@@ -2,3 +2,4 @@
 demos/*/.env
 out/
 node_modules/
+base/shared/.env
