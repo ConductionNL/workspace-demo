@@ -15,7 +15,7 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-for app in thematiq openregister launchpad pipelinq portaliq dashboard; do
+for app in thematiq openregister launchpad pipelinq portaliq stackiq dashboard; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
@@ -58,6 +58,30 @@ OC_PASS="$password" occ openregister:example-set:install conduction \
     --adopt noor --adopt jules --adopt sam --adopt fenna --password-from-env --daily
 # One cron run fills what the apps derive from the set.
 setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
+
+# The widget Omgevingen met storing (board conduction/LpToday) lists the client
+# environments whose current stackiq check is failed or warning. stackiq's part
+# of the set has every check ok, so the seed turns one into a warning: last
+# night's back-up of Gemeente Zuiddrecht. Through OpenRegister's API, as an
+# administrator, on a web server that lives for this step only.
+setpriv --reuid=www-data --regid=www-data --init-groups php -S 127.0.0.1:8099 -t /usr/src/nextcloud >/tmp/php-server.log 2>&1 &
+server=$!
+base=http://127.0.0.1:8099/index.php/apps/openregister/api/objects/stackiq/environmentCheck
+api() { curl -sS --fail-with-body -u admin:admin -H 'OCS-APIRequest: true' -H 'Content-Type: application/json' "$@"; }
+tries=0
+until curl -fs http://127.0.0.1:8099/status.php >/dev/null; do
+    tries=$((tries + 1)); [ "$tries" -lt 30 ] || { cat /tmp/php-server.log >&2; exit 1; }; sleep 1
+done
+check=$(api "$base?service=backup&_extend%5B%5D=environment&_limit=50" | php -r '
+foreach (json_decode(stream_get_contents(STDIN), true)["results"] ?? [] as $row) {
+    if (($row["environment"]["host"] ?? "") === "zuiddrecht.conduction.cloud") { echo $row["id"] ?? $row["@self"]["id"]; exit; }
+}')
+if [ -z "$check" ]; then
+    echo "No back-up check of zuiddrecht.conduction.cloud in stackiq; the widget Omgevingen met storing would stay empty." >&2
+    kill "$server"; exit 1
+fi
+api -X PATCH "$base/$check" -d '{"state": "warning", "text": "Back-up van vannacht duurde langer dan verwacht"}' >/dev/null
+kill "$server"; wait "$server" 2>/dev/null || true
 
 # The day of the services team: today's appointments in each person's calendar
 # and their to-dos in the VTODO calendar "taken", the two things the start page
