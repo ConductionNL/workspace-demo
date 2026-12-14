@@ -25,6 +25,12 @@ occ background:cron
 occ config:system:set default_language --value=nl
 occ config:system:set default_locale --value=nl_NL
 occ config:system:set defaultapp --value=files
+# A new account starts with an empty home, not with Nextcloud's sample files
+# (Readme.md, Nextcloud intro.mp4, Documents, Photos, ...), so Files shows only
+# the office's own content. Set before the accounts are made: a home folder is
+# filled once, at the first sign-in or user:add.
+occ config:system:set skeletondirectory --value=''
+occ config:system:set templatedirectory --value=''
 
 # The officeeu house style; --sync-core does not set the name. It is another
 # organisation's style, so the demo confirms it first, as an administrator
