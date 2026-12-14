@@ -23,3 +23,9 @@ occ group:list | grep -q conduction-dienstverlening || fail "group Team Dienstve
 occ openregister:example-set:list | grep -q '^conduction (installed)' || fail "the conduction set is installed"; ok "the conduction set is installed"
 get "" "$base/index.php/apps/portaliq/site?portal=mijn-conduction" >/dev/null || fail "Mijn Conduction answers"; ok "Mijn Conduction answers"
 get "" "$base/index.php/apps/portaliq/site?portal=mijn-commonground" >/dev/null || fail "Mijn commonground.nu answers"; ok "Mijn commonground.nu answers"
+
+# Noor's day: her appointments and her to-dos, both read over CalDAV.
+[ "$(events_today "noor:$pw")" -ge 5 ] || fail "noor has her appointments of the day"; ok "noor has her appointments of the day"
+get "noor:$pw" -X REPORT -H 'Depth: 1' -H 'Content-Type: application/xml' \
+    --data '<?xml version="1.0"?><c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VTODO"/></c:comp-filter></c:filter></c:calendar-query>' \
+    "$base/remote.php/dav/calendars/noor/taken/" | grep -q 'Draaiboek upgrade Zuiddrecht aanpassen' || fail "noor has her to-dos"; ok "noor has her to-dos"

@@ -1,0 +1,49 @@
+{
+	"timezone": "Europe/Amsterdam",
+	"calendarName": "Persoonlijk",
+	"calendars": {"taken": "Taken"},
+	"events": {
+		"noor": [
+			{"day": 0, "start": "09:00", "end": "09:15", "title": "Standup dienstverlening", "location": "Talk"},
+			{"day": 0, "start": "10:30", "end": "11:00", "title": "Belafspraak Gemeente Delft: SSO-koppeling", "location": "Telefoon"},
+			{"day": 0, "start": "11:00", "end": "12:00", "title": "Kwartaalgesprek Gemeente Zuiddrecht", "location": "Stadhuis Zuiddrecht"},
+			{"day": 0, "start": "14:00", "end": "16:00", "title": "Installatie Dossiq bij Gemeente Zuiddrecht", "location": "Stadhuis Zuiddrecht"},
+			{"day": 0, "start": "16:00", "end": "16:30", "title": "Weekafsluiting team", "location": "Talk"}
+		],
+		"jules": [
+			{"day": 0, "start": "09:00", "end": "09:15", "title": "Standup dienstverlening", "location": "Talk"},
+			{"day": 0, "start": "13:30", "end": "14:30", "title": "Intake Veldhuis Engineering", "location": "Talk"},
+			{"day": 1, "start": "10:00", "end": "11:00", "title": "Demo Pipelinq voor Gemeente Noorderwaard", "location": "Talk"}
+		],
+		"sam": [
+			{"day": 0, "start": "09:00", "end": "09:15", "title": "Standup dienstverlening", "location": "Talk"},
+			{"day": 0, "start": "15:00", "end": "16:00", "title": "Reviewsessie releasebranch", "location": "Talk"}
+		],
+		"fenna": [
+			{"day": 0, "start": "09:00", "end": "09:15", "title": "Standup dienstverlening", "location": "Talk"},
+			{"day": 0, "start": "13:00", "end": "14:00", "title": "Onboarding nieuwe klantcontacten", "location": "Talk"},
+			{"day": 2, "start": "09:30", "end": "10:30", "title": "Overleg servicelevels", "location": "Talk"}
+		]
+	},
+	"todos": {
+		"noor": [
+			{"day": 0, "time": "12:00", "title": "Draaiboek upgrade Zuiddrecht aanpassen"},
+			{"day": 0, "time": "17:00", "title": "Antwoord op T-2026-0871 nalezen"},
+			{"day": 1, "time": "17:00", "title": "Offerte Decidiq voorbereiden", "status": "IN-PROCESS"},
+			{"day": 3, "time": "17:00", "title": "Kwartaalgesprek Delft inplannen"},
+			{"day": -1, "time": "17:00", "title": "Releasenotes 2026.12 naar klanten", "status": "COMPLETED"}
+		],
+		"jules": [
+			{"day": 0, "time": "16:00", "title": "Verslag intake Veldhuis Engineering uitwerken"},
+			{"day": 2, "time": "17:00", "title": "Demo-omgeving Noorderwaard klaarzetten", "status": "IN-PROCESS"}
+		],
+		"sam": [
+			{"day": 1, "time": "17:00", "title": "Releasebranch 2026.12 controleren"},
+			{"day": -1, "time": "17:00", "title": "Back-ups van de testomgeving nalopen", "status": "COMPLETED"}
+		],
+		"fenna": [
+			{"day": 0, "time": "17:00", "title": "Welkomstmail nieuwe klantcontacten versturen"},
+			{"day": 4, "time": "17:00", "title": "Servicelevelrapport november opstellen", "status": "IN-PROCESS"}
+		]
+	}
+}
