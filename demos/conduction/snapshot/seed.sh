@@ -73,6 +73,15 @@ for uid in fatima.elidrissi bram.koster sanne.devries.nw; do
     fi
 done
 
+# Each client gets its portal account before its first sign-in: the Nextcloud
+# way in only admits an existing account, and the client portals have no
+# registration group. The address is stored verified because the example set
+# made these accounts with their contacts' addresses; in a real tenant the
+# operator vouches for it, as a user's own address is no proof by itself.
+occ portaliq:account:provision --portal mijn-conduction --uid fatima.elidrissi --verified-email
+occ portaliq:account:provision --portal mijn-conduction --uid bram.koster --verified-email
+occ portaliq:account:provision --portal mijn-commonground --uid sanne.devries.nw --verified-email
+
 # The top bar's tabs are per person: the services team's own apps.
 while read -r uid; do
     occ user:setting "$uid" thematiq menu.pinned '["launchpad","pipelinq","portaliq"]'
