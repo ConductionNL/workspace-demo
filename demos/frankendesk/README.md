@@ -32,7 +32,7 @@ Five more parts run when you ask for them, each a Compose profile:
 
 | Part | `--with` | Port | What it does | Where it comes from |
 |---|---|---|---|---|
-| [Euro-Office](https://github.com/Euro-Office) | `office` | 8701 | Opens documents from Files in the browser | Nextcloud and IONOS. openDesk and MijnBureau use Collabora Online in this slot. |
+| [Euro-Office](https://github.com/Euro-Office) | `office` | 8090 (shared, base/shared) | Opens documents from Files in the browser | Nextcloud and IONOS. openDesk and MijnBureau use Collabora Online in this slot. |
 | [OpenProject](https://www.openproject.org) | `projects` | 8703 | Projects, tasks and planning | openDesk |
 | [XWiki](https://www.xwiki.org) | `wiki` | 8704 | Knowledge and the handbook | openDesk |
 | [Element](https://element.io) and [Synapse](https://github.com/element-hq/synapse) | `chat` | 8705, 8706 | Chat over Matrix | openDesk, MijnBureau |
@@ -80,7 +80,7 @@ Copy `demos/frankendesk/.env.example` to `demos/frankendesk/.env`. The settings 
 | Setting | Default | Meaning |
 |---|---|---|
 | `PORT` | `8700` | Port of Nextcloud |
-| `OFFICE_PORT` | `8701` | Port of Euro-Office |
+| `SHARED_OFFICE_PORT` | `8090` | Port of the shared Euro-Office (base/shared), for all demos |
 | `KEYCLOAK_PORT` | `8702` | Port of Keycloak |
 | `ADMIN_PASSWORD` | `admin` | Password of the administrator |
 | `DEMO_PASSWORD` | empty | Another password for the demo users |

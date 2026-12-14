@@ -68,6 +68,10 @@ The other demos start the same way:
 ./demo up public-body                                                 # http://localhost:8750, sanne.verhoeven
 ```
 
+### Shared office
+
+All demos share ONE Euro-Office document server, in `base/shared` (`./demo infra up|down|status|logs`). `--with office` starts it if it is not running yet. Before this, kvk, ministry, zuiddrecht and frankendesk each ran their own, at about 2 to 4 GB of memory each. Four demos with the office now need one of them, not four. The browser opens it on <http://localhost:8090>. See [base/shared/README.md](base/shared/README.md).
+
 Each demo starts in English and in its own house style. [Language and house style](#language-and-house-style) shows how to change both.
 
 Stop and start over:
