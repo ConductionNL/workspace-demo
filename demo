@@ -442,6 +442,15 @@ up|reset)
     if grep -q 'always on for this one' "demos/$demo/compose.yaml"; then
         office=yes
     fi
+    # The shared secret goes in before the first compose call: a demo that
+    # requires it fails to interpolate even for `config --profiles`.
+    if [ "$office" = yes ] && { [ ! -s base/shared/.env ] || ! grep -q '^OFFICE_JWT_SECRET=' base/shared/.env; }; then
+        infra_up euro-office
+    fi
+    if [ -s base/shared/.env ]; then
+        OFFICE_JWT_SECRET=$(sed -n 's/^OFFICE_JWT_SECRET=//p' base/shared/.env)
+        export OFFICE_JWT_SECRET
+    fi
     available=$(dc config --profiles | tr '\n' ' ')
     profiles=()
     for profile in ${with//,/ }; do

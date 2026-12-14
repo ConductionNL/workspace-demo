@@ -26,7 +26,11 @@ occ config:system:set default_language --value=nl
 occ config:system:set default_locale --value=nl_NL
 occ config:system:set defaultapp --value=files
 
-# The officeeu house style; --sync-core does not set the name.
+# The officeeu house style; --sync-core does not set the name. It is another
+# organisation's style, so the demo confirms it first, as an administrator
+# does on Thematiq's admin page (./demo style --confirm does the same).
+occ config:app:set thematiq restricted_set_confirmations \
+    --value="{\"officeeu\":{\"uid\":\"admin\",\"at\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}}"
 occ thematiq:theme:set officeeu --sync-core
 occ theming:config name "Office EU"
 occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
