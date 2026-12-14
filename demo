@@ -438,6 +438,10 @@ up|reset)
         docker network inspect workspace-demo-shared > /dev/null 2>&1 \
             || docker network create workspace-demo-shared > /dev/null
     fi
+    # An office suite demo (officeeu) has the office always on.
+    if grep -q 'always on for this one' "demos/$demo/compose.yaml"; then
+        office=yes
+    fi
     available=$(dc config --profiles | tr '\n' ' ')
     profiles=()
     for profile in ${with//,/ }; do
