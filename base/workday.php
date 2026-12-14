@@ -16,6 +16,11 @@
 //    "events": {"<uid>": [{"day": 0, "start": "09:00", "end": "09:15",
 //                          "title": "...", "location": "...", "description": "...",
 //                          "calendar": "<uri>"}]}}
+//    "todos": {"<uid>": [{"day": 0, "time": "17:00", "title": "...", "status": "NEEDS-ACTION|IN-PROCESS|COMPLETED",
+//                         "description": "...", "calendar": "<uri>"}]}}
+// A to-do goes into a calendar that holds to-dos only (created with the
+// component set VTODO; "personal" refuses them), due "day" days from the
+// snapshot, at "time" (default 17:00).
 // An event goes into the person's calendar "calendar" (default "personal", named
 // "calendarName"); another uri is created with its name from "calendars".
 // "day" counts from the day of the snapshot; the first start moves every
@@ -24,6 +29,7 @@
 require '/usr/src/nextcloud/lib/base.php';
 
 use OCA\DAV\CalDAV\CalDavBackend;
+use Sabre\CalDAV\Xml\Property\SupportedCalendarComponentSet;
 use Sabre\VObject\Component\VCalendar;
 use Sabre\VObject\Reader;
 
@@ -45,10 +51,14 @@ function people(): array {
  * The id of the person's calendar at $uri, created with $name when missing, and
  * emptied of the demo's earlier events and Nextcloud's example event.
  */
-function calendarOf(CalDavBackend $caldav, string $principal, string $uri, string $name): int {
+function calendarOf(CalDavBackend $caldav, string $principal, string $uri, string $name, ?string $component = null): int {
 	$calendar = $caldav->getCalendarByUri($principal, $uri);
+	$properties = ['{DAV:}displayname' => $name];
+	if ($component !== null) {
+		$properties['{urn:ietf:params:xml:ns:caldav}supported-calendar-component-set'] = new SupportedCalendarComponentSet([$component]);
+	}
 	$id = $calendar === null
-		? $caldav->createCalendar($principal, $uri, ['{DAV:}displayname' => $name])
+		? $caldav->createCalendar($principal, $uri, $properties)
 		: (int)$calendar['id'];
 	// Nextcloud's example event sits a week after the snapshot; it is not part of the story.
 	foreach ($caldav->getCalendarObjects($id) as $object) {
@@ -95,6 +105,39 @@ function seed(string $file): void {
 		echo count($events) . " events in the calendars of $uid.\n";
 	}
 
+	foreach ($spec['todos'] ?? [] as $uid => $todos) {
+		$principal = "principals/users/$uid";
+		$ids = [];
+		foreach ($todos as $n => $todo) {
+			$uri = (string)($todo['calendar'] ?? 'taken');
+			if (isset($ids[$uri]) === false) {
+				$ids[$uri] = calendarOf($caldav, $principal, $uri, (string)($spec['calendars'][$uri] ?? $uri), 'VTODO');
+			}
+			$day = $today->modify(sprintf('%+d days', (int)$todo['day']));
+			$due = $day->modify((string)($todo['time'] ?? '17:00'));
+			$status = (string)($todo['status'] ?? 'NEEDS-ACTION');
+			$vcalendar = new VCalendar(['PRODID' => '-//Conduction//workspace-demo//EN']);
+			$vtodo = $vcalendar->add('VTODO', [
+				'UID' => UID_PREFIX . "$uid-todo-$n",
+				'SUMMARY' => $todo['title'],
+				'DUE' => $due,
+				'STATUS' => $status,
+			]);
+			if ($status === 'COMPLETED') {
+				$vtodo->add('PERCENT-COMPLETE', '100');
+				$vtodo->add('COMPLETED', $due->modify('-1 day')->setTimezone(new DateTimeZone('UTC')));
+			} elseif ($status === 'IN-PROCESS') {
+				$vtodo->add('PERCENT-COMPLETE', '40');
+			}
+			if (($todo['description'] ?? '') !== '') {
+				$vtodo->add('DESCRIPTION', $todo['description']);
+			}
+			$vtodo->add(BAKED, $today->format('Y-m-d'));
+			$caldav->createCalendarObject($ids[$uri], UID_PREFIX . "$uid-todo-$n.ics", $vcalendar->serialize());
+		}
+		echo count($todos) . " to-dos in the calendars of $uid.\n";
+	}
+
 	// The weather widget reads the viewer's location from the weather_status app.
 	if (isset($spec['weather'])) {
 		$config = \OCP\Server::get(\OCP\Config\IUserConfig::class);
@@ -110,7 +153,7 @@ function seed(string $file): void {
 	}
 }
 
-/** Moves the demo's events by the days between the snapshot and today. */
+/** Moves the demo's events and to-dos by the days between the snapshot and today. */
 function moveEvents(): void {
 	$db = \OCP\Server::get(\OCP\IDBConnection::class);
 	$caldav = \OCP\Server::get(CalDavBackend::class);
@@ -126,23 +169,27 @@ function moveEvents(): void {
 			continue;
 		}
 		$vcalendar = Reader::read($object['calendardata']);
-		$vevent = $vcalendar->VEVENT;
-		$zone = $vevent->DTSTART->getDateTime()->getTimezone();
-		$baked = new DateTimeImmutable((string)$vevent->{BAKED}, $zone);
+		$item = $vcalendar->VEVENT ?? $vcalendar->VTODO;
+		if ($item === null) {
+			continue;
+		}
+		$properties = isset($item->DTSTART) ? ['DTSTART', 'DTEND'] : ['DUE'];
+		$zone = $item->{$properties[0]}->getDateTime()->getTimezone();
+		$baked = new DateTimeImmutable((string)$item->{BAKED}, $zone);
 		$today = new DateTimeImmutable('today', $zone);
 		$days = (int)$baked->diff($today)->format('%r%a');
 		if ($days === 0) {
 			continue;
 		}
-		foreach (['DTSTART', 'DTEND'] as $property) {
-			$vevent->$property->setDateTime($vevent->$property->getDateTime()->modify("$days days"));
+		foreach (array_merge($properties, isset($item->COMPLETED) ? ['COMPLETED'] : []) as $property) {
+			$item->$property->setDateTime($item->$property->getDateTime()->modify("$days days"));
 		}
-		$vevent->{BAKED} = $today->format('Y-m-d');
+		$item->{BAKED} = $today->format('Y-m-d');
 		$caldav->updateCalendarObject($row['calendarid'], $row['uri'], $vcalendar->serialize());
 		$moved++;
 	}
 	if ($moved > 0) {
-		echo "$moved calendar events moved $days days.\n";
+		echo "$moved calendar items moved $days days.\n";
 	}
 }
 

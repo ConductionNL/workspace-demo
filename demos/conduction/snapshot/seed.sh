@@ -59,6 +59,12 @@ OC_PASS="$password" occ openregister:example-set:install conduction \
 # One cron run fills what the apps derive from the set.
 setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
 
+# The day of the services team: today's appointments in each person's calendar
+# and their to-dos in the VTODO calendar "taken", the two things the start page
+# reads over CalDAV (base/workday.php). The first start moves them to the day
+# the demo starts, so "today" is always the day it is viewed.
+setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json
+
 # The start page of Team Dienstverlening.
 occ launchpad:template:install conduction --group conduction-dienstverlening
 
