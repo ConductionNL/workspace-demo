@@ -47,7 +47,13 @@ occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
 add_user() { # uid, display name, team
     OC_PASS="$password" occ user:add --password-from-env --display-name "$2" --group "$3" "$1"
     occ user:setting "$1" settings email "$1@officeeu.demo.example"
+    # Euro-Office opens a document in the account's language, and its spellcheck
+    # follows it: Dutch accounts, so Dutch documents are not checked as English (US).
+    occ user:setting "$1" core lang nl
+    occ user:setting "$1" core locale nl_NL
 }
+occ user:setting admin core lang nl
+occ user:setting admin core locale nl_NL
 occ group:add klantsucces --display-name "Team klantsucces"
 occ group:add financien --display-name "Team financiën"
 add_user youssef.achahbar "Youssef Achahbar" klantsucces
