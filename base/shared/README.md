@@ -24,4 +24,4 @@ The demo's Nextcloud joins `workspace-demo-shared` with the alias `<demo>-nextcl
 | StorageUrl | `http://<demo>-nextcloud/` (from the document server) |
 | jwt_secret | `OFFICE_JWT_SECRET` from `base/shared/.env` |
 
-Status: the shared project and `./demo infra` are in place. The demos that run their own office or mail container (kvk, ministry, frankendesk, zuiddrecht, and every demo with a `mail` service) still have to be moved onto it. See the branch history.
+Status: kvk, ministry, zuiddrecht and frankendesk use the shared Euro-Office. Their own `office` service is gone, and `./demo up <demo> --with office` starts the shared one. A demo that uses it always joins the shared network, so `./demo up` creates the network first. Mail has not moved yet: every demo still runs its own GreenMail with its own mailboxes. The shared GreenMail is ready for the move, which needs a mail domain per demo (`<demo>.demo.example`) and its mailboxes in `base/shared/mail`.

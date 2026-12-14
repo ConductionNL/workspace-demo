@@ -302,6 +302,8 @@ check_portals() {
 # The shared infrastructure (base/shared): one Euro-Office, one GreenMail, on
 # the external network workspace-demo-shared. `up` is idempotent: it creates
 # the network and the JWT secret only when they are missing.
+# Whether the demo's Nextcloud uses the shared Euro-Office (base/shared).
+uses_shared_office() { grep -q 'OFFICE_INTERNAL_URL: http://euro-office/' "demos/$demo/compose.yaml"; }
 infra_dc() { docker compose --project-directory base/shared -f base/shared/compose.yaml --env-file base/shared/.env "$@"; }
 infra_up() {
     docker network inspect workspace-demo-shared > /dev/null 2>&1 \
@@ -429,11 +431,21 @@ up|reset)
         *) echo "Unknown option $1" >&2; usage ;;
         esac
     done
+    # A demo whose Nextcloud joins the shared network needs that network, even
+    # without the office; --with office also starts the shared Euro-Office.
+    office=no
+    if uses_shared_office; then
+        docker network inspect workspace-demo-shared > /dev/null 2>&1 \
+            || docker network create workspace-demo-shared > /dev/null
+    fi
     available=$(dc config --profiles | tr '\n' ' ')
     profiles=()
     for profile in ${with//,/ }; do
         if [ "$profile" = all ]; then
             for p in $available; do profiles+=(--profile "$p"); done
+            uses_shared_office && office=yes
+        elif [ "$profile" = office ] && uses_shared_office; then
+            office=yes
         elif [[ " $available " == *" $profile "* ]]; then
             profiles+=(--profile "$profile")
         else
@@ -448,6 +460,13 @@ up|reset)
     fi
     if [ "$cmd" = reset ]; then
         dc --profile '*' down
+    fi
+    if [ "$office" = yes ]; then
+        infra_up euro-office
+    fi
+    if [ -s base/shared/.env ]; then
+        OFFICE_JWT_SECRET=$(sed -n 's/^OFFICE_JWT_SECRET=//p' base/shared/.env)
+        export OFFICE_JWT_SECRET
     fi
     if ! dc "${profiles[@]}" up -d "${wait[@]}"; then
         echo "The demo did not start. When its images are not on this machine or on ghcr.io yet, build them first: ./demo build $demo" >&2
