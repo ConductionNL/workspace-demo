@@ -71,12 +71,19 @@ occ launchpad:template:install conduction --group conduction-dienstverlening
 # The portals link a client's account to their pipelinq contact by verified
 # e-mail (the sites' clientLink). Stop here when a client account lacks the
 # address its contact carries, rather than ship a portal that shows nothing.
-for uid in fatima.elidrissi bram.koster sanne.devries.nw; do
+# The client portals have no registration group, so each client gets their
+# portal account here, before the first sign-in: the seed is the operator and
+# vouches for the address the example set gave the account (portaliq
+# client-portal-provisioned-accounts, REQ-NCL-009/010).
+for client in fatima.elidrissi:mijn-conduction bram.koster:mijn-conduction sanne.devries.nw:mijn-commonground; do
+    uid=${client%%:*}
+    portal=${client#*:}
     email=$(occ user:info "$uid" --output=json | php -r 'echo json_decode(stream_get_contents(STDIN), true)["email"] ?? "";')
     if [ -z "$email" ]; then
         echo "Client account $uid has no e-mail address; its portal cannot link it to its pipelinq contact." >&2
         exit 1
     fi
+    occ portaliq:account:provision "$portal" "$uid" --audience client --email "$email" --verified-email
 done
 
 # The top bar's tabs are per person: the services team's own apps.
