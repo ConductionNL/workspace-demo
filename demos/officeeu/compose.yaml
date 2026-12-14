@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Office EU: ./demo up officeeu, then open http://localhost:8820. Euro-Office
+# runs next to it on :8821 and is always on: this demo is an office suite.
+# Settings go in demos/officeeu/.env. No image is published yet: ./demo build
+# officeeu builds it on this machine and tags it local.
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down officeeu` throws it away and the next
+# `up` starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-officeeu-db:${TAG:-local}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-officeeu:${TAG:-local}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8820}:80"
+    environment:
+      # Euro-Office reaches Nextcloud by its service name.
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8820}}
+      SNAPSHOT_LANGUAGE: en
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
+      OFFICE_URL: ${OFFICE_URL:-http://localhost:${OFFICE_PORT:-8821}/}
+      # One secret for both sides. ./demo up writes a random one into
+      # demos/officeeu/.env when it is not there yet (TODO: see README).
+      OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:?set OFFICE_JWT_SECRET in demos/officeeu/.env}
+
+  clamav:
+    extends: {file: ../../base/compose.yaml, service: clamav}
+
+  # Euro-Office, the office suite of Nextcloud and IONOS. Documents in Files
+  # open in its editor in the browser. Not a profile: always on.
+  office:
+    image: ghcr.io/euro-office/documentserver:${OFFICE_TAG:-v9.3.8}
+    restart: unless-stopped
+    ports:
+      - "${OFFICE_PORT:-8821}:80"
+    environment:
+      JWT_ENABLED: "true"
+      JWT_SECRET: ${OFFICE_JWT_SECRET:?set OFFICE_JWT_SECRET in demos/officeeu/.env}
+      ALLOW_PRIVATE_IP_ADDRESS: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost/healthcheck | grep -q true"]
+      interval: 30s
+      start_period: 180s
+      start_interval: 2s
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}
