@@ -1,6 +1,8 @@
 # Office EU
 
-An Office EU workspace: Nextcloud in the officeeu house style, with Files as the start app and the Euro-Office suite always on. It is the office suite demo.
+Office EU hosts Nextcloud for small businesses and single users. This demo is the environment its customers work in: Nextcloud in the officeeu house style, with Files as the start app and the Euro-Office suite always on. It is the office suite demo.
+
+*Office EU host Nextcloud voor het mkb en voor particulieren. Deze demo is de omgeving waarin hun klanten werken: Files is de startapp en Euro-Office staat altijd aan.*
 
 ```bash
 ./demo up officeeu        # http://localhost:8820, also starts the shared Euro-Office
@@ -9,25 +11,51 @@ An Office EU workspace: Nextcloud in the officeeu house style, with Files as the
 
 Euro-Office is the one all demos share (`base/shared`, <http://localhost:8090>), and `./demo up officeeu` starts it. Documents in Files open in its editor in the browser.
 
+## Start page
+
+After sign-in each customer lands on its own start page in Launchpad, after board officeeu/LpWorkspace: **Thuis** for the Peeters household, **Vandaag bij Lindt** for the office. It has tiles for a new document, spreadsheet or presentation, your files, shared with me, favourites, recent work and the calendar. Launchpad's `officeeu-boards` seed builds it (launchpad#4398). An image whose Launchpad lacks that seed keeps Files as the start app.
+
 ## People
 
-Every account has the password `OfficeEU-demo-2026!`, which is public. Mail addresses use the demo's own domain, `officeeu.demo.example`.
+Every account has the password `OfficeEU-demo-2026!`, which is public. Mail addresses use the demo's own domain, `officeeu.demo.example`. All people and companies are made up.
 
-| Login | Name | Team |
+There are two example customers on the one server. Each customer has a group of its own, and sharing stays inside a customer's groups, so the customers do not find each other. The `admin` account is Office EU's own: the operator view.
+
+**A single user: Anouk Peeters, zelfstandig fotograaf in Utrecht.** Her partner Joris is on the same household subscription.
+
+| Login | Name | Group |
 |---|---|---|
-| `youssef.achahbar` | Youssef Achahbar | Team klantsucces (owns the project folder) |
-| `lena.bakker` | Lena Bakker | Team klantsucces |
-| `sanne.devries` | Sanne de Vries | Team klantsucces |
-| `milan.kovac` | Milan Kovač | Team financiën |
-| `eva.horvath` | Eva Horváth | Team financiën, administrator |
+| `anouk.peeters` | Anouk Peeters | Huishouden Peeters |
+| `joris.peeters` | Joris Peeters | Huishouden Peeters |
+
+**A small business: Architectenbureau Lindt**, five people in two teams. Eva Horváth manages the office's accounts as group admin of its groups, not as administrator of the server.
+
+| Login | Name | Groups |
+|---|---|---|
+| `youssef.achahbar` | Youssef Achahbar | Architectenbureau Lindt, Team klantsucces (owns the project folders) |
+| `lena.bakker` | Lena Bakker | Architectenbureau Lindt, Team klantsucces |
+| `sanne.devries` | Sanne de Vries | Architectenbureau Lindt, Team klantsucces |
+| `milan.kovac` | Milan Kovač | Architectenbureau Lindt, Team financiën |
+| `eva.horvath` | Eva Horváth | Architectenbureau Lindt, Team financiën, group admin |
 
 ## Files
 
-Youssef's project folder **Architectenbureau Lindt** holds what the officeeu Files boards draw (FilesList, FilesDetails, FilesSharing):
+`snapshot/files/<login>/` is that account's home, and `snapshot/seed.sh` uploads it over WebDAV. An older copy at the same path under `snapshot/files-versions/<login>/` is uploaded first, so that file has a version history.
+
+Anouk:
+
+- Foto's: the shoot for Bakkerij Mol (starred) and a Portfolio, shared on a public link;
+- Administratie: an Offerte Bakkerij Mol (docx, with an older version), an Urenregistratie 2026 (xlsx) and a Factuur (pdf);
+- Familie, shared with Joris: a Vakantie Texel budget (xlsx) and a Boodschappenlijst (md);
+- three appointments in her calendar, two to thirteen days after the snapshot.
+
+Architectenbureau Lindt. Youssef's folder **Architectenbureau Lindt** holds the office's move to Office EU, and is what the officeeu Files boards draw (FilesList, FilesDetails, FilesSharing):
 
 - the folders 01 Offerte, 02 Contract, 03 Migratie and Tekeningen (starred);
 - a Migratieplan (docx, with an older version), a Gebruikersoverzicht (xlsx), a Kick-off presentatie (pptx), a Verwerkersovereenkomst (pdf), Notities kick-off (md) and the Logo Lindt (png).
 
-Sharing: 03 Migratie is shared with Team klantsucces, and 02 Contract and the Gebruikersoverzicht with Sanne. Lena has the whole folder, so she can edit the Migratieplan. The files are in `snapshot/files`, and `snapshot/seed.sh` uploads them over WebDAV.
+Sharing: 03 Migratie is shared with Team klantsucces, and 02 Contract and the Gebruikersoverzicht with Sanne. Lena has the whole folder, so she can edit the Migratieplan.
+
+The folder **Projecten** is shared with the whole office: 2026-031 Woonhuis Vermeer (a Programma van eisen with an older version, a Kostenraming and a Planning) and 2026-027 Kantoor Havenkwartier. Youssef's calendar has the site visit and a building meeting.
 
 The teams use ordinary shared folders, because groupfolders is not in the central image.

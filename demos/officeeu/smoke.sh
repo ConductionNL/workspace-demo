@@ -12,13 +12,23 @@ pw='OfficeEU-demo-2026!'
 enabled thematiq eurooffice
 occ config:app:get thematiq token_set | grep -qx officeeu || fail "token set officeeu"; ok "token set officeeu"
 occ config:app:get theming name | grep -qx 'Office EU' || fail "theming name"; ok "theming name"
-occ config:system:get defaultapp | grep -qx files || fail "Files is the start app"; ok "Files is the start app"
-for user in youssef.achahbar lena.bakker sanne.devries milan.kovac eva.horvath; do
+occ config:system:get defaultapp | grep -qxE "files|launchpad" || fail "Launchpad or Files is the start app"; ok "Launchpad or Files is the start app"
+for user in anouk.peeters joris.peeters youssef.achahbar lena.bakker sanne.devries milan.kovac eva.horvath; do
     get "$user:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "$user logs in"; ok "$user logs in"
 done
-occ group:list | grep -q klantsucces || fail "Team klantsucces"; ok "Team klantsucces"
+for group in peeters lindt klantsucces financien; do
+    occ group:list | grep -q "$group" || fail "group $group"; ok "group $group"
+done
 get "youssef.achahbar:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/youssef.achahbar/Architectenbureau%20Lindt/" \
     | grep -q 'Migratieplan%20Lindt.docx' || fail "the project folder Architectenbureau Lindt"; ok "the project folder Architectenbureau Lindt"
 get "lena.bakker:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/lena.bakker/" \
     | grep -q 'Architectenbureau%20Lindt' || fail "Lena sees the shared project folder"; ok "Lena sees the shared project folder"
 occ eurooffice:documentserver --check >/dev/null || fail "Euro-Office answers Nextcloud"; ok "Euro-Office answers Nextcloud"
+get "joris.peeters:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/joris.peeters/" \
+    | grep -q 'Familie' || fail "Joris sees Anouk's family folder"; ok "Joris sees Anouk's family folder"
+get "anouk.peeters:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/anouk.peeters/Administratie/" \
+    | grep -q 'Offerte%20Bakkerij%20Mol.docx' || fail "Anouk's own files"; ok "Anouk's own files"
+get "milan.kovac:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/milan.kovac/" \
+    | grep -q 'Projecten' || fail "the office's project folders reach Milan"; ok "the office's project folders reach Milan"
+get "anouk.peeters:$pw" -H 'OCS-APIRequest: true' "$base/ocs/v2.php/apps/files_sharing/api/v1/sharees?search=lena&itemType=file" \
+    | grep -q 'lena.bakker' && fail "customers do not find each other"; ok "customers do not find each other"
