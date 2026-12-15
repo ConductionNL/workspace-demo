@@ -47,8 +47,9 @@ occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
 add_user() { # uid, display name, team
     OC_PASS="$password" occ user:add --password-from-env --display-name "$2" --group "$3" "$1"
     occ user:setting "$1" settings email "$1@officeeu.demo.example"
-    # Euro-Office opens a document in the account's language, and its spellcheck
-    # follows it: Dutch accounts, so Dutch documents are not checked as English (US).
+    # Dutch accounts, so Euro-Office's menus are Dutch. Spellcheck follows the
+    # language stored in the document itself: the seeded docx and pptx files
+    # carry nl-NL as their default language for that reason.
     occ user:setting "$1" core lang nl
     occ user:setting "$1" core locale nl_NL
 }
