@@ -198,6 +198,27 @@ function moveEvents(): void {
  * address. Done at the first start, not in the snapshot: Mail encrypts the
  * password with the instance secret, which is new in every container.
  */
+/**
+ * The address a person's mailbox has on the mail server. On the shared
+ * GreenMail (base/shared) every demo has its own mail domain, given as
+ * MAIL_DOMAINS ("<from>=<to> ...", from demos/<demo>/mail-domains); the
+ * person's own address stays in their profile.
+ */
+function mailboxAddress(string $address): string {
+	$at = strrpos($address, '@');
+	if ($at === false) {
+		return $address;
+	}
+	$domain = strtolower(substr($address, $at + 1));
+	foreach (preg_split('/\s+/', trim((string)getenv('MAIL_DOMAINS'))) ?: [] as $pair) {
+		[$from, $to] = array_pad(explode('=', $pair, 2), 2, '');
+		if ($to !== '' && strtolower($from) === $domain) {
+			return substr($address, 0, $at) . '@' . $to;
+		}
+	}
+	return $address;
+}
+
 function createMailAccounts(string $host): void {
 	if (\OCP\Server::get(\OCP\App\IAppManager::class)->isEnabledForAnyone('mail') === false) {
 		return;
@@ -207,7 +228,7 @@ function createMailAccounts(string $host): void {
 	$password = (string)(getenv('MAIL_PASSWORD') ?: 'demo');
 	$created = 0;
 	foreach (people() as $uid => $user) {
-		$address = (string)$user->getEMailAddress();
+		$address = mailboxAddress((string)$user->getEMailAddress());
 		if ($accounts->findByUserIdAndAddress($uid, $address) !== []) {
 			continue;
 		}

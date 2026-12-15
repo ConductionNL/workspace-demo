@@ -82,13 +82,9 @@ services:
       start_period: 300s
       start_interval: 2s
 
-  # GreenMail, the demo's mail server (base/mail). Every person has a mailbox
-  # at their own address; the ones in demos/zuiddrecht/mail start with mail in
-  # them. Internal only: nothing is published, and no mail goes out.
-  mail:
-    extends: {file: ../../base/mail/compose.yaml, service: mail}
-    volumes:
-      - ./mail:/demo-mail/mailboxes:ro
+  # Mail goes to the shared GreenMail (base/shared, ./demo infra up), on the
+  # mail domain zuiddrecht.demo.example (demos/zuiddrecht/mail-domains). The mailboxes
+  # stay in demos/zuiddrecht/mail. Nothing is published, and no mail goes out.
 
   clamav:
     extends: {file: ../../base/compose.yaml, service: clamav}

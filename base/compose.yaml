@@ -26,8 +26,12 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-}
       OIDC_CLIENT_ID: nextcloud
-      # GreenMail (base/mail), the demo's own mail server.
+      # GreenMail: the demo's own (base/mail), or the shared one (base/shared)
+      # for a demo with a demos/<demo>/mail-domains file. Then ./demo up passes
+      # that file as MAIL_DOMAINS, and each person's mailbox is on the demo's
+      # own mail domain (base/workday.php mailboxAddress).
       MAIL_HOST: mail
+      MAIL_DOMAINS: ${MAIL_DOMAINS:-}
     healthcheck:
       test: ["CMD-SHELL", "curl -fs http://localhost/status.php | grep -q '\"installed\":true'"]
       interval: 30s
