@@ -50,6 +50,11 @@ occ config:app:set portaliq email_link_signin --value=1
 # set adopts the first four.
 occ launchpad:demo:load --seed conduction-boards
 
+# The Issue case type of dossiq (Conduction's own bugs, wishes, questions and
+# tasks). The set loader cannot install a package, so it goes in first; the
+# conduction set then adds the twelve demo issues.
+occ dossiq:package:install conduction-issues
+
 # The cast and the client data: OpenRegister's cast (joris and the client
 # accounts fatima.elidrissi, bram.koster and sanne.devries.nw) and pipelinq's
 # clients, contacts, tickets (T-2026-0871 among them), contracts, SLA policies
