@@ -25,6 +25,10 @@ occ background:cron
 occ config:system:set default_language --value=nl
 occ config:system:set default_locale --value=nl_NL
 occ config:system:set defaultapp --value=files
+# Versions: Nextcloud's own thinning, and nothing older than 30 days. A named
+# version is never expired. thematiq's Office EU set says so under Versions
+# (board officeeu/FilesDetails).
+occ config:system:set versions_retention_obligation --value='auto, 30'
 # A new account starts with an empty home, not with Nextcloud's sample files
 # (Readme.md, Nextcloud intro.mp4, Documents, Photos, ...), so Files shows only
 # the office's own content. Set before the accounts are made: a home folder is
@@ -47,8 +51,9 @@ occ theming:config slogan "Demo-omgeving, alle gegevens zijn verzonnen"
 add_user() { # uid, display name, team
     OC_PASS="$password" occ user:add --password-from-env --display-name "$2" --group "$3" "$1"
     occ user:setting "$1" settings email "$1@officeeu.demo.example"
-    # Euro-Office opens a document in the account's language, and its spellcheck
-    # follows it: Dutch accounts, so Dutch documents are not checked as English (US).
+    # Dutch accounts, so Euro-Office's menus are Dutch. Spellcheck follows the
+    # language stored in the document itself: the seeded docx and pptx files
+    # carry nl-NL as their default language for that reason.
     occ user:setting "$1" core lang nl
     occ user:setting "$1" core locale nl_NL
 }
