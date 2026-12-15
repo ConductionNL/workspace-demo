@@ -178,7 +178,7 @@ Each demo has its own ports, so they run side by side. Change them in `demos/<de
 
 In every demo the Nextcloud administrator is `admin` with password `admin`. Each demo README lists its other users. The passwords are public: use the demos only as demos.
 
-Mail runs inside each demo and has no port of its own. Open the Mail app: every user's account is already there. The weather on the start page comes from the internet, so it needs a connection.
+Mail runs on one GreenMail that all demos share (`./demo infra up`, see [base/shared](base/shared/README.md)); each demo has its own mail domain, `<demo>.demo.example`, so inboxes stay apart. Open the Mail app: every user's account is already there. The weather on the start page comes from the internet, so it needs a connection.
 
 ## What is in it
 
@@ -261,7 +261,7 @@ The choices we made:
 
 - **One Nextcloud as the workplace.** Nextcloud is part of openDesk and MijnBureau. Launchpad, an app inside it, is the start page, where openDesk has a portal and MijnBureau has Bureaublad.
 - **Office: Euro-Office, not Collabora Online.** openDesk and MijnBureau use Collabora in this slot. La Frankendesk uses Euro-Office, the office suite of Nextcloud and IONOS.
-- **Mail: the Nextcloud Mail app on GreenMail.** openDesk ships OX App Suite, with Dovecot and Postfix behind it. MijnBureau lists La Suite's Messages. Every demo runs [GreenMail](base/mail/README.md), a small mail server, and every user has a mailbox in it with the Mail app already set up. A few mails are waiting. Mail stays inside the demo: nothing goes out.
+- **Mail: the Nextcloud Mail app on GreenMail.** openDesk ships OX App Suite, with Dovecot and Postfix behind it. MijnBureau lists La Suite's Messages. The demos share one [GreenMail](base/mail/README.md), a small mail server, instead of one each, and every user has a mailbox in it with the Mail app already set up. A few mails are waiting. Mail stays inside the demo: nothing goes out.
 - **Login: Keycloak.** MijnBureau uses Keycloak; openDesk uses Univention's Nubus for its portal and identity management.
 - **Design: thematiq.** La Frankendesk draws La Suite numérique's design language over Nextcloud with thematiq's `frankendesk` token set (built on its `lasuite` set). Zuiddrecht and KVK use their own token sets.
 

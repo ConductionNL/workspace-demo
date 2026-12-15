@@ -38,4 +38,6 @@ kvk.example=kvk.demo.example
 - `./demo up <demo>` starts the shared GreenMail and passes the file to Nextcloud as `MAIL_DOMAINS`. Each person's Mail account then signs in to `<name>@<demo>.demo.example`; their profile keeps their story address.
 - GreenMail loads mailboxes only when it starts. After adding a demo's mail, restart it: `./demo infra up --force-recreate mail`.
 
-On the shared GreenMail now: kvk, ministry, zuiddrecht and frankendesk. Still on their own GreenMail: business, education, northwind and woo (they do not join the shared network yet).
+Every demo with mail is on the shared GreenMail: business, education, frankendesk, kvk, ministry, northwind, woo and zuiddrecht. Their Nextcloud joins `workspace-demo-shared` as `<demo>-nextcloud`. `./demo check <demo>` sends a test mail through it and looks for it in the demo's own inbox (GreenMail's API on `SHARED_MAIL_API_PORT`, 8091).
+
+Not carried over: frankendesk's own GreenMail ran in `Europe/Brussels`; the shared one runs in `Europe/Amsterdam`, the same offset.
