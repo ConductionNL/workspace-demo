@@ -15,7 +15,7 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-for app in thematiq openregister launchpad pipelinq portaliq stackiq dashboard; do
+for app in thematiq openregister launchpad pipelinq portaliq stackiq dossiq dashboard; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
@@ -49,6 +49,11 @@ occ config:app:set portaliq email_link_signin --value=1
 # noor, jules, sam, fenna and daan.visser with the demo password; the example
 # set adopts the first four.
 occ launchpad:demo:load --seed conduction-boards
+
+# The Issue case type of dossiq (Conduction's own bugs, wishes, questions and
+# tasks). The set loader cannot install a package, so it goes in first; the
+# conduction set then adds the twelve demo issues.
+occ dossiq:package:install conduction-issues
 
 # The cast and the client data: OpenRegister's cast (joris and the client
 # accounts fatima.elidrissi, bram.koster and sanne.devries.nw) and pipelinq's
@@ -116,10 +121,18 @@ for client in fatima.elidrissi:mijn-conduction bram.koster:mijn-conduction sanne
     occ portaliq:account:provision "$portal" "$uid" --audience client --email "$email" --verified-email
 done
 
-# The top bar's tabs are per person: the services team's own apps.
+# The top bar's tabs are per person: the services team's own apps. Each
+# account gets the demo's language and locale too; without one, Nextcloud
+# takes the browser's language at the first sign-in.
 while read -r uid; do
     occ user:setting "$uid" thematiq menu.pinned '["launchpad","pipelinq","portaliq"]'
+    occ user:setting "$uid" core lang nl
+    occ user:setting "$uid" core locale nl_NL
 done < /snapshot/staff.txt
+for uid in fatima.elidrissi bram.koster sanne.devries.nw; do
+    occ user:setting "$uid" core lang nl
+    occ user:setting "$uid" core locale nl_NL
+done
 
 # A demo shows no donation request: pipelinq's first-open support note counts
 # as seen for every account (the per-user flag its preferences endpoint keeps,
