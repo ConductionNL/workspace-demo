@@ -80,6 +80,12 @@ if [ -z "$check" ]; then
     echo "No back-up check of zuiddrecht.conduction.cloud in stackiq; the widget Omgevingen met storing would stay empty." >&2
     kill "$server"; exit 1
 fi
+# stackiq keeps its environment schemas administrators-only until the admin
+# setting environment_staff_groups is saved (ADR-102, fails closed). Save the
+# demo's staff group, so Noor, who is not an administrator, sees the Omgevingen
+# KPIs of the dashboard. The only staff group the demo creates is Team
+# Dienstverlening. Route environment#setStaffGroups, body key `groups`.
+api -X PUT http://127.0.0.1:8099/index.php/apps/stackiq/api/settings/environment-staff-groups -d '{"groups": ["conduction-dienstverlening"]}' >/dev/null
 api -X PATCH "$base/$check" -d '{"state": "warning", "text": "Back-up van vannacht duurde langer dan verwacht"}' >/dev/null
 kill "$server"; wait "$server" 2>/dev/null || true
 
