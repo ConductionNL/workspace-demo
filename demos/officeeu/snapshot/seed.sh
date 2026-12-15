@@ -25,6 +25,10 @@ occ background:cron
 occ config:system:set default_language --value=nl
 occ config:system:set default_locale --value=nl_NL
 occ config:system:set defaultapp --value=files
+# Versions: Nextcloud's own thinning, and nothing older than 30 days. A named
+# version is never expired. thematiq's Office EU set says so under Versions
+# (board officeeu/FilesDetails).
+occ config:system:set versions_retention_obligation --value='auto, 30'
 # A new account starts with an empty home, not with Nextcloud's sample files
 # (Readme.md, Nextcloud intro.mp4, Documents, Photos, ...), so Files shows only
 # the office's own content. Set before the accounts are made: a home folder is
