@@ -1,0 +1,5 @@
+# The mail domain of this demo on the shared GreenMail (base/shared): each
+# line <from>=<to> moves the addresses of a story domain to the demo's own.
+zuiddrechtcollege.example=education.demo.example
+leerling.zuiddrechtcollege.example=leerling.education.demo.example
+mail.example=mail.education.demo.example

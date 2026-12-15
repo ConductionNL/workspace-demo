@@ -48,13 +48,9 @@ services:
       OFFICE_STORAGE_URL: http://kvk-nextcloud/
       OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:-}
 
-  # GreenMail, the demo's mail server (base/mail). Every person has a mailbox
-  # at their own address; the ones in demos/kvk/mail start with mail in
-  # them. Internal only: nothing is published, and no mail goes out.
-  mail:
-    extends: {file: ../../base/mail/compose.yaml, service: mail}
-    volumes:
-      - ./mail:/demo-mail/mailboxes:ro
+  # Mail goes to the shared GreenMail (base/shared, ./demo infra up), on the
+  # mail domain kvk.demo.example (demos/kvk/mail-domains). The mailboxes
+  # stay in demos/kvk/mail. Nothing is published, and no mail goes out.
 
   clamav:
     extends: {file: ../../base/compose.yaml, service: clamav}

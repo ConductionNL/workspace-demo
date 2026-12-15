@@ -60,3 +60,27 @@ workday() {
         ok "$widget for ${auth%%:*}"
     done
 }
+# A demo on the shared GreenMail (demos/<demo>/mail-domains): Nextcloud hands
+# a test mail to the shared `mail` over SMTP, addressed on the demo's own mail
+# domain, and GreenMail's API (./demo infra up publishes it on
+# SHARED_MAIL_API_PORT) shows it in that inbox and in no other demo's.
+shared_mail() {
+    local domain to subject api
+    domain=$(grep -v '^[[:space:]]*\(#\|$\)' "demos/$DEMO/mail-domains" | head -n 1 | cut -d= -f2)
+    [ -n "$domain" ] || fail "demos/$DEMO/mail-domains names no mail domain"
+    to="smoke@$domain" subject="smoke $DEMO $(date +%s)"
+    dc exec -T nextcloud php -r '
+        [$to, $subject] = [$argv[1], $argv[2]];
+        $s = fsockopen("mail", 3025, $errno, $error, 10) or exit(1);
+        $say = function ($line) use ($s) { if ($line !== null) { fwrite($s, "$line\r\n"); } do { $r = fgets($s); } while ($r !== false && $r[3] === "-"); return (int)$r; };
+        $say(null); $say("HELO smoke"); $say("MAIL FROM:<smoke@workspace-demo.example>");
+        $say("RCPT TO:<$to>"); $say("DATA");
+        exit($say("Subject: $subject\r\nTo: <$to>\r\n\r\nsmoke\r\n.") === 250 ? 0 : 1);
+    ' "$to" "$subject" || fail "SMTP to the shared GreenMail as $to"
+    api="http://localhost:${SHARED_MAIL_API_PORT:-8091}"
+    get "" "$api/api/user/$to/messages/INBOX" | grep -q "$subject" || fail "test mail in the $to inbox"
+    ok "shared GreenMail: a test mail to $to arrived in its own inbox"
+}
+if [ -f "demos/$DEMO/mail-domains" ]; then
+    shared_mail
+fi

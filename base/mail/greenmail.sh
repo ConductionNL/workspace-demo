@@ -26,6 +26,47 @@ if [ -d "$source" ]; then
     cp -R "$source/." "$preload/"
 fi
 
+# The shared GreenMail (base/shared) also loads the mailboxes of every demo
+# that moved onto it: /demo-mail/demos/<demo>/mail, with each address moved
+# to the demo's own mail domain as demos/<demo>/mail-domains says (lines
+# <from>=<to>), in the folder names and inside the mails. So two demos that
+# tell the same story (woo and zuiddrecht) keep their inboxes apart.
+map_domains() { # <file> <mail-domains>: rewrites @<from> to @<to> in the file
+    local from to
+    while IFS='=' read -r from to || [ -n "$from" ]; do
+        case $from in ''|\#*) continue ;; esac
+        [ -n "$to" ] || continue
+        sed -i "s/@${from//./\\.}\b/@${to}/g" "$1"
+    done < "$2"
+}
+map_address() { # <address> <mail-domains>: prints the address on the demo's domain
+    local address=$1 from to
+    while IFS='=' read -r from to || [ -n "$from" ]; do
+        case $from in ''|\#*) continue ;; esac
+        if [ -n "$to" ] && [ "${address#*@}" = "$from" ]; then
+            echo "${address%@*}@$to"
+            return
+        fi
+    done < "$2"
+    echo "$address"
+}
+if [ -d /demo-mail/demos ]; then
+    for domains in /demo-mail/demos/*/mail-domains; do
+        [ -f "$domains" ] || continue
+        demo_dir=${domains%/mail-domains}
+        [ -d "$demo_dir/mail" ] || continue
+        for box in "$demo_dir"/mail/*@*; do
+            [ -d "$box" ] || continue
+            target="$preload/$(map_address "$(basename "$box")" "$domains")"
+            mkdir -p "$target"
+            cp -R "$box/." "$target/"
+            find "$target" -type f -name '*.eml' | while read -r file; do
+                map_domains "$file" "$domains"
+            done
+        done
+    done
+fi
+
 find "$preload" -type f -name '*.eml' | while read -r file; do
     expression=$(sed -n '1,/^\r\{0,1\}$/{s/^Date: *\(.*[^\r]\)\r\{0,1\}$/\1/p}' "$file" | head -n 1)
     if [ -n "$expression" ]; then

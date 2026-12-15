@@ -1,0 +1,4 @@
+# The mail domain of this demo on the shared GreenMail (base/shared): each
+# line <from>=<to> moves the addresses of a story domain to the demo's own.
+zuiddrecht.example=woo.demo.example
+mail.example=mail.woo.demo.example

@@ -41,13 +41,16 @@ services:
       shared:
         aliases: [euro-office]
 
-  # GreenMail for every demo (base/mail). Each demo has its own mail domain
-  # (<demo>.demo.example), so inboxes stay apart. Mailboxes to preload go in
-  # base/shared/mail/<address>/<folder>/*.eml; the demos add theirs there.
+  # GreenMail for every demo (base/mail). It loads the mailboxes of each demo
+  # that has a demos/<demo>/mail-domains file, every address moved to that
+  # demo's own mail domain (<demo>.demo.example), so inboxes stay apart even
+  # for two demos with the same people. Extra mailboxes go in
+  # base/shared/mail/<address>/<folder>/*.eml.
   mail:
     extends: {file: ../mail/compose.yaml, service: mail}
     volumes:
       - ${SHARED_MAILBOXES:-./mail}:/demo-mail/mailboxes:ro
+      - ../../demos:/demo-mail/demos:ro
     ports:
       # GreenMail's API and web page, for the smoke tests and for a look.
       - "${SHARED_MAIL_API_PORT:-8091}:8080"

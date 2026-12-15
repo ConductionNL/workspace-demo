@@ -304,6 +304,13 @@ check_portals() {
 # the network and the JWT secret only when they are missing.
 # Whether the demo's Nextcloud uses the shared Euro-Office (base/shared).
 uses_shared_office() { grep -q 'OFFICE_INTERNAL_URL: http://euro-office/' "demos/$demo/compose.yaml"; }
+# Whether the demo's mail is on the shared GreenMail: it has a mail-domains
+# file (lines <from>=<to>), which Nextcloud gets as MAIL_DOMAINS.
+uses_shared_mail() { [ -f "demos/$demo/mail-domains" ]; }
+mail_domains() {
+    uses_shared_mail || return 0
+    grep -v '^[[:space:]]*\(#\|$\)' "demos/$demo/mail-domains" | tr '\n' ' ' | sed 's/ *$//'
+}
 infra_dc() { docker compose --project-directory base/shared -f base/shared/compose.yaml --env-file base/shared/.env "$@"; }
 infra_up() {
     docker network inspect workspace-demo-shared > /dev/null 2>&1 \
@@ -434,10 +441,12 @@ up|reset)
     # A demo whose Nextcloud joins the shared network needs that network, even
     # without the office; --with office also starts the shared Euro-Office.
     office=no
-    if uses_shared_office; then
+    if uses_shared_office || uses_shared_mail; then
         docker network inspect workspace-demo-shared > /dev/null 2>&1 \
             || docker network create workspace-demo-shared > /dev/null
     fi
+    MAIL_DOMAINS=$(mail_domains)
+    export MAIL_DOMAINS
     # An office suite demo (officeeu) has the office always on.
     if grep -q 'always on for this one' "demos/$demo/compose.yaml"; then
         office=yes
@@ -476,6 +485,11 @@ up|reset)
     fi
     if [ "$office" = yes ]; then
         infra_up euro-office
+    fi
+    # A demo on the shared GreenMail starts it (idempotent); it loads every
+    # such demo's mailboxes at its own start, so a new demo restarts it once.
+    if uses_shared_mail; then
+        infra_up mail
     fi
     if [ -s base/shared/.env ]; then
         OFFICE_JWT_SECRET=$(sed -n 's/^OFFICE_JWT_SECRET=//p' base/shared/.env)

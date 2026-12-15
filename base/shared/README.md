@@ -24,4 +24,20 @@ The demo's Nextcloud joins `workspace-demo-shared` with the alias `<demo>-nextcl
 | StorageUrl | `http://<demo>-nextcloud/` (from the document server) |
 | jwt_secret | `OFFICE_JWT_SECRET` from `base/shared/.env` |
 
-Status: kvk, ministry, zuiddrecht and frankendesk use the shared Euro-Office. Their own `office` service is gone, and `./demo up <demo> --with office` starts the shared one. A demo that uses it always joins the shared network, so `./demo up` creates the network first. Mail has not moved yet: every demo still runs its own GreenMail with its own mailboxes. The shared GreenMail is ready for the move, which needs a mail domain per demo (`<demo>.demo.example`) and its mailboxes in `base/shared/mail`.
+Status: kvk, ministry, zuiddrecht and frankendesk use the shared Euro-Office. Their own `office` service is gone, and `./demo up <demo> --with office` starts the shared one. A demo that uses it always joins the shared network, so `./demo up` creates the network first.
+
+## Mail
+
+A demo with a `demos/<demo>/mail-domains` file uses the shared GreenMail instead of its own. That file maps each story domain to the demo's own mail domain, one `<from>=<to>` per line:
+
+```
+kvk.example=kvk.demo.example
+```
+
+- The shared GreenMail loads every such demo's `demos/<demo>/mail` at its start, with each address moved to the demo's domain, in the folder names and inside the mails. Two demos that tell the same story (woo and zuiddrecht) keep their inboxes apart.
+- `./demo up <demo>` starts the shared GreenMail and passes the file to Nextcloud as `MAIL_DOMAINS`. Each person's Mail account then signs in to `<name>@<demo>.demo.example`; their profile keeps their story address.
+- GreenMail loads mailboxes only when it starts. After adding a demo's mail, restart it: `./demo infra up --force-recreate mail`.
+
+Every demo with mail is on the shared GreenMail: business, education, frankendesk, kvk, ministry, northwind, woo and zuiddrecht. Their Nextcloud joins `workspace-demo-shared` as `<demo>-nextcloud`. `./demo check <demo>` sends a test mail through it and looks for it in the demo's own inbox (GreenMail's API on `SHARED_MAIL_API_PORT`, 8091).
+
+Not carried over: frankendesk's own GreenMail ran in `Europe/Brussels`; the shared one runs in `Europe/Amsterdam`, the same offset.
