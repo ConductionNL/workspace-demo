@@ -12,7 +12,7 @@ pw='OfficeEU-demo-2026!'
 enabled thematiq eurooffice
 occ config:app:get thematiq token_set | grep -qx officeeu || fail "token set officeeu"; ok "token set officeeu"
 occ config:app:get theming name | grep -qx 'Office EU' || fail "theming name"; ok "theming name"
-occ config:system:get defaultapp | grep -qx files || fail "Files is the start app"; ok "Files is the start app"
+occ config:system:get defaultapp | grep -qxE "files|launchpad" || fail "Launchpad or Files is the start app"; ok "Launchpad or Files is the start app"
 for user in anouk.peeters joris.peeters youssef.achahbar lena.bakker sanne.devries milan.kovac eva.horvath; do
     get "$user:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "$user logs in"; ok "$user logs in"
 done

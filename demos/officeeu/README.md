@@ -11,6 +11,10 @@ Office EU hosts Nextcloud for small businesses and single users. This demo is th
 
 Euro-Office is the one all demos share (`base/shared`, <http://localhost:8090>), and `./demo up officeeu` starts it. Documents in Files open in its editor in the browser.
 
+## Start page
+
+After sign-in each customer lands on its own start page in Launchpad, after board officeeu/LpWorkspace: **Thuis** for the Peeters household, **Vandaag bij Lindt** for the office. It has tiles for a new document, spreadsheet or presentation, your files, shared with me, favourites, recent work and the calendar. Launchpad's `officeeu-boards` seed builds it (launchpad#4398). An image whose Launchpad lacks that seed keeps Files as the start app.
+
 ## People
 
 Every account has the password `OfficeEU-demo-2026!`, which is public. Mail addresses use the demo's own domain, `officeeu.demo.example`. All people and companies are made up.

@@ -181,3 +181,15 @@ for group in lindt klantsucces financien; do
 done
 
 occ files:scan --all > /dev/null
+
+# The start page: launchpad's officeeu-boards seed builds board
+# officeeu/LpWorkspace for each customer (Thuis for the Peeters household,
+# Vandaag bij Lindt for the office) on the accounts made above. A launchpad
+# without that seed (before launchpad#4398) leaves Files as the start app.
+if [ -f custom_apps/launchpad/data/demo-seed/officeeu-boards.json ]; then
+    occ app:enable launchpad
+    occ launchpad:demo:load --seed officeeu-boards
+    occ config:system:set defaultapp --value=launchpad
+else
+    echo "This launchpad ships no officeeu-boards seed; Files stays the start app."
+fi
