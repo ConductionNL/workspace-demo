@@ -10,6 +10,7 @@ set -eu
 pw='Conduction-demo-2026!'
 
 enabled thematiq launchpad openregister pipelinq portaliq stackiq
+enabled spreed notes tables deck calendar contacts
 occ config:app:get thematiq token_set | grep -qx conduction-new || fail "token set conduction-new"; ok "token set conduction-new"
 occ config:app:get theming name | grep -qx 'Conduction' || fail "theming name"; ok "theming name"
 occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
@@ -29,3 +30,7 @@ get "" "$base/index.php/apps/portaliq/site?portal=mijn-commonground" >/dev/null 
 get "noor:$pw" -X REPORT -H 'Depth: 1' -H 'Content-Type: application/xml' \
     --data '<?xml version="1.0"?><c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VTODO"/></c:comp-filter></c:filter></c:calendar-query>' \
     "$base/remote.php/dav/calendars/noor/taken/" | grep -q 'Draaiboek upgrade Zuiddrecht aanpassen' || fail "noor has her to-dos"; ok "noor has her to-dos"
+
+# The content thematiq's core-apps check opens: Noor's Talk conversation and note.
+get "noor:$pw" -H 'Accept: application/json' "$base/ocs/v2.php/apps/spreed/api/v4/room" | grep -q '"core-apps check"' || fail "noor has the Talk conversation core-apps check"; ok "noor has the Talk conversation core-apps check"
+get "noor:$pw" "$base/index.php/apps/notes/api/v1/notes" | grep -q '"core-apps check"' || fail "noor has the note core-apps check"; ok "noor has the note core-apps check"
