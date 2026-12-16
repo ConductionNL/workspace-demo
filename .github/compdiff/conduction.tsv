@@ -6,6 +6,7 @@
 # belongs to one origin and the two portals need two; measure.sh puts the demo's port in it.
 #
 # Staff workplace
+conduction-SignIn	/login	--lang	nl	--login	none
 conduction-LpToday	/apps/launchpad/
 conduction-Shell	/apps/pipelinq/clients	--chrome	header,nav
 conduction-PqCustomer	/apps/pipelinq/clients	--steps	[{"click":"text=Gemeente Zuiddrecht"},{"wait":1500}]
