@@ -36,6 +36,7 @@ A client's portal session belongs to one host, so each portal has its own: Mijn 
 - **launchpad**: template `conduction` for group Team Dienstverlening (`conduction-dienstverlening`) and the seed `conduction-boards`; launchpad is the start page.
 - **PortalIQ**: sites `mijn-conduction` and `mijn-commonground`. A client account is linked to its pipelinq contact by its verified e-mail address. Mijn commonground.nu keeps its own `commonground` set whatever style the workplace wears ([portal-sets](portal-sets)); `./demo check conduction` fails when a portal does not wear its set.
 - **thematiq** with the `conduction-new` token set: cobalt workplace bar and sidebar rail.
+- **Talk, Notes, Tables, Deck, Calendar and Contacts**, the apps people use every day, so thematiq's core-apps check has something to open. Noor has a conversation `core-apps check` with Jules and Sam (a bulleted list, a numbered list, a code block, a quote and a link), a note, a table with rows, a Deck board, a Files folder and a contact of that name. Run the check from a thematiq checkout: `npm run test:core-apps -- --base-url http://localhost:8810 --set conduction-new` (user `noor`, see thematiq's README).
 
 keepiq's credential handover is off: the credentials pages show their 'not available yet' state.
 
