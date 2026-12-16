@@ -127,7 +127,7 @@ Lessons from the KVK movie, built into it:
 - Wait for elements, never for a fixed time after a navigation. A slow demo then makes a slower movie, not a broken one.
 - Euro-Office starts cold after a reset and can take two minutes. `prep.sh` opens a document once, off camera.
 - After an edit, Dossiq can leave the case locked to the editor. The register step clicks **Unlock** when it is offered.
-- The move intake becomes a case in a background job. The movie runs `cron.php` once and then waits off camera; a failed cron run is harmless (a race with the demo's own cron in Nextcloud 34).
+- The move intake becomes a case in a background job. The movie runs `cron.php` once and then waits off camera; a failed cron run is harmless (a race with the demo's own cron in Nextcloud 35).
 
 ## Measure the pace
 

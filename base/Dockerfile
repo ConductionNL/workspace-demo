@@ -14,7 +14,7 @@
 #   docker build -f base/Dockerfile --build-arg DEMO=zuiddrecht \
 #       -t ghcr.io/conductionnl/workspace-demo-zuiddrecht .
 
-ARG NEXTCLOUD_VERSION=34.0.6-apache
+ARG NEXTCLOUD_VERSION=35.0.4-apache
 ARG APPS_IMAGE=ghcr.io/conductionnl/workspace-demo-apps:latest
 
 FROM --platform=$BUILDPLATFORM node:22.23.5-bookworm-slim AS node

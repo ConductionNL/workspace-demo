@@ -188,7 +188,7 @@ Every demo is one Nextcloud with Conduction's apps inside it, next to PostgreSQL
 flowchart LR
     browser([Browser])
 
-    subgraph nc["Nextcloud 34, one per demo (openDesk, MijnBureau)"]
+    subgraph nc["Nextcloud 35, one per demo (openDesk, MijnBureau)"]
         launchpad["Launchpad<br/>start page and widgets"]:::ours
         thematiq["thematiq<br/>house style: every token set, from zuiddrecht,<br/>kvk and rijkshuisstijl to frankendesk<br/>on La Suite's design"]:::ours
         openregister["OpenRegister<br/>registers, BRP and KVK demo data"]:::ours

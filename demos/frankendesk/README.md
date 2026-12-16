@@ -1,6 +1,6 @@
 # La Frankendesk
 
-La Frankendesk is one Nextcloud 34 wearing the design language of France's [La Suite numérique](https://lasuite.numerique.gouv.fr/en), with the parts that Germany's [openDesk](https://www.opendesk.eu/en) uses around it. It works for the Joint Office for Shared Workplaces, which does not exist. Read the story behind it in the blog post [La Frankendesk](https://www.conduction.nl/academy/blog/la-frankendesk/).
+La Frankendesk is one Nextcloud 35 wearing the design language of France's [La Suite numérique](https://lasuite.numerique.gouv.fr/en), with the parts that Germany's [openDesk](https://www.opendesk.eu/en) uses around it. It works for the Joint Office for Shared Workplaces, which does not exist. Read the story behind it in the blog post [La Frankendesk](https://www.conduction.nl/academy/blog/la-frankendesk/).
 
 ```bash
 ./demo up frankendesk

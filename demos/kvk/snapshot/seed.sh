@@ -100,7 +100,7 @@ occ config:app:set thematiq menu.topBarTitles --value=true
 # Mijn KVK and its forms for the KVK movie; they are no tile of board
 # kvk/AppMenu (an extra tile pushes the "11 apps, 4 systemen" footer down).
 occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister","richdocuments","office","portaliq","buildiq"]'
-# Nextcloud 34 ends the apps menu with an "App store" tile (apps.nextcloud.com)
+# Nextcloud 34 and later end the apps menu with an "App store" tile (apps.nextcloud.com)
 # for accounts without admin rights; board kvk/AppMenu has none. Core's own
 # switch hides it, administrators keep their "More apps" tile.
 occ config:app:set core appstore_link_shown --value=false --type=boolean

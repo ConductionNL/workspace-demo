@@ -10,7 +10,7 @@ Open <http://localhost:8080> and log in as `pieter` with password `Zuiddrecht-de
 
 ## What is in it
 
-- **Nextcloud 34**, the workplace itself.
+- **Nextcloud 35**, the workplace itself.
 - **[thematiq](https://github.com/ConductionNL/thematiq)** with the `zuiddrecht` token set: colours, typeface, logo and the three-colour stripe.
 - **[Launchpad](https://github.com/ConductionNL/launchpad)**, the start page. Every member of staff lands on their own dashboard.
 - **[OpenRegister](https://github.com/ConductionNL/openregister)**, the registers the apps below keep their data in.
