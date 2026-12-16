@@ -15,7 +15,7 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-for app in thematiq openregister launchpad pipelinq portaliq stackiq dossiq dashboard; do
+for app in thematiq openregister launchpad pipelinq portaliq stackiq dossiq dashboard spreed calendar deck contacts notes tables; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
@@ -99,6 +99,64 @@ kill "$server"; wait "$server" 2>/dev/null || true
 # reads over CalDAV (base/workday.php). The first start moves them to the day
 # the demo starts, so "today" is always the day it is viewed.
 setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json
+
+# What thematiq's core-apps check opens as noor (tests/e2e/core-apps in
+# thematiq, names start with "core-apps check"): a Talk conversation with jules
+# and sam holding a bulleted list, a numbered list, a code block, a quote and a
+# link; a note; a table with rows; a Deck board; a Files folder; a contact.
+# Her calendar already has the day's appointments. Over the apps' own APIs, as
+# noor, on a web server that lives for this step only.
+setpriv --reuid=www-data --regid=www-data --init-groups php -S 127.0.0.1:8099 -t /usr/src/nextcloud >/tmp/php-server.log 2>&1 &
+server=$!
+nc=http://127.0.0.1:8099
+name='core-apps check'
+as_noor() { curl -sS --fail-with-body -u "noor:$password" -H 'OCS-APIRequest: true' -H 'Accept: application/json' "$@"; }
+tries=0
+until curl -fs "$nc/status.php" >/dev/null; do
+    tries=$((tries + 1)); [ "$tries" -lt 30 ] || { cat /tmp/php-server.log >&2; exit 1; }; sleep 1
+done
+as_noor -X MKCOL "$nc/remote.php/dav/files/noor/core-apps%20check" >/dev/null
+room=$(as_noor -X POST --data-urlencode roomType=2 --data-urlencode "roomName=$name" "$nc/ocs/v2.php/apps/spreed/api/v4/room" \
+    | php -r 'echo json_decode(stream_get_contents(STDIN), true)["ocs"]["data"]["token"] ?? "";')
+if [ -z "$room" ]; then
+    echo "Talk did not create the conversation '$name'; the core-apps check would have no conversation to open." >&2
+    kill "$server"; exit 1
+fi
+for uid in jules sam; do
+    as_noor -X POST --data-urlencode "newParticipant=$uid" --data-urlencode source=users "$nc/ocs/v2.php/apps/spreed/api/v4/room/$room/participants" >/dev/null
+done
+say() { as_noor -X POST --data-urlencode "message=$1" "$nc/ocs/v2.php/apps/spreed/api/v1/chat/$room" >/dev/null; }
+say "Agenda voor vandaag:
+- de upgrade van Zuiddrecht
+- de offerte voor Noorderwaard
+- de back-up van vannacht"
+say "Stappen:
+1. open het draaiboek
+2. loop de lijst na
+3. meld je klaar"
+say '```
+occ thematiq:theme:set conduction-new --sync-core
+```'
+say '> Een citaat dat op elke huisstijl leesbaar moet blijven.'
+say 'Een link: https://conduction.nl, **vet** en `code`.'
+as_noor -X POST -H 'Content-Type: application/json' \
+    -d '{"title": "core-apps check", "content": "# core-apps check\n\n- een lijst\n- met punten\n\n> een citaat\n\n[een link](https://conduction.nl)\n", "category": ""}' \
+    "$nc/index.php/apps/notes/api/v1/notes" >/dev/null
+# Tables' to-do template comes with columns and example rows.
+as_noor -X POST -H 'Content-Type: application/json' -d '{"title": "core-apps check", "template": "todo", "emoji": ""}' \
+    "$nc/ocs/v2.php/apps/tables/api/2/tables" >/dev/null
+board=$(as_noor -X POST -H 'Content-Type: application/json' -d '{"title": "core-apps check", "color": "0082c9"}' "$nc/index.php/apps/deck/api/v1.0/boards" \
+    | php -r 'echo json_decode(stream_get_contents(STDIN), true)["id"] ?? "";')
+if [ -n "$board" ]; then
+    stack=$(as_noor -X POST -H 'Content-Type: application/json' -d '{"title": "Te doen", "order": 1}' "$nc/index.php/apps/deck/api/v1.0/boards/$board/stacks" \
+        | php -r 'echo json_decode(stream_get_contents(STDIN), true)["id"] ?? "";')
+    [ -z "$stack" ] || as_noor -X POST -H 'Content-Type: application/json' -d '{"title": "Draaiboek nalopen", "type": "plain", "order": 1}' \
+        "$nc/index.php/apps/deck/api/v1.0/boards/$board/stacks/$stack/cards" >/dev/null
+fi
+as_noor -X PUT -H 'Content-Type: text/vcard' \
+    --data-binary "$(printf 'BEGIN:VCARD\r\nVERSION:3.0\r\nUID:core-apps-check\r\nFN:core-apps check\r\nN:check;core-apps;;;\r\nEMAIL:core-apps@example.org\r\nEND:VCARD\r\n')" \
+    "$nc/remote.php/dav/addressbooks/users/noor/contacts/core-apps-check.vcf" >/dev/null
+kill "$server"; wait "$server" 2>/dev/null || true
 
 # The start page of Team Dienstverlening.
 occ launchpad:template:install conduction --group conduction-dienstverlening
