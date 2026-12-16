@@ -15,7 +15,8 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-for app in thematiq openregister launchpad pipelinq portaliq stackiq dossiq dashboard spreed calendar deck contacts notes tables; do
+demo_apps="thematiq openregister launchpad pipelinq portaliq stackiq dossiq dashboard spreed calendar deck contacts notes tables"
+for app in $demo_apps; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
@@ -192,13 +193,20 @@ for uid in fatima.elidrissi bram.koster sanne.devries.nw; do
     occ user:setting "$uid" core locale nl_NL
 done
 
-# A demo shows no donation request: pipelinq's first-open support note counts
-# as seen for every account (the per-user flag its preferences endpoint keeps,
-# /api/preferences/support-dialog-seen).
+# A demo shows no donation request: the first-open support note counts as seen
+# for every account in every app the demo enables. The apps keep it as the
+# per-user flag their preferences endpoint writes
+# (/api/preferences/support-dialog-seen, stored as pref_support-dialog-seen).
+# It runs over the demo's own app list above, so a new app needs no edit here;
+# an app that keeps no such flag ignores the setting.
 occ user:list --output=json | php -r 'foreach (array_keys(json_decode(stream_get_contents(STDIN), true)) as $uid) { echo $uid, "\n"; }' \
     | while read -r uid; do
-        occ user:setting "$uid" pipelinq pref_support-dialog-seen 1 </dev/null
+        for app in $demo_apps; do
+            occ user:setting "$uid" "$app" pref_support-dialog-seen 1 </dev/null
+        done
     done
+# Dossiq also keeps an app-wide switch for the note.
+occ config:app:set dossiq show_support_note --value=false
 
 # OpenRegister caches schema permissions per web server. Nothing serves
 # requests during the seed, and the demo starts from the snapshot with a fresh
