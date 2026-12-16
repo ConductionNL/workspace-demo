@@ -110,6 +110,9 @@ occ config:app:delete openregister audit_chain_keyed_from
 # Decidiq (in the KVK demo) writes this key on install, encrypted the same way,
 # and makes a new one on first use. Without Decidiq the delete changes nothing.
 occ config:app:delete decidiq voter_token_secret
+# Contacts caches the federated address books it found, encrypted the same
+# way, and fills the cache again on its next run.
+occ config:app:delete contacts federations_cache
 # PortalIQ makes its session signing secret on install, encrypted the same
 # way; the first start of a container makes a new one (base/entrypoint.sh).
 occ config:app:delete portaliq jwt_signing_secret
