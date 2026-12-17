@@ -15,7 +15,7 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-demo_apps="thematiq openregister launchpad pipelinq portaliq stackiq dossiq dashboard spreed calendar deck contacts notes tables"
+demo_apps="thematiq openregister launchpad pipelinq portaliq stackiq dossiq dashboard spreed calendar deck contacts notes tables mail tasks"
 for app in $demo_apps; do
     occ app:enable "$app"
 done

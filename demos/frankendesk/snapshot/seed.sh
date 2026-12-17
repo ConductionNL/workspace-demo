@@ -78,7 +78,7 @@ occ config:app:set thematiq menu.showCreateRow --value=false
 occ config:app:set thematiq menu.showCreateButton --value=false
 occ config:app:set thematiq menu.showContactsMenu --value=false
 occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","mail","portaliq","buildiq"]'
-# Nextcloud 34 ends the apps menu with an "App store" tile for accounts
+# Nextcloud 34 and later end the apps menu with an "App store" tile for accounts
 # without admin rights; board AppMenu has none. Core's own switch hides it.
 occ config:app:set core appstore_link_shown --value=false --type=boolean
 # Board AppMenu's twelve apps fit above the fold, so the menu needs no "Meer"

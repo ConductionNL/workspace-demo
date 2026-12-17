@@ -5,7 +5,7 @@
 # Puts apps from the Nextcloud app store in custom_apps, each at its newest
 # stable release for this Nextcloud version:
 #
-#   appstore-apps.sh <nextcloud version, e.g. 34.0.6> <app id>...
+#   appstore-apps.sh <nextcloud version, e.g. 35.0.4> <app id>...
 #
 # The snapshot keeps only the database, config and data, so an app installed by
 # the seed with `occ app:install` is gone from the image; apps must be here.
