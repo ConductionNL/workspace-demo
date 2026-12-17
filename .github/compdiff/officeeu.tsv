@@ -1,7 +1,7 @@
 # compdiff specs: the officeeu boards against the demo officeeu. No upstream spec
 # exists yet in ConductionNL/design-system scripts/screens/compdiff/specs (f2c4456);
 # these rows follow the board names in screens-src/officeeu. Accounts in officeeu.env.
-officeeu-Header	/apps/files/	--lang	nl	--ds	officeeu	--chrome
+officeeu-Header	/apps/files/	--lang	nl	--ds	officeeu	--chrome	--read-methods	PROPFIND|REPORT|SEARCH
 officeeu-SignIn	/login	--lang	nl	--ds	officeeu	--login	none
-officeeu-FilesList	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu
-officeeu-FilesGrid	/apps/files/files?dir=/Architectenbureau%20Lindt&gridview=1	--lang	nl	--ds	officeeu
+officeeu-FilesList	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH
+officeeu-FilesGrid	/apps/files/files?dir=/Architectenbureau%20Lindt&gridview=1	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH
