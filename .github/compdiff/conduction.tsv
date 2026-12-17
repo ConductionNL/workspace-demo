@@ -8,7 +8,7 @@
 # Staff workplace
 conduction-SignIn	/login	--lang	nl	--login	none
 conduction-LpToday	/apps/launchpad/
-conduction-Shell	/apps/pipelinq/clients	--chrome	header,nav
+conduction-Shell	/apps/dossiq/cases	--chrome	header,nav
 conduction-PqCustomer	/apps/pipelinq/clients	--steps	[{"click":"text=Gemeente Zuiddrecht"},{"wait":1500}]
 # FirstRun needs an account that never opened the workplace; the demo has none that stays so after one
 # measurement. Parked until the seed keeps such an account.

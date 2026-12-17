@@ -180,11 +180,17 @@ for client in fatima.elidrissi:mijn-conduction bram.koster:mijn-conduction sanne
     occ portaliq:account:provision "$portal" "$uid" --audience client --email "$email" --verified-email
 done
 
+# The top bar of boards conduction/Shell and conduction/LpToday, for everyone who
+# has not chosen their own: Vandaag (launchpad), Bestanden, Dossiq, Pipelinq and
+# Agenda as text tabs. Same values as cloud.conduction.nl.
+occ config:app:set thematiq menu.pinned --value='["launchpad","files","dossiq","pipelinq","calendar"]'
+occ config:app:set thematiq menu.topBarTitles --value=true
+
 # The top bar's tabs are per person: the services team's own apps. Each
 # account gets the demo's language and locale too; without one, Nextcloud
 # takes the browser's language at the first sign-in.
 while read -r uid; do
-    occ user:setting "$uid" thematiq menu.pinned '["launchpad","pipelinq","portaliq"]'
+    occ user:setting "$uid" thematiq menu.pinned '["launchpad","files","dossiq","pipelinq","calendar"]'
     occ user:setting "$uid" core lang nl
     occ user:setting "$uid" core locale nl_NL
 done < /snapshot/staff.txt
