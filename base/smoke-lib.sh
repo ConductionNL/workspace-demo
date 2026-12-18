@@ -25,6 +25,14 @@ enabled() {
 }
 # The number in "total" of an OpenRegister listing.
 total() { grep -o '"total":[0-9]*' | head -n 1 | cut -d: -f2; }
+# Every demo starts on Launchpad. Nextcloud's Dashboard app stays enabled (its
+# widget-items API feeds the Launchpad cards) but is never pinned.
+launchpad_start() {
+    occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"
+    ok "launchpad is the start page"
+    if occ config:app:get thematiq menu.pinned | grep -q '"dashboard"'; then fail "the Dashboard is not pinned"; fi
+    ok "the Dashboard is not pinned"
+}
 fail() { echo "FAIL $*" >&2; exit 1; }
 # The number of events from yesterday to tomorrow (UTC days) in all calendars
 # of one person (user:password), read over CalDAV.

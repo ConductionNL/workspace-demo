@@ -1,0 +1,5 @@
+# The mail domain of this demo on the shared GreenMail (base/shared): each
+# line <from>=<to> moves the addresses of a story domain to the demo's own.
+# The accounts already carry the demo's domain, so the line only marks the
+# demo as one that uses the shared GreenMail.
+officeeu.demo.example=officeeu.demo.example

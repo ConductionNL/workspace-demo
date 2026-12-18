@@ -14,7 +14,9 @@ This demo is here to show what you gain when the apps are integrated instead:
 - **Work that moves between apps.** A mail becomes a case or a work item without retyping it: in the movies below a mail turns into a case in Dossiq, with the mail filed on it.
 - **One place to start.** One login, one search and one start page for every app, in your own language and your own house style.
 
-Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, a school, a public body and a business. Each one runs on your own machine and its Nextcloud answers within seconds of the start, with users, start pages, cases and customer contacts already filled in.
+**Looking for a login?** Every setup, its accounts and the story it tells is in [use-cases/](use-cases/README.md), one page per brand.
+
+Eleven demo setups on Nextcloud, in one Docker setup, among them a municipality, a ministry, a school, a public body, a business and an office suite workspace. Each one runs on your own machine and its Nextcloud answers within seconds of the start, with users, start pages, cases and customer contacts already filled in.
 
 | Setup | Organisation | Its own house style | Start |
 |---|---|---|---|
@@ -25,6 +27,8 @@ Five demo setups on Nextcloud, in one Docker setup: a municipality, a ministry, 
 | Business | Zuidwaard Installatietechniek, an installer of heat pumps and solar panels, with Mijn Zuidwaard for its customers. | `zuidwaard` | `./demo up business` |
 | Woo | [Gemeente Zuiddrecht](demos/woo/README.md) with its Woo publications in OpenCatalogi, and PortalIQ to build a public Woo portal on them from an empty page. | `zuiddrecht` | `./demo up woo` |
 | Conduction | [Conduction](demos/conduction/README.md)'s own services team with its client boards and tickets, and two client portals, Mijn Conduction and Mijn commonground.nu. Starts in Dutch; build it locally first with `./demo build conduction`. | `conduction-new` | `./demo up conduction` |
+| Office suite | [Office EU](demos/officeeu/README.md), Nextcloud with Euro-Office, Mail and Pipelinq for small businesses and single users. | `officeeu` | `./demo up officeeu` |
+| Film | Northwind, the company of the Nextcloud and OpenProject film (demos/northwind). | `northwind` | `./demo up northwind` |
 | Example: [La Frankendesk](demos/frankendesk/README.md) | The ministry in the design language of La Suite numérique | `frankendesk` | `./demo up frankendesk` |
 | Example: [Gemeente Baarn and every other house style](#house-style) | Any setup in another organisation's house style. The people, cases and start pages stay the setup's own. | `baarn` | `./demo up municipality --style baarn --confirm` |
 

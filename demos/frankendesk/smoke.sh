@@ -12,7 +12,7 @@ pw='Frankendesk-demo-2026!'
 
 enabled thematiq launchpad openregister dossiq decidiq pipelinq portaliq buildiq eurooffice user_oidc calendar contacts deck tasks spreed mail
 occ config:app:get thematiq token_set | grep -qx frankendesk || fail "token set frankendesk"; ok "token set frankendesk"
-occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
+launchpad_start
 get "" "$base/login" | grep -q frankendesk || fail "login page"; ok "login page"
 get "ines:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "ines logs in"; ok "ines logs in"
 for path in dossiq/case pipelinq/lead; do

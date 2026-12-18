@@ -20,9 +20,11 @@ Jules Bakker (`jules`), Sam Pieters (`sam`), Fenna Smit (`fenna`) and Joris Bakk
 
 A client's portal session belongs to one host, so each portal has its own: Mijn Conduction on `localhost`, Mijn commonground.nu on `127.0.0.1`. On cloud.conduction.nl they are mijn.conduction.nl and mijn.commonground.nu; see portaliq's docs/operations/two-client-portals-on-one-instance.md. Sign in as staff and as a client in two browsers (or a private window), since the workplace and Mijn Conduction share `localhost`.
 
+Accounts and the use cases per person: [use-cases/conduction.md](../../use-cases/conduction.md).
+
 ## Click path
 
-1. **Staff.** Log in as `noor`. The dashboard opens; choose Klanttickets and open ticket `T-2026-0871`.
+1. **Staff.** Log in as `noor`. Launchpad opens; choose Klanttickets and open ticket `T-2026-0871`.
 2. **Client Fatima.** In another browser open Mijn Conduction, log in as `fatima.elidrissi`, go to Tickets, open `T-2026-0871` and send a reply.
 3. **Staff sees the reply.** Back as `noor`, reload `T-2026-0871`: Fatima's reply is on the ticket.
 4. **Client Bram.** Log in to Mijn Conduction as `bram.koster`: the overview of a small business client (MKB).

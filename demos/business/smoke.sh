@@ -12,7 +12,7 @@ pw='Zuidwaard-demo-2026!'
 enabled thematiq launchpad user_oidc openregister pipelinq shillinq humaniq planninq portaliq calendar mail
 occ config:app:get thematiq token_set | grep -qx zuidwaard || fail "token set zuidwaard"; ok "token set zuidwaard"
 occ config:app:get theming name | grep -qx 'Zuidwaard Installatietechniek' || fail "theming name"; ok "theming name"
-occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
+launchpad_start
 language=$(dc exec -T nextcloud printenv DEMO_LANGUAGE)
 occ config:system:get default_language | grep -qx "$language" || fail "default language $language"; ok "default language $language"
 

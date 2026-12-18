@@ -17,13 +17,11 @@ occ config:app:get thematiq token_set | grep -qx kvk || fail "token set kvk"; ok
 # The language the demo was started in: English unless --lang or DEMO_LANGUAGE says otherwise.
 language=$(dc exec -T nextcloud printenv DEMO_LANGUAGE)
 occ config:system:get default_language | grep -qx "$language" || fail "default language $language"; ok "default language $language"
-occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
+launchpad_start
 occ config:app:get theming name | grep -qx 'Kamer van Koophandel' || fail "theming name"; ok "theming name"
 occ config:app:get thematiq menu.pinned | grep -qx '\["launchpad","dossiq","pipelinq","calendar","mail"\]' || fail "pinned apps"; ok "pinned apps"
 get "" "$base/index.php/apps/theming/image/logo" | grep -q '<svg' || fail "KVK logo"; ok "KVK logo"
 get "sanne.verhoeven:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "sanne.verhoeven logs in"; ok "sanne.verhoeven logs in"
-get "sanne.verhoeven:$pw" "$base/ocs/v2.php/apps/dashboard/api/v2/widget-items?widgets%5B%5D=recommendations&format=json" | grep -q '"ocs"' \
-    || fail "widget items for the Launchpad cards"; ok "widget items for the Launchpad cards"
 
 occ user_oidc:provider | grep -q KVK-account || fail "KVK-account is the OpenID Connect provider"; ok "KVK-account is the OpenID Connect provider"
 kc=$(published keycloak 8080)

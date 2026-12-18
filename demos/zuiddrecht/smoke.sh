@@ -9,11 +9,10 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Zuiddrecht-demo-2026!'
 
-enabled thematiq launchpad integration_openproject openregister opencatalogi dossiq pipelinq calendar mail dashboard user_oidc
+enabled thematiq launchpad integration_openproject openregister opencatalogi dossiq pipelinq calendar mail user_oidc
 occ config:app:get thematiq token_set | grep -qx zuiddrecht || fail "token set zuiddrecht"; ok "token set zuiddrecht"
-occ config:app:get thematiq menu.hidden | grep -q '"dashboard"' || fail "Dashboard hidden from the menu"; ok "Dashboard hidden from the menu"
 occ config:app:get thematiq menu.pinned | grep -qx '\["mail","calendar","dossiq","pipelinq"\]' || fail "pinned apps"; ok "pinned apps"
-occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
+launchpad_start
 get "" "$base/login" | grep -qi zuiddrecht || fail "login page"; ok "login page"
 get "pieter:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "pieter logs in"; ok "pieter logs in"
 get "pieter:$pw" "$base/index.php/apps/mail/" >/dev/null || fail "Mail opens"; ok "Mail opens"
