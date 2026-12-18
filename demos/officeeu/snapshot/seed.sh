@@ -19,15 +19,17 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-for app in thematiq eurooffice calendar; do
+for app in thematiq eurooffice calendar mail openregister pipelinq launchpad; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard || true
+# Launchpad is the start page; Nextcloud's own Dashboard is off, as in every demo.
+occ app:disable dashboard || true
 occ background:cron
 
 occ config:system:set default_language --value=nl
 occ config:system:set default_locale --value=nl_NL
-occ config:system:set defaultapp --value=files
+occ config:system:set defaultapp --value=launchpad
 # Versions: Nextcloud's own thinning, and nothing older than 30 days. A named
 # version is never expired. thematiq's Office EU set says so under Versions
 # (board officeeu/FilesDetails).
@@ -189,12 +191,25 @@ occ files:scan --all > /dev/null
 
 # The start page: launchpad's officeeu-boards seed builds board
 # officeeu/LpWorkspace for each customer (Thuis for the Peeters household,
-# Vandaag bij Lindt for the office) on the accounts made above. A launchpad
-# without that seed (before launchpad#4398) leaves Files as the start app.
+# Vandaag bij Lindt for the office) on the accounts made above. Launchpad is
+# always the start app; a launchpad without that seed shows its own default
+# page, and the boards load as soon as the seed is in the image.
+occ config:system:set defaultapp --value=launchpad
 if [ -f custom_apps/launchpad/data/demo-seed/officeeu-boards.json ]; then
-    occ app:enable launchpad
     occ launchpad:demo:load --seed officeeu-boards
-    occ config:system:set defaultapp --value=launchpad
 else
-    echo "This launchpad ships no officeeu-boards seed; Files stays the start app."
+    echo "This launchpad ships no officeeu-boards seed; its default start page is used."
 fi
+
+# Pipelinq for the Lindt office: customers and requests, from the officeeu
+# example set of pipelinq. A pipelinq without that set starts empty.
+if [ -f custom_apps/pipelinq/lib/Settings/example-sets/officeeu.json ]; then
+    OC_PASS="$password" occ openregister:example-set:install officeeu --password-from-env
+else
+    echo "This pipelinq ships no officeeu example set; Pipelinq starts empty."
+fi
+
+# The top bar's tabs for everyone who has not chosen their own: the workplace
+# first, then the office's own apps. The Dashboard stays out of the menu.
+occ config:app:set thematiq menu.pinned --value='["launchpad","files","office","calendar","mail","pipelinq"]'
+occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister"]'

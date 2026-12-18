@@ -9,10 +9,11 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='OfficeEU-demo-2026!'
 
-enabled thematiq eurooffice
+enabled thematiq eurooffice launchpad mail openregister pipelinq
 occ config:app:get thematiq token_set | grep -qx officeeu || fail "token set officeeu"; ok "token set officeeu"
 occ config:app:get theming name | grep -qx 'Office EU' || fail "theming name"; ok "theming name"
-occ config:system:get defaultapp | grep -qxE "files|launchpad" || fail "Launchpad or Files is the start app"; ok "Launchpad or Files is the start app"
+launchpad_start
+occ config:app:get thematiq menu.pinned | grep -qx '\["launchpad","files","office","calendar","mail","pipelinq"\]' || fail "pinned apps"; ok "pinned apps"
 for user in anouk.peeters joris.peeters youssef.achahbar lena.bakker sanne.devries milan.kovac eva.horvath; do
     get "$user:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "$user logs in"; ok "$user logs in"
 done

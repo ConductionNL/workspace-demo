@@ -1,8 +1,8 @@
 # Office EU
 
-Office EU hosts Nextcloud for small businesses and single users. This demo is the environment its customers work in: Nextcloud in the officeeu house style, with Files as the start app and the Euro-Office suite always on. It is the office suite demo.
+Office EU hosts Nextcloud for small businesses and single users. This demo is the environment its customers work in: Nextcloud in the officeeu house style, with Launchpad as the start app, Mail and Pipelinq, and the Euro-Office suite always on. It is the office suite demo.
 
-*Office EU host Nextcloud voor het mkb en voor particulieren. Deze demo is de omgeving waarin hun klanten werken: Files is de startapp en Euro-Office staat altijd aan.*
+*Office EU host Nextcloud voor het mkb en voor particulieren. Deze demo is de omgeving waarin hun klanten werken: Launchpad is de startapp, Mail en Pipelinq horen erbij en Euro-Office staat altijd aan.*
 
 ```bash
 ./demo up officeeu        # http://localhost:8820, also starts the shared Euro-Office
@@ -13,7 +13,11 @@ Euro-Office is the one all demos share (`base/shared`, <http://localhost:8090>),
 
 ## Start page
 
-After sign-in each customer lands on its own start page in Launchpad, after board officeeu/LpWorkspace: **Thuis** for the Peeters household, **Vandaag bij Lindt** for the office. It has tiles for a new document, spreadsheet or presentation, your files, shared with me, favourites, recent work and the calendar. Launchpad's `officeeu-boards` seed builds it (launchpad#4398). An image whose Launchpad lacks that seed keeps Files as the start app.
+After sign-in each customer lands on its own start page in Launchpad, after board officeeu/LpWorkspace: **Thuis** for the Peeters household, **Vandaag bij Lindt** for the office. It has tiles for a new document, spreadsheet or presentation, your files, shared with me, favourites, recent work and the calendar. Launchpad's `officeeu-boards` seed builds it (launchpad#4398). Launchpad is always the start app; an image whose Launchpad lacks that seed shows Launchpad's default page. Nextcloud's Dashboard app is off.
+
+Mail and Pipelinq are in the top bar. Every account has a Mail account on the shared GreenMail (`mail-domains`, mailboxes in `mail/`). Pipelinq holds the Lindt office's customers and requests once pipelinq ships its `officeeu` example set.
+
+Accounts and the story per person: [use-cases/officeeu.md](../../use-cases/officeeu.md).
 
 ## People
 
