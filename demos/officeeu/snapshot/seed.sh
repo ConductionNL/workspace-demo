@@ -206,11 +206,21 @@ fi
 # Pipelinq for the Lindt office: customers and requests, from the officeeu
 # example set of pipelinq. A pipelinq without that set starts empty.
 if [ -f custom_apps/pipelinq/lib/Settings/example-sets/officeeu.json ]; then
-    OC_PASS="$password" occ openregister:example-set:install officeeu --password-from-env \
+    OC_PASS="$password" occ openregister:example-set:install officeeu --adopt youssef.achahbar --password-from-env \
         || echo "The officeeu example set did not install; Pipelinq starts empty." >&2
 else
     echo "This pipelinq ships no officeeu example set; Pipelinq starts empty."
 fi
+
+# A demo shows no donation request: the first-open support note counts as seen
+# for every account in the Conduction apps it carries (the per-user flag
+# pref_support-dialog-seen that their preferences endpoint writes).
+occ user:list --output=json | php -r 'foreach (array_keys(json_decode(stream_get_contents(STDIN), true)) as $uid) { echo $uid, "\n"; }' \
+    | while read -r uid; do
+        for app in openregister pipelinq launchpad; do
+            occ user:setting "$uid" "$app" pref_support-dialog-seen 1 </dev/null
+        done
+    done
 
 # The top bar's tabs for everyone who has not chosen their own: the workplace
 # first, then the office's own apps. The Dashboard stays out of the menu.
