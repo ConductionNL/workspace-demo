@@ -14,6 +14,13 @@
 # needs another host for the same demo (a second portal on its own origin,
 # http://127.0.0.1:<port>) keeps its --base, and gets the demo's port in it.
 #
+# A row may carry `--user-setting <TAB> "<app> <key> <value>"`: the account the
+# boards log in with (COMPDIFF_USER) gets that setting with occ before the row
+# is measured, and the flag is dropped from the row (compdiff does not read it).
+# Nextcloud's Files follows the user's files/grid_view setting, not the URL, and
+# compdiff blocks the toggle's PUT. A spec with such a row is measured row by
+# row, in order; one without is measured in one batch, as before.
+#
 # <spec> is <demo>-<STYLE> when STYLE names the house style the demo wears
 # and that spec exists (zuiddrecht-baarn, frankendesk-rijkshuisstijl), else
 # <demo>. A style spec without its own .env takes <demo>.env. A baseline is
@@ -91,4 +98,29 @@ mkdir -p "$out"
 } > "$out/refs.txt"
 cat "$out/refs.txt"
 
-"$here/run.sh" "$ds" "$specs" "$out" $baseline
+if grep -q -- $'\t--user-setting\t' "$specs"; then
+    # Row by row: apply the row's setting, drop the flag, measure that row alone.
+    # The login is per run.sh call, so a row never reuses the previous row's view.
+    full=$tmp/$spec.full.tsv
+    : > "$full"
+    n=0
+    while IFS= read -r row || [ -n "$row" ]; do
+        if [ -z "$row" ] || [[ $row == \#* ]]; then
+            echo "$row" >> "$full"
+            continue
+        fi
+        one=$tmp/row-$((n += 1)).tsv
+        setting=$(awk 'BEGIN { FS = "\t" } { for (i = 2; i < NF; i++) if ($i == "--user-setting") { print $(i + 1); exit } }' <<< "$row")
+        awk 'BEGIN { FS = OFS = "\t" } { out = $1; for (i = 2; i <= NF; i++) { if ($i == "--user-setting") { i++; continue } out = out OFS $i } print out }' <<< "$row" > "$one"
+        cat "$one" >> "$full"
+        if [ -n "$setting" ]; then
+            read -r s_app s_key s_value <<< "$setting"
+            echo "Setting $s_app $s_key=$s_value for $COMPDIFF_USER before $(cut -f1 "$one")"
+            dc exec -T -u www-data nextcloud php occ user:setting "$COMPDIFF_USER" "$s_app" "$s_key" "$s_value"
+        fi
+        RUN_PHASE=measure "$here/run.sh" "$ds" "$one" "$out"
+    done < "$specs"
+    RUN_PHASE=report "$here/run.sh" "$ds" "$full" "$out" $baseline
+else
+    "$here/run.sh" "$ds" "$specs" "$out" $baseline
+fi
