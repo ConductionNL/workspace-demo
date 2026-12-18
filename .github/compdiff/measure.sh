@@ -104,6 +104,7 @@ if grep -q -- $'\t--user-setting\t' "$specs"; then
     full=$tmp/$spec.full.tsv
     : > "$full"
     n=0
+    # Commands inside this loop read from /dev/null, or they swallow the remaining rows of $specs.
     while IFS= read -r row || [ -n "$row" ]; do
         if [ -z "$row" ] || [[ $row == \#* ]]; then
             echo "$row" >> "$full"
@@ -116,9 +117,9 @@ if grep -q -- $'\t--user-setting\t' "$specs"; then
         if [ -n "$setting" ]; then
             read -r s_app s_key s_value <<< "$setting"
             echo "Setting $s_app $s_key=$s_value for $COMPDIFF_USER before $(cut -f1 "$one")"
-            dc exec -T -u www-data nextcloud php occ user:setting "$COMPDIFF_USER" "$s_app" "$s_key" "$s_value"
+            dc exec -T -u www-data nextcloud php occ user:setting "$COMPDIFF_USER" "$s_app" "$s_key" "$s_value" < /dev/null
         fi
-        RUN_PHASE=measure "$here/run.sh" "$ds" "$one" "$out"
+        RUN_PHASE=measure "$here/run.sh" "$ds" "$one" "$out" < /dev/null
     done < "$specs"
     RUN_PHASE=report "$here/run.sh" "$ds" "$full" "$out" $baseline
 else
