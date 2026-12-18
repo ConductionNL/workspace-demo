@@ -23,7 +23,13 @@ get "youssef.achahbar:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files
     | grep -q 'Migratieplan%20Lindt.docx' || fail "the project folder Architectenbureau Lindt"; ok "the project folder Architectenbureau Lindt"
 get "lena.bakker:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/lena.bakker/" \
     | grep -q 'Architectenbureau%20Lindt' || fail "Lena sees the shared project folder"; ok "Lena sees the shared project folder"
-occ eurooffice:documentserver --check >/dev/null || fail "Euro-Office answers Nextcloud"; ok "Euro-Office answers Nextcloud"
+# The document server answers a minute or two after its container starts; a fresh CI runner checks before that.
+office_ok=no
+for _ in $(seq 1 36); do
+    if occ eurooffice:documentserver --check >/dev/null 2>&1; then office_ok=yes; break; fi
+    sleep 5
+done
+[ "$office_ok" = yes ] || fail "Euro-Office answers Nextcloud"; ok "Euro-Office answers Nextcloud"
 get "joris.peeters:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/joris.peeters/" \
     | grep -q 'Familie' || fail "Joris sees Anouk's family folder"; ok "Joris sees Anouk's family folder"
 get "anouk.peeters:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/anouk.peeters/Administratie/" \
