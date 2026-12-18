@@ -26,7 +26,8 @@ occ app:enable user_oidc
 occ app:enable calendar
 occ app:enable mail
 occ app:disable firstrunwizard
-occ app:enable dashboard
+# Launchpad is the start page; Nextcloud's own Dashboard is off in every demo.
+occ app:disable dashboard
 occ background:cron
 
 occ config:system:set default_language --value=nl

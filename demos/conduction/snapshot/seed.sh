@@ -15,11 +15,13 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-demo_apps="thematiq openregister launchpad pipelinq portaliq stackiq dossiq dashboard spreed calendar deck contacts notes tables mail tasks"
+demo_apps="thematiq openregister launchpad pipelinq portaliq stackiq dossiq spreed calendar deck contacts notes tables mail tasks"
 for app in $demo_apps; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
+# Launchpad is the start page; Nextcloud's own Dashboard is off in every demo.
+occ app:disable dashboard
 occ background:cron
 
 occ config:system:set default_language --value=nl

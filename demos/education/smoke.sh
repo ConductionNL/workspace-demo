@@ -12,7 +12,7 @@ pw='Zuiddrecht-demo-2026!'
 enabled thematiq launchpad user_oidc openregister learniq calendar mail
 occ config:app:get thematiq token_set | grep -qx vaartveld || fail "token set vaartveld"; ok "token set vaartveld"
 occ config:app:get theming name | grep -qx 'Zuiddrecht College' || fail "theming name"; ok "theming name"
-occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
+launchpad_start
 language=$(dc exec -T nextcloud printenv DEMO_LANGUAGE)
 occ config:system:get default_language | grep -qx "$language" || fail "default language $language"; ok "default language $language"
 

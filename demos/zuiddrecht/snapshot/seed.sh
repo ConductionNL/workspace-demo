@@ -30,11 +30,8 @@ occ app:enable pipelinq
 occ app:enable calendar
 occ app:enable mail
 occ app:disable firstrunwizard
-# Launchpad is the start page; Nextcloud's own Dashboard would be a second one,
-# so it stays out of the apps menu (menu.hidden below). The app itself stays
-# enabled: its widget-items API feeds the Launchpad cards that show a Nextcloud
-# widget, such as "Unread mail"; without it they stay empty.
-occ app:enable dashboard
+# Launchpad is the start page; Nextcloud's own Dashboard is off in every demo.
+occ app:disable dashboard
 occ background:cron
 
 # English by default; every user can switch to Dutch in their personal settings.

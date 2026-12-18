@@ -16,10 +16,12 @@ occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
 # Deck, Tasks and decidiq go in before the example set: the set writes the Wdto
 # Deck board, and decidiq's approval route and draft decision.
-for app in thematiq openregister launchpad dossiq decidiq pipelinq portaliq buildiq eurooffice user_oidc calendar mail deck tasks dashboard; do
+for app in thematiq openregister launchpad dossiq decidiq pipelinq portaliq buildiq eurooffice user_oidc calendar mail deck tasks; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
+# Launchpad is the start page; Nextcloud's own Dashboard is off in every demo.
+occ app:disable dashboard
 occ background:cron
 # A demo shows no donation request: dossiq's support note stays off for everyone.
 occ config:app:set dossiq show_support_note --value=false

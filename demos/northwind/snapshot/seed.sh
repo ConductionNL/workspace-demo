@@ -15,17 +15,19 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-for app in thematiq user_oidc calendar mail deck contacts dashboard; do
+for app in thematiq user_oidc calendar mail deck contacts; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
+# Launchpad is the start page; Nextcloud's own Dashboard is off in every demo.
+occ app:disable dashboard
 occ background:cron
 occ config:app:set user_oidc allow_insecure_http --value=1 --type=boolean --lazy
 
 occ config:system:set default_language --value=en
 occ config:system:set default_locale --value=en_GB
 occ config:system:set default_phone_region --value=NL
-occ config:system:set defaultapp --value=dashboard
+occ config:system:set defaultapp --value=files
 
 # The Conduction look the stage's boards are drawn in (design-system's
 # "conduction" system is thematiq's conduction-new set), under Northwind's name.

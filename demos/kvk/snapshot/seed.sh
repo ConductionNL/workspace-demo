@@ -33,11 +33,8 @@ occ app:enable calendar
 occ app:enable eurooffice
 occ config:system:set allow_local_remote_servers --value=true --type=boolean
 occ app:disable firstrunwizard
-# Launchpad is the start page; Nextcloud's own Dashboard would be a second one,
-# so it stays out of the top bar and the apps menu (menu.hidden below). The app
-# itself stays enabled: its widget-items API feeds the Launchpad cards that show
-# a Nextcloud widget ("Recente bestanden", "E-mail"); without it they stay empty.
-occ app:enable dashboard
+# Launchpad is the start page; Nextcloud's own Dashboard is off in every demo.
+occ app:disable dashboard
 # Mail (the Mail tab and the Postbus widget), Talk and Contacts: three of the
 # eleven apps of board kvk/AppMenu. The image fetched them from the app store
 # (image/appstore-apps.sh); an app it could not fetch is left out. Each
