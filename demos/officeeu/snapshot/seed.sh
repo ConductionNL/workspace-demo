@@ -204,7 +204,8 @@ fi
 # Pipelinq for the Lindt office: customers and requests, from the officeeu
 # example set of pipelinq. A pipelinq without that set starts empty.
 if [ -f custom_apps/pipelinq/lib/Settings/example-sets/officeeu.json ]; then
-    OC_PASS="$password" occ openregister:example-set:install officeeu --password-from-env
+    OC_PASS="$password" occ openregister:example-set:install officeeu --password-from-env \
+        || echo "The officeeu example set did not install; Pipelinq starts empty." >&2
 else
     echo "This pipelinq ships no officeeu example set; Pipelinq starts empty."
 fi
