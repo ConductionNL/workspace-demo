@@ -14,7 +14,7 @@ Details of the build: [demos/officeeu/README.md](../demos/officeeu/README.md).
 - URL: <http://localhost:8820>. Euro-Office, shared by all demos, runs on <http://localhost:8090>.
 - Language: Dutch. The accounts carry Dutch, so Euro-Office menus and spellcheck are Dutch.
 - House style: `officeeu`
-- Start page: Launchpad, with board officeeu/LpWorkspace for each customer. The Dashboard app is off.
+- Start page: Launchpad, with board officeeu/LpWorkspace for each customer. The Dashboard app stays enabled behind it but is never pinned.
 - Apps in the top bar: Launchpad, Files, Office, Calendar, Mail, Pipelinq.
 
 ## Accounts

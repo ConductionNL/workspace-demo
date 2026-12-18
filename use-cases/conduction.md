@@ -14,7 +14,7 @@ Details of the build: [demos/conduction/README.md](../demos/conduction/README.md
 - URL: <http://localhost:8810>
 - Language: Dutch. `./demo reset conduction --lang en` starts it in English.
 - House style: `conduction-new`
-- Start page: Launchpad. The Dashboard app is off.
+- Start page: Launchpad. The Dashboard app stays enabled behind it but is never pinned.
 
 ## Accounts
 

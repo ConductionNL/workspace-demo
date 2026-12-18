@@ -17,7 +17,7 @@ One page per brand: who the organisation is, how to start its demo, the accounts
 | `northwind` | Northwind | `./demo up northwind` | 8800 | [northwind.md](northwind.md) |
 | `frankendesk` | La Frankendesk | `./demo up frankendesk` | 8700 | [frankendesk.md](frankendesk.md) |
 
-Every setup opens on Launchpad. Nextcloud's own Dashboard app is off in all of them, except Northwind, which is a film set and opens on Files.
+Every setup opens on Launchpad. Nextcloud's own Dashboard app stays enabled behind it (Launchpad reads its widget cards from it) but is never pinned and stays out of the menu. Northwind is a film set and opens on Files.
 
 Each page links back to the setup's README for the build details. Port numbers are the defaults; `demos/<setup>/.env` changes them.
 

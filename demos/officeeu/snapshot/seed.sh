@@ -23,8 +23,10 @@ for app in thematiq eurooffice calendar mail openregister pipelinq launchpad; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard || true
-# Launchpad is the start page; Nextcloud's own Dashboard is off, as in every demo.
-occ app:disable dashboard || true
+# Launchpad is the start page. The Dashboard app stays enabled because its
+# widget-items API feeds the Launchpad cards that show a Nextcloud widget; it is
+# never pinned and stays out of the menu (menu.hidden below).
+occ app:enable dashboard || true
 occ background:cron
 
 occ config:system:set default_language --value=nl

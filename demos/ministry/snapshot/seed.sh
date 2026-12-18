@@ -20,8 +20,11 @@ for app in thematiq openregister launchpad dossiq decidiq pipelinq portaliq buil
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
-# Launchpad is the start page; Nextcloud's own Dashboard is off in every demo.
-occ app:disable dashboard
+# Launchpad is the start page. The Dashboard app stays enabled because its
+# widget-items API feeds the Launchpad cards that show a Nextcloud widget
+# ("Unread mail", "Recente bestanden"); it is never pinned and stays out of
+# the menu (menu.hidden).
+occ app:enable dashboard
 occ background:cron
 # A demo shows no donation request: dossiq's support note stays off for everyone.
 occ config:app:set dossiq show_support_note --value=false
