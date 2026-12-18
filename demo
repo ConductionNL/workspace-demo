@@ -40,6 +40,14 @@
 set -euo pipefail
 
 cd "$(dirname "$0")"
+
+# A demo with the shared office (officeeu) does not interpolate its compose file without the office's
+# secret. Exported here, so every command and the scripts it runs (smoke.sh, compdiff's measure.sh) have it,
+# not only up.
+if [ -z "${OFFICE_JWT_SECRET:-}" ] && [ -s base/shared/.env ]; then
+    OFFICE_JWT_SECRET=$(sed -n 's/^OFFICE_JWT_SECRET=//p' base/shared/.env)
+    export OFFICE_JWT_SECRET
+fi
 # The folders that hold a runnable demo.
 demos=$(for d in demos/*/compose.yaml; do basename "$(dirname "$d")"; done)
 
@@ -82,12 +90,6 @@ need_demo() {
 # (./demo build tags it local) starts that build instead, unless TAG says otherwise.
 dc() {
     local tag=${TAG:-}
-    # A demo with the shared office (officeeu) fails to interpolate its compose file without the office's
-    # secret, so every command (check, measure, logs, not only up) takes it from the shared infra's .env.
-    if [ -z "${OFFICE_JWT_SECRET:-}" ] && [ -s base/shared/.env ]; then
-        OFFICE_JWT_SECRET=$(sed -n 's/^OFFICE_JWT_SECRET=//p' base/shared/.env)
-        export OFFICE_JWT_SECRET
-    fi
     if [ -z "$tag" ] && docker image inspect "ghcr.io/conductionnl/workspace-demo-$demo:local" >/dev/null 2>&1; then
         tag=local
     fi
