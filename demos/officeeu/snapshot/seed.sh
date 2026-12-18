@@ -226,3 +226,6 @@ occ user:list --output=json | php -r 'foreach (array_keys(json_decode(stream_get
 # first, then the office's own apps. The Dashboard stays out of the menu.
 occ config:app:set thematiq menu.pinned --value='["launchpad","files","office","calendar","mail","pipelinq"]'
 occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister"]'
+# The pins carry their names, as on the Office EU boards (Shell.buildmap.md:
+# menu.topBarTitles true).
+occ config:app:set thematiq menu.topBarTitles --value=true
