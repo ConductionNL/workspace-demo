@@ -10,6 +10,10 @@
 # Writes the reports (json, md, png) and counts.md to <outdir> and the counts
 # to the step summary. With a baseline it exits 1 when a board's high or
 # medium flag count rises above it (compdiff gate.mjs).
+#
+# RUN_PHASE=measure only measures the rows (appends to <outdir>); RUN_PHASE=report
+# only summarizes and gates what <outdir> holds; unset does both. measure.sh uses
+# the two to measure a spec row by row (a row that sets a user setting first).
 set -eu
 ds=$(cd "$1" && pwd)
 specs=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
@@ -33,7 +37,10 @@ fi
 echo "compdiff browser: $CHROME ($("$CHROME" --version 2>/dev/null))"
 export CHROME
 
-"$compdiff/runall.sh" "$out" "$specs" || true
+if [ "${RUN_PHASE:-}" != report ]; then
+    "$compdiff/runall.sh" "$out" "$specs" || true
+fi
+[ "${RUN_PHASE:-}" = measure ] && exit 0
 # Why a board was not measured: compdiff writes it to run.log, which only the artifact holds.
 grep -v -e Fontconfig -e '^\s*$' "$out/run.log" 2>/dev/null | grep -iE 'refused|stale|error|matches nothing|no account|timeout' | tail -40 || true
 node "$compdiff/summarize.mjs" "$out" || true
