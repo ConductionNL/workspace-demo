@@ -14,6 +14,7 @@ occ config:app:get thematiq token_set | grep -qx officeeu || fail "token set off
 occ config:app:get theming name | grep -qx 'Office EU' || fail "theming name"; ok "theming name"
 launchpad_start
 occ config:app:get thematiq menu.pinned | grep -qx '\["launchpad","files","office","calendar","mail","pipelinq"\]' || fail "pinned apps"; ok "pinned apps"
+occ config:app:get thematiq menu.topBarTitles | grep -qx true || fail "pin names"; ok "pin names"
 for user in anouk.peeters joris.peeters youssef.achahbar lena.bakker sanne.devries milan.kovac eva.horvath; do
     get "$user:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "$user logs in"; ok "$user logs in"
 done
