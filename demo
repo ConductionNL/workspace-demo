@@ -40,6 +40,14 @@
 set -euo pipefail
 
 cd "$(dirname "$0")"
+
+# A demo with the shared office (officeeu) does not interpolate its compose file without the office's
+# secret. Exported here, so every command and the scripts it runs (smoke.sh, compdiff's measure.sh) have it,
+# not only up.
+if [ -z "${OFFICE_JWT_SECRET:-}" ] && [ -s base/shared/.env ]; then
+    OFFICE_JWT_SECRET=$(sed -n 's/^OFFICE_JWT_SECRET=//p' base/shared/.env)
+    export OFFICE_JWT_SECRET
+fi
 # The folders that hold a runnable demo.
 demos=$(for d in demos/*/compose.yaml; do basename "$(dirname "$d")"; done)
 
