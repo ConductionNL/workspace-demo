@@ -14,10 +14,16 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-for app in thematiq openregister launchpad pipelinq shillinq humaniq planninq portaliq buildiq user_oidc calendar mail dashboard; do
+for app in thematiq openregister launchpad pipelinq shillinq humaniq planninq portaliq buildiq user_oidc calendar mail; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard
+# Launchpad is the start page. The Dashboard app stays enabled because its
+# widget-items API feeds the Launchpad cards that show a Nextcloud widget
+# ("Unread mail", "Recente bestanden"); it is never pinned and stays out of
+# the menu (menu.hidden).
+occ app:enable dashboard
+occ config:app:set thematiq menu.hidden --value='["dashboard"]'
 occ background:cron
 
 occ config:system:set default_language --value=nl

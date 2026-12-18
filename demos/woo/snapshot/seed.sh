@@ -28,8 +28,10 @@ occ app:enable pipelinq
 occ app:enable calendar
 occ app:enable mail
 occ app:disable firstrunwizard
-# Launchpad is the start page; the Dashboard app stays enabled for the
-# widget-items API the Launchpad cards read, and out of the apps menu.
+# Launchpad is the start page. The Dashboard app stays enabled because its
+# widget-items API feeds the Launchpad cards that show a Nextcloud widget
+# ("Unread mail", "Recente bestanden"); it is never pinned and stays out of
+# the menu (menu.hidden).
 occ app:enable dashboard
 occ background:cron
 

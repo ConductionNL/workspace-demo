@@ -9,9 +9,9 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Zuiddrecht-demo-2026!'
 
-enabled thematiq launchpad openregister opencatalogi dossiq pipelinq portaliq calendar mail dashboard user_oidc
+enabled thematiq launchpad openregister opencatalogi dossiq pipelinq portaliq calendar mail user_oidc
 occ config:app:get thematiq token_set | grep -qx zuiddrecht || fail "token set zuiddrecht"; ok "token set zuiddrecht"
-occ config:system:get defaultapp | grep -qx launchpad || fail "launchpad is the start page"; ok "launchpad is the start page"
+launchpad_start
 get "" "$base/login" | grep -qi zuiddrecht || fail "login page"; ok "login page"
 get "ilse.brouwer:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "ilse.brouwer logs in"; ok "ilse.brouwer logs in"
 

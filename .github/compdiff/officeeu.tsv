@@ -3,5 +3,5 @@
 # these rows follow the board names in screens-src/officeeu. Accounts in officeeu.env.
 officeeu-Header	/apps/files/	--lang	nl	--ds	officeeu	--chrome
 officeeu-SignIn	/login	--lang	nl	--ds	officeeu	--login	none
-officeeu-FilesList	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu
-officeeu-FilesGrid	/apps/files/files?dir=/Architectenbureau%20Lindt&gridview=1	--lang	nl	--ds	officeeu
+officeeu-FilesList	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH	--user-setting	files grid_view 0
+officeeu-FilesGrid	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH	--user-setting	files grid_view 1

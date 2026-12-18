@@ -9,10 +9,11 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='OfficeEU-demo-2026!'
 
-enabled thematiq eurooffice
+enabled thematiq eurooffice launchpad mail openregister pipelinq
 occ config:app:get thematiq token_set | grep -qx officeeu || fail "token set officeeu"; ok "token set officeeu"
 occ config:app:get theming name | grep -qx 'Office EU' || fail "theming name"; ok "theming name"
-occ config:system:get defaultapp | grep -qxE "files|launchpad" || fail "Launchpad or Files is the start app"; ok "Launchpad or Files is the start app"
+launchpad_start
+occ config:app:get thematiq menu.pinned | grep -qx '\["launchpad","files","office","calendar","mail","pipelinq"\]' || fail "pinned apps"; ok "pinned apps"
 for user in anouk.peeters joris.peeters youssef.achahbar lena.bakker sanne.devries milan.kovac eva.horvath; do
     get "$user:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "$user logs in"; ok "$user logs in"
 done
@@ -23,7 +24,13 @@ get "youssef.achahbar:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files
     | grep -q 'Migratieplan%20Lindt.docx' || fail "the project folder Architectenbureau Lindt"; ok "the project folder Architectenbureau Lindt"
 get "lena.bakker:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/lena.bakker/" \
     | grep -q 'Architectenbureau%20Lindt' || fail "Lena sees the shared project folder"; ok "Lena sees the shared project folder"
-occ eurooffice:documentserver --check >/dev/null || fail "Euro-Office answers Nextcloud"; ok "Euro-Office answers Nextcloud"
+# The document server answers a minute or two after its container starts; a fresh CI runner checks before that.
+office_ok=no
+for _ in $(seq 1 36); do
+    if occ eurooffice:documentserver --check >/dev/null 2>&1; then office_ok=yes; break; fi
+    sleep 5
+done
+[ "$office_ok" = yes ] || fail "Euro-Office answers Nextcloud"; ok "Euro-Office answers Nextcloud"
 get "joris.peeters:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/joris.peeters/" \
     | grep -q 'Familie' || fail "Joris sees Anouk's family folder"; ok "Joris sees Anouk's family folder"
 get "anouk.peeters:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/anouk.peeters/Administratie/" \
