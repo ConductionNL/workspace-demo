@@ -1,0 +1,346 @@
+Central image: ghcr.io/conductionnl/workspace-demo-apps:key-2da609f27013ca31a6a1 (pulled)
+Cache lookups done in 1 s; 7 of 7 apps to build.
+Building 7 apps, 2 at a time.
+pipelinq 5bb4bef23b4d550343fcb9ccd55fa1df52fabd46 built in 87 s
+launchpad e9c95502fc4e069a969ae458ff1c1ac3fb23a05e built in 152 s
+openregister cbcab7cd489370a06950cfb3ab6b4fe45345d059 built in 277 s
+thematiq a86b993f65abdbb69f9923af6b395b1f17e8b6ab built in 71 s
+stackiq 2a28c9f34a5b63f7b6e404fdedc179cf19eccb3a built in 131 s
+portaliq 0fa8969f4d47c9eb9b18488aba451166f4d6a1e5 built in 254 s
+dossiq aaa474c70e5619f5aca912a9566226d4ab89b712 built in 120 s
+Apps of conduction ready in 570 s.
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 8.83kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/nextcloud:34.0.6-apache
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/conductionnl/workspace-demo-apps:key-2da609f27013ca31a6a1
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:22.23.5-bookworm-slim
+#4 DONE 0.7s
+
+#5 [internal] load metadata for docker.io/library/composer:2.11.3
+#5 DONE 0.7s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 66B done
+#6 DONE 0.0s
+
+#7 [composer 1/1] FROM docker.io/library/composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f
+#7 DONE 0.0s
+
+#8 [extras 1/4] FROM docker.io/library/nextcloud:34.0.6-apache
+#8 DONE 0.0s
+
+#9 [node 1/1] FROM docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#9 DONE 0.0s
+
+#10 [apps  1/12] FROM ghcr.io/conductionnl/workspace-demo-apps:key-2da609f27013ca31a6a1
+#10 DONE 0.0s
+
+#11 [internal] load build context
+#11 transferring context: 513.91MB 5.1s
+#11 transferring context: 1.16GB 10.1s
+#11 transferring context: 1.56GB 13.4s done
+#11 DONE 13.5s
+
+#12 [extras 2/4] COPY --chmod=0755 base/appstore-apps.sh base/install-apps.sh /usr/local/bin/
+#12 CACHED
+
+#13 [extras 3/4] COPY demos/conduction/apps.env /apps.env
+#13 ...
+
+#14 [buildenv 4/6] COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+#14 CACHED
+
+#15 [buildenv 5/6] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends git unzip patch python3 make g++;     rm -rf /var/lib/apt/lists/*;     ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm;     ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx;     npm install -g npm@11
+#15 CACHED
+
+#16 [buildenv 2/6] COPY --from=composer /usr/bin/composer /usr/local/bin/composer
+#16 CACHED
+
+#17 [buildenv 3/6] COPY --from=node /usr/local/bin/node /usr/local/bin/node
+#17 CACHED
+
+#10 [apps  1/12] FROM ghcr.io/conductionnl/workspace-demo-apps:key-2da609f27013ca31a6a1
+#10 CACHED
+
+#18 [buildenv 6/6] COPY --chmod=0755 base/build-app.sh base/build-apps.sh /usr/local/bin/
+#18 CACHED
+
+#19 [apps  2/12] COPY demos/conduction/apps.env /apps.env
+#19 DONE 1.7s
+
+#20 [build 1/2] COPY demos/conduction/apps.env /apps.env
+#20 DONE 1.7s
+
+#13 [extras 3/4] COPY demos/conduction/apps.env /apps.env
+#13 DONE 1.9s
+
+#21 [build 2/2] RUN --mount=type=secret,id=github_token --mount=type=bind,source=out/apps,target=/prebuilt     build-apps.sh /apps.env
+#21 0.583 == openregister cbcab7cd489370a06950cfb3ab6b4fe45345d059
+#21 ...
+
+#22 [extras 4/4] RUN install-apps.sh /apps.env "34.0.6"
+#22 DONE 2.6s
+
+#21 [build 2/2] RUN --mount=type=secret,id=github_token --mount=type=bind,source=out/apps,target=/prebuilt     build-apps.sh /apps.env
+#21 4.227 openregister cbcab7cd489370a06950cfb3ab6b4fe45345d059: prebuilt
+#21 4.230 == pipelinq 5bb4bef23b4d550343fcb9ccd55fa1df52fabd46
+#21 4.767 pipelinq 5bb4bef23b4d550343fcb9ccd55fa1df52fabd46: prebuilt
+#21 4.770 == launchpad e9c95502fc4e069a969ae458ff1c1ac3fb23a05e
+#21 5.489 launchpad e9c95502fc4e069a969ae458ff1c1ac3fb23a05e: prebuilt
+#21 5.491 == thematiq a86b993f65abdbb69f9923af6b395b1f17e8b6ab
+#21 6.063 thematiq a86b993f65abdbb69f9923af6b395b1f17e8b6ab: prebuilt
+#21 6.066 == portaliq 0fa8969f4d47c9eb9b18488aba451166f4d6a1e5
+#21 7.135 portaliq 0fa8969f4d47c9eb9b18488aba451166f4d6a1e5: prebuilt
+#21 7.138 == stackiq 2a28c9f34a5b63f7b6e404fdedc179cf19eccb3a
+#21 7.759 stackiq 2a28c9f34a5b63f7b6e404fdedc179cf19eccb3a: prebuilt
+#21 7.761 == dossiq aaa474c70e5619f5aca912a9566226d4ab89b712
+#21 8.581 dossiq aaa474c70e5619f5aca912a9566226d4ab89b712: prebuilt
+#21 DONE 9.7s
+
+#23 [apps  3/12] RUN --mount=type=bind,from=extras,source=/usr/src/nextcloud/custom_apps,target=/extras     --mount=type=bind,from=build,source=/usr/src/nextcloud/custom_apps,target=/built     set -eu;     . /apps.env;     cd /usr/src/nextcloud/custom_apps;     for app in *; do         if [ -e "/extras/$app" ] || [ -e "/built/$app" ]; then rm -rf "$app"; continue; fi;         if [ -n "${APPS:-}" ]; then             case " $(echo $APPS) " in *" $app "*) ;; *) rm -rf "$app" ;; esac;         fi;     done
+#23 DONE 10.1s
+
+#24 [apps  4/12] COPY --from=extras --chown=www-data:www-data /usr/src/nextcloud/custom_apps/ /usr/src/nextcloud/custom_apps/
+#24 DONE 0.8s
+
+#25 [apps  5/12] COPY --from=build --chown=www-data:www-data /usr/src/nextcloud/custom_apps/ /usr/src/nextcloud/custom_apps/
+#25 DONE 11.8s
+
+#26 [apps  6/12] COPY demos/conduction/image/ /opt/demo/
+#26 DONE 0.1s
+
+#27 [apps  7/12] COPY base/workday.php /opt/demo-base/workday.php
+#27 DONE 0.1s
+
+#28 [apps  8/12] RUN set -eux;     . /apps.env;     cd /usr/src/nextcloud/custom_apps;     for app in ${APPS:-}; do test -f "$app/appinfo/info.xml"; done;     for file in ${REQUIRED_FILES:-}; do test -e "$file"; done;     for config in /opt/demo/*.config.php; do         [ -e "$config" ] && cp "$config" /usr/src/nextcloud/config/;     done;     if [ -f /opt/demo/apache.conf ]; then cp /opt/demo/apache.conf /etc/apache2/conf-enabled/demo-routes.conf; fi
+#28 0.315 + . /apps.env
+#28 0.315 + APPS=openregister thematiq launchpad pipelinq portaliq stackiq dossiq spreed calendar deck contacts
+#28 0.315 + RELEASE_APPS=notes:6.1.2 tables:2.5.0
+#28 0.315 + OPENREGISTER_REF=cbcab7cd489370a06950cfb3ab6b4fe45345d059
+#28 0.315 + PIPELINQ_REF=5bb4bef23b4d550343fcb9ccd55fa1df52fabd46
+#28 0.315 + LAUNCHPAD_REF=e9c95502fc4e069a969ae458ff1c1ac3fb23a05e
+#28 0.315 + THEMATIQ_REF=a86b993f65abdbb69f9923af6b395b1f17e8b6ab
+#28 0.315 + PORTALIQ_REF=0fa8969f4d47c9eb9b18488aba451166f4d6a1e5
+#28 0.315 + STACKIQ_REF=2a28c9f34a5b63f7b6e404fdedc179cf19eccb3a
+#28 0.315 + DOSSIQ_REF=aaa474c70e5619f5aca912a9566226d4ab89b712
+#28 0.315 + REQUIRED_FILES=
+#28 0.315 spreed/appinfo/info.xml
+#28 0.315 calendar/appinfo/info.xml
+#28 0.315 deck/appinfo/info.xml
+#28 0.315 contacts/appinfo/info.xml
+#28 0.315 notes/appinfo/info.xml
+#28 0.315 tables/appinfo/info.xml
+#28 0.315 openregister/lib/Settings/example-sets/conduction.json
+#28 0.315 pipelinq/lib/Settings/example-sets/conduction.json
+#28 0.315 stackiq/lib/Settings/example-sets/conduction.json
+#28 0.315 dossiq/lib/Settings/example-sets/conduction.json
+#28 0.315 dossiq/lib/Settings/packages/conduction-issues/case-type.json
+#28 0.315 launchpad/data/templates/conduction.json
+#28 0.315 launchpad/data/demo-seed/conduction-boards.json
+#28 0.315 thematiq/css/tokens/conduction-new.css
+#28 0.315 thematiq/css/tokens/commonground.css
+#28 0.315 portaliq/lib/Settings/sites/mijn-conduction.json
+#28 0.315 portaliq/lib/Settings/sites/mijn-commonground.json
+#28 0.315 
+#28 0.315 + cd /usr/src/nextcloud/custom_apps
+#28 0.315 + test -f openregister/appinfo/info.xml
+#28 0.315 + test -f thematiq/appinfo/info.xml
+#28 0.315 + test -f launchpad/appinfo/info.xml
+#28 0.315 + test -f pipelinq/appinfo/info.xml
+#28 0.315 + test -f portaliq/appinfo/info.xml
+#28 0.315 + test -f stackiq/appinfo/info.xml
+#28 0.315 + test -f dossiq/appinfo/info.xml
+#28 0.316 + test -f spreed/appinfo/info.xml
+#28 0.316 + test -f calendar/appinfo/info.xml
+#28 0.317 + test -f deck/appinfo/info.xml
+#28 0.318 + test -f contacts/appinfo/info.xml
+#28 0.319 + test -e spreed/appinfo/info.xml
+#28 0.319 + test -e calendar/appinfo/info.xml
+#28 0.319 + test -e deck/appinfo/info.xml
+#28 0.319 + test -e contacts/appinfo/info.xml
+#28 0.319 + test -e notes/appinfo/info.xml
+#28 0.320 + test -e tables/appinfo/info.xml
+#28 0.320 + test -e openregister/lib/Settings/example-sets/conduction.json
+#28 0.320 + test -e pipelinq/lib/Settings/example-sets/conduction.json
+#28 0.320 + test -e stackiq/lib/Settings/example-sets/conduction.json
+#28 0.320 + test -e dossiq/lib/Settings/example-sets/conduction.json
+#28 0.320 + test -e dossiq/lib/Settings/packages/conduction-issues/case-type.json
+#28 0.320 + test -e launchpad/data/templates/conduction.json
+#28 0.320 + test -e launchpad/data/demo-seed/conduction-boards.json
+#28 0.320 + test -e thematiq/css/tokens/conduction-new.css
+#28 0.320 + test -e thematiq/css/tokens/commonground.css
+#28 0.320 + test -e portaliq/lib/Settings/sites/mijn-conduction.json
+#28 0.320 + test -e portaliq/lib/Settings/sites/mijn-commonground.json
+#28 0.321 + [ -e /opt/demo/*.config.php ]
+#28 0.321 + [ -f /opt/demo/apache.conf ]
+#28 DONE 0.3s
+
+#29 [apps  9/12] COPY base/apache.conf /etc/apache2/conf-enabled/demo.conf
+#29 DONE 0.1s
+
+#30 [apps 10/12] COPY base/demo.config.php /usr/src/nextcloud/config/
+#30 DONE 0.2s
+
+#31 [apps 11/12] COPY --chmod=0755 base/entrypoint.sh /demo-entrypoint.sh
+#31 DONE 0.1s
+
+#32 [apps 12/12] WORKDIR /usr/src/nextcloud
+#32 DONE 0.1s
+
+#33 exporting to image
+#33 exporting layers
+#33 exporting layers 9.6s done
+#33 writing image sha256:29ba88b4526fc885f246977c7410904c70650f73daf7fde5bb50174496727406 done
+#33 naming to docker.io/library/workspace-demo-conduction-apps done
+#33 DONE 9.6s
+Nextcloud was successfully installed
+thematiq 1.3.0-beta.2 enabled
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+openregister 2.2.0-beta.1 enabled
+launchpad 1.2.0-beta.2 enabled
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+pipelinq 0.6.0-beta.2 enabled
+portaliq 0.3.0-beta.3 enabled
+stackiq 0.3.0-beta.1 enabled
+dossiq 0.5.0-dev.0 enabled
+dashboard already enabled
+spreed 24.0.8 enabled
+calendar 6.7.0 enabled
+deck 1.18.7 enabled
+contacts 8.10.0 enabled
+notes 6.1.2 enabled
+tables 2.5.0 enabled
+firstrunwizard 7.0.0-dev.0 disabled
+Set mode for background jobs to 'cron'
+System config value default_language set to string nl
+System config value default_locale set to string nl_NL
+System config value default_phone_region set to string NL
+System config value defaultapp set to string launchpad
+Switched the active token set from nextcloud to conduction-new.
+Applied to Nextcloud theming: primary_color, background_color, logo, favicon.
+Updated name to Conduction
+Updated slogan to Demo-omgeving, alle gegevens zijn verzonnen
+Updated url to https://github.com/ConductionNL/workspace-demo
+Config value 'demo_portal' for app 'portaliq' is now set to 'no', stored as mixed in fast cache
+Portal: 1 declared, 1 created, 0 already there, 1 found afterwards
+Forms: 0 declared, 0 created, 0 already there, 0 found afterwards
+Shared blocks: 0 declared, 0 created, 0 already there, 0 found afterwards
+Menus: 2 declared, 2 created, 0 already there, 2 found afterwards
+Pages: 10 declared, 10 created, 0 already there, 10 found afterwards
+News items: 0 declared, 0 created, 0 already there, 0 found afterwards
+Glossary terms: 0 declared, 0 created, 0 already there, 0 found afterwards
+The site is installed. Open it at /index.php/apps/portaliq/site?portal=mijn-conduction
+Portal: 1 declared, 1 created, 0 already there, 1 found afterwards
+Forms: 0 declared, 0 created, 0 already there, 0 found afterwards
+Shared blocks: 0 declared, 0 created, 0 already there, 0 found afterwards
+Menus: 6 declared, 6 created, 0 already there, 6 found afterwards
+Pages: 10 declared, 10 created, 0 already there, 10 found afterwards
+News items: 0 declared, 0 created, 0 already there, 0 found afterwards
+Glossary terms: 0 declared, 0 created, 0 already there, 0 found afterwards
+The site is installed. Open it at /index.php/apps/portaliq/site?portal=mijn-commonground
+Config value 'email_link_signin' for app 'portaliq' is now set to '1', stored as mixed in fast cache
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Loaded demo seed conduction-boards (language nl).
+Languages: nl, en.
+Users created: noor, jules, sam, fenna, daan.visser.
+Groups created: conduction-medewerkers, conduction-dienstverlening.
+Catalogue: 0 added, 0 updated.
+Announcements: 1.
+Vandaag (conduction/LpToday) created: 10 widgets, uuid c0d0c7a1-0b1e-4c0d-9a1e-2026121202a1
+First visit reset for daan.visser (0 dashboards removed).
+Setup wizard marked complete.
+Setup demo-data step marked answered.
+conduction-issues 1.0.0: installed. Package 'conduction-issues': 20 row(s) written, 0 adopted, 0 already present.
+  0 row(s) refreshed, 0 kept as this instance holds them
+Example set conduction (Conduction (demo)), fragments from: openregister, dossiq, pipelinq, stackiq
+Daily refresh: conduction
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Group conduction-medewerkers: already there
+Group conduction-dienstverlening: already there
+Account noor: adopted
+Account jules: adopted
+Account sam: adopted
+Account fenna: adopted
+Account joris: created
+Account fatima.elidrissi: created
+Account bram.koster: created
+Account sanne.devries.nw: created
+Membership conduction-medewerkers / noor: already there
+Membership conduction-dienstverlening / noor: already there
+Membership conduction-medewerkers / jules: already there
+Membership conduction-dienstverlening / jules: already there
+Membership conduction-medewerkers / sam: already there
+Membership conduction-dienstverlening / sam: already there
+Membership conduction-medewerkers / fenna: already there
+Membership conduction-dienstverlening / fenna: already there
+Membership conduction-medewerkers / joris: created
+Membership conduction-dienstverlening / joris: created
+App config pipelinq/crm_group: created
+App config pipelinq/crm_read_group: created
+App config pipelinq/walkthrough_autostart: created
+App config pipelinq/currency: created
+App config pipelinq/setup_dismissed_version: created
+App config pipelinq/show_support_note: created
+App config pipelinq/manifest_delta: created
+dossiq unregisteredOrganisation: 3 declared, 3 created, 0 already there, 3 found afterwards
+dossiq case: 12 declared, 12 created, 0 already there, 12 found afterwards
+pipelinq ticketCategory: 12 declared, 12 created, 0 already there, 12 found afterwards
+pipelinq client: 9 declared, 9 created, 0 already there, 9 found afterwards
+pipelinq contact: 16 declared, 16 created, 0 already there, 16 found afterwards
+pipelinq salesContract: 5 declared, 5 created, 0 already there, 5 found afterwards
+sla slaPolicy: 4 declared, 4 created, 0 already there, 4 found afterwards
+pipelinq pipeline: 1 declared, 1 created, 0 already there, 1 found afterwards
+pipelinq lead: 8 declared, 8 created, 0 already there, 8 found afterwards
+pipelinq ticket: 97 declared, 97 created, 0 already there, 97 found afterwards
+pipelinq crmTask: 4 declared, 4 created, 0 already there, 4 found afterwards
+stackiq environment: 3 declared, 3 created, 0 already there, 3 found afterwards
+stackiq environmentCheck: 10 declared, 10 created, 0 already there, 10 found afterwards
+stackiq availabilityDay: 42 declared, 42 created, 0 already there, 42 found afterwards
+stackiq backupRun: 6 declared, 6 created, 0 already there, 6 found afterwards
+stackiq environmentEvent: 7 declared, 7 created, 0 already there, 7 found afterwards
+stackiq maintenanceWindow: 2 declared, 2 created, 0 already there, 2 found afterwards
+Every declared account, group and object is on this instance.
+5 events in the calendars of noor.
+3 events in the calendars of jules.
+2 events in the calendars of sam.
+3 events in the calendars of fenna.
+5 to-dos in the calendars of noor.
+2 to-dos in the calendars of jules.
+2 to-dos in the calendars of sam.
+2 to-dos in the calendars of fenna.
+Installed template conduction version 13 (UUID: deffb1fd-79f2-4972-b633-8744f20be200).
+Groups: conduction-dienstverlening. Default for everyone: no.
+Its lists read these registers: pipelinq, stackiq, dossiq, tasks. A list whose register is not on this instance is hidden for members.
+Personal dashboards are off. Members will see this template read-only and its compulsory widgets have no effect. Turn on "allow personal dashboards" in the Launchpad admin settings to give each member their own copy.
+Created the active account of "fatima.elidrissi" on "mijn-conduction" with a verified address.
+Created the active account of "bram.koster" on "mijn-conduction" with a verified address.
+Created the active account of "sanne.devries.nw" on "mijn-commonground" with a verified address.
+Config value webpush_vapid_pubkey of app notifications deleted
+Config value webpush_vapid_privkey of app notifications deleted
+Config value audit_chain_keyed_from of app openregister deleted
+Config value voter_token_secret of app decidiq deleted
+Config value jwt_signing_secret of app portaliq deleted
+.htaccess has been updated
+System config value dbhost set to ***REMOVED SENSITIVE VALUE***
+The snapshot holds values encrypted with the instance secret:
+64801:contacts	federations_cache	$AppConfigEncryption$cc728dcbf1fb75b5de465c9468e7d2c4a5bd862b9c5237069539a761b8eb0ff7ff4a4e8518998589fbc8caa48e9a69408740b6d19e4bafb4d9eea8a8a6534204|d5beed6b5d3c5d1ba

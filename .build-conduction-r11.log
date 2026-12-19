@@ -1,0 +1,7 @@
+Central image: ghcr.io/conductionnl/workspace-demo-apps:key-2da609f27013ca31a6a1 (here)
+openregister 63839c036fdf66ae807e7416a15d3e2dd32204e1: already here
+launchpad dbd4f1049a83627b9e18858144b5f6a347b40eae: already here
+stackiq 408b82a74b43ab232c30661b2514e2d82414f689: already here
+dossiq 7df641a9c16066bee74c79d798dd181508011695: already here
+Cache lookups done in 2 s; 3 of 7 apps to build.
+Building 3 apps, 2 at a time.
