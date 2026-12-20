@@ -15,7 +15,7 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-demo_apps="thematiq openregister launchpad pipelinq portaliq stackiq dossiq spreed calendar deck contacts notes tables mail tasks"
+demo_apps="thematiq openregister launchpad pipelinq portaliq stackiq shillinq dossiq spreed calendar deck contacts notes tables mail tasks"
 for app in $demo_apps; do
     occ app:enable "$app"
 done
@@ -111,6 +111,30 @@ fi
 # Dienstverlening. Route environment#setStaffGroups, body key `groups`.
 api -X PUT http://127.0.0.1:8099/index.php/apps/stackiq/api/settings/environment-staff-groups -d '{"groups": ["conduction-dienstverlening"]}' >/dev/null
 api -X PATCH "$base/$check" -d '{"state": "warning", "text": "Back-up van vannacht duurde langer dan verwacht"}' >/dev/null
+# Mijn Conduction's figure Facturen (board conduction/PtHome: "€ 4.840") reads
+# shillinq's invoices for the client organisation a portal account is linked
+# to: the customer whose externalReference is that pipelinq client's id
+# (shillinq portal-client-invoices). The example set cannot write the link, it
+# installs without pipelinq, so the seed writes it here: each shillinq
+# customer gets the id of the pipelinq client of the same name.
+objects=http://127.0.0.1:8099/index.php/apps/openregister/api/objects
+api "$objects/pipelinq/client?_limit=100" >/tmp/clients.json
+links=$(api "$objects/shillinq/CustomerMaster?_limit=100" | php -r '
+$clients = [];
+foreach (json_decode(file_get_contents("/tmp/clients.json"), true)["results"] ?? [] as $row) {
+    $clients[$row["name"] ?? ""] = $row["id"] ?? $row["@self"]["id"] ?? "";
+}
+foreach (json_decode(stream_get_contents(STDIN), true)["results"] ?? [] as $row) {
+    $client = $clients[$row["legalName"] ?? ""] ?? "";
+    if ($client !== "") { echo ($row["id"] ?? $row["@self"]["id"]), " ", $client, "\n"; }
+}')
+if [ -z "$links" ]; then
+    echo "No shillinq customer matches a pipelinq client by name; Mijn Conduction would show no invoices." >&2
+    kill "$server"; exit 1
+fi
+echo "$links" | while read -r customer client; do
+    api -X PATCH "$objects/shillinq/CustomerMaster/$customer" -d "{\"externalReference\": \"$client\"}" >/dev/null
+done
 kill "$server"; wait "$server" 2>/dev/null || true
 
 # The day of the services team: today's appointments in each person's calendar
