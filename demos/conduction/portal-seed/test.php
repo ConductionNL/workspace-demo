@@ -48,6 +48,16 @@ $check('unmapped staff drops the list entry', $resolved['collaborators'], ['sam.
 $check('a date resolves', $resolved['at'], '2026-12-20');
 $check('a null stays', array_key_exists('none', $resolved), true);
 
+$lifecycle = ['transitions' => [
+    'start' => ['from' => ['new'], 'to' => 'in_progress'],
+    'await' => ['from' => ['new', 'in_progress'], 'to' => 'awaiting_customer'],
+    'resolve' => ['from' => 'in_progress', 'to' => 'resolved'],
+]];
+$check('a direct transition is one step', seedStatePath($lifecycle, 'new', 'awaiting_customer'), ['awaiting_customer']);
+$check('a later state is walked to', seedStatePath($lifecycle, 'new', 'resolved'), ['in_progress', 'resolved']);
+$check('an unreachable state has no way', seedStatePath($lifecycle, 'resolved', 'new'), null);
+$check('the same state needs no step', seedStatePath($lifecycle, 'new', 'new'), []);
+
 foreach (['mijn-conduction', 'mijn-commonground'] as $portal) {
     $story = json_decode((string)file_get_contents(__DIR__."/$portal.json"), true);
     $keys  = array_column($story['objects'], 'key');
