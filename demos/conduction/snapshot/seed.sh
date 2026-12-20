@@ -68,6 +68,18 @@ occ dossiq:package:install conduction-issues
 # and leads. --daily keeps the dates relative to the day the demo is viewed.
 OC_PASS="$password" occ openregister:example-set:install conduction \
     --adopt noor --adopt jules --adopt sam --adopt fenna --password-from-env --daily
+# Team Dienstverlening works the Issue cases (board conduction/Shell). dossiq's
+# register reads to dossiq-medewerkers only, so without the group a team member
+# sees a case list whose status column holds raw status ids and no case type
+# catalogue. Everyone in the team joins it, as the zuiddrecht demo does for its
+# permits team.
+for user in $(occ group:list --output=json | php -r 'echo implode(" ", json_decode(stream_get_contents(STDIN), true)["conduction-dienstverlening"] ?? []);'); do
+    occ group:adduser dossiq-medewerkers "$user"
+done
+if [ -z "$(occ group:list --output=json | php -r 'echo implode(" ", json_decode(stream_get_contents(STDIN), true)["dossiq-medewerkers"] ?? []);')" ]; then
+    echo "Nobody joined dossiq-medewerkers; Team Dienstverlening would not read its cases' statuses." >&2
+    exit 1
+fi
 # One cron run fills what the apps derive from the set.
 setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
 
