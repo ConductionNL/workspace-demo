@@ -8,7 +8,8 @@
  *   PORTAL_SEED_PASSWORD=... php demos/conduction/portal-seed/seed.php \
  *       --base https://cloud.example.nl --user admin --portal mijn-conduction \
  *       [--contact-email name@example.nl] [--account <uid>] \
- *       [--staff noor=<uid>,jules=<uid>] [--story <file>] [--dry-run] [--remove]
+ *       [--staff noor=<uid>,jules=<uid>] [--without ARInvoice,CustomerMaster] \
+ *       [--story <file>] [--dry-run] [--remove]
  *
  * Every object of the story gets a fixed uuid derived from its key, so a
  * second run updates what the first one wrote and never duplicates it, and
@@ -33,9 +34,9 @@ const SEED_TIMEZONE  = 'Europe/Amsterdam';
  */
 function seedOptions(array $argv): array
 {
-    $options = ['staff' => [], 'dry-run' => false, 'remove' => false];
+    $options = ['staff' => [], 'without' => [], 'dry-run' => false, 'remove' => false];
     $flags   = ['dry-run', 'remove'];
-    $values  = ['base', 'user', 'portal', 'contact-email', 'account', 'staff', 'story'];
+    $values  = ['base', 'user', 'portal', 'contact-email', 'account', 'staff', 'story', 'without'];
     for ($i = 1; $i < count($argv); $i++) {
         $name = ltrim($argv[$i], '-');
         $value = null;
@@ -53,6 +54,11 @@ function seedOptions(array $argv): array
         }
 
         $value ??= ($argv[++$i] ?? seedFail("Option --$name needs a value."));
+        if ($name === 'without') {
+            $options['without'] = array_values(array_filter(array_map('trim', explode(',', $value))));
+            continue;
+        }
+
         if ($name === 'staff') {
             foreach (array_filter(explode(',', $value)) as $pair) {
                 [$role, $uid] = array_pad(explode('=', $pair, 2), 2, '');
@@ -201,10 +207,19 @@ function seedHttp(array $options, string $method, string $path, ?array $body = n
         curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }
 
-    $raw    = curl_exec($curl);
-    $status = (int)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-    if ($raw === false) {
-        seedFail("$method $path failed: ".curl_error($curl));
+    // A busy database answers 503: wait and try again, a few times.
+    for ($try = 1; $try <= 5; $try++) {
+        $raw    = curl_exec($curl);
+        $status = (int)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        if ($raw === false) {
+            seedFail("$method $path failed: ".curl_error($curl));
+        }
+
+        if ($status !== 503) {
+            break;
+        }
+
+        sleep($try * 2);
     }
 
     return [$status, json_decode((string)$raw, true) ?? $raw];
@@ -222,18 +237,19 @@ function seedPath(array $object, string $uuid = ''): string
 
 /**
  * Writes one object: creates it under its fixed uuid, or updates it when it
- * is there. Returns what happened.
+ * is there. A state field under a lifecycle is walked to its value through
+ * the schema's own transitions, since OpenRegister refuses to create a row
+ * in a later state or to jump between states. Returns what happened.
  */
 function seedWrite(array $options, array $object, string $uuid, array $data): string
 {
-    [$status] = seedHttp($options, 'GET', seedPath($object, $uuid));
+    [$status, $current] = seedHttp($options, 'GET', seedPath($object, $uuid));
     if ($status === 200) {
         if ($options['dry-run'] === true) {
             return 'would update';
         }
 
-        [$put, $answer] = seedHttp($options, 'PUT', seedPath($object, $uuid), $data);
-        return $put < 300 ? 'updated' : 'FAILED update '.$put.' '.seedShort($answer);
+        return seedUpdate($options, $object, $uuid, $data, $current, 'updated');
     }
 
     if ($options['dry-run'] === true) {
@@ -241,19 +257,119 @@ function seedWrite(array $options, array $object, string $uuid, array $data): st
     }
 
     [$post, $answer] = seedHttp($options, 'POST', seedPath($object), ['id' => $uuid] + $data);
+    $refusal = (array)($answer['errors'] ?? []);
+    if ($post === 422 && ($refusal['code'] ?? '') === 'lifecycle-invalid-initial') {
+        $start = [$refusal['field'] => $refusal['initial']] + $data;
+        [$post, $answer] = seedHttp($options, 'POST', seedPath($object), ['id' => $uuid] + $start);
+        if ($post < 300) {
+            seedKeepUuid($options, $object, $uuid, $answer);
+            return seedUpdate($options, $object, $uuid, $data, $answer, 'created');
+        }
+    }
+
     if ($post >= 300) {
         return 'FAILED create '.$post.' '.seedShort($answer);
     }
 
+    seedKeepUuid($options, $object, $uuid, $answer);
+    return 'created';
+}
+
+/**
+ * Stops when the instance did not keep the given uuid, after taking the row
+ * out again: a second run would otherwise add another one.
+ */
+function seedKeepUuid(array $options, array $object, string $uuid, mixed $answer): void
+{
     $written = (string)($answer['id'] ?? $answer['uuid'] ?? $answer['@self']['id'] ?? '');
     if ($written !== $uuid) {
-        // The instance did not keep the given uuid: take the object out again,
-        // or a second run would add another one.
         seedHttp($options, 'DELETE', seedPath($object, $written));
         seedFail("OpenRegister gave {$object['key']} uuid $written instead of $uuid; nothing of it is kept.");
     }
+}
 
-    return 'created';
+/**
+ * Puts the story's data on an existing row, walking a lifecycle state field
+ * one declared transition at a time when it has to change.
+ */
+function seedUpdate(array $options, array $object, string $uuid, array $data, mixed $current, string $done): string
+{
+    [$put, $answer] = seedHttp($options, 'PUT', seedPath($object, $uuid), $data);
+    $refusal = (array)($answer['errors'] ?? []);
+    if ($put === 422 && ($refusal['code'] ?? '') === 'lifecycle-invalid-transition') {
+        $field = (string)$refusal['field'];
+        $path  = seedStatePath(seedLifecycle($options, $object), (string)$refusal['from'], (string)$data[$field]);
+        if ($path === null) {
+            return "FAILED update: no transitions lead from {$refusal['from']} to {$data[$field]}";
+        }
+
+        foreach ($path as $step) {
+            [$put, $answer] = seedHttp($options, 'PUT', seedPath($object, $uuid), [$field => $step] + $data);
+            if ($put >= 300) {
+                return "FAILED update at $field=$step ".$put.' '.seedShort($answer);
+            }
+        }
+    }
+
+    return $put < 300 ? $done : 'FAILED update '.$put.' '.seedShort($answer);
+}
+
+/**
+ * The lifecycle the object's schema declares (x-openregister-lifecycle), read once per schema.
+ *
+ * @return array<string, mixed>
+ */
+function seedLifecycle(array $options, array $object): array
+{
+    static $lifecycles = null;
+    if ($lifecycles === null) {
+        [, $answer] = seedHttp($options, 'GET', '/index.php/apps/openregister/api/schemas?_limit=5000');
+        $lifecycles = [];
+        foreach ((array)($answer['results'] ?? $answer) as $schema) {
+            $slug = (string)(is_array($schema) === true ? ($schema['slug'] ?? '') : '');
+            if ($slug !== '' && isset($lifecycles[$slug]) === false) {
+                $lifecycles[$slug] = (array)($schema['configuration']['x-openregister-lifecycle'] ?? []);
+            }
+        }
+    }
+
+    return ($lifecycles[$object['schema']] ?? []);
+}
+
+/**
+ * The states to pass through, the target last, to get from one state to
+ * another by the lifecycle's transitions (shortest way), or null when none
+ * leads there.
+ *
+ * @return array<int, string>|null
+ */
+function seedStatePath(array $lifecycle, string $from, string $to): ?array
+{
+    $next = [];
+    foreach ((array)($lifecycle['transitions'] ?? []) as $transition) {
+        foreach ((array)($transition['from'] ?? []) as $source) {
+            $next[(string)$source][] = (string)($transition['to'] ?? '');
+        }
+    }
+
+    $queue = [[$from]];
+    $seen  = [$from => true];
+    while ($queue !== []) {
+        $path = array_shift($queue);
+        $last = end($path);
+        if ($last === $to) {
+            return array_slice($path, 1);
+        }
+
+        foreach ($next[$last] ?? [] as $state) {
+            if (isset($seen[$state]) === false) {
+                $seen[$state] = true;
+                $queue[]      = [...$path, $state];
+            }
+        }
+    }
+
+    return null;
 }
 
 /**
@@ -303,7 +419,10 @@ function seedMain(array $argv): int
     }
 
     $today   = new DateTimeImmutable('today', new DateTimeZone(SEED_TIMEZONE));
-    $objects = $story['objects'];
+    $objects = array_values(array_filter(
+        $story['objects'],
+        static fn (array $object): bool => in_array($object['schema'], $options['without'], true) === false
+    ));
     $counts  = [];
     $failed  = 0;
     $skipped = [];
@@ -316,8 +435,13 @@ function seedMain(array $argv): int
             if ($status === 200) {
                 $what = 'would delete';
                 if ($options['dry-run'] === false) {
-                    [$delete] = seedHttp($options, 'DELETE', seedPath($object, $uuid));
-                    $what = $delete < 300 ? 'deleted' : 'FAILED delete '.$delete;
+                    [$delete, $answer] = seedHttp($options, 'DELETE', seedPath($object, $uuid));
+                    $what = $delete < 300 ? 'deleted' : 'FAILED delete '.$delete.' '.seedShort($answer);
+                    if ($delete === 403) {
+                        // A schema under archival keeps its rows; once the client and
+                        // its contacts are gone no portal account reaches them.
+                        $what = 'kept (schema forbids deleting)';
+                    }
                 }
             }
 

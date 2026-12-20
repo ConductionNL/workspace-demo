@@ -20,6 +20,7 @@
     "address": "Stadhuisplein 1, 2999AA Zuiddrecht",
     "place": "Zuiddrecht",
     "country": "NL",
+    "contactsUid": "portal-seed-zuiddrecht",
     "accountOwner": "{{staff:noor}}",
     "lifecycleStage": "customer",
     "accountStatus": "active",
@@ -63,6 +64,7 @@
     "email": "f.elidrissi@zuiddrecht.example",
     "role": "Informatiemanager · beheerder portaal",
     "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-fatima",
     "mainContact": true,
     "preferredChannel": "email",
     "language": "nl",
@@ -78,6 +80,7 @@
     "email": "b.kok@zuiddrecht.example",
     "role": "Functioneel beheerder",
     "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-bramkok",
     "mainContact": false,
     "preferredChannel": "email",
     "language": "nl",
@@ -93,6 +96,7 @@
     "email": "l.hendriks@zuiddrecht.example",
     "role": "Controller",
     "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-lotte",
     "mainContact": false,
     "preferredChannel": "email",
     "language": "nl",
@@ -108,6 +112,7 @@
     "email": "p.vos@zuiddrecht.example",
     "role": "CIO",
     "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-pieter",
     "mainContact": false,
     "preferredChannel": "email",
     "language": "nl",
@@ -123,6 +128,7 @@
     "email": "j.smit@zuiddrecht.example",
     "role": "Technisch beheerder",
     "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-jorissmit",
     "mainContact": false,
     "preferredChannel": "email",
     "language": "nl",
@@ -138,6 +144,7 @@
     "email": "d.mulder@zuiddrecht.example",
     "role": "Adviseur dienstverlening",
     "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-daan",
     "mainContact": false,
     "preferredChannel": "email",
     "language": "nl",
@@ -488,7 +495,8 @@
     "assignee": "{{staff:noor}}",
     "occurredAt": "{{datetime:0 08:30}}",
     "description": "Fatima vroeg Decidiq aan voor 40 gebruikers, start februari, koppeling met OpenCatalogi en iBabs.",
-    "contact": "{{ref:cd-contact-fatima}}"
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima"
    }
   },
   {
@@ -507,6 +515,7 @@
     "occurredAt": "{{datetime:0 09:30}}",
     "description": "Test van de koppeling verschoven naar vrijdag 19 december, 9:00, met Bram.",
     "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
     "portalSender": "Jij",
     "portalReadAt": "{{datetime:0 09:30}}"
    }
@@ -526,7 +535,8 @@
     "assignee": "{{staff:fenna}}",
     "occurredAt": "{{datetime:0 11:00}}",
     "description": "Stadhuis. Fenna en Noor met Fatima en Pieter. Agenda: upgrade, Portaliq fase 2, verlenging.",
-    "contact": "{{ref:cd-contact-fatima}}"
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima"
    }
   },
   {
@@ -544,7 +554,8 @@
     "assignee": "{{staff:sam}}",
     "occurredAt": "{{datetime:-15 10:00}}",
     "description": "Sam belde Bram. Oorzaak gedeeld, drempel verlaagd, klant tevreden.",
-    "contact": "{{ref:cd-contact-bramkok}}"
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "contactsUid": "portal-seed-bramkok"
    }
   },
   {
@@ -563,6 +574,7 @@
     "occurredAt": "{{datetime:0 08:52}}",
     "description": "Hoi Fatima, hierbij het draaiboek voor donderdag 18 december. We beginnen om 20:00 en zijn om 22:00 klaar. Dit gaat er gebeuren:\n- Nextcloud 31.0.4 naar 32.0.2, met een volledige back-up vooraf\n- Dossiq 2.4.1 naar 2.5.0 en OpenRegister 3.1.0 naar 3.2.0\n- Na afloop testen we samen de koppeling met het zaaksysteem",
     "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
     "portalSender": "Noor de Vries, consultant",
     "portalTab": "Berichten"
    }
@@ -583,6 +595,7 @@
     "occurredAt": "{{datetime:-1 16:12}}",
     "description": "We zien dat de indexering stopt bij een PDF van 410 MB. Klopt het dat dit bestand nieuw is?",
     "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
     "portalSender": "Conduction support",
     "portalTab": "Berichten"
    }
@@ -603,6 +616,7 @@
     "occurredAt": "{{datetime:-3 15:05}}",
     "description": "Zullen we het kwartaalgesprek in de tweede week van januari plannen? Ik stuur drie opties.",
     "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
     "portalSender": "Fenna Smit, accountmanager",
     "portalTab": "Berichten",
     "portalReadAt": "{{datetime:-3 16:40}}"
@@ -624,6 +638,7 @@
     "occurredAt": "{{datetime:-8 14:20}}",
     "description": "De schermen voor Mijn Zuiddrecht staan klaar om te bekijken. Zullen we ze in het kwartaalgesprek doorlopen?",
     "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
     "portalSender": "Noor de Vries, consultant",
     "portalTab": "Berichten",
     "portalReadAt": "{{datetime:-8 15:02}}"
@@ -645,6 +660,7 @@
     "occurredAt": "{{datetime:-11 07:00}}",
     "description": "De factuur voor december staat in je documenten.",
     "contact": "{{ref:cd-contact-lotte}}",
+    "contactsUid": "portal-seed-lotte",
     "portalSender": "Conduction facturatie",
     "portalTab": "Berichten",
     "portalReadAt": "{{datetime:-11 09:12}}"
@@ -666,6 +682,7 @@
     "occurredAt": "{{datetime:-16 16:30}}",
     "description": "De oorzaak was een volle schijf op de zoekserver. We hebben de drempel verlaagd.",
     "contact": "{{ref:cd-contact-bramkok}}",
+    "contactsUid": "portal-seed-bramkok",
     "portalSender": "Sam Pieters, ontwikkelaar",
     "portalTab": "Berichten",
     "portalReadAt": "{{datetime:-15 08:45}}"
@@ -687,6 +704,7 @@
     "occurredAt": "{{datetime:-30 10:00}}",
     "description": "Vanaf 1 januari geldt de nieuwe SLA. Dit verandert er voor jullie.",
     "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
     "portalSender": "Fenna Smit, accountmanager",
     "portalTab": "Berichten",
     "portalReadAt": "{{datetime:-30 11:30}}"

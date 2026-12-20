@@ -26,7 +26,7 @@ PORTALS = {
     'mijn-commonground': ('noorderwaard', 'cd-contact-sanne'),
 }
 STAFF = {'noor', 'jules', 'sam', 'fenna', 'joris'}
-LEFT_OUT = ('contactsUid', 'lead')
+LEFT_OUT = ('lead',)
 MONTHS_OF_INVOICES = 12
 
 
@@ -43,6 +43,9 @@ def cast_value(cast, match):
     entry = cast.get(key)
     if entry is None:
         sys.exit('The cast has no %s.' % key)
+    if field == 'contactsUid' and field not in entry:
+        # The example set loader makes an address book card; over HTTP there is none, so a stable uid stands in.
+        return 'portal-seed-' + key
     for part in field.split('.'):
         entry = entry[part]
     return str(entry)
