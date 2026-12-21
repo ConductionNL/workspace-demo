@@ -103,6 +103,7 @@
     "value": 1340,
     "currency": "EUR",
     "startDate": "{{date:-284}}",
+    "processingAgreementSignedOn": "{{date:-293}}",
     "autoRenew": true,
     "noticePeriodDays": 30,
     "status": "active",
