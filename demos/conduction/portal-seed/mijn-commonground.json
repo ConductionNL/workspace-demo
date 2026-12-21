@@ -803,6 +803,28 @@
     "vatAmount": 281.4,
     "grossAmount": 1621.4,
     "currency": "EUR",
+    "invoiceLines": [
+     {
+      "lineId": "1",
+      "itemName": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitCode": "C62",
+      "netPrice": 3,
+      "netAmount": 1260,
+      "vatCategory": "S",
+      "vatRate": 21
+     },
+     {
+      "lineId": "2",
+      "itemName": "2 TB extra opslag",
+      "quantity": 1,
+      "unitCode": "C62",
+      "netPrice": 80,
+      "netAmount": 80,
+      "vatCategory": "S",
+      "vatRate": 21
+     }
+    ],
     "lifecycleState": "paid",
     "amountDue": 0,
     "paidAmount": 1621.4,
@@ -828,6 +850,28 @@
     "vatAmount": 281.4,
     "grossAmount": 1621.4,
     "currency": "EUR",
+    "invoiceLines": [
+     {
+      "lineId": "1",
+      "itemName": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitCode": "C62",
+      "netPrice": 3,
+      "netAmount": 1260,
+      "vatCategory": "S",
+      "vatRate": 21
+     },
+     {
+      "lineId": "2",
+      "itemName": "2 TB extra opslag",
+      "quantity": 1,
+      "unitCode": "C62",
+      "netPrice": 80,
+      "netAmount": 80,
+      "vatCategory": "S",
+      "vatRate": 21
+     }
+    ],
     "lifecycleState": "paid",
     "amountDue": 0,
     "paidAmount": 1621.4,
@@ -853,6 +897,28 @@
     "vatAmount": 281.4,
     "grossAmount": 1621.4,
     "currency": "EUR",
+    "invoiceLines": [
+     {
+      "lineId": "1",
+      "itemName": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitCode": "C62",
+      "netPrice": 3,
+      "netAmount": 1260,
+      "vatCategory": "S",
+      "vatRate": 21
+     },
+     {
+      "lineId": "2",
+      "itemName": "2 TB extra opslag",
+      "quantity": 1,
+      "unitCode": "C62",
+      "netPrice": 80,
+      "netAmount": 80,
+      "vatCategory": "S",
+      "vatRate": 21
+     }
+    ],
     "lifecycleState": "paid",
     "amountDue": 0,
     "paidAmount": 1621.4,
@@ -878,6 +944,28 @@
     "vatAmount": 281.4,
     "grossAmount": 1621.4,
     "currency": "EUR",
+    "invoiceLines": [
+     {
+      "lineId": "1",
+      "itemName": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitCode": "C62",
+      "netPrice": 3,
+      "netAmount": 1260,
+      "vatCategory": "S",
+      "vatRate": 21
+     },
+     {
+      "lineId": "2",
+      "itemName": "2 TB extra opslag",
+      "quantity": 1,
+      "unitCode": "C62",
+      "netPrice": 80,
+      "netAmount": 80,
+      "vatCategory": "S",
+      "vatRate": 21
+     }
+    ],
     "lifecycleState": "paid",
     "amountDue": 0,
     "paidAmount": 1621.4,
@@ -903,6 +991,28 @@
     "vatAmount": 281.4,
     "grossAmount": 1621.4,
     "currency": "EUR",
+    "invoiceLines": [
+     {
+      "lineId": "1",
+      "itemName": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitCode": "C62",
+      "netPrice": 3,
+      "netAmount": 1260,
+      "vatCategory": "S",
+      "vatRate": 21
+     },
+     {
+      "lineId": "2",
+      "itemName": "2 TB extra opslag",
+      "quantity": 1,
+      "unitCode": "C62",
+      "netPrice": 80,
+      "netAmount": 80,
+      "vatCategory": "S",
+      "vatRate": 21
+     }
+    ],
     "lifecycleState": "paid",
     "amountDue": 0,
     "paidAmount": 1621.4,
@@ -928,6 +1038,28 @@
     "vatAmount": 281.4,
     "grossAmount": 1621.4,
     "currency": "EUR",
+    "invoiceLines": [
+     {
+      "lineId": "1",
+      "itemName": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitCode": "C62",
+      "netPrice": 3,
+      "netAmount": 1260,
+      "vatCategory": "S",
+      "vatRate": 21
+     },
+     {
+      "lineId": "2",
+      "itemName": "2 TB extra opslag",
+      "quantity": 1,
+      "unitCode": "C62",
+      "netPrice": 80,
+      "netAmount": 80,
+      "vatCategory": "S",
+      "vatRate": 21
+     }
+    ],
     "lifecycleState": "paid",
     "amountDue": 0,
     "paidAmount": 1621.4,
@@ -953,6 +1085,28 @@
     "vatAmount": 281.4,
     "grossAmount": 1621.4,
     "currency": "EUR",
+    "invoiceLines": [
+     {
+      "lineId": "1",
+      "itemName": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitCode": "C62",
+      "netPrice": 3,
+      "netAmount": 1260,
+      "vatCategory": "S",
+      "vatRate": 21
+     },
+     {
+      "lineId": "2",
+      "itemName": "2 TB extra opslag",
+      "quantity": 1,
+      "unitCode": "C62",
+      "netPrice": 80,
+      "netAmount": 80,
+      "vatCategory": "S",
+      "vatRate": 21
+     }
+    ],
     "lifecycleState": "paid",
     "amountDue": 0,
     "paidAmount": 1621.4,
@@ -978,6 +1132,28 @@
     "vatAmount": 281.4,
     "grossAmount": 1621.4,
     "currency": "EUR",
+    "invoiceLines": [
+     {
+      "lineId": "1",
+      "itemName": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitCode": "C62",
+      "netPrice": 3,
+      "netAmount": 1260,
+      "vatCategory": "S",
+      "vatRate": 21
+     },
+     {
+      "lineId": "2",
+      "itemName": "2 TB extra opslag",
+      "quantity": 1,
+      "unitCode": "C62",
+      "netPrice": 80,
+      "netAmount": 80,
+      "vatCategory": "S",
+      "vatRate": 21
+     }
+    ],
     "lifecycleState": "paid",
     "amountDue": 0,
     "paidAmount": 1621.4,
@@ -1003,6 +1179,28 @@
     "vatAmount": 281.4,
     "grossAmount": 1621.4,
     "currency": "EUR",
+    "invoiceLines": [
+     {
+      "lineId": "1",
+      "itemName": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitCode": "C62",
+      "netPrice": 3,
+      "netAmount": 1260,
+      "vatCategory": "S",
+      "vatRate": 21
+     },
+     {
+      "lineId": "2",
+      "itemName": "2 TB extra opslag",
+      "quantity": 1,
+      "unitCode": "C62",
+      "netPrice": 80,
+      "netAmount": 80,
+      "vatCategory": "S",
+      "vatRate": 21
+     }
+    ],
     "lifecycleState": "issued",
     "amountDue": 1621.4,
     "paidAmount": 0,
