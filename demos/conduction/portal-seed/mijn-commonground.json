@@ -1,0 +1,1008 @@
+{
+ "$comment": "Written by from-example-sets.py from the conduction example set (pipelinq, stackiq, shillinq); change the example set and run it again, not this file.",
+ "portal": "mijn-commonground",
+ "client": "cd-client-noorderwaard",
+ "mainContact": "cd-contact-sanne",
+ "objects": [
+  {
+   "key": "cd-client-noorderwaard",
+   "register": "pipelinq",
+   "schema": "client",
+   "data": {
+    "name": "Gemeente Noorderwaard",
+    "statutoryName": "Gemeente Noorderwaard",
+    "type": "organization",
+    "legalForm": "overheid",
+    "customerNumber": "K-2026-063",
+    "customerSince": "{{date:-284}}",
+    "email": "crediteuren@noorderwaard.example",
+    "website": "https://noorderwaard.example",
+    "address": "Postbus 100, 9400AA Noorderwaard",
+    "place": "Noorderwaard",
+    "country": "NL",
+    "contactsUid": "portal-seed-noorderwaard",
+    "accountOwner": "{{staff:joris}}",
+    "lifecycleStage": "customer",
+    "accountStatus": "active",
+    "segment": "commonground.nu · pakket Gemeente",
+    "portal": "mijn-commonground",
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl",
+    "description": "Gemeente met 420 werkplekken op DAWO van commonground.nu, noorderwaard.commonground.nu.",
+    "industry": [
+     "Overheid"
+    ],
+    "source": "commonground.nu"
+   }
+  },
+  {
+   "key": "cd-contact-sanne",
+   "register": "pipelinq",
+   "schema": "contact",
+   "data": {
+    "name": "Sanne de Vries",
+    "email": "s.devries@noorderwaard.example",
+    "role": "Beheerder werkplek, Burgerzaken",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "contactsUid": "portal-seed-sanne",
+    "mainContact": true,
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl"
+   }
+  },
+  {
+   "key": "cd-contact-tom",
+   "register": "pipelinq",
+   "schema": "contact",
+   "data": {
+    "name": "Tom Bakker",
+    "email": "t.bakker@noorderwaard.example",
+    "role": "Technisch beheerder",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "contactsUid": "portal-seed-tom",
+    "mainContact": false,
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl"
+   }
+  },
+  {
+   "key": "cd-contact-lottejansen",
+   "register": "pipelinq",
+   "schema": "contact",
+   "data": {
+    "name": "Lotte Jansen",
+    "email": "l.jansen@noorderwaard.example",
+    "role": "Teamleider Burgerzaken",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "contactsUid": "portal-seed-lottejansen",
+    "mainContact": false,
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl"
+   }
+  },
+  {
+   "key": "cd-contract-noorderwaard",
+   "register": "pipelinq",
+   "schema": "salesContract",
+   "data": {
+    "contractNumber": "CON-2026-063",
+    "title": "commonground.nu, pakket Gemeente",
+    "clientRef": "{{ref:cd-client-noorderwaard}}",
+    "billingInterval": "monthly",
+    "valuePerInterval": 1340,
+    "value": 1340,
+    "currency": "EUR",
+    "startDate": "{{date:-284}}",
+    "autoRenew": true,
+    "noticePeriodDays": 30,
+    "status": "active",
+    "ownerId": "{{staff:joris}}",
+    "lineItems": [
+     {
+      "productRef": "Pakket Gemeente",
+      "description": "Licenties pakket Gemeente",
+      "quantity": 420,
+      "unitValue": 3
+     },
+     {
+      "productRef": "Extra opslag",
+      "description": "2 TB extra opslag",
+      "quantity": 1,
+      "unitValue": 80
+     }
+    ],
+    "contactRef": "{{ref:cd-contact-sanne}}",
+    "notes": "Per maand opzegbaar. Inkoopnummer NW-2026-0133. Data in Nederland."
+   }
+  },
+  {
+   "key": "cd-ticket-0418",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Opslag uitbreiden naar 4 TB",
+    "reference": "T-2026-0418",
+    "status": "awaiting_customer",
+    "priority": "normal",
+    "category": "omgeving",
+    "channel": "portal",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "occurredAt": "{{datetime:-2 14:02}}",
+    "description": "We zitten op 92% van 2 TB. Kunnen we naar 4 TB? Wat kost dat en moet er iets uit voor de inkoop?",
+    "contact": "{{ref:cd-contact-sanne}}",
+    "assignee": "{{staff:joris}}",
+    "slaDeadline": "{{datetime:1 14:02}}",
+    "portalAnswers": [
+     {
+      "message": "Dat kan. 2 TB extra is € 80 per maand, zonder btw, opzegbaar per maand. Het valt binnen je huidige contract, dus geen nieuwe inkoop. Geef je akkoord in dit ticket, dan staat het binnen een uur.",
+      "createdAt": "{{datetime:-2 15:40}}"
+     },
+     {
+      "message": "Ter info: 0,6 TB van je opslag is oude bestandsversies ouder dan een jaar. Met een bewaartermijn van 12 maanden win je die terug. Zeg het maar, dan zet ik dat ook aan.",
+      "createdAt": "{{datetime:-1 09:15}}"
+     }
+    ],
+    "customerMessage": "Ter info: 0,6 TB van je opslag is oude bestandsversies ouder dan een jaar. Met een bewaartermijn van 12 maanden win je die terug. Zeg het maar, dan zet ik dat ook aan.",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-gemeente}}",
+     "startedAt": "{{datetime:-2 14:02}}",
+     "pausedAt": "{{datetime:-1 10:00}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:-2 18:02}}",
+       "startedAt": "{{datetime:-2 14:02}}",
+       "status": "met",
+       "consumedPercentage": 50
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "firstResponse",
+     "duration": "PT4H",
+     "progress": 50,
+     "paused": true,
+     "state": "met"
+    }
+   }
+  },
+  {
+   "key": "cd-ticket-0412",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "SSO-koppeling: groepen uit Entra ID",
+    "reference": "T-2026-0412",
+    "status": "in_progress",
+    "priority": "normal",
+    "category": "omgeving",
+    "channel": "portal",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "occurredAt": "{{datetime:-3 09:30}}",
+    "description": "De groepen uit Entra ID komen niet allemaal mee. Griffie en raad ontbreekt.",
+    "contact": "{{ref:cd-contact-tom}}",
+    "assignee": "{{staff:joris}}",
+    "slaDeadline": "{{datetime:0 17:00}}",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-gemeente}}",
+     "startedAt": "{{datetime:-3 09:30}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:-3 13:30}}",
+       "startedAt": "{{datetime:-3 09:30}}",
+       "status": "met",
+       "consumedPercentage": 80
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "firstResponse",
+     "duration": "PT4H",
+     "progress": 80,
+     "paused": false,
+     "state": "met"
+    }
+   }
+  },
+  {
+   "key": "cd-ticket-0420",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "App Vergaderen: opnames bewaren",
+    "reference": "T-2026-0420",
+    "status": "in_progress",
+    "priority": "normal",
+    "category": "werkplek",
+    "channel": "portal",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "occurredAt": "{{datetime:-2 11:00}}",
+    "description": "Team Communicatie wil opnames van gesprekken in Vergaderen kunnen bewaren in Bestanden.",
+    "reporterName": "Team Communicatie",
+    "assignee": "{{staff:joris}}",
+    "slaDeadline": "{{datetime:2 11:00}}",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-gemeente}}",
+     "startedAt": "{{datetime:-2 11:00}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:-2 15:00}}",
+       "startedAt": "{{datetime:-2 11:00}}",
+       "status": "met",
+       "consumedPercentage": 45
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "firstResponse",
+     "duration": "PT4H",
+     "progress": 45,
+     "paused": false,
+     "state": "met"
+    }
+   }
+  },
+  {
+   "key": "cd-ticket-0421",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Formulier paspoort: velden in het Engels",
+    "reference": "T-2026-0421",
+    "status": "new",
+    "priority": "low",
+    "category": "werkplek",
+    "channel": "portal",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "occurredAt": "{{datetime:-3 16:20}}",
+    "description": "In het formulier voor een paspoortaanvraag staan drie velden in het Engels.",
+    "contact": "{{ref:cd-contact-lottejansen}}",
+    "assignee": "{{staff:joris}}",
+    "slaDeadline": "{{datetime:4 16:20}}",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-gemeente}}",
+     "startedAt": "{{datetime:-3 16:20}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:-2 12:20}}",
+       "startedAt": "{{datetime:-3 16:20}}",
+       "status": "breached",
+       "consumedPercentage": 100
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "firstResponse",
+     "duration": "PT4H",
+     "progress": 100,
+     "paused": false,
+     "state": "breached"
+    }
+   }
+  },
+  {
+   "key": "cd-ticket-0399",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Verwerkersovereenkomst 2027 tekenen",
+    "reference": "T-2026-0399",
+    "status": "resolved",
+    "priority": "low",
+    "category": "contract",
+    "channel": "portal",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "occurredAt": "{{datetime:-9 10:00}}",
+    "description": "De verwerkersovereenkomst voor 2027 staat klaar. Wie moet er bij ons tekenen?",
+    "contact": "{{ref:cd-contact-sanne}}",
+    "assignee": "{{staff:joris}}",
+    "portalAnswers": [
+     {
+      "message": "Getekend ontvangen, dank je. Hij staat bij je documenten.",
+      "createdAt": "{{datetime:-7 14:00}}"
+     }
+    ],
+    "customerMessage": "Getekend ontvangen, dank je. Hij staat bij je documenten.",
+    "resolvedAt": "{{datetime:-7 14:00}}"
+   }
+  },
+  {
+   "key": "cd-sla-gemeente",
+   "register": "sla",
+   "schema": "slaPolicy",
+   "data": {
+    "name": "commonground.nu pakket Gemeente",
+    "appliesTo": "request",
+    "customerTier": "silver",
+    "description": "Op werkdagen een eerste antwoord binnen vier uur. Een storing meld je dag en nacht: die krijgt binnen 15 minuten iemand.",
+    "targets": [
+     {
+      "kind": "firstResponse",
+      "duration": "PT4H",
+      "calendar": "business-hours"
+     }
+    ],
+    "pauseConditions": [
+     "awaiting_customer"
+    ],
+    "customerScope": {
+     "contractIds": [
+      "{{ref:cd-contract-noorderwaard}}"
+     ]
+    },
+    "status": "published",
+    "active": true,
+    "priority": 50,
+    "justification": "Dienstenniveau en reactietijden, bijlage 1 bij de overeenkomst commonground.nu."
+   }
+  },
+  {
+   "key": "cd-env-noorderwaard",
+   "register": "stackiq",
+   "schema": "clientEnvironment",
+   "data": {
+    "name": "Gemeente Noorderwaard",
+    "host": "noorderwaard.commonground.nu",
+    "otherHosts": [
+     "werkplek.noorderwaard.nl"
+    ],
+    "testHost": "test.noorderwaard.commonground.nu",
+    "kind": "platform",
+    "source": "platform",
+    "sourceRef": "noorderwaard",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "clientName": "Gemeente Noorderwaard",
+    "hostingLocation": "NL",
+    "nextcloudVersion": "33.0.1",
+    "packageName": "pakket Gemeente",
+    "supportTier": "commonground.nu",
+    "clientSince": "{{date:-284}}",
+    "status": "active",
+    "apps": [
+     {
+      "appId": "files",
+      "name": "Bestanden",
+      "enabled": true
+     },
+     {
+      "appId": "richdocuments",
+      "name": "Documenten",
+      "enabled": true
+     },
+     {
+      "appId": "mail",
+      "name": "Mail",
+      "enabled": true
+     },
+     {
+      "appId": "calendar",
+      "name": "Agenda",
+      "enabled": true
+     },
+     {
+      "appId": "spreed",
+      "name": "Vergaderen en chat",
+      "enabled": true
+     },
+     {
+      "appId": "dossiq",
+      "name": "Zaken",
+      "enabled": true
+     },
+     {
+      "appId": "forms",
+      "name": "Formulieren",
+      "enabled": true
+     },
+     {
+      "appId": "opencatalogi",
+      "name": "Publiceren",
+      "enabled": true
+     }
+    ],
+    "storageUsedBytes": 1840000000000,
+    "usersTotal": 412,
+    "certificateValidUntil": "{{date:54}}",
+    "identityProvider": "Entra ID (OpenID Connect)",
+    "groupSync": "Uit Entra ID, elk uur",
+    "secondFactorForAdmins": true,
+    "backupSchedule": "Elke nacht om 02:14",
+    "backupRetention": "30 dagen, 12 weken, 12 maanden",
+    "backupLocation": "Tweede datacenter, Nederland",
+    "backupEncrypted": true,
+    "lastReportedAt": "{{datetime:0 09:12}}",
+    "reportSource": "integriq"
+   }
+  },
+  {
+   "key": "cd-check-nw-workplace",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "service": "workplace",
+    "state": "ok",
+    "text": "noorderwaard.commonground.nu, 212 ms",
+    "checkedAt": "{{datetime:0 09:12}}",
+    "latencyMs": 212,
+    "expectedIntervalMinutes": 5
+   }
+  },
+  {
+   "key": "cd-check-nw-signin",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "service": "sign-in",
+    "state": "ok",
+    "text": "Entra ID, laatste login 1 min geleden",
+    "checkedAt": "{{datetime:0 09:12}}",
+    "expectedIntervalMinutes": 5
+   }
+  },
+  {
+   "key": "cd-check-nw-mail",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "service": "mail",
+    "state": "ok",
+    "text": "In en uit, geen wachtrij",
+    "checkedAt": "{{datetime:0 09:12}}",
+    "expectedIntervalMinutes": 15
+   }
+  },
+  {
+   "key": "cd-check-nw-backup",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "service": "backup",
+    "state": "ok",
+    "text": "Vannacht 02.14 uur, 1,84 TB",
+    "checkedAt": "{{datetime:0 03:00}}",
+    "expectedIntervalMinutes": 1440
+   }
+  },
+  {
+   "key": "cd-check-nw-test",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "service": "test-environment",
+    "state": "ok",
+    "text": "Op 33.0.2, update geslaagd",
+    "checkedAt": "{{datetime:0 09:12}}",
+    "expectedIntervalMinutes": 60
+   }
+  },
+  {
+   "key": "cd-check-nw-certificate",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "service": "certificate",
+    "state": "ok",
+    "text": "Geldig tot 4 feb 2027, vernieuwt vanzelf",
+    "checkedAt": "{{datetime:0 06:00}}",
+    "expectedIntervalMinutes": 1440
+   }
+  },
+  {
+   "key": "cd-day-nw-11",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-11}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-10",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-10}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-9",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-9}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-8",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-8}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-7",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-7}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-6",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-6}}",
+    "uptimePercent": 99.79,
+    "downMinutes": 3,
+    "basis": "platform",
+    "incidents": [
+     {
+      "startedAt": "{{datetime:-6 04:31}}",
+      "minutes": 3,
+      "text": "Werkplek kort niet bereikbaar",
+      "withinAgreement": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "cd-day-nw-5",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-5}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-4",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-4}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-3",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-3}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-2",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-2}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-1",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:-1}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-day-nw-0",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "date": "{{date:0}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "platform"
+   }
+  },
+  {
+   "key": "cd-backup-nw-daily",
+   "register": "stackiq",
+   "schema": "backupRun",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "kind": "daily",
+    "startedAt": "{{datetime:0 01:30}}",
+    "finishedAt": "{{datetime:0 02:14}}",
+    "result": "succeeded",
+    "text": "Vannacht 02.14 uur",
+    "sizeBytes": 1840000000000
+   }
+  },
+  {
+   "key": "cd-backup-nw-restore",
+   "register": "stackiq",
+   "schema": "backupRun",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "kind": "restore-test",
+    "startedAt": "{{datetime:-10 09:00}}",
+    "finishedAt": "{{datetime:-10 11:30}}",
+    "result": "succeeded",
+    "text": "Hersteltest geslaagd"
+   }
+  },
+  {
+   "key": "cd-event-nw-restore",
+   "register": "stackiq",
+   "schema": "environmentEvent",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "type": "restore-test",
+    "label": "Hersteltest geslaagd",
+    "occurredAt": "{{datetime:-10 11:30}}",
+    "tone": "change",
+    "source": "example"
+   }
+  },
+  {
+   "key": "cd-window-nw-33-0-2",
+   "register": "stackiq",
+   "schema": "maintenanceWindow",
+   "data": {
+    "environment": "{{ref:cd-env-noorderwaard}}",
+    "client": "{{ref:cd-client-noorderwaard}}",
+    "status": "planned",
+    "impact": "unavailable",
+    "title": "Nextcloud 33.0.2",
+    "description": "Beveiligingsupdate voor delen met externe organisaties. Je omgeving is 10 minuten niet bereikbaar.",
+    "startsAt": "{{datetime:2@sat 02:00}}",
+    "endsAt": "{{datetime:2@sat 02:30}}",
+    "release": "33.0.2",
+    "changes": [
+     {
+      "target": "nextcloud",
+      "fromVersion": "33.0.1",
+      "toVersion": "33.0.2"
+     }
+    ],
+    "downtimeMinutes": 10,
+    "testedOnTestEnvironmentAt": "{{date:-1}}",
+    "agreement": "awaiting"
+   }
+  },
+  {
+   "key": "cd-customer-noorderwaard",
+   "register": "shillinq",
+   "schema": "CustomerMaster",
+   "data": {
+    "customerId": "DEB-CD-NW",
+    "legalName": "Gemeente Noorderwaard",
+    "email": "facturen@noorderwaard.example",
+    "administrationId": "ADM-001",
+    "lifecycleState": "active",
+    "paymentTermDays": 30,
+    "deliveryMethod": "email",
+    "language": "nl",
+    "externalReference": "{{ref:cd-client-noorderwaard}}"
+   }
+  },
+  {
+   "key": "cd-invoice-noorderwaard-m-8",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-NW-001",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-noorderwaard}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-8+0}}",
+    "dueDate": "{{date:m-8+29}}",
+    "periodId": "{{month:m-8}}",
+    "netAmount": 1340,
+    "vatAmount": 281.4,
+    "grossAmount": 1621.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 1621.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2026-063",
+    "customerReference": "CON-2026-063",
+    "paidAt": "{{datetime:m-8+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-noorderwaard-m-7",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-NW-002",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-noorderwaard}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-7+0}}",
+    "dueDate": "{{date:m-7+29}}",
+    "periodId": "{{month:m-7}}",
+    "netAmount": 1340,
+    "vatAmount": 281.4,
+    "grossAmount": 1621.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 1621.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2026-063",
+    "customerReference": "CON-2026-063",
+    "paidAt": "{{datetime:m-7+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-noorderwaard-m-6",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-NW-003",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-noorderwaard}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-6+0}}",
+    "dueDate": "{{date:m-6+29}}",
+    "periodId": "{{month:m-6}}",
+    "netAmount": 1340,
+    "vatAmount": 281.4,
+    "grossAmount": 1621.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 1621.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2026-063",
+    "customerReference": "CON-2026-063",
+    "paidAt": "{{datetime:m-6+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-noorderwaard-m-5",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-NW-004",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-noorderwaard}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-5+0}}",
+    "dueDate": "{{date:m-5+29}}",
+    "periodId": "{{month:m-5}}",
+    "netAmount": 1340,
+    "vatAmount": 281.4,
+    "grossAmount": 1621.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 1621.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2026-063",
+    "customerReference": "CON-2026-063",
+    "paidAt": "{{datetime:m-5+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-noorderwaard-m-4",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-NW-005",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-noorderwaard}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-4+0}}",
+    "dueDate": "{{date:m-4+29}}",
+    "periodId": "{{month:m-4}}",
+    "netAmount": 1340,
+    "vatAmount": 281.4,
+    "grossAmount": 1621.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 1621.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2026-063",
+    "customerReference": "CON-2026-063",
+    "paidAt": "{{datetime:m-4+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-noorderwaard-m-3",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-NW-006",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-noorderwaard}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-3+0}}",
+    "dueDate": "{{date:m-3+29}}",
+    "periodId": "{{month:m-3}}",
+    "netAmount": 1340,
+    "vatAmount": 281.4,
+    "grossAmount": 1621.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 1621.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2026-063",
+    "customerReference": "CON-2026-063",
+    "paidAt": "{{datetime:m-3+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-noorderwaard-m-2",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-NW-007",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-noorderwaard}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-2+0}}",
+    "dueDate": "{{date:m-2+29}}",
+    "periodId": "{{month:m-2}}",
+    "netAmount": 1340,
+    "vatAmount": 281.4,
+    "grossAmount": 1621.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 1621.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2026-063",
+    "customerReference": "CON-2026-063",
+    "paidAt": "{{datetime:m-2+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-noorderwaard-m-1",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-NW-008",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-noorderwaard}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-1+0}}",
+    "dueDate": "{{date:m-1+29}}",
+    "periodId": "{{month:m-1}}",
+    "netAmount": 1340,
+    "vatAmount": 281.4,
+    "grossAmount": 1621.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 1621.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2026-063",
+    "customerReference": "CON-2026-063",
+    "paidAt": "{{datetime:m-1+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-noorderwaard-m-0",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-NW-009",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-noorderwaard}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-0+0}}",
+    "dueDate": "{{date:m-0+29}}",
+    "periodId": "{{month:m-0}}",
+    "netAmount": 1340,
+    "vatAmount": 281.4,
+    "grossAmount": 1621.4,
+    "currency": "EUR",
+    "lifecycleState": "issued",
+    "amountDue": 1621.4,
+    "paidAmount": 0,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2026-063",
+    "customerReference": "CON-2026-063"
+   }
+  }
+ ]
+}

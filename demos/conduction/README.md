@@ -43,6 +43,30 @@ Accounts and the use cases per person: [use-cases/conduction.md](../../use-cases
 
 keepiq's credential handover is off: the credentials pages show their 'not available yet' state.
 
+## The portal clients on another instance (over HTTP)
+
+The demo gets its clients from the example set. An instance without that set, such as cloud.conduction.nl, gets the same two portal clients from `demos/conduction/portal-seed/seed.php`, over HTTP only (OpenRegister's objects API and portaliq's provisioning API, no occ, no SQL):
+
+- **Mijn Conduction**: Gemeente Zuiddrecht, klant sinds 2024, with its six contacts, contract CON-2024-031 under SLA Plus, the three open tickets of the boards (T-2026-0871 waits on the client, T-2026-0866 in progress, T-2026-0859 new) and resolved ones, the portal messages, zuiddrecht.conduction.cloud with its apps, checks, back-ups, 30 days of uptime and the planned upgrade to Nextcloud 32, and a year of invoices (the last one open, the others paid).
+- **Mijn commonground.nu**: Gemeente Noorderwaard on DAWO (noorderwaard.commonground.nu), with Sanne de Vries, pakket Gemeente, four open tickets and one closed, the environment's health, storage and users, the 33.0.2 update and its invoices.
+
+```bash
+export PORTAL_SEED_PASSWORD='<password or app password of the admin>'
+php demos/conduction/portal-seed/seed.php --base https://cloud.example.nl --user admin \
+    --portal mijn-conduction --contact-email you@example.nl --account <uid> --dry-run
+```
+
+- `--portal` is `mijn-conduction` or `mijn-commonground`; the story is `demos/conduction/portal-seed/<portal>.json` (`--story` reads another).
+- `--contact-email` gives the client's main contact (Fatima el Idrissi, Sanne de Vries) your address. The portal links an account to the client through its verified address, so a test account with that address sees the client's data.
+- `--account <uid>` gives that Nextcloud account a client account on the portal, with the `--contact-email` address as its verified address. The Nextcloud account must exist.
+- `--staff noor=<uid>,jules=<uid>,sam=<uid>,fenna=<uid>,joris=<uid>` puts tickets on real people, so the portal shows their first name as the handler. Left out, tickets have no handler.
+- `--without ARInvoice,CustomerMaster` leaves those schemas out. Issuing an invoice in shillinq books it (a GLTransaction and the next invoice number of the administration), so leave the invoices out on an instance whose shillinq keeps real books.
+- `--dry-run` says what it would create or update and writes nothing. `--remove` deletes what the story wrote. A schema that keeps its rows for the archive (pipelinq's tickets) refuses the delete; those rows stay, and once the client and its contacts are gone no portal account reaches them.
+
+OpenRegister creates a row in its lifecycle's first state and only moves it along the schema's own transitions. The script does the same: it creates a ticket as `new` and walks it to `in_progress`, `awaiting_customer` or `resolved`, a contract from `draft` to `active`, an invoice from `draft` to `issued` and `paid`.
+
+Each row gets a fixed uuid made from its key, so a second run updates what the first one wrote and adds nothing. Dates are relative to the day of the run: run it again to bring them to today. A register or schema the instance lacks is skipped and named in the output. The story is made from the example set with `demos/conduction/portal-seed/from-example-sets.py`; change the example set and run that again, not the story.
+
 ## Measure it
 
 `./demo measure conduction ../design-system` measures the conduction and commonground boards with compdiff (`.github/compdiff/conduction.tsv`, accounts in `conduction.env`). The Mijn commonground.nu rows run on `127.0.0.1`, the rest on `localhost`, both on the demo's port. Every account sees no donation request: pipelinq's support note counts as seen.

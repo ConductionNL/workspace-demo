@@ -1,0 +1,1762 @@
+{
+ "$comment": "Written by from-example-sets.py from the conduction example set (pipelinq, stackiq, shillinq); change the example set and run it again, not this file.",
+ "portal": "mijn-conduction",
+ "client": "cd-client-zuiddrecht",
+ "mainContact": "cd-contact-fatima",
+ "objects": [
+  {
+   "key": "cd-client-zuiddrecht",
+   "register": "pipelinq",
+   "schema": "client",
+   "data": {
+    "name": "Gemeente Zuiddrecht",
+    "statutoryName": "Gemeente Zuiddrecht",
+    "type": "organization",
+    "legalForm": "overheid",
+    "customerNumber": "K-2024-031",
+    "customerSince": "{{date:-1003}}",
+    "email": "info@zuiddrecht.example",
+    "website": "https://zuiddrecht.example",
+    "address": "Stadhuisplein 1, 2999AA Zuiddrecht",
+    "place": "Zuiddrecht",
+    "country": "NL",
+    "contactsUid": "portal-seed-zuiddrecht",
+    "accountOwner": "{{staff:noor}}",
+    "lifecycleStage": "customer",
+    "accountStatus": "active",
+    "segment": "Common Ground+ · SLA Plus",
+    "portal": "mijn-conduction",
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl",
+    "description": "Gemeente met 92.000 inwoners. Omgeving zuiddrecht.conduction.cloud met zeven apps van Conduction, gehost door Conduction.",
+    "industry": [
+     "Overheid"
+    ],
+    "portalTeam": [
+     {
+      "name": "Noor de Vries",
+      "role": "Je consultant",
+      "actionLabel": "Plan een gesprek",
+      "actionHref": "/aanvragen"
+     },
+     {
+      "name": "Fenna Smit",
+      "role": "Accountmanager",
+      "actionLabel": "Stuur een bericht",
+      "actionHref": "/aanvragen"
+     },
+     {
+      "name": "Conduction support",
+      "role": "Eerste lijn",
+      "actionLabel": "Nieuw ticket",
+      "actionHref": "/aanvragen"
+     }
+    ]
+   }
+  },
+  {
+   "key": "cd-contact-fatima",
+   "register": "pipelinq",
+   "schema": "contact",
+   "data": {
+    "name": "Fatima el Idrissi",
+    "email": "f.elidrissi@zuiddrecht.example",
+    "role": "Informatiemanager · beheerder portaal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-fatima",
+    "mainContact": true,
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl"
+   }
+  },
+  {
+   "key": "cd-contact-bramkok",
+   "register": "pipelinq",
+   "schema": "contact",
+   "data": {
+    "name": "Bram Kok",
+    "email": "b.kok@zuiddrecht.example",
+    "role": "Functioneel beheerder",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-bramkok",
+    "mainContact": false,
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl"
+   }
+  },
+  {
+   "key": "cd-contact-lotte",
+   "register": "pipelinq",
+   "schema": "contact",
+   "data": {
+    "name": "Lotte Hendriks",
+    "email": "l.hendriks@zuiddrecht.example",
+    "role": "Controller",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-lotte",
+    "mainContact": false,
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl"
+   }
+  },
+  {
+   "key": "cd-contact-pieter",
+   "register": "pipelinq",
+   "schema": "contact",
+   "data": {
+    "name": "Pieter Vos",
+    "email": "p.vos@zuiddrecht.example",
+    "role": "CIO",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-pieter",
+    "mainContact": false,
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl"
+   }
+  },
+  {
+   "key": "cd-contact-jorissmit",
+   "register": "pipelinq",
+   "schema": "contact",
+   "data": {
+    "name": "Joris Smit",
+    "email": "j.smit@zuiddrecht.example",
+    "role": "Technisch beheerder",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-jorissmit",
+    "mainContact": false,
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl"
+   }
+  },
+  {
+   "key": "cd-contact-daan",
+   "register": "pipelinq",
+   "schema": "contact",
+   "data": {
+    "name": "Daan Mulder",
+    "email": "d.mulder@zuiddrecht.example",
+    "role": "Adviseur dienstverlening",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "contactsUid": "portal-seed-daan",
+    "mainContact": false,
+    "preferredChannel": "email",
+    "language": "nl",
+    "correspondenceLanguage": "nl"
+   }
+  },
+  {
+   "key": "cd-contract-zuiddrecht",
+   "register": "pipelinq",
+   "schema": "salesContract",
+   "data": {
+    "contractNumber": "CON-2024-031",
+    "title": "Common Ground+ met SLA Plus",
+    "clientRef": "{{ref:cd-client-zuiddrecht}}",
+    "billingInterval": "monthly",
+    "valuePerInterval": 4840,
+    "value": 4840,
+    "currency": "EUR",
+    "startDate": "{{date:-1003}}",
+    "autoRenew": false,
+    "noticePeriodDays": 183,
+    "status": "active",
+    "ownerId": "{{staff:fenna}}",
+    "lineItems": [
+     {
+      "productRef": "Common Ground+",
+      "description": "Hosting, beheer en support van zeven apps op zuiddrecht.conduction.cloud, 250 gebruikers, SLA Plus (bijlage 2)",
+      "quantity": 1,
+      "unitValue": 4840
+     }
+    ],
+    "contactRef": "{{ref:cd-contact-fatima}}",
+    "endDate": "{{date:384}}",
+    "notes": "Hoofdovereenkomst met SLA Plus 2026 als bijlage 2 en de verwerkersovereenkomst naar het VNG-model. Facturatie maandelijks, 30 dagen. Verlenging bespreken voor 1 juli 2027."
+   }
+  },
+  {
+   "key": "cd-ticket-0871",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Woo-publicatie blijft hangen op indexeren",
+    "reference": "T-2026-0871",
+    "status": "awaiting_customer",
+    "priority": "high",
+    "category": "opencatalogi",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-3 11:20}}",
+    "firstResponseAt": "{{datetime:-3 12:05}}",
+    "description": "Sinds vanochtend blijven nieuwe Woo-besluiten op \"indexeren\" staan. Publiceren lukt, maar ze verschijnen niet in de zoekresultaten. Het gaat om zeven documenten.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "assignee": "{{staff:jules}}",
+    "collaborators": [
+     "{{staff:noor}}"
+    ],
+    "slaDeadline": "{{datetime:1 11:20}}",
+    "portalAnswers": [
+     {
+      "message": "Dank, ik zie het ook in de logs. De indexeerder stopt bij een PDF van 410 MB in de map \"Besluiten 2026\". De andere zes staan erachter in de rij.\n\nIk heb die rij nu handmatig verder gezet, dus zes van de zeven zijn vindbaar. Voor het grote bestand wil ik iets weten.",
+      "createdAt": "{{datetime:-3 12:05}}"
+     },
+     {
+      "message": "Klopt het dat de PDF van 410 MB nieuw is en gescand? Dan maken we er een doorzoekbare versie van voordat hij de index in gaat. Dat kost een paar minuten per bestand. Als je akkoord bent, zet ik dat als vaste stap aan voor alle scans.",
+      "createdAt": "{{datetime:-1 16:12}}"
+     }
+    ],
+    "customerMessage": "Klopt het dat de PDF van 410 MB nieuw is en gescand? Dan maken we er een doorzoekbare versie van voordat hij de index in gaat. Dat kost een paar minuten per bestand. Als je akkoord bent, zet ik dat als vaste stap aan voor alle scans.",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-plus}}",
+     "startedAt": "{{datetime:-3 11:20}}",
+     "pausedAt": "{{datetime:-1 09:00}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:-3 15:20}}",
+       "startedAt": "{{datetime:-3 11:20}}",
+       "status": "met",
+       "consumedPercentage": 40
+      },
+      {
+       "kind": "resolution",
+       "duration": "P2D",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:1 11:20}}",
+       "startedAt": "{{datetime:-3 11:20}}",
+       "status": "on-track",
+       "consumedPercentage": 60
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "resolution",
+     "duration": "P2D",
+     "progress": 60,
+     "paused": true,
+     "state": "on-track"
+    }
+   }
+  },
+  {
+   "key": "cd-ticket-0866",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Koppeling met het zaaksysteem geeft 502",
+    "reference": "T-2026-0866",
+    "status": "in_progress",
+    "priority": "high",
+    "category": "integriq",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-1 14:30}}",
+    "firstResponseAt": "{{datetime:-1 14:55}}",
+    "description": "Sinds gisteren middag geeft de koppeling met het zaaksysteem af en toe een 502. Nieuwe zaken komen dan niet door.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "assignee": "{{staff:sam}}",
+    "slaDeadline": "{{datetime:1 14:30}}",
+    "portalAnswers": [
+     {
+      "message": "We zien de 502 bij drukte op de koppeling. Ik test vandaag een ruimere time-out op acceptatie en laat je morgen weten of het werkt.",
+      "createdAt": "{{datetime:0 09:40}}"
+     }
+    ],
+    "customerMessage": "We zien de 502 bij drukte op de koppeling. Ik test vandaag een ruimere time-out op acceptatie en laat je morgen weten of het werkt.",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-plus}}",
+     "startedAt": "{{datetime:-1 14:30}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:-1 18:30}}",
+       "startedAt": "{{datetime:-1 14:30}}",
+       "status": "met",
+       "consumedPercentage": 35
+      },
+      {
+       "kind": "resolution",
+       "duration": "P2D",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:1 14:30}}",
+       "startedAt": "{{datetime:-1 14:30}}",
+       "status": "at-risk",
+       "consumedPercentage": 75
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "resolution",
+     "duration": "P2D",
+     "progress": 75,
+     "paused": false,
+     "state": "at-risk"
+    }
+   }
+  },
+  {
+   "key": "cd-ticket-0859",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Extra opslag voor het documentenregister",
+    "reference": "T-2026-0859",
+    "status": "new",
+    "priority": "normal",
+    "category": "omgeving",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:0 08:55}}",
+    "description": "Het documentenregister groeit sneller dan gedacht. Kunnen we 250 GB extra opslag krijgen, en wat kost dat?",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "slaDeadline": "{{datetime:0 12:55}}",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-plus}}",
+     "startedAt": "{{datetime:0 08:55}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:0 12:55}}",
+       "startedAt": "{{datetime:0 08:55}}",
+       "status": "on-track",
+       "consumedPercentage": 30
+      },
+      {
+       "kind": "resolution",
+       "duration": "P2D",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:2 08:55}}",
+       "startedAt": "{{datetime:0 08:55}}",
+       "status": "on-track",
+       "consumedPercentage": 5
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "resolution",
+     "duration": "P2D",
+     "progress": 5,
+     "paused": false,
+     "state": "on-track"
+    }
+   }
+  },
+  {
+   "key": "cd-ticket-0851",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Nieuwe medewerker krijgt geen rol in Dossiq",
+    "reference": "T-2026-0851",
+    "status": "resolved",
+    "priority": "normal",
+    "category": "dossiq",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-4 09:10}}",
+    "firstResponseAt": "{{datetime:-4 09:40}}",
+    "satisfaction": 5,
+    "description": "Een nieuwe collega van Burgerzaken ziet geen zaken. Haar account staat wel in de groep.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "assignee": "{{staff:jules}}",
+    "portalAnswers": [
+     {
+      "message": "De groep was nog niet aan de rol Behandelaar gekoppeld. Dat is nu gedaan, ze ziet haar zaken.",
+      "createdAt": "{{datetime:-4 12:10}}"
+     }
+    ],
+    "customerMessage": "De groep was nog niet aan de rol Behandelaar gekoppeld. Dat is nu gedaan, ze ziet haar zaken.",
+    "resolvedAt": "{{datetime:-4 12:10}}"
+   }
+  },
+  {
+   "key": "cd-ticket-0844",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Verzoek: export van alle Woo-besluiten 2025",
+    "reference": "T-2026-0844",
+    "status": "resolved",
+    "priority": "low",
+    "category": "opencatalogi",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-9 10:00}}",
+    "firstResponseAt": "{{datetime:-9 10:45}}",
+    "satisfaction": 4,
+    "description": "Voor het jaarverslag willen we alle Woo-besluiten van 2025 in één bestand.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "assignee": "{{staff:noor}}",
+    "portalAnswers": [
+     {
+      "message": "De export staat in je documenten: 214 besluiten met hun metadata, als csv en als zip met de pdf-bestanden.",
+      "createdAt": "{{datetime:-7 10:30}}"
+     }
+    ],
+    "customerMessage": "De export staat in je documenten: 214 besluiten met hun metadata, als csv en als zip met de pdf-bestanden.",
+    "resolvedAt": "{{datetime:-7 10:30}}"
+   }
+  },
+  {
+   "key": "cd-ticket-0838",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Inlogpagina toont oude huisstijl na update",
+    "reference": "T-2026-0838",
+    "status": "resolved",
+    "priority": "normal",
+    "category": "thematiq",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-10 08:40}}",
+    "firstResponseAt": "{{datetime:-10 09:20}}",
+    "satisfaction": 4,
+    "description": "Na de update van gisteravond staat het oude logo weer op de inlogpagina.",
+    "contact": "{{ref:cd-contact-jorissmit}}",
+    "assignee": "{{staff:sam}}",
+    "portalAnswers": [
+     {
+      "message": "Het thema stond nog in de cache van de webserver. We hebben de cache geleegd, het nieuwe logo staat er weer.",
+      "createdAt": "{{datetime:-10 13:40}}"
+     }
+    ],
+    "customerMessage": "Het thema stond nog in de cache van de webserver. We hebben de cache geleegd, het nieuwe logo staat er weer.",
+    "resolvedAt": "{{datetime:-10 13:40}}"
+   }
+  },
+  {
+   "key": "cd-ticket-0820",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Omgeving traag tussen 12:00 en 13:00",
+    "reference": "T-2026-0820",
+    "status": "resolved",
+    "priority": "urgent",
+    "category": "omgeving",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-16 12:10}}",
+    "description": "Alles is heel traag sinds 12:00. Zoeken werkt niet meer.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "assignee": "{{staff:sam}}",
+    "portalAnswers": [
+     {
+      "message": "De schijf van de zoekserver was vol. We hebben ruimte gemaakt en de zoekserver herstart. Alles werkt weer. Morgen bellen we na over de oorzaak.",
+      "createdAt": "{{datetime:-16 13:00}}"
+     }
+    ],
+    "customerMessage": "De schijf van de zoekserver was vol. We hebben ruimte gemaakt en de zoekserver herstart. Alles werkt weer. Morgen bellen we na over de oorzaak.",
+    "resolvedAt": "{{datetime:-16 13:00}}"
+   }
+  },
+  {
+   "key": "cd-moment-decidiq-aanvraag",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Aanvraag Decidiq via het portaal",
+    "direction": "inbound",
+    "channel": "portal",
+    "outcome": "followUpAction",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:noor}}",
+    "occurredAt": "{{datetime:0 08:30}}",
+    "description": "Fatima vroeg Decidiq aan voor 40 gebruikers, start februari, koppeling met OpenCatalogi en iBabs.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima"
+   }
+  },
+  {
+   "key": "cd-moment-draaiboek",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Bericht: draaiboek upgrade",
+    "direction": "inbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:noor}}",
+    "occurredAt": "{{datetime:0 09:30}}",
+    "description": "Test van de koppeling verschoven naar vrijdag 19 december, 9:00, met Bram.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Jij",
+    "portalReadAt": "{{datetime:0 09:30}}"
+   }
+  },
+  {
+   "key": "cd-moment-kwartaal-q4",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Kwartaalgesprek Q4",
+    "direction": "outbound",
+    "channel": "bezoek",
+    "outcome": "followUpAction",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:fenna}}",
+    "occurredAt": "{{datetime:0 11:00}}",
+    "description": "Stadhuis. Fenna en Noor met Fatima en Pieter. Agenda: upgrade, Portaliq fase 2, verlenging.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima"
+   }
+  },
+  {
+   "key": "cd-moment-nazorg-storing",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Nazorg storing 26 november",
+    "direction": "outbound",
+    "channel": "phone",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:sam}}",
+    "occurredAt": "{{datetime:-15 10:00}}",
+    "description": "Sam belde Bram. Oorzaak gedeeld, drempel verlaagd, klant tevreden.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "contactsUid": "portal-seed-bramkok"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-draaiboek",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Plan voor de upgrade naar Nextcloud 32",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:noor}}",
+    "occurredAt": "{{datetime:0 08:52}}",
+    "description": "Hoi Fatima, hierbij het draaiboek voor donderdag 18 december. We beginnen om 20:00 en zijn om 22:00 klaar. Dit gaat er gebeuren:\n- Nextcloud 31.0.4 naar 32.0.2, met een volledige back-up vooraf\n- Dossiq 2.4.1 naar 2.5.0 en OpenRegister 3.1.0 naar 3.2.0\n- Na afloop testen we samen de koppeling met het zaaksysteem",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Noor de Vries, consultant",
+    "portalTab": "Berichten"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-0871",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Ticket T-2026-0871: kun je dit bevestigen?",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:jules}}",
+    "occurredAt": "{{datetime:-1 16:12}}",
+    "description": "We zien dat de indexering stopt bij een PDF van 410 MB. Klopt het dat dit bestand nieuw is?",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Conduction support",
+    "portalTab": "Berichten"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-kwartaal-q1",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Kwartaalgesprek Q1 2027",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:fenna}}",
+    "occurredAt": "{{datetime:-3 15:05}}",
+    "description": "Zullen we het kwartaalgesprek in de tweede week van januari plannen? Ik stuur drie opties.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Fenna Smit, accountmanager",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-3 16:40}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-portaliq-fase2",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Portaliq fase 2: de eerste schermen",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:noor}}",
+    "occurredAt": "{{datetime:-8 14:20}}",
+    "description": "De schermen voor Mijn Zuiddrecht staan klaar om te bekijken. Zullen we ze in het kwartaalgesprek doorlopen?",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Noor de Vries, consultant",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-8 15:02}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-factuur-2026-118",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Factuur 2026-118 staat klaar",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:fenna}}",
+    "occurredAt": "{{datetime:-11 07:00}}",
+    "description": "De factuur voor december staat in je documenten.",
+    "contact": "{{ref:cd-contact-lotte}}",
+    "contactsUid": "portal-seed-lotte",
+    "portalSender": "Conduction facturatie",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-11 09:12}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-nazorg",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Nazorg storing 26 november",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:sam}}",
+    "occurredAt": "{{datetime:-16 16:30}}",
+    "description": "De oorzaak was een volle schijf op de zoekserver. We hebben de drempel verlaagd.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "contactsUid": "portal-seed-bramkok",
+    "portalSender": "Sam Pieters, ontwikkelaar",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-15 08:45}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-sla-plus",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Welkom bij SLA Plus",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:fenna}}",
+    "occurredAt": "{{datetime:-30 10:00}}",
+    "description": "Vanaf 1 januari geldt de nieuwe SLA. Dit verandert er voor jullie.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Fenna Smit, accountmanager",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-30 11:30}}"
+   }
+  },
+  {
+   "key": "cd-sla-plus",
+   "register": "sla",
+   "schema": "slaPolicy",
+   "data": {
+    "name": "SLA Plus",
+    "appliesTo": "request",
+    "customerTier": "gold",
+    "description": "Eerste reactie binnen 4 uur. Oplossing P1 binnen 8 uur, P2 binnen 2 dagen. Beschikbaarheid 99,9%. Storingen 24/7 via 020 240 2234. De klok staat stil zolang een ticket op de klant wacht.",
+    "targets": [
+     {
+      "kind": "firstResponse",
+      "duration": "PT4H",
+      "calendar": "business-hours"
+     },
+     {
+      "kind": "resolution",
+      "duration": "P2D",
+      "calendar": "business-hours"
+     }
+    ],
+    "pauseConditions": [
+     "awaiting_customer"
+    ],
+    "customerScope": {
+     "contractIds": [
+      "{{ref:cd-contract-zuiddrecht}}"
+     ]
+    },
+    "status": "published",
+    "active": true,
+    "priority": 50,
+    "justification": "SLA Plus 2026, bijlage 2 bij CON-2024-031, artikel 4.2."
+   }
+  },
+  {
+   "key": "cd-env-zuiddrecht",
+   "register": "stackiq",
+   "schema": "clientEnvironment",
+   "data": {
+    "name": "Gemeente Zuiddrecht",
+    "host": "zuiddrecht.conduction.cloud",
+    "kind": "instance",
+    "source": "instance",
+    "sourceRef": "zuiddrecht",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "clientName": "Gemeente Zuiddrecht",
+    "hostingParty": "Procolix",
+    "hostingLocation": "NL",
+    "nextcloudVersion": "31.0.4",
+    "nextcloudEdition": "Enterprise",
+    "packageName": "Common Ground+",
+    "supportTier": "SLA Plus",
+    "clientSince": "{{date:-1003}}",
+    "status": "active",
+    "apps": [
+     {
+      "appId": "dossiq",
+      "name": "Dossiq",
+      "installedVersion": "2.4.1",
+      "enabled": true
+     },
+     {
+      "appId": "openregister",
+      "name": "OpenRegister",
+      "installedVersion": "3.1.0",
+      "enabled": true
+     },
+     {
+      "appId": "opencatalogi",
+      "name": "OpenCatalogi",
+      "installedVersion": "2.4.0",
+      "enabled": true
+     },
+     {
+      "appId": "filinq",
+      "name": "Filinq",
+      "installedVersion": "1.8.2",
+      "enabled": true,
+      "firstSeenAt": "{{datetime:-7 10:00}}"
+     },
+     {
+      "appId": "integriq",
+      "name": "Integriq",
+      "installedVersion": "1.2.3",
+      "enabled": true
+     },
+     {
+      "appId": "thematiq",
+      "name": "Thematiq",
+      "installedVersion": "1.1.0",
+      "enabled": true
+     },
+     {
+      "appId": "portaliq",
+      "name": "Portaliq",
+      "installedVersion": "1.3.0",
+      "enabled": true,
+      "firstSeenAt": "{{datetime:-28 10:00}}"
+     }
+    ],
+    "storageUsedBytes": 612000000000,
+    "usersTotal": 212,
+    "usersActiveToday": 141,
+    "backupSchedule": "Dagelijks om 02:10, database om 02:14, kopie naar het tweede datacenter om 03:00",
+    "backupRetention": "30 dagen",
+    "backupLocation": "Tweede datacenter in Nederland",
+    "backupEncrypted": true,
+    "restoreTargetHours": 4,
+    "lastReportedAt": "{{datetime:0 09:00}}",
+    "reportSource": "integriq"
+   }
+  },
+  {
+   "key": "cd-check-zd-workplace",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "service": "workplace",
+    "state": "ok",
+    "text": "zuiddrecht.conduction.cloud, 240 ms",
+    "checkedAt": "{{datetime:0 09:10}}",
+    "latencyMs": 240,
+    "expectedIntervalMinutes": 5
+   }
+  },
+  {
+   "key": "cd-check-zd-signin",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "service": "sign-in",
+    "state": "ok",
+    "text": "Inloggen werkt",
+    "checkedAt": "{{datetime:0 09:10}}",
+    "expectedIntervalMinutes": 5
+   }
+  },
+  {
+   "key": "cd-check-zd-mail",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "service": "mail",
+    "state": "ok",
+    "text": "In en uit, geen wachtrij",
+    "checkedAt": "{{datetime:0 09:10}}",
+    "expectedIntervalMinutes": 15
+   }
+  },
+  {
+   "key": "cd-check-zd-backup",
+   "register": "stackiq",
+   "schema": "environmentCheck",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "service": "backup",
+    "state": "ok",
+    "text": "Vannacht 02:10",
+    "checkedAt": "{{datetime:0 03:05}}",
+    "expectedIntervalMinutes": 1440
+   }
+  },
+  {
+   "key": "cd-day-zd-29",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-29}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-28",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-28}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-27",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-27}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-26",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-26}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-25",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-25}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-24",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-24}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-23",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-23}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-22",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-22}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-21",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-21}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-20",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-20}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-19",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-19}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-18",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-18}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-17",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-17}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-16",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-16}}",
+    "uptimePercent": 96.53,
+    "downMinutes": 50,
+    "basis": "probe",
+    "incidents": [
+     {
+      "startedAt": "{{datetime:-16 10:12}}",
+      "minutes": 50,
+      "text": "Zoekserver niet bereikbaar"
+     }
+    ]
+   }
+  },
+  {
+   "key": "cd-day-zd-15",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-15}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-14",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-14}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-13",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-13}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-12",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-12}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-11",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-11}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-10",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-10}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-9",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-9}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-8",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-8}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-7",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-7}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-6",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-6}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-5",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-5}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-4",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-4}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-3",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-3}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-2",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-2}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-1",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:-1}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-day-zd-0",
+   "register": "stackiq",
+   "schema": "availabilityDay",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "date": "{{date:0}}",
+    "uptimePercent": 100,
+    "downMinutes": 0,
+    "basis": "probe"
+   }
+  },
+  {
+   "key": "cd-backup-zd-daily",
+   "register": "stackiq",
+   "schema": "backupRun",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "kind": "daily",
+    "startedAt": "{{datetime:0 02:00}}",
+    "finishedAt": "{{datetime:0 02:10}}",
+    "result": "succeeded",
+    "text": "Dagelijkse back-up"
+   }
+  },
+  {
+   "key": "cd-backup-zd-database",
+   "register": "stackiq",
+   "schema": "backupRun",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "kind": "database",
+    "startedAt": "{{datetime:0 02:10}}",
+    "finishedAt": "{{datetime:0 02:14}}",
+    "result": "succeeded",
+    "text": "Database"
+   }
+  },
+  {
+   "key": "cd-backup-zd-offsite",
+   "register": "stackiq",
+   "schema": "backupRun",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "kind": "offsite-copy",
+    "startedAt": "{{datetime:0 02:30}}",
+    "finishedAt": "{{datetime:0 03:00}}",
+    "result": "succeeded",
+    "text": "Kopie naar tweede datacenter"
+   }
+  },
+  {
+   "key": "cd-backup-zd-restore",
+   "register": "stackiq",
+   "schema": "backupRun",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "kind": "restore-test",
+    "startedAt": "{{datetime:-39 10:00}}",
+    "finishedAt": "{{datetime:-39 12:40}}",
+    "result": "succeeded",
+    "text": "Hersteltest geslaagd"
+   }
+  },
+  {
+   "key": "cd-event-zd-filinq",
+   "register": "stackiq",
+   "schema": "environmentEvent",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "type": "app-installed",
+    "label": "Filinq 1.8.2 geïnstalleerd",
+    "occurredAt": "{{datetime:-7 10:00}}",
+    "tone": "change",
+    "source": "example",
+    "appId": "filinq",
+    "toVersion": "1.8.2"
+   }
+  },
+  {
+   "key": "cd-event-zd-search-setting",
+   "register": "stackiq",
+   "schema": "environmentEvent",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "type": "setting-changed",
+    "label": "Zoekserver: drempel schijfruimte verlaagd",
+    "occurredAt": "{{datetime:-15 14:20}}",
+    "tone": "change",
+    "source": "example"
+   }
+  },
+  {
+   "key": "cd-event-zd-search-outage",
+   "register": "stackiq",
+   "schema": "environmentEvent",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "type": "incident",
+    "label": "Storing zoekserver, 50 minuten",
+    "occurredAt": "{{datetime:-16 10:12}}",
+    "tone": "incident",
+    "source": "example",
+    "durationMinutes": 50
+   }
+  },
+  {
+   "key": "cd-event-zd-portaliq",
+   "register": "stackiq",
+   "schema": "environmentEvent",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "type": "app-installed",
+    "label": "Portaliq 1.3.0 als proef aangezet",
+    "occurredAt": "{{datetime:-28 10:00}}",
+    "tone": "change",
+    "source": "example",
+    "appId": "portaliq",
+    "toVersion": "1.3.0"
+   }
+  },
+  {
+   "key": "cd-event-zd-restore",
+   "register": "stackiq",
+   "schema": "environmentEvent",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "type": "restore-test",
+    "label": "Hersteltest geslaagd",
+    "occurredAt": "{{datetime:-39 12:40}}",
+    "tone": "change",
+    "source": "example"
+   }
+  },
+  {
+   "key": "cd-window-zd-2026-12",
+   "register": "stackiq",
+   "schema": "maintenanceWindow",
+   "data": {
+    "environment": "{{ref:cd-env-zuiddrecht}}",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "status": "planned",
+    "impact": "unavailable",
+    "title": "Release 2026.12",
+    "description": "Nextcloud 32, Dossiq 2.5 en OpenRegister 3.2. De omgeving is een kwartier niet bereikbaar. Je gebruikers krijgen vooraf een melding.",
+    "startsAt": "{{datetime:1@thu 20:00}}",
+    "endsAt": "{{datetime:1@thu 22:00}}",
+    "release": "2026.12",
+    "changes": [
+     {
+      "target": "nextcloud",
+      "fromVersion": "31.0.4",
+      "toVersion": "32.0.0"
+     },
+     {
+      "target": "dossiq",
+      "fromVersion": "2.4.1",
+      "toVersion": "2.5.0"
+     },
+     {
+      "target": "openregister",
+      "fromVersion": "3.1.0",
+      "toVersion": "3.2.0"
+     }
+    ],
+    "downtimeMinutes": 15,
+    "agreement": "awaiting"
+   }
+  },
+  {
+   "key": "cd-customer-zuiddrecht",
+   "register": "shillinq",
+   "schema": "CustomerMaster",
+   "data": {
+    "customerId": "DEB-CD-ZD",
+    "legalName": "Gemeente Zuiddrecht",
+    "email": "facturen@zuiddrecht.example",
+    "administrationId": "ADM-001",
+    "lifecycleState": "active",
+    "paymentTermDays": 30,
+    "deliveryMethod": "email",
+    "language": "nl",
+    "externalReference": "{{ref:cd-client-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-11",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-013",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-11+0}}",
+    "dueDate": "{{date:m-11+29}}",
+    "periodId": "{{month:m-11}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-11+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-10",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-014",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-10+0}}",
+    "dueDate": "{{date:m-10+29}}",
+    "periodId": "{{month:m-10}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-10+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-9",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-015",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-9+0}}",
+    "dueDate": "{{date:m-9+29}}",
+    "periodId": "{{month:m-9}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-9+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-8",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-016",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-8+0}}",
+    "dueDate": "{{date:m-8+29}}",
+    "periodId": "{{month:m-8}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-8+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-7",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-017",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-7+0}}",
+    "dueDate": "{{date:m-7+29}}",
+    "periodId": "{{month:m-7}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-7+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-6",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-018",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-6+0}}",
+    "dueDate": "{{date:m-6+29}}",
+    "periodId": "{{month:m-6}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-6+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-5",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-019",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-5+0}}",
+    "dueDate": "{{date:m-5+29}}",
+    "periodId": "{{month:m-5}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-5+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-4",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-020",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-4+0}}",
+    "dueDate": "{{date:m-4+29}}",
+    "periodId": "{{month:m-4}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-4+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-3",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-021",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-3+0}}",
+    "dueDate": "{{date:m-3+29}}",
+    "periodId": "{{month:m-3}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-3+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-2",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-022",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-2+0}}",
+    "dueDate": "{{date:m-2+29}}",
+    "periodId": "{{month:m-2}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-2+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-1",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-023",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-1+0}}",
+    "dueDate": "{{date:m-1+29}}",
+    "periodId": "{{month:m-1}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "paid",
+    "amountDue": 0,
+    "paidAmount": 5856.4,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031",
+    "paidAt": "{{datetime:m-1+13 10:00}}"
+   }
+  },
+  {
+   "key": "cd-invoice-zuiddrecht-m-0",
+   "register": "shillinq",
+   "schema": "ARInvoice",
+   "data": {
+    "invoiceNumber": "CD-ZD-024",
+    "invoiceType": "standard",
+    "customerId": "{{ref:cd-customer-zuiddrecht}}",
+    "administrationId": "ADM-001",
+    "invoiceDate": "{{date:m-0+0}}",
+    "dueDate": "{{date:m-0+29}}",
+    "periodId": "{{month:m-0}}",
+    "netAmount": 4840,
+    "vatAmount": 1016.4,
+    "grossAmount": 5856.4,
+    "currency": "EUR",
+    "lifecycleState": "issued",
+    "amountDue": 5856.4,
+    "paidAmount": 0,
+    "paymentMethod": "bank_transfer",
+    "sourceContractReference": "shillinq:contract:CON-2024-031",
+    "customerReference": "CON-2024-031"
+   }
+  }
+ ]
+}
