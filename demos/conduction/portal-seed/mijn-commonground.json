@@ -33,7 +33,13 @@
     "industry": [
      "Overheid"
     ],
-    "source": "commonground.nu"
+    "source": "commonground.nu",
+    "portalTeam": [
+     {
+      "name": "Joris Bakker",
+      "role": "Je aanspreekpunt"
+     }
+    ]
    }
   },
   {
