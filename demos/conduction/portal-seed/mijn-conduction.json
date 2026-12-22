@@ -182,570 +182,6 @@
    }
   },
   {
-   "key": "cd-ticket-0871",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "request",
-    "title": "Woo-publicatie blijft hangen op indexeren",
-    "reference": "T-2026-0871",
-    "status": "awaiting_customer",
-    "priority": "high",
-    "category": "opencatalogi",
-    "channel": "portal",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "occurredAt": "{{datetime:-3 11:20}}",
-    "firstResponseAt": "{{datetime:-3 12:05}}",
-    "description": "Sinds vanochtend blijven nieuwe Woo-besluiten op \"indexeren\" staan. Publiceren lukt, maar ze verschijnen niet in de zoekresultaten. Het gaat om zeven documenten.",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "assignee": "{{staff:jules}}",
-    "collaborators": [
-     "{{staff:noor}}"
-    ],
-    "slaDeadline": "{{datetime:1 11:20}}",
-    "portalAnswers": [
-     {
-      "message": "Dank, ik zie het ook in de logs. De indexeerder stopt bij een PDF van 410 MB in de map \"Besluiten 2026\". De andere zes staan erachter in de rij.\n\nIk heb die rij nu handmatig verder gezet, dus zes van de zeven zijn vindbaar. Voor het grote bestand wil ik iets weten.",
-      "createdAt": "{{datetime:-3 12:05}}"
-     },
-     {
-      "message": "Klopt het dat de PDF van 410 MB nieuw is en gescand? Dan maken we er een doorzoekbare versie van voordat hij de index in gaat. Dat kost een paar minuten per bestand. Als je akkoord bent, zet ik dat als vaste stap aan voor alle scans.",
-      "createdAt": "{{datetime:-1 16:12}}"
-     }
-    ],
-    "customerMessage": "Klopt het dat de PDF van 410 MB nieuw is en gescand? Dan maken we er een doorzoekbare versie van voordat hij de index in gaat. Dat kost een paar minuten per bestand. Als je akkoord bent, zet ik dat als vaste stap aan voor alle scans.",
-    "slaStatus": {
-     "policyId": "{{ref:cd-sla-plus}}",
-     "startedAt": "{{datetime:-3 11:20}}",
-     "pausedAt": "{{datetime:-1 09:00}}",
-     "totalPausedMs": 0,
-     "targets": [
-      {
-       "kind": "firstResponse",
-       "duration": "PT4H",
-       "calendar": "business-hours",
-       "dueAt": "{{datetime:-3 15:20}}",
-       "startedAt": "{{datetime:-3 11:20}}",
-       "status": "met",
-       "consumedPercentage": 40
-      },
-      {
-       "kind": "resolution",
-       "duration": "P2D",
-       "calendar": "business-hours",
-       "dueAt": "{{datetime:1 11:20}}",
-       "startedAt": "{{datetime:-3 11:20}}",
-       "status": "on-track",
-       "consumedPercentage": 60
-      }
-     ],
-     "currentEscalationLevel": 0,
-     "lastEvaluatedAt": "{{datetime:0 08:00}}"
-    },
-    "agreement": {
-     "kind": "resolution",
-     "duration": "P2D",
-     "progress": 60,
-     "paused": true,
-     "state": "on-track"
-    }
-   }
-  },
-  {
-   "key": "cd-ticket-0866",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "request",
-    "title": "Koppeling met het zaaksysteem geeft 502",
-    "reference": "T-2026-0866",
-    "status": "in_progress",
-    "priority": "high",
-    "category": "integriq",
-    "channel": "portal",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "occurredAt": "{{datetime:-1 14:30}}",
-    "firstResponseAt": "{{datetime:-1 14:55}}",
-    "description": "Sinds gisteren middag geeft de koppeling met het zaaksysteem af en toe een 502. Nieuwe zaken komen dan niet door.",
-    "contact": "{{ref:cd-contact-bramkok}}",
-    "assignee": "{{staff:sam}}",
-    "slaDeadline": "{{datetime:1 14:30}}",
-    "portalAnswers": [
-     {
-      "message": "We zien de 502 bij drukte op de koppeling. Ik test vandaag een ruimere time-out op acceptatie en laat je morgen weten of het werkt.",
-      "createdAt": "{{datetime:0 09:40}}"
-     }
-    ],
-    "customerMessage": "We zien de 502 bij drukte op de koppeling. Ik test vandaag een ruimere time-out op acceptatie en laat je morgen weten of het werkt.",
-    "slaStatus": {
-     "policyId": "{{ref:cd-sla-plus}}",
-     "startedAt": "{{datetime:-1 14:30}}",
-     "totalPausedMs": 0,
-     "targets": [
-      {
-       "kind": "firstResponse",
-       "duration": "PT4H",
-       "calendar": "business-hours",
-       "dueAt": "{{datetime:-1 18:30}}",
-       "startedAt": "{{datetime:-1 14:30}}",
-       "status": "met",
-       "consumedPercentage": 35
-      },
-      {
-       "kind": "resolution",
-       "duration": "P2D",
-       "calendar": "business-hours",
-       "dueAt": "{{datetime:1 14:30}}",
-       "startedAt": "{{datetime:-1 14:30}}",
-       "status": "at-risk",
-       "consumedPercentage": 75
-      }
-     ],
-     "currentEscalationLevel": 0,
-     "lastEvaluatedAt": "{{datetime:0 08:00}}"
-    },
-    "agreement": {
-     "kind": "resolution",
-     "duration": "P2D",
-     "progress": 75,
-     "paused": false,
-     "state": "at-risk"
-    }
-   }
-  },
-  {
-   "key": "cd-ticket-0859",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "request",
-    "title": "Extra opslag voor het documentenregister",
-    "reference": "T-2026-0859",
-    "status": "new",
-    "priority": "normal",
-    "category": "omgeving",
-    "channel": "portal",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "occurredAt": "{{datetime:0 08:55}}",
-    "description": "Het documentenregister groeit sneller dan gedacht. Kunnen we 250 GB extra opslag krijgen, en wat kost dat?",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "slaDeadline": "{{datetime:0 12:55}}",
-    "slaStatus": {
-     "policyId": "{{ref:cd-sla-plus}}",
-     "startedAt": "{{datetime:0 08:55}}",
-     "totalPausedMs": 0,
-     "targets": [
-      {
-       "kind": "firstResponse",
-       "duration": "PT4H",
-       "calendar": "business-hours",
-       "dueAt": "{{datetime:0 12:55}}",
-       "startedAt": "{{datetime:0 08:55}}",
-       "status": "on-track",
-       "consumedPercentage": 30
-      },
-      {
-       "kind": "resolution",
-       "duration": "P2D",
-       "calendar": "business-hours",
-       "dueAt": "{{datetime:2 08:55}}",
-       "startedAt": "{{datetime:0 08:55}}",
-       "status": "on-track",
-       "consumedPercentage": 5
-      }
-     ],
-     "currentEscalationLevel": 0,
-     "lastEvaluatedAt": "{{datetime:0 08:00}}"
-    },
-    "agreement": {
-     "kind": "resolution",
-     "duration": "P2D",
-     "progress": 5,
-     "paused": false,
-     "state": "on-track"
-    }
-   }
-  },
-  {
-   "key": "cd-ticket-0851",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "request",
-    "title": "Nieuwe medewerker krijgt geen rol in Dossiq",
-    "reference": "T-2026-0851",
-    "status": "resolved",
-    "priority": "normal",
-    "category": "dossiq",
-    "channel": "portal",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "occurredAt": "{{datetime:-4 09:10}}",
-    "firstResponseAt": "{{datetime:-4 09:40}}",
-    "satisfaction": 5,
-    "description": "Een nieuwe collega van Burgerzaken ziet geen zaken. Haar account staat wel in de groep.",
-    "contact": "{{ref:cd-contact-bramkok}}",
-    "assignee": "{{staff:jules}}",
-    "portalAnswers": [
-     {
-      "message": "De groep was nog niet aan de rol Behandelaar gekoppeld. Dat is nu gedaan, ze ziet haar zaken.",
-      "createdAt": "{{datetime:-4 12:10}}"
-     }
-    ],
-    "customerMessage": "De groep was nog niet aan de rol Behandelaar gekoppeld. Dat is nu gedaan, ze ziet haar zaken.",
-    "resolvedAt": "{{datetime:-4 12:10}}"
-   }
-  },
-  {
-   "key": "cd-ticket-0844",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "request",
-    "title": "Verzoek: export van alle Woo-besluiten 2025",
-    "reference": "T-2026-0844",
-    "status": "resolved",
-    "priority": "low",
-    "category": "opencatalogi",
-    "channel": "portal",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "occurredAt": "{{datetime:-9 10:00}}",
-    "firstResponseAt": "{{datetime:-9 10:45}}",
-    "satisfaction": 4,
-    "description": "Voor het jaarverslag willen we alle Woo-besluiten van 2025 in één bestand.",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "assignee": "{{staff:noor}}",
-    "portalAnswers": [
-     {
-      "message": "De export staat in je documenten: 214 besluiten met hun metadata, als csv en als zip met de pdf-bestanden.",
-      "createdAt": "{{datetime:-7 10:30}}"
-     }
-    ],
-    "customerMessage": "De export staat in je documenten: 214 besluiten met hun metadata, als csv en als zip met de pdf-bestanden.",
-    "resolvedAt": "{{datetime:-7 10:30}}"
-   }
-  },
-  {
-   "key": "cd-ticket-0838",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "request",
-    "title": "Inlogpagina toont oude huisstijl na update",
-    "reference": "T-2026-0838",
-    "status": "resolved",
-    "priority": "normal",
-    "category": "thematiq",
-    "channel": "portal",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "occurredAt": "{{datetime:-10 08:40}}",
-    "firstResponseAt": "{{datetime:-10 09:20}}",
-    "satisfaction": 4,
-    "description": "Na de update van gisteravond staat het oude logo weer op de inlogpagina.",
-    "contact": "{{ref:cd-contact-jorissmit}}",
-    "assignee": "{{staff:sam}}",
-    "portalAnswers": [
-     {
-      "message": "Het thema stond nog in de cache van de webserver. We hebben de cache geleegd, het nieuwe logo staat er weer.",
-      "createdAt": "{{datetime:-10 13:40}}"
-     }
-    ],
-    "customerMessage": "Het thema stond nog in de cache van de webserver. We hebben de cache geleegd, het nieuwe logo staat er weer.",
-    "resolvedAt": "{{datetime:-10 13:40}}"
-   }
-  },
-  {
-   "key": "cd-ticket-0820",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "request",
-    "title": "Omgeving traag tussen 12:00 en 13:00",
-    "reference": "T-2026-0820",
-    "status": "resolved",
-    "priority": "urgent",
-    "category": "omgeving",
-    "channel": "portal",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "occurredAt": "{{datetime:-16 12:10}}",
-    "description": "Alles is heel traag sinds 12:00. Zoeken werkt niet meer.",
-    "contact": "{{ref:cd-contact-bramkok}}",
-    "assignee": "{{staff:sam}}",
-    "portalAnswers": [
-     {
-      "message": "De schijf van de zoekserver was vol. We hebben ruimte gemaakt en de zoekserver herstart. Alles werkt weer. Morgen bellen we na over de oorzaak.",
-      "createdAt": "{{datetime:-16 13:00}}"
-     }
-    ],
-    "customerMessage": "De schijf van de zoekserver was vol. We hebben ruimte gemaakt en de zoekserver herstart. Alles werkt weer. Morgen bellen we na over de oorzaak.",
-    "resolvedAt": "{{datetime:-16 13:00}}"
-   }
-  },
-  {
-   "key": "cd-moment-decidiq-aanvraag",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Aanvraag Decidiq via het portaal",
-    "direction": "inbound",
-    "channel": "portal",
-    "outcome": "followUpAction",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:noor}}",
-    "occurredAt": "{{datetime:0 08:30}}",
-    "description": "Fatima vroeg Decidiq aan voor 40 gebruikers, start februari, koppeling met OpenCatalogi en iBabs.",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "contactsUid": "portal-seed-fatima"
-   }
-  },
-  {
-   "key": "cd-moment-draaiboek",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Bericht: draaiboek upgrade",
-    "direction": "inbound",
-    "channel": "portal",
-    "outcome": "handled",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:noor}}",
-    "occurredAt": "{{datetime:0 09:30}}",
-    "description": "Test van de koppeling verschoven naar vrijdag 19 december, 9:00, met Bram.",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "contactsUid": "portal-seed-fatima",
-    "portalSender": "Jij",
-    "portalReadAt": "{{datetime:0 09:30}}"
-   }
-  },
-  {
-   "key": "cd-moment-kwartaal-q4",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Kwartaalgesprek Q4",
-    "direction": "outbound",
-    "channel": "bezoek",
-    "outcome": "followUpAction",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:fenna}}",
-    "occurredAt": "{{datetime:0 11:00}}",
-    "description": "Stadhuis. Fenna en Noor met Fatima en Pieter. Agenda: upgrade, Portaliq fase 2, verlenging.",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "contactsUid": "portal-seed-fatima"
-   }
-  },
-  {
-   "key": "cd-moment-nazorg-storing",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Nazorg storing 26 november",
-    "direction": "outbound",
-    "channel": "phone",
-    "outcome": "handled",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:sam}}",
-    "occurredAt": "{{datetime:-15 10:00}}",
-    "description": "Sam belde Bram. Oorzaak gedeeld, drempel verlaagd, klant tevreden.",
-    "contact": "{{ref:cd-contact-bramkok}}",
-    "contactsUid": "portal-seed-bramkok"
-   }
-  },
-  {
-   "key": "cd-moment-bericht-draaiboek",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Plan voor de upgrade naar Nextcloud 32",
-    "direction": "outbound",
-    "channel": "portal",
-    "outcome": "handled",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:noor}}",
-    "occurredAt": "{{datetime:0 08:52}}",
-    "description": "Hoi Fatima, hierbij het draaiboek voor donderdag 18 december. We beginnen om 20:00 en zijn om 22:00 klaar. Dit gaat er gebeuren:\n- Nextcloud 31.0.4 naar 32.0.2, met een volledige back-up vooraf\n- Dossiq 2.4.1 naar 2.5.0 en OpenRegister 3.1.0 naar 3.2.0\n- Na afloop testen we samen de koppeling met het zaaksysteem",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "contactsUid": "portal-seed-fatima",
-    "portalSender": "Noor de Vries, consultant",
-    "portalTab": "Berichten"
-   }
-  },
-  {
-   "key": "cd-moment-bericht-0871",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Ticket T-2026-0871: kun je dit bevestigen?",
-    "direction": "outbound",
-    "channel": "portal",
-    "outcome": "handled",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:jules}}",
-    "occurredAt": "{{datetime:-1 16:12}}",
-    "description": "We zien dat de indexering stopt bij een PDF van 410 MB. Klopt het dat dit bestand nieuw is?",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "contactsUid": "portal-seed-fatima",
-    "portalSender": "Conduction support",
-    "portalTab": "Berichten"
-   }
-  },
-  {
-   "key": "cd-moment-bericht-kwartaal-q1",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Kwartaalgesprek Q1 2027",
-    "direction": "outbound",
-    "channel": "portal",
-    "outcome": "handled",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:fenna}}",
-    "occurredAt": "{{datetime:-3 15:05}}",
-    "description": "Zullen we het kwartaalgesprek in de tweede week van januari plannen? Ik stuur drie opties.",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "contactsUid": "portal-seed-fatima",
-    "portalSender": "Fenna Smit, accountmanager",
-    "portalTab": "Berichten",
-    "portalReadAt": "{{datetime:-3 16:40}}"
-   }
-  },
-  {
-   "key": "cd-moment-bericht-portaliq-fase2",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Portaliq fase 2: de eerste schermen",
-    "direction": "outbound",
-    "channel": "portal",
-    "outcome": "handled",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:noor}}",
-    "occurredAt": "{{datetime:-8 14:20}}",
-    "description": "De schermen voor Mijn Zuiddrecht staan klaar om te bekijken. Zullen we ze in het kwartaalgesprek doorlopen?",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "contactsUid": "portal-seed-fatima",
-    "portalSender": "Noor de Vries, consultant",
-    "portalTab": "Berichten",
-    "portalReadAt": "{{datetime:-8 15:02}}"
-   }
-  },
-  {
-   "key": "cd-moment-bericht-factuur-2026-118",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Factuur 2026-118 staat klaar",
-    "direction": "outbound",
-    "channel": "portal",
-    "outcome": "handled",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:fenna}}",
-    "occurredAt": "{{datetime:-11 07:00}}",
-    "description": "De factuur voor december staat in je documenten.",
-    "contact": "{{ref:cd-contact-lotte}}",
-    "contactsUid": "portal-seed-lotte",
-    "portalSender": "Conduction facturatie",
-    "portalTab": "Berichten",
-    "portalReadAt": "{{datetime:-11 09:12}}"
-   }
-  },
-  {
-   "key": "cd-moment-bericht-nazorg",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Nazorg storing 26 november",
-    "direction": "outbound",
-    "channel": "portal",
-    "outcome": "handled",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:sam}}",
-    "occurredAt": "{{datetime:-16 16:30}}",
-    "description": "De oorzaak was een volle schijf op de zoekserver. We hebben de drempel verlaagd.",
-    "contact": "{{ref:cd-contact-bramkok}}",
-    "contactsUid": "portal-seed-bramkok",
-    "portalSender": "Sam Pieters, ontwikkelaar",
-    "portalTab": "Berichten",
-    "portalReadAt": "{{datetime:-15 08:45}}"
-   }
-  },
-  {
-   "key": "cd-moment-bericht-sla-plus",
-   "register": "pipelinq",
-   "schema": "ticket",
-   "data": {
-    "ticketType": "interaction",
-    "title": "Welkom bij SLA Plus",
-    "direction": "outbound",
-    "channel": "portal",
-    "outcome": "handled",
-    "status": "closed",
-    "client": "{{ref:cd-client-zuiddrecht}}",
-    "assignee": "{{staff:fenna}}",
-    "occurredAt": "{{datetime:-30 10:00}}",
-    "description": "Vanaf 1 januari geldt de nieuwe SLA. Dit verandert er voor jullie.",
-    "contact": "{{ref:cd-contact-fatima}}",
-    "contactsUid": "portal-seed-fatima",
-    "portalSender": "Fenna Smit, accountmanager",
-    "portalTab": "Berichten",
-    "portalReadAt": "{{datetime:-30 11:30}}"
-   }
-  },
-  {
-   "key": "cd-sla-plus",
-   "register": "sla",
-   "schema": "slaPolicy",
-   "data": {
-    "name": "SLA Plus",
-    "appliesTo": "request",
-    "customerTier": "gold",
-    "description": "Eerste reactie binnen 4 uur. Oplossing P1 binnen 8 uur, P2 binnen 2 dagen. Beschikbaarheid 99,9%. Storingen 24/7 via 020 240 2234. De klok staat stil zolang een ticket op de klant wacht.",
-    "targets": [
-     {
-      "kind": "firstResponse",
-      "duration": "PT4H",
-      "calendar": "business-hours"
-     },
-     {
-      "kind": "resolution",
-      "duration": "P2D",
-      "calendar": "business-hours"
-     }
-    ],
-    "pauseConditions": [
-     "awaiting_customer"
-    ],
-    "customerScope": {
-     "contractIds": [
-      "{{ref:cd-contract-zuiddrecht}}"
-     ]
-    },
-    "status": "published",
-    "active": true,
-    "priority": 50,
-    "justification": "SLA Plus 2026, bijlage 2 bij CON-2024-031, artikel 4.2."
-   }
-  },
-  {
    "key": "cd-env-zuiddrecht",
    "register": "stackiq",
    "schema": "clientEnvironment",
@@ -829,6 +265,588 @@
     "restoreTargetHours": 4,
     "lastReportedAt": "{{datetime:0 09:00}}",
     "reportSource": "integriq"
+   }
+  },
+  {
+   "key": "cd-ticket-0871",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Woo-publicatie blijft hangen op indexeren",
+    "reference": "T-2026-0871",
+    "status": "awaiting_customer",
+    "priority": "high",
+    "category": "opencatalogi",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-3 11:20}}",
+    "firstResponseAt": "{{datetime:-3 12:05}}",
+    "description": "Sinds vanochtend blijven nieuwe Woo-besluiten op \"indexeren\" staan. Publiceren lukt, maar ze verschijnen niet in de zoekresultaten. Het gaat om zeven documenten.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "assignee": "{{staff:jules}}",
+    "collaborators": [
+     "{{staff:noor}}"
+    ],
+    "slaDeadline": "{{datetime:1 11:20}}",
+    "portalAnswers": [
+     {
+      "message": "Dank, ik zie het ook in de logs. De indexeerder stopt bij een PDF van 410 MB in de map \"Besluiten 2026\". De andere zes staan erachter in de rij.\n\nIk heb die rij nu handmatig verder gezet, dus zes van de zeven zijn vindbaar. Voor het grote bestand wil ik iets weten.",
+      "createdAt": "{{datetime:-3 12:05}}"
+     },
+     {
+      "message": "Klopt het dat de PDF van 410 MB nieuw is en gescand? Dan maken we er een doorzoekbare versie van voordat hij de index in gaat. Dat kost een paar minuten per bestand. Als je akkoord bent, zet ik dat als vaste stap aan voor alle scans.",
+      "createdAt": "{{datetime:-1 16:12}}"
+     }
+    ],
+    "customerMessage": "Klopt het dat de PDF van 410 MB nieuw is en gescand? Dan maken we er een doorzoekbare versie van voordat hij de index in gaat. Dat kost een paar minuten per bestand. Als je akkoord bent, zet ik dat als vaste stap aan voor alle scans.",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-plus}}",
+     "startedAt": "{{datetime:-3 11:20}}",
+     "pausedAt": "{{datetime:-1 09:00}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:-3 15:20}}",
+       "startedAt": "{{datetime:-3 11:20}}",
+       "status": "met",
+       "consumedPercentage": 40
+      },
+      {
+       "kind": "resolution",
+       "duration": "P2D",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:1 11:20}}",
+       "startedAt": "{{datetime:-3 11:20}}",
+       "status": "on-track",
+       "consumedPercentage": 60
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "resolution",
+     "duration": "P2D",
+     "progress": 60,
+     "paused": true,
+     "state": "on-track"
+    },
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-ticket-0866",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Koppeling met het zaaksysteem geeft 502",
+    "reference": "T-2026-0866",
+    "status": "in_progress",
+    "priority": "high",
+    "category": "integriq",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-1 14:30}}",
+    "firstResponseAt": "{{datetime:-1 14:55}}",
+    "description": "Sinds gisteren middag geeft de koppeling met het zaaksysteem af en toe een 502. Nieuwe zaken komen dan niet door.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "assignee": "{{staff:sam}}",
+    "slaDeadline": "{{datetime:1 14:30}}",
+    "portalAnswers": [
+     {
+      "message": "We zien de 502 bij drukte op de koppeling. Ik test vandaag een ruimere time-out op acceptatie en laat je morgen weten of het werkt.",
+      "createdAt": "{{datetime:0 09:40}}"
+     }
+    ],
+    "customerMessage": "We zien de 502 bij drukte op de koppeling. Ik test vandaag een ruimere time-out op acceptatie en laat je morgen weten of het werkt.",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-plus}}",
+     "startedAt": "{{datetime:-1 14:30}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:-1 18:30}}",
+       "startedAt": "{{datetime:-1 14:30}}",
+       "status": "met",
+       "consumedPercentage": 35
+      },
+      {
+       "kind": "resolution",
+       "duration": "P2D",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:1 14:30}}",
+       "startedAt": "{{datetime:-1 14:30}}",
+       "status": "at-risk",
+       "consumedPercentage": 75
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "resolution",
+     "duration": "P2D",
+     "progress": 75,
+     "paused": false,
+     "state": "at-risk"
+    },
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-ticket-0859",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Extra opslag voor het documentenregister",
+    "reference": "T-2026-0859",
+    "status": "new",
+    "priority": "normal",
+    "category": "omgeving",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:0 08:55}}",
+    "description": "Het documentenregister groeit sneller dan gedacht. Kunnen we 250 GB extra opslag krijgen, en wat kost dat?",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "slaDeadline": "{{datetime:0 12:55}}",
+    "slaStatus": {
+     "policyId": "{{ref:cd-sla-plus}}",
+     "startedAt": "{{datetime:0 08:55}}",
+     "totalPausedMs": 0,
+     "targets": [
+      {
+       "kind": "firstResponse",
+       "duration": "PT4H",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:0 12:55}}",
+       "startedAt": "{{datetime:0 08:55}}",
+       "status": "on-track",
+       "consumedPercentage": 30
+      },
+      {
+       "kind": "resolution",
+       "duration": "P2D",
+       "calendar": "business-hours",
+       "dueAt": "{{datetime:2 08:55}}",
+       "startedAt": "{{datetime:0 08:55}}",
+       "status": "on-track",
+       "consumedPercentage": 5
+      }
+     ],
+     "currentEscalationLevel": 0,
+     "lastEvaluatedAt": "{{datetime:0 08:00}}"
+    },
+    "agreement": {
+     "kind": "resolution",
+     "duration": "P2D",
+     "progress": 5,
+     "paused": false,
+     "state": "on-track"
+    },
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-ticket-0851",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Nieuwe medewerker krijgt geen rol in Dossiq",
+    "reference": "T-2026-0851",
+    "status": "resolved",
+    "priority": "normal",
+    "category": "dossiq",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-4 09:10}}",
+    "firstResponseAt": "{{datetime:-4 09:40}}",
+    "satisfaction": 5,
+    "description": "Een nieuwe collega van Burgerzaken ziet geen zaken. Haar account staat wel in de groep.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "assignee": "{{staff:jules}}",
+    "portalAnswers": [
+     {
+      "message": "De groep was nog niet aan de rol Behandelaar gekoppeld. Dat is nu gedaan, ze ziet haar zaken.",
+      "createdAt": "{{datetime:-4 12:10}}"
+     }
+    ],
+    "customerMessage": "De groep was nog niet aan de rol Behandelaar gekoppeld. Dat is nu gedaan, ze ziet haar zaken.",
+    "resolvedAt": "{{datetime:-4 12:10}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-ticket-0844",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Verzoek: export van alle Woo-besluiten 2025",
+    "reference": "T-2026-0844",
+    "status": "resolved",
+    "priority": "low",
+    "category": "opencatalogi",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-9 10:00}}",
+    "firstResponseAt": "{{datetime:-9 10:45}}",
+    "satisfaction": 4,
+    "description": "Voor het jaarverslag willen we alle Woo-besluiten van 2025 in één bestand.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "assignee": "{{staff:noor}}",
+    "portalAnswers": [
+     {
+      "message": "De export staat in je documenten: 214 besluiten met hun metadata, als csv en als zip met de pdf-bestanden.",
+      "createdAt": "{{datetime:-7 10:30}}"
+     }
+    ],
+    "customerMessage": "De export staat in je documenten: 214 besluiten met hun metadata, als csv en als zip met de pdf-bestanden.",
+    "resolvedAt": "{{datetime:-7 10:30}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-ticket-0838",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Inlogpagina toont oude huisstijl na update",
+    "reference": "T-2026-0838",
+    "status": "resolved",
+    "priority": "normal",
+    "category": "thematiq",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-10 08:40}}",
+    "firstResponseAt": "{{datetime:-10 09:20}}",
+    "satisfaction": 4,
+    "description": "Na de update van gisteravond staat het oude logo weer op de inlogpagina.",
+    "contact": "{{ref:cd-contact-jorissmit}}",
+    "assignee": "{{staff:sam}}",
+    "portalAnswers": [
+     {
+      "message": "Het thema stond nog in de cache van de webserver. We hebben de cache geleegd, het nieuwe logo staat er weer.",
+      "createdAt": "{{datetime:-10 13:40}}"
+     }
+    ],
+    "customerMessage": "Het thema stond nog in de cache van de webserver. We hebben de cache geleegd, het nieuwe logo staat er weer.",
+    "resolvedAt": "{{datetime:-10 13:40}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-ticket-0820",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "request",
+    "title": "Omgeving traag tussen 12:00 en 13:00",
+    "reference": "T-2026-0820",
+    "status": "resolved",
+    "priority": "urgent",
+    "category": "omgeving",
+    "channel": "portal",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "occurredAt": "{{datetime:-16 12:10}}",
+    "description": "Alles is heel traag sinds 12:00. Zoeken werkt niet meer.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "assignee": "{{staff:sam}}",
+    "portalAnswers": [
+     {
+      "message": "De schijf van de zoekserver was vol. We hebben ruimte gemaakt en de zoekserver herstart. Alles werkt weer. Morgen bellen we na over de oorzaak.",
+      "createdAt": "{{datetime:-16 13:00}}"
+     }
+    ],
+    "customerMessage": "De schijf van de zoekserver was vol. We hebben ruimte gemaakt en de zoekserver herstart. Alles werkt weer. Morgen bellen we na over de oorzaak.",
+    "resolvedAt": "{{datetime:-16 13:00}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-decidiq-aanvraag",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Aanvraag Decidiq via het portaal",
+    "direction": "inbound",
+    "channel": "portal",
+    "outcome": "followUpAction",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:noor}}",
+    "occurredAt": "{{datetime:0 08:30}}",
+    "description": "Fatima vroeg Decidiq aan voor 40 gebruikers, start februari, koppeling met OpenCatalogi en iBabs.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-draaiboek",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Bericht: draaiboek upgrade",
+    "direction": "inbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:noor}}",
+    "occurredAt": "{{datetime:0 09:30}}",
+    "description": "Test van de koppeling verschoven naar vrijdag 19 december, 9:00, met Bram.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Jij",
+    "portalReadAt": "{{datetime:0 09:30}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-kwartaal-q4",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Kwartaalgesprek Q4",
+    "direction": "outbound",
+    "channel": "bezoek",
+    "outcome": "followUpAction",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:fenna}}",
+    "occurredAt": "{{datetime:0 11:00}}",
+    "description": "Stadhuis. Fenna en Noor met Fatima en Pieter. Agenda: upgrade, Portaliq fase 2, verlenging.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-nazorg-storing",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Nazorg storing 26 november",
+    "direction": "outbound",
+    "channel": "phone",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:sam}}",
+    "occurredAt": "{{datetime:-15 10:00}}",
+    "description": "Sam belde Bram. Oorzaak gedeeld, drempel verlaagd, klant tevreden.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "contactsUid": "portal-seed-bramkok",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-draaiboek",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Plan voor de upgrade naar Nextcloud 32",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:noor}}",
+    "occurredAt": "{{datetime:0 08:52}}",
+    "description": "Hoi Fatima, hierbij het draaiboek voor donderdag 18 december. We beginnen om 20:00 en zijn om 22:00 klaar. Dit gaat er gebeuren:\n- Nextcloud 31.0.4 naar 32.0.2, met een volledige back-up vooraf\n- Dossiq 2.4.1 naar 2.5.0 en OpenRegister 3.1.0 naar 3.2.0\n- Na afloop testen we samen de koppeling met het zaaksysteem",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Noor de Vries, consultant",
+    "portalTab": "Berichten",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-0871",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Ticket T-2026-0871: kun je dit bevestigen?",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:jules}}",
+    "occurredAt": "{{datetime:-1 16:12}}",
+    "description": "We zien dat de indexering stopt bij een PDF van 410 MB. Klopt het dat dit bestand nieuw is?",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Conduction support",
+    "portalTab": "Berichten",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-kwartaal-q1",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Kwartaalgesprek Q1 2027",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:fenna}}",
+    "occurredAt": "{{datetime:-3 15:05}}",
+    "description": "Zullen we het kwartaalgesprek in de tweede week van januari plannen? Ik stuur drie opties.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Fenna Smit, accountmanager",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-3 16:40}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-portaliq-fase2",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Portaliq fase 2: de eerste schermen",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:noor}}",
+    "occurredAt": "{{datetime:-8 14:20}}",
+    "description": "De schermen voor Mijn Zuiddrecht staan klaar om te bekijken. Zullen we ze in het kwartaalgesprek doorlopen?",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Noor de Vries, consultant",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-8 15:02}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-factuur-2026-118",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Factuur 2026-118 staat klaar",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:fenna}}",
+    "occurredAt": "{{datetime:-11 07:00}}",
+    "description": "De factuur voor december staat in je documenten.",
+    "contact": "{{ref:cd-contact-lotte}}",
+    "contactsUid": "portal-seed-lotte",
+    "portalSender": "Conduction facturatie",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-11 09:12}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-nazorg",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Nazorg storing 26 november",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:sam}}",
+    "occurredAt": "{{datetime:-16 16:30}}",
+    "description": "De oorzaak was een volle schijf op de zoekserver. We hebben de drempel verlaagd.",
+    "contact": "{{ref:cd-contact-bramkok}}",
+    "contactsUid": "portal-seed-bramkok",
+    "portalSender": "Sam Pieters, ontwikkelaar",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-15 08:45}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-moment-bericht-sla-plus",
+   "register": "pipelinq",
+   "schema": "ticket",
+   "data": {
+    "ticketType": "interaction",
+    "title": "Welkom bij SLA Plus",
+    "direction": "outbound",
+    "channel": "portal",
+    "outcome": "handled",
+    "status": "closed",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "assignee": "{{staff:fenna}}",
+    "occurredAt": "{{datetime:-30 10:00}}",
+    "description": "Vanaf 1 januari geldt de nieuwe SLA. Dit verandert er voor jullie.",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "contactsUid": "portal-seed-fatima",
+    "portalSender": "Fenna Smit, accountmanager",
+    "portalTab": "Berichten",
+    "portalReadAt": "{{datetime:-30 11:30}}",
+    "environment": "{{ref:cd-env-zuiddrecht}}"
+   }
+  },
+  {
+   "key": "cd-sla-plus",
+   "register": "sla",
+   "schema": "slaPolicy",
+   "data": {
+    "name": "SLA Plus",
+    "appliesTo": "request",
+    "customerTier": "gold",
+    "description": "Eerste reactie binnen 4 uur. Oplossing P1 binnen 8 uur, P2 binnen 2 dagen. Beschikbaarheid 99,9%. Storingen 24/7 via 020 240 2234. De klok staat stil zolang een ticket op de klant wacht.",
+    "targets": [
+     {
+      "kind": "firstResponse",
+      "duration": "PT4H",
+      "calendar": "business-hours"
+     },
+     {
+      "kind": "resolution",
+      "duration": "P2D",
+      "calendar": "business-hours"
+     }
+    ],
+    "pauseConditions": [
+     "awaiting_customer"
+    ],
+    "customerScope": {
+     "contractIds": [
+      "{{ref:cd-contract-zuiddrecht}}"
+     ]
+    },
+    "status": "published",
+    "active": true,
+    "priority": 50,
+    "justification": "SLA Plus 2026, bijlage 2 bij CON-2024-031, artikel 4.2."
    }
   },
   {
