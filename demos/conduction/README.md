@@ -72,7 +72,7 @@ Each row gets a fixed uuid made from its key, so a second run updates what the f
 `demos/conduction/portal-seed/intern-client.php` sets up Conduction's own client on an instance, so Conduction's people test Mijn Conduction with their existing login. It uses only the HTTP APIs, like `seed.php`:
 
 ```bash
-PORTAL_SEED_PASSWORD=<admin app password> \
+export PORTAL_SEED_PASSWORD=<admin app password>
 php demos/conduction/portal-seed/intern-client.php --base https://cloud.example.nl --user admin          # dry run
 php demos/conduction/portal-seed/intern-client.php --base https://cloud.example.nl --user admin --apply  # write
 php demos/conduction/portal-seed/intern-client.php --base https://cloud.example.nl --user admin --verify # check
