@@ -67,6 +67,23 @@ OpenRegister creates a row in its lifecycle's first state and only moves it alon
 
 Each row gets a fixed uuid made from its key, so a second run updates what the first one wrote and adds nothing. Dates are relative to the day of the run: run it again to bring them to today. A register or schema the instance lacks is skipped and named in the output. The story is made from the example set with `demos/conduction/portal-seed/from-example-sets.py`; change the example set and run that again, not the story.
 
+### Conduction intern
+
+`demos/conduction/portal-seed/intern-client.php` sets up Conduction's own client on an instance, so Conduction's people test Mijn Conduction with their existing login. It uses only the HTTP APIs, like `seed.php`:
+
+```bash
+PORTAL_SEED_PASSWORD=<admin app password> \
+php demos/conduction/portal-seed/intern-client.php --base https://cloud.example.nl --user admin          # dry run
+php demos/conduction/portal-seed/intern-client.php --base https://cloud.example.nl --user admin --apply  # write
+php demos/conduction/portal-seed/intern-client.php --base https://cloud.example.nl --user admin --verify # check
+```
+
+- It finds or creates the pipelinq client `Conduction intern`, with `--support` (default `remco`) as account owner and as the person its portal team shows.
+- For every user in `--people` (default `ruben,robert,remco,remko,thijn,marleen`) it adds a contact under the client with the address of their Nextcloud account, and a portal account on `--portal` (default `mijn-conduction`) with that address verified. That address is how portaliq links the account to the client.
+- It gives the client the `--environment` (default `zuiddrecht`, matched on uuid, host or sourceRef). An environment no client holds is assigned. One that another client holds is mirrored under Conduction intern, with its checks, availability days and back-ups; the other client's rows are only read.
+
+Without `--apply` nothing is written. It never deletes and never sends mail. A contact or portal account that already carries a person's address elsewhere is reported as a `CONFLICT` and left alone. `--verify` reads back that each account resolves to the client, that the support contact is set and that the environment belongs to it. `bash demos/conduction/portal-seed/test-intern/test-intern.sh` runs it against a stand-in instance.
+
 ## Measure it
 
 `./demo measure conduction ../design-system` measures the conduction and commonground boards with compdiff (`.github/compdiff/conduction.tsv`, accounts in `conduction.env`). The Mijn commonground.nu rows run on `127.0.0.1`, the rest on `localhost`, both on the demo's port. Every account sees no donation request: pipelinq's support note counts as seen.
