@@ -151,6 +151,7 @@ else
     check=$(occ openregister:example-set:install zuiddrecht --check 2>&1) || true
     printf '%s\n' "$check" | grep -vE ' checked$' || true
     adopt=$(printf '%s\n' "$check" | sed -n 's/^Refused: account "\([^"]*\)" exists and this set did not create it.*/--adopt=\1/p' | tr '\n' ' ')
+    [ -z "$adopt" ] || echo "Adopting the existing accounts: $adopt"
     # shellcheck disable=SC2086 # one word per --adopt option
     occ_pass openregister:example-set:install zuiddrecht --password-from-env --daily $adopt || status=$?
 fi
