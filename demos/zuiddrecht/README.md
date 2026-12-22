@@ -79,6 +79,10 @@ Copy `demos/zuiddrecht/.env.example` to `demos/zuiddrecht/.env`. The settings ap
 | `DEMO_LANGUAGE` | `en` | Default language: `en` or `nl` |
 | `TAG` | `latest` | Version of the images |
 
+## The hosted tenant
+
+The same demo runs publicly on the `zuiddrecht-prod` tenant. The platform installs only the apps there; [tenant/setup.sh](tenant/setup.sh) adds the house style, the users, the start pages and the example data with `occ`, without Keycloak, OpenProject, Calendar, Mail or a mail server. Its header says how to run it on the pod and what it changes. It is safe to run twice.
+
 ## Measured against the boards
 
 The boards in [.github/compdiff/zuiddrecht.tsv](../../.github/compdiff/zuiddrecht.tsv) are the top bar, the sidebar, the apps menu, the login page and the start pages per role. See [docs/SETUPS.md](../../docs/SETUPS.md#measuring-against-the-boards).
