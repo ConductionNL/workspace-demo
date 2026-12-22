@@ -51,6 +51,25 @@ def cast_value(cast, match):
     return str(entry)
 
 
+def environments(chosen):
+    return [o for o in chosen if o['schema'] == 'clientEnvironment']
+
+
+def environment_first(chosen):
+    """The rows with the client's environments before its tickets.
+
+    pipelinq derives a ticket's 'Hoort bij' from its environment when the
+    ticket is saved, so the environment has to exist by then.
+    """
+    tickets = [i for i, o in enumerate(chosen) if o['schema'] == 'ticket']
+    if not tickets:
+        return chosen
+    found = environments(chosen)
+    rest = [o for o in chosen if o['schema'] != 'clientEnvironment']
+    at = min(i for i, o in enumerate(rest) if o['schema'] == 'ticket')
+    return rest[:at] + found + rest[at:]
+
+
 def story(org, objects, cast):
     client = 'cd-client-' + org
     customer = 'cd-customer-' + org
@@ -69,12 +88,16 @@ def story(org, objects, cast):
             if month and int(month.group(1)) < MONTHS_OF_INVOICES:
                 chosen.append(o)
 
+    chosen = environment_first(chosen)
     rows = []
     for o in chosen:
         data = {k: v for k, v in o['data'].items() if k not in LEFT_OUT}
         if o['schema'] == 'CustomerMaster':
             # shillinq scopes a client's invoices through this link (portal-client-invoices).
             data['externalReference'] = '{{ref:%s}}' % client
+        if o['schema'] == 'ticket' and 'environment' not in data and len(environments(chosen)) == 1:
+            # A client with one environment: its tickets are about it, so pipelinq writes 'Hoort bij' (board PtTicket).
+            data['environment'] = '{{object:%s.id}}' % environments(chosen)[0]['key']
         text = json.dumps(data, ensure_ascii=False)
         text = re.sub(r'\{\{cast:([A-Za-z0-9_.]+)\}\}', lambda m: json.dumps(cast_value(cast, m))[1:-1], text)
         text = re.sub(r'\{\{object:([a-z0-9-]+)\.id\}\}', r'{{ref:\1}}', text)

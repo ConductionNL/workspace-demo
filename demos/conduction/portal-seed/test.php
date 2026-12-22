@@ -69,6 +69,16 @@ foreach (['mijn-conduction', 'mijn-commonground'] as $portal) {
     $check("$portal: every reference is in the story", array_values(array_diff(array_unique($refs[1]), $keys)), []);
     $text = json_encode(seedResolve($story['objects'], $today, []));
     $check("$portal: no placeholder is left", str_contains((string)$text, '{{'), false);
+    $schemas     = array_column($story['objects'], 'schema');
+    $environment = array_search('clientEnvironment', $schemas, true);
+    $tickets     = array_filter($story['objects'], static fn (array $row): bool => $row['schema'] === 'ticket');
+    // pipelinq writes a ticket's 'Hoort bij' from its environment on save, so the environment comes first.
+    $check("$portal: the environment is created before the first ticket", $environment < array_key_first($tickets), true);
+    $check(
+        "$portal: every ticket names the client's environment",
+        array_values(array_unique(array_map(static fn (array $row): string => (string)($row['data']['environment'] ?? ''), $tickets))),
+        ['{{ref:'.$story['objects'][$environment]['key'].'}}']
+    );
 }
 
 exit($failures > 0 ? 1 : 0);
