@@ -79,10 +79,11 @@ php demos/conduction/portal-seed/intern-client.php --base https://cloud.example.
 ```
 
 - It finds or creates the pipelinq client `Conduction intern`, with `--support` (default `remco`) as account owner and as the person its portal team shows.
+- The client and its contacts are created through pipelinq's own contact-first create, as pipelinq's forms do: each gets a card in the address book of `--user`, because pipelinq requires that card (`contactsUid`). They are found again by name and address, not by uuid.
 - For every user in `--people` (default `ruben,robert,remco,remko,thijn,marleen`) it adds a contact under the client with the address of their Nextcloud account, and a portal account on `--portal` (default `mijn-conduction`) with that address verified. That address is how portaliq links the account to the client.
 - It gives the client the `--environment` (default `zuiddrecht`, matched on uuid, host or sourceRef). An environment no client holds is assigned. One that another client holds is mirrored under Conduction intern, with its checks, availability days and back-ups; the other client's rows are only read.
 
-Without `--apply` nothing is written. It never deletes and never sends mail. A contact or portal account that already carries a person's address elsewhere is reported as a `CONFLICT` and left alone. `--verify` reads back that each account resolves to the client, that the support contact is set and that the environment belongs to it. `bash demos/conduction/portal-seed/test-intern/test-intern.sh` runs it against a stand-in instance.
+Without `--apply` nothing is written. It never deletes and never sends mail. A contact or portal account that already carries a person's address elsewhere is reported as a `CONFLICT` and left alone. `--verify` reads back that each account resolves to the client, that the support contact is set and that the environment belongs to it. `bash demos/conduction/portal-seed/test-intern/test-intern.sh` runs it against a stand-in instance. It was also run against a local Nextcloud 35 with OpenRegister, pipelinq, portaliq and stackiq, the `conduction` example set and the `mijn-conduction` example site: dry run, `--apply`, a second `--apply` that only finds, and `--verify`, with the other client's Zuiddrecht rows unchanged.
 
 ## Measure it
 

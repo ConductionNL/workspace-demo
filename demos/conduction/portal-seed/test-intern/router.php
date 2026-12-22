@@ -2,8 +2,11 @@
 
 /**
  * A stand-in instance for test-intern.sh: the parts of OpenRegister's objects
- * API, the OCS users API and portaliq's provision-user that intern-client.php
- * calls, kept in a JSON file named by INTERN_FAKE_STATE.
+ * API, the OCS users API, portaliq's provision-user and pipelinq's
+ * contact-first create that intern-client.php calls, kept in a JSON file named
+ * by INTERN_FAKE_STATE. Like the real instance, it refuses a pipelinq client or
+ * contact without `contactsUid` on the objects API, and the contact-first
+ * create picks its own uuid.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  * SPDX-License-Identifier: EUPL-1.2
@@ -41,6 +44,20 @@ if ($path === '/index.php/apps/portaliq/api/accounts/provision-user' && $verb ==
     $answer(201, ['subjectRef' => $body['uid'], 'status' => 'active', 'isNew' => true]);
 }
 
+if ($path === '/index.php/apps/pipelinq/api/contacts-sync/create' && $verb === 'POST') {
+    $type = (string)($body['objectType'] ?? '');
+    $form = (array)($body['object'] ?? []);
+    if (in_array($type, ['client', 'contact'], true) === false || trim((string)($form['name'] ?? '')) === '') {
+        $answer(400, ['error' => 'Invalid objectType or missing name']);
+    }
+
+    unset($form['id']);
+    $state['seq'] = ($state['seq'] ?? 0) + 1;
+    $new          = sprintf('00000000-0000-4000-8000-%012d', $state['seq']);
+    $state['objects']['pipelinq/'.$type][$new] = $form + ['contactsUid' => 'card-'.$new, '@self' => ['id' => $new]];
+    $answer(201, ['success' => true, 'object' => $state['objects']['pipelinq/'.$type][$new] + ['id' => $new]]);
+}
+
 if (preg_match('#^/index.php/apps/openregister/api/objects/([^/]+)/([^/]+)(?:/([^/]+))?$#', $path, $m) === 1) {
     $key  = $m[1].'/'.$m[2];
     $id   = $m[3] ?? '';
@@ -65,6 +82,10 @@ if (preg_match('#^/index.php/apps/openregister/api/objects/([^/]+)/([^/]+)(?:/([
     }
 
     if ($id === '' && $verb === 'POST') {
+        if ($m[1] === 'pipelinq' && in_array($m[2], ['client', 'contact'], true) === true && ($body['contactsUid'] ?? '') === '') {
+            $answer(400, ['message' => 'Validation failed', 'errors' => [['property' => 'contactsUid', 'keyword' => 'required']]]);
+        }
+
         $new = (string)$body['id'];
         unset($body['id']);
         $rows[$new] = $body + ['@self' => ['id' => $new]];

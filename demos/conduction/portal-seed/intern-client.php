@@ -176,14 +176,32 @@ function internChanges(array $row, array $wanted): array
 
 /**
  * Creates the row under its fixed uuid, or puts the missing fields on the row
- * that is there. Returns one line of what happened.
+ * that is there. Returns one line of what happened; $created gets the id of a
+ * row it created.
+ *
+ * A pipelinq client or contact is created through pipelinq's contact-first
+ * create, as its own forms do: both schemas require `contactsUid`, the uid of
+ * the addressbook card pipelinq resolves or writes, which a plain object POST
+ * cannot give. That route picks its own uuid, so the row is found again by its
+ * stable key (name, address), not by uuid.
  */
-function internEnsure(array $options, string $register, string $schema, ?array $row, string $uuid, array $wanted, string $label): string
+function internEnsure(array $options, string $register, string $schema, ?array $row, string $uuid, array $wanted, string $label, ?string &$created = null): string
 {
     $path = INTERN_OR.$register.'/'.$schema;
     if ($row === null) {
         if ($options['dry-run'] === true) {
             return "would create $label";
+        }
+
+        if ($register === 'pipelinq' && in_array($schema, ['client', 'contact'], true) === true) {
+            [$status, $answer] = seedHttp($options, 'POST', '/index.php/apps/pipelinq/api/contacts-sync/create', ['objectType' => $schema, 'object' => $wanted]);
+            $created = internId((array)($answer['object'] ?? []));
+            if ($status >= 300 || $created === '') {
+                $created = null;
+                return "FAILED create $label $status ".seedShort($answer);
+            }
+
+            return "created $label";
         }
 
         [$status, $answer] = seedHttp($options, 'POST', $path, ['id' => $uuid] + $wanted);
@@ -192,6 +210,7 @@ function internEnsure(array $options, string $register, string $schema, ?array $
         }
 
         seedKeepUuid($options, ['key' => $label, 'register' => $register, 'schema' => $schema], $uuid, $answer);
+        $created = $uuid;
         return "created $label";
     }
 
@@ -257,7 +276,10 @@ function internClient(array $options, array $support, string $supportUid): array
         $wanted += ['email' => 'info@conduction.nl', 'website' => 'https://conduction.nl', 'country' => 'NL', 'language' => 'nl', 'description' => 'Conduction zelf: interne projecten en het testen van Mijn Conduction.'];
     }
 
-    return ['uuid' => $uuid, 'line' => internEnsure($options, 'pipelinq', 'client', $row, $uuid, $wanted, 'client '.INTERN_NAME)];
+    $created = null;
+    $line    = internEnsure($options, 'pipelinq', 'client', $row, $uuid, $wanted, 'client '.INTERN_NAME, $created);
+
+    return ['uuid' => $created ?? $uuid, 'line' => $line];
 }
 
 /**
@@ -513,7 +535,10 @@ function internMain(array $argv): int
     $support = $users[$options['support']] ?? seedFail("The support contact {$options['support']} has no usable Nextcloud account.");
     $client  = internClient($options, $support, (string)$options['support']);
     echo $client['line'], "\n";
-    $bad += (int)str_starts_with($client['line'], 'FAILED');
+    if (str_starts_with($client['line'], 'FAILED') === true) {
+        echo "\nThe client is missing, so nothing is linked to it. Fix the error above and run again.\n";
+        return 1;
+    }
 
     foreach ($users as $uid => $user) {
         $contact = internContact($options, $client['uuid'], $uid, $user, $uid === $options['support']);
