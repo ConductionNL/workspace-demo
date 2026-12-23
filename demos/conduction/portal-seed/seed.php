@@ -113,7 +113,7 @@ function seedUuid(string $key): string
  *
  * {{date:N}} and {{datetime:N HH:MM}} are N days from today; N@thu is the
  * first Thursday on or after that day; m-N+D is day D after the first of the
- * month N months back; {{month:m-N}} is that month as YYYY-MM.
+ * month N months back (m+N+D: N months ahead); {{month:m-N}} is that month as YYYY-MM.
  */
 function seedDate(string $kind, string $expression, DateTimeImmutable $today): string
 {
@@ -122,8 +122,8 @@ function seedDate(string $kind, string $expression, DateTimeImmutable $today): s
         [, $expression, $time] = $parts;
     }
 
-    if (preg_match('/^m-(\d+)(?:\+(\d+))?$/', $expression, $month) === 1) {
-        $day = $today->modify('first day of this month')->modify('-'.$month[1].' months');
+    if (preg_match('/^m([+-]\d+)(?:\+(\d+))?$/', $expression, $month) === 1) {
+        $day = $today->modify('first day of this month')->modify(sprintf('%+d months', (int)$month[1]));
         if ($kind === 'month') {
             return $day->format('Y-m');
         }
