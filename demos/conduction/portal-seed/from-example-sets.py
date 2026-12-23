@@ -83,6 +83,9 @@ def story(org, objects, cast):
     for o in objects['shillinq']:
         if o['key'] == customer:
             chosen.append(o)
+        elif o['schema'] == 'RecurringInvoiceProfile' and ref % customer in json.dumps(o):
+            # The subscription states the contracted seats and storage the portal measures against (PtStart).
+            chosen.append(o)
         elif o['schema'] == 'ARInvoice' and ref % customer in json.dumps(o):
             month = re.search(r'm-(\d+)\+', o['data'].get('invoiceDate', ''))
             if month and int(month.group(1)) < MONTHS_OF_INVOICES:

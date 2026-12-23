@@ -32,6 +32,7 @@ $check('a weekday that is already the day', seedDate('date', '4@thu', $today), '
 $check('a month back, first day', seedDate('date', 'm-23+0', $today), '2025-01-01');
 $check('a month back, as a month', seedDate('month', 'm-2', $today), '2026-10');
 $check('a day in a month back', seedDate('datetime', 'm-1+13 10:00', $today), '2026-11-14T10:00:00+01:00');
+$check('a month ahead, first day', seedDate('date', 'm+1+0', $today), '2027-01-01');
 
 $check('the uuid is fixed', seedUuid('cd-client-zuiddrecht'), seedUuid('cd-client-zuiddrecht'));
 $check('the uuid differs per key', seedUuid('a') === seedUuid('b'), false);
