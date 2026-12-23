@@ -14,6 +14,8 @@ This demo is here to show what you gain when the apps are integrated instead:
 - **Work that moves between apps.** A mail becomes a case or a work item without retyping it: in the movies below a mail turns into a case in Dossiq, with the mail filed on it.
 - **One place to start.** One login, one search and one start page for every app, in your own language and your own house style.
 
+**Install without building:** `./demo up officeeu --wait` or `./demo up northwind --wait` pull the published images and start the demo. See the Install section of [Office EU](demos/officeeu/README.md) or [Northwind](demos/northwind/README.md).
+
 **Looking for a login?** Every setup, its accounts and the story it tells is in [use-cases/](use-cases/README.md), one page per brand.
 
 Eleven demo setups on Nextcloud, in one Docker setup, among them a municipality, a ministry, a school, a public body, a business and an office suite workspace. Each one runs on your own machine and its Nextcloud answers within seconds of the start, with users, start pages, cases and customer contacts already filled in.

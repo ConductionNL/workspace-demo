@@ -4,6 +4,22 @@ Office EU hosts Nextcloud for small businesses and single users. This demo is th
 
 *Office EU host Nextcloud voor het mkb en voor particulieren. Deze demo is de omgeving waarin hun klanten werken: Launchpad is de startapp, Mail en Pipelinq horen erbij en Euro-Office staat altijd aan.*
 
+## Install
+
+You need Docker with Compose v2, about 16 GB of RAM free and 20 GB of disk. The demo's own port and, for Office EU, ports 8090 (Euro-Office) must be free. No node, composer or app build runs on your machine: the demo starts from published images.
+
+```bash
+git clone https://github.com/ConductionNL/workspace-demo && cd workspace-demo
+./demo up officeeu --wait     # pulls the images, starts the demo and the shared Euro-Office and GreenMail
+./demo check officeeu         # optional: the smoke test
+```
+
+Open http://localhost:8820 and sign in with an account from this README. `./demo reset officeeu` gives you a clean demo. Installs pull `latest`; `TAG=sha-<commit> ./demo up officeeu` starts one exact build.
+
+Troubleshooting: when the shared mail is not up after a restart, run `./demo infra up`. When a port is taken, stop what uses it.
+
+*Nederlands: je hebt Docker met Compose v2, ongeveer 16 GB vrij RAM en 20 GB schijfruimte nodig. Clone de repository, draai `./demo up officeeu --wait` en open http://localhost:8820. Er wordt niets gebouwd op je machine. Opnieuw beginnen kan met `./demo reset officeeu`. Staat de gedeelde mail niet aan na een herstart, draai dan `./demo infra up`.*
+
 ```bash
 ./demo up officeeu        # http://localhost:8820, also starts the shared Euro-Office
 ./demo check officeeu

@@ -2,6 +2,22 @@
 
 The workplace of Northwind, a small company that rolls out Nextcloud and OpenProject for public organisations and runs its own projects in OpenProject next to Nextcloud Mail and Deck. The company does not exist. It is the setting of the Nextcloud and OpenProject film (`movies/op-connect`, designed in design-system `preview/films/op-connect/`); its customer is the Ministerie van Voorbeeldzaken of the ministry demo.
 
+## Install
+
+You need Docker with Compose v2, about 16 GB of RAM free and 20 GB of disk. The demo's own port and, for Office EU, ports 8090 (Euro-Office) must be free. No node, composer or app build runs on your machine: the demo starts from published images.
+
+```bash
+git clone https://github.com/ConductionNL/workspace-demo && cd workspace-demo
+./demo up northwind --wait     # pulls the images, starts the demo
+./demo check northwind         # optional: the smoke test
+```
+
+Open the URL `./demo up` prints and sign in with an account from this README. `./demo reset northwind` gives you a clean demo. Installs pull `latest`; `TAG=sha-<commit> ./demo up northwind` starts one exact build.
+
+Troubleshooting: when the shared mail is not up after a restart, run `./demo infra up`. When a port is taken, stop what uses it.
+
+*Nederlands: je hebt Docker met Compose v2, ongeveer 16 GB vrij RAM en 20 GB schijfruimte nodig. Clone de repository, draai `./demo up northwind --wait` en open the URL `./demo up` prints. Er wordt niets gebouwd op je machine. Opnieuw beginnen kan met `./demo reset northwind`. Staat de gedeelde mail niet aan na een herstart, draai dan `./demo infra up`.*
+
 ```bash
 ./demo up northwind
 ```
