@@ -3,3 +3,5 @@ demos/*/.env
 out/
 node_modules/
 base/shared/.env
+__pycache__/
+*.pyc
