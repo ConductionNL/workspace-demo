@@ -1927,6 +1927,154 @@
     "sourceContractReference": "shillinq:contract:CON-2024-031",
     "customerReference": "CON-2024-031"
    }
+  },
+  {
+   "key": "cd-env-zuiddrecht-cloud",
+   "register": "stackiq",
+   "schema": "clientEnvironment",
+   "data": {
+    "name": "Gemeente Zuiddrecht, cloud",
+    "host": "cloud.zuiddrecht.nl",
+    "kind": "instance",
+    "source": "instance",
+    "sourceRef": "zuiddrecht-cloud",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "clientName": "Gemeente Zuiddrecht",
+    "hostingParty": "Conduction",
+    "hostingLocation": "NL",
+    "packageName": "Hosting",
+    "supportTier": "SLA Plus",
+    "status": "active"
+   }
+  },
+  {
+   "key": "cd-quote-hosting",
+   "register": "pipelinq",
+   "schema": "salesQuote",
+   "data": {
+    "number": "OFF-2026-101",
+    "title": "Hosting cloud.zuiddrecht.nl met SLA",
+    "quoteKind": "hosting",
+    "status": "sent",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "environment": "{{ref:cd-env-zuiddrecht-cloud}}",
+    "slaPolicy": "{{ref:cd-sla-plus}}",
+    "currency": "EUR",
+    "paymentTerm": 14,
+    "sentAt": "{{date:-2}}",
+    "expiresAt": "{{date:28}}",
+    "subtotal": 0,
+    "vatAmount": 0,
+    "total": 0,
+    "notes": "Hosting van cloud.zuiddrecht.nl voor 0 euro per maand, zonder opstartkosten, met SLA Plus. Na ondertekening is deze offerte het contract."
+   }
+  },
+  {
+   "key": "cd-quote-hosting-line-1",
+   "register": "pipelinq",
+   "schema": "salesQuoteLine",
+   "data": {
+    "quote": "{{ref:cd-quote-hosting}}",
+    "kind": "recurringMonthly",
+    "name": "Hosting cloud.zuiddrecht.nl",
+    "description": "Hosting en beheer van cloud.zuiddrecht.nl, per maand",
+    "quantity": 1,
+    "unitPrice": 0,
+    "total": 0,
+    "vatRate": 21,
+    "sortOrder": 1
+   }
+  },
+  {
+   "key": "cd-quote-hosting-line-2",
+   "register": "pipelinq",
+   "schema": "salesQuoteLine",
+   "data": {
+    "quote": "{{ref:cd-quote-hosting}}",
+    "kind": "oneOff",
+    "name": "Opstartkosten",
+    "description": "Inrichten van de omgeving, eenmalig",
+    "quantity": 1,
+    "unitPrice": 0,
+    "total": 0,
+    "vatRate": 21,
+    "sortOrder": 2
+   }
+  },
+  {
+   "key": "cd-quote-build",
+   "register": "pipelinq",
+   "schema": "salesQuote",
+   "data": {
+    "number": "OFF-2026-102",
+    "title": "Bouw koppeling Zaaksysteem en Woo-portaal",
+    "quoteKind": "build",
+    "status": "sent",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "currency": "EUR",
+    "paymentTerm": 14,
+    "sentAt": "{{date:-1}}",
+    "expiresAt": "{{date:29}}",
+    "subtotal": 12500,
+    "vatAmount": 2625,
+    "total": 15125,
+    "notes": "Eenmalige bouwopdracht voor één bedrag."
+   }
+  },
+  {
+   "key": "cd-quote-build-line-1",
+   "register": "pipelinq",
+   "schema": "salesQuoteLine",
+   "data": {
+    "quote": "{{ref:cd-quote-build}}",
+    "kind": "oneOff",
+    "name": "Koppeling Dossiq met het Woo-portaal",
+    "description": "Ontwerp, bouw en oplevering van de koppeling, eenmalig",
+    "quantity": 1,
+    "unitPrice": 12500,
+    "total": 12500,
+    "vatRate": 21,
+    "sortOrder": 1
+   }
+  },
+  {
+   "key": "cd-quote-stripcard",
+   "register": "pipelinq",
+   "schema": "salesQuote",
+   "data": {
+    "number": "OFF-2026-103",
+    "title": "Strippenkaart 40 uur",
+    "quoteKind": "stripCard",
+    "status": "sent",
+    "client": "{{ref:cd-client-zuiddrecht}}",
+    "contact": "{{ref:cd-contact-fatima}}",
+    "currency": "EUR",
+    "paymentTerm": 14,
+    "sentAt": "{{date:0}}",
+    "expiresAt": "{{date:30}}",
+    "subtotal": 3800,
+    "vatAmount": 798,
+    "total": 4598,
+    "notes": "40 uur ondersteuning, eenmalig gefactureerd bij ondertekening, 12 maanden geldig."
+   }
+  },
+  {
+   "key": "cd-quote-stripcard-line-1",
+   "register": "pipelinq",
+   "schema": "salesQuoteLine",
+   "data": {
+    "quote": "{{ref:cd-quote-stripcard}}",
+    "kind": "hoursBundle",
+    "name": "Strippenkaart 40 uur",
+    "description": "40 uur ondersteuning en advies, 12 maanden geldig",
+    "quantity": 40,
+    "unitPrice": 95,
+    "total": 3800,
+    "vatRate": 21,
+    "sortOrder": 1
+   }
   }
  ]
 }
