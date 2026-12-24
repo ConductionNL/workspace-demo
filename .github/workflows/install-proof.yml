@@ -9,9 +9,6 @@
 name: Install proof
 
 on:
-  # TEMPORARY: proof run on the PR branch; remove before marking the PR ready.
-  push:
-    branches: [feature/demo-public-images-1223]
   workflow_dispatch:
     inputs:
       demo:
@@ -30,12 +27,8 @@ permissions:
 jobs:
   install:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        demo: [officeeu, northwind] # TEMPORARY with the push trigger
     env:
-      DEMO: ${{ inputs.demo || matrix.demo }}
+      DEMO: ${{ inputs.demo }}
     steps:
       - uses: actions/checkout@v4
       - name: Free disk space
