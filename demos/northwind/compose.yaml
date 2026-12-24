@@ -12,7 +12,7 @@
 services:
   db:
     extends: {file: ../../base/compose.yaml, service: db}
-    image: ghcr.io/conductionnl/workspace-demo-northwind-db:${TAG:-sha-389419c}
+    image: ghcr.io/conductionnl/workspace-demo-northwind-db:${TAG:-sha-e61d57a}
 
   redis:
     extends: {file: ../../base/compose.yaml, service: redis}
@@ -23,7 +23,7 @@ services:
       shared:
         aliases: [northwind-nextcloud]
     extends: {file: ../../base/compose.yaml, service: nextcloud}
-    image: ghcr.io/conductionnl/workspace-demo-northwind:${TAG:-sha-389419c}
+    image: ghcr.io/conductionnl/workspace-demo-northwind:${TAG:-sha-e61d57a}
     depends_on:
       db:
         condition: service_healthy
