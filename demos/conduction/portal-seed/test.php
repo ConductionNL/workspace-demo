@@ -59,6 +59,11 @@ $check('a later state is walked to', seedStatePath($lifecycle, 'new', 'resolved'
 $check('an unreachable state has no way', seedStatePath($lifecycle, 'resolved', 'new'), null);
 $check('the same state needs no step', seedStatePath($lifecycle, 'new', 'new'), []);
 
+$check('a member becomes administrator', seedRoleChanges(['clientRole' => 'member'], 'administrator'), ['clientRole' => 'administrator']);
+$check('an account without a role becomes administrator', seedRoleChanges([], 'administrator'), ['clientRole' => 'administrator']);
+$check('an administrator stays as it is', seedRoleChanges(['clientRole' => 'administrator'], 'administrator'), []);
+$check('any other role is stored as member', seedRoleChanges(['clientRole' => 'administrator'], 'owner'), ['clientRole' => 'member']);
+
 foreach (['mijn-conduction', 'mijn-commonground'] as $portal) {
     $story = json_decode((string)file_get_contents(__DIR__."/$portal.json"), true);
     $keys  = array_column($story['objects'], 'key');
