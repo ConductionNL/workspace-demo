@@ -227,6 +227,10 @@ done
 # block: thematiq token-set-menu-defaults reads it between the shipped values
 # and the administrator's, so the seed writes no menu.* app config.
 
+# The top bar's search field reads "Zoeken" on board conduction/Shell, also on
+# Dossiq's pages, where Dossiq's own words would otherwise win over `*`.
+occ config:app:set thematiq search_placeholders --value='{"*": {"nl": "Zoeken", "en": "Search"}, "dossiq": {"nl": "Zoeken", "en": "Search"}}'
+
 # The top bar's tabs are per person: the services team's own apps. Each
 # account gets the demo's language and locale too; without one, Nextcloud
 # takes the browser's language at the first sign-in.
