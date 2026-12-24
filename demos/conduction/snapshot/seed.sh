@@ -23,9 +23,8 @@ occ app:disable firstrunwizard
 # Launchpad is the start page. The Dashboard app stays enabled because its
 # widget-items API feeds the Launchpad cards that show a Nextcloud widget
 # ("Unread mail", "Recente bestanden"); it is never pinned and stays out of
-# the menu (menu.hidden).
+# the menu: the conduction-new set hides it (thematiq token-set-menu-defaults).
 occ app:enable dashboard
-occ config:app:set thematiq menu.hidden --value='["dashboard"]'
 occ background:cron
 
 occ config:system:set default_language --value=nl
@@ -223,10 +222,10 @@ for client in fatima.elidrissi:mijn-conduction bram.koster:mijn-conduction sanne
 done
 
 # The top bar of boards conduction/Shell and conduction/LpToday, for everyone who
-# has not chosen their own: Vandaag (launchpad), Bestanden, Dossiq, Pipelinq and
-# Agenda as text tabs. Same values as cloud.conduction.nl.
-occ config:app:set thematiq menu.pinned --value='["launchpad","files","dossiq","pipelinq","calendar"]'
-occ config:app:set thematiq menu.topBarTitles --value=true
+# has not chosen their own (Vandaag, Bestanden, Dossiq, Pipelinq and Agenda as
+# text tabs, the Dashboard hidden) comes from the conduction-new set's menu
+# block: thematiq token-set-menu-defaults reads it between the shipped values
+# and the administrator's, so the seed writes no menu.* app config.
 
 # The top bar's search field reads "Zoeken" on board conduction/Shell, also on
 # Dossiq's pages, where Dossiq's own words would otherwise win over `*`.
