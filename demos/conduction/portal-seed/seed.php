@@ -404,6 +404,58 @@ function seedAccount(array $options, string $email): string
 }
 
 /**
+ * The client role field changes that make a portal account hold $role, or
+ * none when it already does. Anything but administrator is stored as member,
+ * as portaliq itself does.
+ *
+ * @return array<string, string>
+ */
+function seedRoleChanges(array $account, string $role): array
+{
+    $role = $role === 'administrator' ? 'administrator' : 'member';
+
+    return ($account['clientRole'] ?? '') === $role ? [] : ['clientRole' => $role];
+}
+
+/**
+ * Makes the seeded account a client administrator of its organisation. The
+ * account belongs to the story's main contact, who manages the portal for the
+ * client; keepiq hands credentials only to a client administrator, and the
+ * team page offers invitations only to one.
+ */
+function seedAccountRole(array $options, string $role = 'administrator'): string
+{
+    $uid = (string)$options['account'];
+    if ($options['dry-run'] === true) {
+        return "would make $uid a client $role on {$options['portal']}";
+    }
+
+    $path = '/index.php/apps/openregister/api/objects/portaliq/portalAccount';
+    [$status, $answer] = seedHttp($options, 'GET', $path.'?'.http_build_query(['subjectRef' => $uid, '_limit' => 50]));
+    if ($status >= 300) {
+        return "FAILED role $uid: GET portaliq/portalAccount answered $status ".seedShort($answer);
+    }
+
+    $rows = array_values(array_filter(
+        (array)($answer['results'] ?? []),
+        static fn (mixed $row): bool => is_array($row) === true && strcasecmp((string)($row['subjectRef'] ?? ''), $uid) === 0
+    ));
+    if (count($rows) !== 1) {
+        return "FAILED role $uid: ".count($rows).' portal accounts hold this subject';
+    }
+
+    $changes = seedRoleChanges($rows[0], $role);
+    if ($changes === []) {
+        return "found $uid already a client $role";
+    }
+
+    $id = (string)($rows[0]['@self']['id'] ?? $rows[0]['id'] ?? '');
+    [$status, $answer] = seedHttp($options, 'PATCH', $path.'/'.$id, $changes);
+
+    return $status < 300 ? "made $uid a client $role" : "FAILED role $uid $status ".seedShort($answer);
+}
+
+/**
  * Runs the seed. Only when the file is run, not when a test includes it.
  */
 function seedMain(array $argv): int
@@ -484,6 +536,11 @@ function seedMain(array $argv): int
             $line    = seedAccount($options, $email);
             $failed += (int)str_starts_with($line, 'FAILED');
             echo $line, "\n";
+            if (str_starts_with($line, 'FAILED') === false) {
+                $line    = seedAccountRole($options);
+                $failed += (int)str_starts_with($line, 'FAILED');
+                echo $line, "\n";
+            }
         }
     }
 
