@@ -81,7 +81,7 @@ Copy `demos/zuiddrecht/.env.example` to `demos/zuiddrecht/.env`. The settings ap
 
 ## The hosted tenant
 
-The same demo runs publicly on the `zuiddrecht-prod` tenant. The platform installs only the apps there; [tenant/setup.sh](tenant/setup.sh) adds the house style, the users, the start pages and the example data with `occ`, without Keycloak, OpenProject, Calendar, Mail or a mail server. Its header says how to run it on the pod and what it changes. It is safe to run twice.
+The same demo runs publicly on the `zuiddrecht-prod` tenant, without Keycloak, OpenProject, Calendar, Mail or a mail server. The platform installs the apps and writes the tenant's system config; one line of that config makes OpenRegister install the house style, the users, the start pages and the example data. No shell and no `occ` are needed. [tenant/README.md](tenant/README.md) gives the config and says where each step of the former `setup.sh` went.
 
 ## Measured against the boards
 
