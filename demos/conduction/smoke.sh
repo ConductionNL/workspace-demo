@@ -13,6 +13,7 @@ enabled thematiq launchpad openregister pipelinq portaliq stackiq
 enabled spreed notes tables deck calendar contacts mail tasks
 occ config:app:get thematiq token_set | grep -qx conduction-new || fail "token set conduction-new"; ok "token set conduction-new"
 occ config:app:get theming name | grep -qx 'Conduction' || fail "theming name"; ok "theming name"
+occ config:app:get thematiq search_placeholders | grep -q '"Zoeken"' || fail "search field reads Zoeken"; ok "search field reads Zoeken"
 launchpad_start
 language=$(dc exec -T nextcloud printenv DEMO_LANGUAGE)
 occ config:system:get default_language | grep -qx "$language" || fail "default language $language"; ok "default language $language"

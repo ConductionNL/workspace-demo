@@ -81,15 +81,7 @@ Copy `demos/zuiddrecht/.env.example` to `demos/zuiddrecht/.env`. The settings ap
 
 ## The hosted tenant
 
-The same demo runs publicly on the `zuiddrecht-prod` tenant, without Keycloak, OpenProject, Calendar, Mail or a mail server. The platform installs the apps and sets one line of system config in the tenant's `config.php`; nobody runs `occ` on the pod:
-
-```php
-'openregister.example_sets' => [
-    'zuiddrecht' => ['daily' => true, 'password' => 'Zuiddrecht-demo-2026!', 'hardening' => true],
-],
-```
-
-OpenRegister's background job reads it and installs example set `zuiddrecht` through the same service as the setup wizard's example-set step: the house style and login copy (thematiq), the staff, residents, businesses, cases and customer contacts, LaunchPad's users, groups and boards, dossiq's packages, one password for every demo user, the visitor group for registration, and nobody but the platform's administrators in group `admin`. It runs again when the line changes and refreshes the set daily. An administrator gets the same result from the setup wizard's example-set step with the same password and options. How it works: OpenRegister change `example-sets-from-config`.
+The same demo runs publicly on the `zuiddrecht-prod` tenant, without Keycloak, OpenProject, Calendar, Mail or a mail server. The platform installs the apps and writes the tenant's system config; one line of that config makes OpenRegister install the house style, the users, the start pages and the example data. No shell and no `occ` are needed. [tenant/README.md](tenant/README.md) gives the config and says where each step of the former `setup.sh` went.
 
 ## Measured against the boards
 
