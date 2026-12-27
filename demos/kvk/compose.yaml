@@ -11,7 +11,7 @@
 services:
   db:
     extends: {file: ../../base/compose.yaml, service: db}
-    image: ghcr.io/conductionnl/workspace-demo-kvk-db:${TAG:-sha-7bdc755}
+    image: ghcr.io/conductionnl/workspace-demo-kvk-db:${TAG:-sha-9708ad1}
 
   redis:
     extends: {file: ../../base/compose.yaml, service: redis}
@@ -22,7 +22,7 @@ services:
       shared:
         aliases: [kvk-nextcloud]
     extends: {file: ../../base/compose.yaml, service: nextcloud}
-    image: ghcr.io/conductionnl/workspace-demo-kvk:${TAG:-sha-7bdc755}
+    image: ghcr.io/conductionnl/workspace-demo-kvk:${TAG:-sha-9708ad1}
     depends_on:
       db:
         condition: service_healthy
