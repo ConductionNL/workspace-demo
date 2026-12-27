@@ -29,7 +29,7 @@ Lena edits the Migratieplan and follows up on new customers. Her goal: turn a we
    ![Lena's view of the shared folder](../../docs/journeys/officeeu/lena-1.png)
 2. **Open E-mail in the top bar.** Youssef passes on a website request from Garage Van Rijn and asks her to plan a first meeting.
    ![Lena's inbox with the request from Garage Van Rijn](../../docs/journeys/officeeu/lena-2.png)
-3. **Coming: open Pipelinq.** The customer and the request are meant to be there as a lead, *Nieuw kantoorpand Garage Van Rijn*. Today the demo loads that lead, but Pipelinq does not show it to anyone yet, and Pipelinq is not in the top bar. Until that is fixed, Lena's journey ends in her inbox.
+3. **Coming: open Pipelinq.** The customer and the request are meant to be there as a lead, *Nieuw kantoorpand Garage Van Rijn*. Today the demo loads that lead, but Pipelinq does not show it to anyone yet, and Pipelinq is not in the top bar. Until that is fixed (workspace-demo#413), Lena's journey ends in her inbox.
 
 *Nederlands: komt nog. In Pipelinq hoort de aanvraag als lead te staan. De demo laadt die lead wel, maar Pipelinq toont hem nog aan niemand.*
 
