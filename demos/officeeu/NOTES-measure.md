@@ -21,6 +21,16 @@ FilesViewer and LpWorkspace.
 - The *Dark boards: the demo has no dark theme switch in its measure; parked until it does.
 - No Mail or Calendar boards exist in `screens-src/officeeu`.
 
+## Gaps the measure cannot close
+
+- FilesDetails: Nextcloud 35's file sidebar has no Details tab. The board draws one (preview, properties and
+  labels), so the row opens the sidebar through the row's Details action and measures it on its first tab. Flags
+  on the tab strip are a gap in Nextcloud's markup, not a defect in the house style.
+- FilesSearch: the filter the board draws is the navigation's own search field ("Hier zoeken"). The header's
+  "Zoek" buttons open the contacts menu, so the row fills the navigation field instead.
+- Header: the Bestanden pin is drawn closed on the board, while the measured page is the Files app, so the pin is
+  open on live.
+
 ## Baseline
 
 The baseline on main is recorded in the pull request body, per board, with the run URL.
