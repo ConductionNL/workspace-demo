@@ -22,6 +22,10 @@
 # is read from the board itself, as compdiff reads it. The portal is the row of
 # board PtStart; a demo whose portal has no board names its route and size in
 # portals.tsv next to this script.
+#
+# A demo with journeys/<demo>.tsv next to this script also gets one screenshot
+# per step of its personas' journeys (use-cases/journeys/<demo>.md), signed in
+# with the accounts of journeys/<demo>.env, as docs/journeys/<demo>/<journey>-<step>.png.
 set -euo pipefail
 
 demo=${1:?usage: take.sh <demo> <design-system checkout> [<outdir>]}
@@ -39,8 +43,9 @@ if [ -n "$style" ] && [ -f "$specs/$demo-$style.tsv" ]; then
     spec=$demo-$style
 fi
 portal=$(awk -F'\t' -v d="$demo" '!/^#/ && $1 == d { print $2 "\t" $3; exit }' "$here/portals.tsv")
-if [ ! -f "$specs/$spec.tsv" ] && [ -z "$portal" ]; then
-    echo "No compdiff spec for $demo ($specs/$spec.tsv) and no portal in portals.tsv: no screenshots to take." >&2
+journeys=$here/journeys/$demo.tsv
+if [ ! -f "$specs/$spec.tsv" ] && [ -z "$portal" ] && [ ! -f "$journeys" ]; then
+    echo "No compdiff spec for $demo ($specs/$spec.tsv), no portal in portals.tsv and no journeys: no screenshots to take." >&2
     exit 0
 fi
 
@@ -66,6 +71,14 @@ fi
 portal_args=()
 if [ -n "$portal" ]; then
     portal_args=(--portal "${portal%%$'\t'*}" --portal-size "${portal#*$'\t'}")
+fi
+journey_args=()
+if [ -f "$journeys" ]; then
+    set -a
+    # shellcheck disable=SC1090
+    . "${journeys%.tsv}.env"
+    set +a
+    journey_args=(--journeys "$journeys" --journeys-out "$PWD/docs/journeys/$demo")
 fi
 dc() { DEMO=$demo docker compose "$@"; }
 base="http://localhost:$(dc port nextcloud 80 | sed 's/.*://')"
@@ -101,4 +114,4 @@ export CHROME
 if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "name=$name" >> "$GITHUB_OUTPUT"; fi
 
 echo "Screenshots of $demo${style:+ in style $style} at $base in $lang${spec_args:+ by $spec.tsv}${portal:+ with the portal from portals.tsv}, as $name-*.png"
-node "$here/take.mjs" "${spec_args[@]}" "${portal_args[@]}" --lang "$lang" --ds "$ds" --base "$base" --name "$name" --out "$out"
+node "$here/take.mjs" "${spec_args[@]}" "${portal_args[@]}" "${journey_args[@]}" --lang "$lang" --ds "$ds" --base "$base" --name "$name" --out "$out"
