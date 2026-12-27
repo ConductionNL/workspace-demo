@@ -4,7 +4,7 @@ The workplace of Northwind, a small company that rolls out Nextcloud and OpenPro
 
 ## Install
 
-You need Docker with Compose v2, about 16 GB of RAM free and 20 GB of disk. The demo's own ports must be free. No node, composer or app build runs on your machine: the demo starts from published images.
+You need Docker with Compose v2, about 18 GB of RAM free and 25 GB of disk. The demo's own ports must be free. No node, composer or app build runs on your machine: the demo starts from published images.
 
 ```bash
 git clone https://github.com/ConductionNL/workspace-demo && cd workspace-demo
@@ -16,7 +16,7 @@ Open the URL `./demo up` prints and sign in with an account from this README. `.
 
 Troubleshooting: when the shared mail is not up after a restart, run `./demo infra up`. When a port is taken, stop what uses it.
 
-*Nederlands: je hebt Docker met Compose v2, ongeveer 16 GB vrij RAM en 20 GB schijfruimte nodig. Clone de repository, draai `./demo up northwind --wait` en open de URL die `./demo up` toont. Er wordt niets gebouwd op je machine. Opnieuw beginnen kan met `./demo reset northwind`. Staat de gedeelde mail niet aan na een herstart, draai dan `./demo infra up`.*
+*Nederlands: je hebt Docker met Compose v2, ongeveer 18 GB vrij RAM en 25 GB schijfruimte nodig. Clone de repository, draai `./demo up northwind --wait` en open de URL die `./demo up` toont. Er wordt niets gebouwd op je machine. Opnieuw beginnen kan met `./demo reset northwind`. Staat de gedeelde mail niet aan na een herstart, draai dan `./demo infra up`.*
 
 ```bash
 ./demo up northwind
@@ -32,9 +32,9 @@ Open <http://localhost:8800> and log in with password `Northwind-demo-2026!`, as
 
 Keycloak runs on <http://localhost:8802> (realm `northwind`).
 
-OpenProject runs on <http://localhost:8804>: OpenProject 17 with the [openproject-thematiq](https://github.com/ConductionNL/openproject-thematiq) plugin, in the token set `conduction-new` like the Nextcloud side. Its first start checks the database for a minute or two before the page opens. The operator signs in as `admin` with the demo password. Set `OPENPROJECT_PORT` in `demos/northwind/.env` to move it.
+OpenProject runs on <http://localhost:8804>: OpenProject 17 with the [openproject-thematiq](https://github.com/ConductionNL/openproject-thematiq) plugin, in the token set `conduction-new` like the Nextcloud side. Its first start checks the database for three to four minutes before the page opens. The operator signs in as `admin` with the demo password. Set `OPENPROJECT_PORT` in `demos/northwind/.env` to move it.
 
-*Nederlands: OpenProject draait op <http://localhost:8804>, met de plugin openproject-thematiq in dezelfde stijl als Nextcloud. De eerste start duurt een minuut of twee. De beheerder logt in als `admin` met het demowachtwoord.*
+*Nederlands: OpenProject draait op <http://localhost:8804>, met de plugin openproject-thematiq in dezelfde stijl als Nextcloud. De eerste start duurt drie tot vier minuten. De beheerder logt in als `admin` met het demowachtwoord.*
 
 ## What is in it
 
