@@ -26,6 +26,8 @@ Password for every account: `Northwind-demo-2026!`
 
 ## Use cases
 
+Step-by-step journeys with screenshots, one per person: [journeys/northwind.md](journeys/northwind.md).
+
 1. **Olivia's half.** Open the stage as Olivia: the dashboard, the inbox, the thread *Rollout plan phase 2, Voorbeeldzaken*, the link to #58412, the Deck card from the mail, and Deck.
 2. **Tom's half.** Open the stage as Tom: OpenProject's work packages, #58412 with its Nextcloud group, Deck, and #58412 again with the move in it.
 3. **The real screens.** Log in to Nextcloud as `olivia.brandt` for Mail and the Deck board *Northwind rollout Voorbeeldzaken*, shared with Tom.

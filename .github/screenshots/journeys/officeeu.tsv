@@ -1,0 +1,15 @@
+# Journey screenshots of the officeeu demo: one row per step of a persona's journey in
+# use-cases/journeys/officeeu.md. Columns: journey, step, route, then compdiff row flags
+# (--login <role> from officeeu.env, --width, --height, --steps). take.sh writes
+# docs/journeys/officeeu/<journey>-<step>.png.
+youssef	1	/apps/launchpad/	--login	youssef
+youssef	2	/apps/files/files?dir=/Architectenbureau%20Lindt	--login	youssef
+youssef	3	/apps/files/files?dir=/Architectenbureau%20Lindt	--login	youssef	--steps	[{"click":"[data-cy-files-list-row-name=\"Migratieplan Lindt.docx\"] [data-cy-files-list-row-name-link]"},{"waitFor":"iframe[src*='eurooffice' i], iframe[name='frameEditor']"},{"wait":5000}]
+youssef	4	/apps/files/files?dir=/Architectenbureau%20Lindt	--login	youssef	--steps	[{"click":"[data-cy-files-list-row-name=\"Migratieplan Lindt.docx\"] button[aria-label=\"Acties\"]"},{"click":"[data-cy-files-list-row-action=\"details\"]:visible"},{"waitFor":"#app-sidebar-vue"},{"click":"#app-sidebar-vue [role=tab]:has-text('Versies')"},{"wait":800}]
+youssef	5	/apps/mail/	--login	youssef
+lena	1	/apps/files/files?dir=/Architectenbureau%20Lindt	--login	lena
+lena	2	/apps/mail/	--login	lena
+lena	3	/apps/pipelinq/	--login	lena
+anouk	1	/apps/launchpad/	--login	anouk
+anouk	2	/apps/files/	--login	anouk
+anouk	3	/apps/files/	--login	anouk	--steps	[{"click":"[data-cy-files-list-row-name=\"Familie\"] [data-cy-files-list-row-action=\"sharing-status\"]"},{"waitFor":"#app-sidebar-vue"},{"fill":"#app-sidebar-vue input[type=search]","value":"lena"},{"wait":1500}]

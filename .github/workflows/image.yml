@@ -276,7 +276,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: screenshots-${{ inputs.demo }}${{ inputs.style != '' && format('-{0}', inputs.style) || '' }}
-          path: docs/screenshots/${{ steps.screenshots.outputs.name }}-*.png
+          path: |
+            docs/screenshots/${{ steps.screenshots.outputs.name }}-*.png
+            docs/journeys/${{ inputs.demo }}/*.png
           if-no-files-found: ignore
       # On main with push, the changed screenshots go to a pull request for a
       # person to merge; a failure here does not stop the publishing.
@@ -291,6 +293,7 @@ jobs:
           for kind in login start portal; do
               if [ -f "docs/screenshots/$NAME-$kind.png" ]; then files+=("docs/screenshots/$NAME-$kind.png"); fi
           done
+          if [ "$NAME" = "$DEMO" ] && [ -d "docs/journeys/$DEMO" ]; then files+=("docs/journeys/$DEMO"); fi
           if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
               echo "The $NAME screenshots did not change: no pull request." >> "$GITHUB_STEP_SUMMARY"
               exit 0
