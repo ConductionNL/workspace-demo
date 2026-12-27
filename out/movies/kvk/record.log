@@ -1,0 +1,117 @@
+13:03:34 step login
+13:03:51 sanne: 404 GET /ocs/v2.php/apps/user_status/api/v1/statuses/bas.wolters
+13:03:51 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:03:51 request failed 404 GET /ocs/v2.php/apps/user_status/api/v1/statuses/bas.wolters {"ocs":{"meta":{"status":"failure","statuscode":404,"message":"No status for the requested userId"},"data":[]}}
+13:03:51 sanne: 404 GET /ocs/v2.php/apps/user_status/api/v1/statuses/esmee.vos
+13:03:51 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:03:51 request failed 404 GET /ocs/v2.php/apps/user_status/api/v1/statuses/esmee.vos {"ocs":{"meta":{"status":"failure","statuscode":404,"message":"No status for the requested userId"},"data":[]}}
+13:03:58 step mail
+13:04:10 sanne: 403 GET /apps/mail/api/messages
+13:04:10 console error (sanne) Failed to load resource: the server responded with a status of 403 (Forbidden)
+13:04:10 console error (sanne) AxiosError: Request failed with status code 403 at nt (http://localhost:8750/custom_apps/mail/js/mail.js?v=b6d696f8-13:2:678616) at XMLHttpRequest.v (http://localhost:8750/custom_apps/mail/js/mail.js?v=b6d696f8-13:2:685735) at Vt.request (http://localhost:8750/custom_apps/mail/js/mail.js?v=b6d696f8-
+13:04:10 request failed 403 GET /apps/mail/api/messages []
+13:04:18 step link
+13:04:51 step case
+13:04:54 console error (sanne) Refused to execute script from 'http://localhost:8750/apps/dossiq/js/dossiq-nextcloud-dialogs-l10n-nl.js?v=9730b6a80eba333c2296' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled.
+13:04:58 sanne: 404 GET /apps/openregister/api/v1/cases/58d4bb61-1af9-4dc1-9fbf-60960d8c64a9
+13:04:58 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:04:58 request failed 404 GET /apps/openregister/api/v1/cases/58d4bb61-1af9-4dc1-9fbf-60960d8c64a9 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/58d4bb61-1af9-4dc1-9fbf-60960d8c64a9","error":"Not found"}
+13:04:58 sanne: 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b
+13:04:58 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:04:59 request failed 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b {"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"\/apps\/openregister\/api\/v1\/objects\/28\/brpPerson\/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b","error":"Not Found"
+13:05:22 step edit
+13:05:27 sanne: 404 GET /apps/openregister/api/v1/objects/dossiq/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b
+13:05:27 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:05:27 request failed 404 GET /apps/openregister/api/v1/objects/dossiq/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b {"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"\/apps\/openregister\/api\/v1\/objects\/dossiq\/brpPerson\/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b","error":"Not Fo
+13:06:02 sanne: 404 POST /apps/openregister/api/v1/objects/dossiq/case/58d4bb61-1af9-4dc1-9fbf-60960d8c64a9/unlock
+13:06:02 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:06:02 request failed 404 POST /apps/openregister/api/v1/objects/dossiq/case/58d4bb61-1af9-4dc1-9fbf-60960d8c64a9/unlock {"type":"about:blank","title":"Not Found","status":404,"detail":"This object was not locked, so no lock was released.","instance":"\/apps\/openregister\/api\/v1\/objects\/dossiq\/case\/58d4bb61-1af9-4
+13:06:04 step document
+13:06:30 editor tips hidden: div.synch-tip-root.colored, div.tip-arrow.top-left, div.synch-tip-root.colored
+13:07:05 console error (sanne) Refused to execute script from 'http://localhost:8750/apps/dossiq/js/dossiq-nextcloud-dialogs-l10n-nl.js?v=9730b6a80eba333c2296' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled.
+13:07:09 sanne: 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b
+13:07:09 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:07:10 request failed 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b {"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"\/apps\/openregister\/api\/v1\/objects\/28\/brpPerson\/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b","error":"Not Found"
+13:07:15 step register
+13:07:21 registration result options: Geweigerd | Ingesc
+hreven | Ingetr
+okken
+13:07:28 sanne: 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b
+13:07:28 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:07:28 request failed 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b {"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"\/apps\/openregister\/api\/v1\/objects\/28\/brpPerson\/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b","error":"Not Found"
+13:07:36 step account
+13:08:11 temporary password found: yes
+13:08:11 step portal
+13:08:12 fenna: 401 GET /apps/portaliq/api/cms/editing-context
+13:08:12 console error (fenna) Failed to load resource: the server responded with a status of 401 (Unauthorized)
+13:08:55 step move
+13:09:36 move case bfc95e6e-24a4-4472-a686-7435f2ec2651
+13:09:36 step move-case
+13:09:58 console error (sanne) Refused to execute script from 'http://localhost:8750/apps/dossiq/js/dossiq-nextcloud-dialogs-l10n-nl.js?v=9730b6a80eba333c2296' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled.
+13:10:19 bell: no notification about Verhuizing doorgeven
+13:10:22 console error (sanne) Refused to execute script from 'http://localhost:8750/apps/dossiq/js/dossiq-nextcloud-dialogs-l10n-nl.js?v=9730b6a80eba333c2296' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled.
+13:11:14 sanne: 403 GET /apps/openregister/api/v1/objects/dossiq/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/grants
+13:11:14 console error (sanne) Failed to load resource: the server responded with a status of 403 (Forbidden)
+13:11:14 sanne: 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b
+13:11:14 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:11:14 request failed 403 GET /apps/openregister/api/v1/objects/dossiq/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/grants {"type":"about:blank","title":"Forbidden","status":403,"detail":"Reading who has access to this object needs the right to read its grants","instance":"\/apps\/openregister\/api\/v1\/objects\/dossiq\/c
+13:11:14 sanne: 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651
+13:11:14 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:11:15 request failed 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b {"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"\/apps\/openregister\/api\/v1\/objects\/28\/brpPerson\/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b","error":"Not Found"
+13:11:15 request failed 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/bfc95e6e-24a4-4472-a686-7435f2ec2651","error":"Not found"}
+13:11:15 sanne: 403 GET /apps/dossiq/api/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/lifecycle
+13:11:15 console error (sanne) Failed to load resource: the server responded with a status of 403 (Forbidden)
+13:11:15 request failed 403 GET /apps/dossiq/api/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/lifecycle 
+13:11:34 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:11:40 header before claim: ["2026-4833","Document","Contact vastleggen","Meer","Volgen","In behandeling","Beoordeling","Afgehandeld","Volgende stap","Acties","Verhuizing onderneming","Bakkerij De Gouden Korst","Website","28 dec 2026","—","Registratie Handelsregister","Zaakvertrouwelijk","Nog geen resultaat","—","Geen","Gemiddeld","Gemiddeld","Geen labels","Prioriteit overschrijven","Verdagen"] loading icons 1 ["span.cn-tabs-widget__title"]
+13:12:11 sanne: 403 GET /apps/dossiq/api/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/lifecycle
+13:12:11 console error (sanne) Failed to load resource: the server responded with a status of 403 (Forbidden)
+13:12:11 request failed 403 GET /apps/dossiq/api/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/lifecycle 
+13:12:13 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:12:14 claim: Meer holds ["Levensloop: wat kan er met deze zaak","Bewerken","Oppakken","Aan een ander team geven","Delen met een andere organisatie","Partij toevoegen","Object koppelen","Locatie toevoegen","Ontvangst bevestigd vastleggen","Vervolg plannen","Herinneren","In tweeën splitsen","Samenvoegen met een andere zaak","Zaak kopiëren","Verplaats naar een andere versie","Bekend in een ander domein","Bericht aan de aanvrager","Een partner vragen","Advies vragen","Dossier exporteren","Markeren als ongelezen","Zijbalk openen"]
+13:12:17 claim: POST 200 /apps/dossiq/api/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/claim
+13:12:18 sanne: 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651
+13:12:18 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:12:18 request failed 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/bfc95e6e-24a4-4472-a686-7435f2ec2651","error":"Not found"}
+13:12:18 sanne: 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b
+13:12:18 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:12:18 request failed 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b {"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"\/apps\/openregister\/api\/v1\/objects\/28\/brpPerson\/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b","error":"Not Found"
+13:12:39 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:12:46 header after claim: ["2026-4833","Document","Contact vastleggen","Meer","Volgend","In behandeling","Beoordeling","Afgehandeld","Volgende stap","Acties","Verhuizing onderneming","Bakkerij De Gouden Korst","Website","28 dec 2026","Sanne Verhoeven","Registratie Handelsregister","Zaakvertrouwelijk","Nog geen resultaat","—","Geen","Gemiddeld","Gemiddeld","Geen labels","Prioriteit overschrijven","Verdagen"] loading icons 1 ["span.cn-tabs-widget__title"]
+13:13:08 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:13:31 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:13:43 act In behandeling nemen: POST 200 /apps/dossiq/api/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/transition
+13:13:44 sanne: 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651
+13:13:44 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:13:44 request failed 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/bfc95e6e-24a4-4472-a686-7435f2ec2651","error":"Not found"}
+13:13:45 sanne: 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b
+13:13:45 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:13:45 request failed 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b {"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"\/apps\/openregister\/api\/v1\/objects\/28\/brpPerson\/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b","error":"Not Found"
+13:14:01 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:14:04 status seen: In behandeling
+13:14:28 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:14:51 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:15:04 act Controle afronden: POST 200 /apps/dossiq/api/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/transition
+13:15:05 sanne: 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651
+13:15:05 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:15:05 request failed 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/bfc95e6e-24a4-4472-a686-7435f2ec2651","error":"Not found"}
+13:15:05 sanne: 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b
+13:15:05 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:15:06 request failed 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b {"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"\/apps\/openregister\/api\/v1\/objects\/28\/brpPerson\/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b","error":"Not Found"
+13:15:22 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:15:46 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:16:08 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:16:35 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:16:58 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:17:08 act Verhuizing inschrijven: POST 200 /apps/dossiq/api/case/bfc95e6e-24a4-4472-a686-7435f2ec2651/transition
+13:17:09 sanne: 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651
+13:17:09 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:17:10 request failed 404 GET /apps/openregister/api/v1/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651 {"type":"about:blank","title":"Not Found","status":404,"detail":"Not found","instance":"\/apps\/openregister\/api\/v1\/cases\/bfc95e6e-24a4-4472-a686-7435f2ec2651","error":"Not found"}
+13:17:10 sanne: 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b
+13:17:10 console error (sanne) Failed to load resource: the server responded with a status of 404 (Not Found)
+13:17:10 request failed 404 GET /apps/openregister/api/v1/objects/28/brpPerson/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b {"type":"about:blank","title":"Not Found","status":404,"detail":"Not Found","instance":"\/apps\/openregister\/api\/v1\/objects\/28\/brpPerson\/cbf8d526-3d6f-4cab-9726-0a8a8a2d484b","error":"Not Found"
+13:17:26 still loading after 20 s: http://localhost:8750/apps/dossiq/cases/bfc95e6e-24a4-4472-a686-7435f2ec2651?_from=Cases&_search=Verhuizing+doorgeven span.material-design-icon.loading-icon
+13:17:29 status seen: Afgerond
+13:17:44 request failed 401 GET /apps/portaliq/api/cms/editing-context 
+13:17:44 marks 54 cards 31 written to /home/runner/work/workspace-demo/workspace-demo/out/movies/kvk/marks.json
+13:17:44 perf 266 requests over 500 ms; slowest 16289 ms POST /apps/openregister/api/v1/objects/58d4bb61-1af9-4dc1-9fbf-60960d8c64a9/_linked/mail | 7863 ms GET /apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doorgeve&isTemplate=false&statusHiddenInLis... | 7856 ms GET /apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doorgeven&isTemplate=false&statusHiddenInLi... | 7834 ms GET /apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doorgev&isTemplate=false&statusHiddenInList... | 7666 ms GET /apps/openregister/api/v1/objects/dossiq/case?_limit=1&_page=1&_search=Verhuizing+doorge&isTemplate=false&statusHiddenInLists...

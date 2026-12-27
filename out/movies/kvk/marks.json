@@ -1,0 +1,664 @@
+{
+ "movie": "kvk",
+ "app": "dossiq",
+ "lang": "nl",
+ "size": {
+  "width": 1600,
+  "height": 900
+ },
+ "clips": {
+  "sanne": "/home/runner/work/workspace-demo/workspace-demo/out/movies/kvk/clips/page@cbe5973952cd04725f79f393fe2ab1a1.webm",
+  "fenna": "/home/runner/work/workspace-demo/workspace-demo/out/movies/kvk/clips/page@7cdafde4db4f4c9cda31d6f3459b0915.webm"
+ },
+ "marks": [
+  {
+   "who": "sanne",
+   "from": 2.248031848,
+   "to": 12.751264239
+  },
+  {
+   "who": "sanne",
+   "from": 17.186737867999998,
+   "to": 18.187429012000003
+  },
+  {
+   "who": "sanne",
+   "from": 18.701018234,
+   "to": 25.810812265000003
+  },
+  {
+   "who": "sanne",
+   "from": 30.372675574,
+   "to": 36.90366412
+  },
+  {
+   "who": "sanne",
+   "from": 38.351177266,
+   "to": 54.662594187
+  },
+  {
+   "who": "sanne",
+   "from": 72.12540788599999,
+   "to": 77.40790471399998
+  },
+  {
+   "who": "sanne",
+   "from": 76.60791145399999,
+   "to": 79.28938066299999
+  },
+  {
+   "who": "sanne",
+   "from": 86.657683963,
+   "to": 112.462614272
+  },
+  {
+   "who": "sanne",
+   "from": 115.698870858,
+   "to": 116.09898156199998
+  },
+  {
+   "who": "sanne",
+   "from": 116.632761844,
+   "to": 146.077081643
+  },
+  {
+   "who": "sanne",
+   "from": 148.799235666,
+   "to": 151.506636103
+  },
+  {
+   "who": "sanne",
+   "from": 153.99498260400003,
+   "to": 165.366012121
+  },
+  {
+   "who": "sanne",
+   "from": 195.059404569,
+   "to": 209.070115356
+  },
+  {
+   "who": "sanne",
+   "from": 219.681664716,
+   "to": 230.491357107
+  },
+  {
+   "who": "sanne",
+   "from": 235.175627545,
+   "to": 242.76113759900002
+  },
+  {
+   "who": "sanne",
+   "from": 241.961164239,
+   "to": 243.856642614
+  },
+  {
+   "who": "sanne",
+   "from": 245.180435279,
+   "to": 248.369674935
+  },
+  {
+   "who": "sanne",
+   "from": 250.212208705,
+   "to": 276.908300462
+  },
+  {
+   "who": "fenna",
+   "from": 9.924231177000038,
+   "to": 17.91160806900001
+  },
+  {
+   "who": "fenna",
+   "from": 26.577913254000013,
+   "to": 32.10318672600005
+  },
+  {
+   "who": "fenna",
+   "from": 37.063122715000006,
+   "to": 46.14308276700002
+  },
+  {
+   "who": "fenna",
+   "from": 47.125840058,
+   "to": 60.19475675600005
+  },
+  {
+   "who": "fenna",
+   "from": 60.85777870600001,
+   "to": 69.40879085099999
+  },
+  {
+   "who": "fenna",
+   "from": 85.11165516300005,
+   "to": 86.70965078900004
+  },
+  {
+   "who": "fenna",
+   "from": 87.708583805,
+   "to": 93.77746309100003
+  },
+  {
+   "who": "fenna",
+   "from": 95.05270168900002,
+   "to": 104.035817554
+  },
+  {
+   "who": "sanne",
+   "from": 379.677087456,
+   "to": 382.557999326
+  },
+  {
+   "who": "sanne",
+   "from": 386.60539978799994,
+   "to": 388.818208308
+  },
+  {
+   "who": "sanne",
+   "from": 392.341876113,
+   "to": 393.093491727
+  },
+  {
+   "who": "sanne",
+   "from": 397.922036842,
+   "to": 406.80488832700007
+  },
+  {
+   "who": "sanne",
+   "from": 410.04488482899995,
+   "to": 410.761569435
+  },
+  {
+   "who": "sanne",
+   "from": 415.575667415,
+   "to": 417.223836135
+  },
+  {
+   "who": "sanne",
+   "from": 418.67517272099997,
+   "to": 419.427846917
+  },
+  {
+   "who": "sanne",
+   "from": 428.248682191,
+   "to": 430.036392866
+  },
+  {
+   "who": "sanne",
+   "from": 431.08818789,
+   "to": 431.826623424
+  },
+  {
+   "who": "sanne",
+   "from": 440.64644453799997,
+   "to": 446.080358664
+  },
+  {
+   "who": "sanne",
+   "from": 453.904427572,
+   "to": 456.210314416
+  },
+  {
+   "who": "sanne",
+   "from": 479.817479461,
+   "to": 496.14841660800005
+  },
+  {
+   "who": "sanne",
+   "from": 518.983413883,
+   "to": 521.262626901
+  },
+  {
+   "who": "sanne",
+   "from": 545.113911615,
+   "to": 553.532364972
+  },
+  {
+   "who": "sanne",
+   "from": 573.741762264,
+   "to": 576.98718996
+  },
+  {
+   "who": "sanne",
+   "from": 597.096554492,
+   "to": 607.268191363
+  },
+  {
+   "who": "sanne",
+   "from": 627.3553050029999,
+   "to": 629.456723413
+  },
+  {
+   "who": "fenna",
+   "from": 352.215464478,
+   "to": 356.1668193670001
+  },
+  {
+   "who": "sanne",
+   "from": 631.808091672,
+   "to": 634.0522252970001
+  },
+  {
+   "who": "sanne",
+   "from": 654.2520525550001,
+   "to": 656.971976257
+  },
+  {
+   "who": "sanne",
+   "from": 677.0519163069999,
+   "to": 688.079061462
+  },
+  {
+   "who": "sanne",
+   "from": 708.1806479269999,
+   "to": 711.5969508850001
+  },
+  {
+   "who": "sanne",
+   "from": 731.801938302,
+   "to": 734.335098276
+  },
+  {
+   "who": "sanne",
+   "from": 754.413158026,
+   "to": 760.843451261
+  },
+  {
+   "who": "sanne",
+   "from": 780.923075909,
+   "to": 783.480298574
+  },
+  {
+   "who": "sanne",
+   "from": 803.553364795,
+   "to": 811.914230396
+  },
+  {
+   "who": "sanne",
+   "from": 832.00124608,
+   "to": 834.102113573
+  },
+  {
+   "who": "fenna",
+   "from": 556.8608549480001,
+   "to": 560.816761776
+  }
+ ],
+ "cards": [
+  {
+   "who": "sanne",
+   "t": 2.95,
+   "key": "login.start",
+   "hold": 4.454
+  },
+  {
+   "who": "sanne",
+   "t": 18.801,
+   "key": "login.home",
+   "hold": 5.137
+  },
+  {
+   "who": "sanne",
+   "t": 31.074,
+   "key": "mail.new",
+   "hold": 5.83
+  },
+  {
+   "who": "sanne",
+   "t": 39.052,
+   "key": "mail.read",
+   "hold": 5.13
+  },
+  {
+   "who": "sanne",
+   "t": 44.188,
+   "key": "link.search",
+   "hold": 4.78
+  },
+  {
+   "who": "sanne",
+   "t": 72.826,
+   "key": "link.done",
+   "hold": 4.081
+  },
+  {
+   "who": "sanne",
+   "t": 87.364,
+   "key": "case.open",
+   "hold": 5.484
+  },
+  {
+   "who": "sanne",
+   "t": 92.865,
+   "key": "case.bag",
+   "hold": 5.132
+  },
+  {
+   "who": "sanne",
+   "t": 98.015,
+   "key": "case.address",
+   "hold": 4.433
+  },
+  {
+   "who": "sanne",
+   "t": 102.465,
+   "key": "case.owner",
+   "hold": 5.48
+  },
+  {
+   "who": "sanne",
+   "t": 117.747,
+   "key": "edit.names",
+   "hold": 3.38
+  },
+  {
+   "who": "sanne",
+   "t": 129.847,
+   "key": "edit.sbi",
+   "hold": 4.434
+  },
+  {
+   "who": "sanne",
+   "t": 154.698,
+   "key": "document.open",
+   "hold": 6.53
+  },
+  {
+   "who": "sanne",
+   "t": 201.082,
+   "key": "document.typed",
+   "hold": 6.882
+  },
+  {
+   "who": "sanne",
+   "t": 220.4,
+   "key": "register.start",
+   "hold": 4.08
+  },
+  {
+   "who": "sanne",
+   "t": 236.777,
+   "key": "register.done",
+   "hold": 5.483
+  },
+  {
+   "who": "sanne",
+   "t": 250.972,
+   "key": "account.open",
+   "hold": 6.53
+  },
+  {
+   "who": "sanne",
+   "t": 270.722,
+   "key": "account.done",
+   "hold": 4.429
+  },
+  {
+   "who": "fenna",
+   "t": 10.631,
+   "key": "portal.login",
+   "hold": 5.839
+  },
+  {
+   "who": "fenna",
+   "t": 37.764,
+   "key": "portal.home",
+   "hold": 5.481
+  },
+  {
+   "who": "fenna",
+   "t": 47.829,
+   "key": "move.start",
+   "hold": 4.779
+  },
+  {
+   "who": "fenna",
+   "t": 61.562,
+   "key": "move.check",
+   "hold": 4.78
+  },
+  {
+   "who": "fenna",
+   "t": 88.412,
+   "key": "moveCase.list",
+   "hold": 4.084
+  },
+  {
+   "who": "fenna",
+   "t": 95.754,
+   "key": "moveCase.follow",
+   "hold": 4.78
+  },
+  {
+   "who": "sanne",
+   "t": 480.535,
+   "key": "handle.queue",
+   "hold": 5.483
+  },
+  {
+   "who": "sanne",
+   "t": 545.214,
+   "key": "handle.claim",
+   "hold": 4.789
+  },
+  {
+   "who": "sanne",
+   "t": 601.48,
+   "key": "handle.take",
+   "hold": 3.732
+  },
+  {
+   "who": "fenna",
+   "t": 352.516,
+   "key": "follow.taken",
+   "hold": 4.084
+  },
+  {
+   "who": "sanne",
+   "t": 681.879,
+   "key": "handle.check",
+   "hold": 4.087
+  },
+  {
+   "who": "sanne",
+   "t": 804.254,
+   "key": "handle.register",
+   "hold": 5.484
+  },
+  {
+   "who": "fenna",
+   "t": 557.161,
+   "key": "follow.done",
+   "hold": 4.438
+  }
+ ],
+ "keeps": [
+  {
+   "who": "sanne",
+   "from": 2.348,
+   "to": 2.95
+  },
+  {
+   "who": "sanne",
+   "from": 17.287,
+   "to": 17.887
+  },
+  {
+   "who": "sanne",
+   "from": 30.473,
+   "to": 31.074
+  },
+  {
+   "who": "sanne",
+   "from": 38.451,
+   "to": 39.052
+  },
+  {
+   "who": "sanne",
+   "from": 48.258,
+   "to": 48.859
+  },
+  {
+   "who": "sanne",
+   "from": 72.225,
+   "to": 72.826
+  },
+  {
+   "who": "sanne",
+   "from": 76.935,
+   "to": 77.737
+  },
+  {
+   "who": "sanne",
+   "from": 86.758,
+   "to": 87.359
+  },
+  {
+   "who": "sanne",
+   "from": 154.095,
+   "to": 154.696
+  },
+  {
+   "who": "sanne",
+   "from": 195.159,
+   "to": 195.761
+  },
+  {
+   "who": "sanne",
+   "from": 195.83,
+   "to": 198.331
+  },
+  {
+   "who": "sanne",
+   "from": 207.969,
+   "to": 208.77
+  },
+  {
+   "who": "sanne",
+   "from": 219.782,
+   "to": 220.383
+  },
+  {
+   "who": "sanne",
+   "from": 245.28,
+   "to": 245.881
+  },
+  {
+   "who": "sanne",
+   "from": 245.93,
+   "to": 246.73
+  },
+  {
+   "who": "sanne",
+   "from": 250.312,
+   "to": 250.913
+  },
+  {
+   "who": "fenna",
+   "from": 10.024,
+   "to": 10.626
+  },
+  {
+   "who": "fenna",
+   "from": 26.678,
+   "to": 27.279
+  },
+  {
+   "who": "fenna",
+   "from": 37.163,
+   "to": 37.764
+  },
+  {
+   "who": "fenna",
+   "from": 43.249,
+   "to": 44.751
+  },
+  {
+   "who": "fenna",
+   "from": 47.226,
+   "to": 47.827
+  },
+  {
+   "who": "fenna",
+   "from": 60.958,
+   "to": 61.559
+  },
+  {
+   "who": "fenna",
+   "from": 87.809,
+   "to": 88.411
+  },
+  {
+   "who": "fenna",
+   "from": 95.153,
+   "to": 95.754
+  },
+  {
+   "who": "fenna",
+   "from": 100.535,
+   "to": 103.536
+  },
+  {
+   "who": "sanne",
+   "from": 379.978,
+   "to": 380.779
+  },
+  {
+   "who": "sanne",
+   "from": 386.705,
+   "to": 387.306
+  },
+  {
+   "who": "sanne",
+   "from": 392.442,
+   "to": 393.043
+  },
+  {
+   "who": "sanne",
+   "from": 398.07,
+   "to": 398.871
+  },
+  {
+   "who": "sanne",
+   "from": 404.385,
+   "to": 405.186
+  },
+  {
+   "who": "sanne",
+   "from": 410.145,
+   "to": 410.745
+  },
+  {
+   "who": "sanne",
+   "from": 418.775,
+   "to": 419.376
+  },
+  {
+   "who": "sanne",
+   "from": 431.188,
+   "to": 431.789
+  },
+  {
+   "who": "sanne",
+   "from": 454.015,
+   "to": 454.815
+  },
+  {
+   "who": "sanne",
+   "from": 479.917,
+   "to": 480.518
+  },
+  {
+   "who": "fenna",
+   "from": 353.666,
+   "to": 355.667
+  },
+  {
+   "who": "fenna",
+   "from": 558.316,
+   "to": 560.317
+  }
+ ],
+ "poster": {
+  "who": "fenna",
+  "t": 44.751
+ }
+}
