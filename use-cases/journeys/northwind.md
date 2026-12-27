@@ -4,7 +4,13 @@ Two people, two halves of one story: a customer mail becomes work in OpenProject
 
 *Nederlands: twee mensen, twee helften van één verhaal: een mail van een klant wordt werk in OpenProject en Deck. Start eerst de demo met `./demo up northwind` en open <http://localhost:8800>. Het wachtwoord is voor elk account `Northwind-demo-2026!`.*
 
-The stage shows the screens that link Mail, Deck and OpenProject, which today's software does not have yet. Every state on the stage is reached by a click on a real control. The screenshots come from the Image workflow (`.github/screenshots/take.sh`, steps in `.github/screenshots/journeys/northwind.tsv`).
+The stage shows the screens that link Mail, Deck and OpenProject, which today's software does not have yet. Every state on the stage is reached by a click on a real control. Its OpenProject screens are drawn, not a running OpenProject.
+
+**Coming:** the demo does not run a real OpenProject yet. Once it does (workspace-demo#405), each journey gets its OpenProject steps: the work package #58412 opened in OpenProject itself, with its Nextcloud files and the Deck card next to it. Until then, only the Nextcloud steps below are real.
+
+*Nederlands: nog niet beschikbaar. De demo draait nog geen echte OpenProject. De OpenProject-schermen op het podium zijn getekend. De stappen in OpenProject zelf komen erbij zodra workspace-demo#405 klaar is.*
+
+The screenshots come from the Image workflow (`.github/screenshots/take.sh`, steps in `.github/screenshots/journeys/northwind.tsv`).
 
 ## Olivia Brandt: from a customer mail to a task
 
@@ -21,7 +27,7 @@ Olivia is the delivery lead. Her goal: turn the ministry's request in a mail thr
 
 Tom is the integration engineer. His goal: see the work in OpenProject and in Deck as one, so nothing is planned twice.
 
-1. **Open the stage as Tom: <http://localhost:8800/stage/?as=tom>.** Click through OpenProject's work packages, #58412 with its Nextcloud group, Deck, and #58412 again with the move in it.
+1. **Open the stage as Tom: <http://localhost:8800/stage/?as=tom>.** Click through the drawn OpenProject work packages, #58412 with its Nextcloud group, Deck, and #58412 again with the move in it.
    ![The stage, Tom's work packages](../../docs/journeys/northwind/tom-1.png)
 2. **Log in to Nextcloud as `tom.achterberg` and open Deck.** Olivia's board is shared with him, so the card he moves is the one she made. Tom's goal is reached.
    ![Tom's view of the shared Deck board](../../docs/journeys/northwind/tom-2.png)
