@@ -139,11 +139,16 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           key=$(base/build-key.sh "$DEMO")
           echo "key=$key" >> "$GITHUB_OUTPUT"
+          # The images of this demo: a demo with its own OpenProject has a third.
+          images="$IMAGE $IMAGE-db"
+          [ -f "demos/$DEMO/openproject/Dockerfile" ] && images="$images $IMAGE-openproject"
+          echo "images=$images" >> "$GITHUB_OUTPUT"
           hit=no
-          if [ "${{ inputs.rebuild }}" != true ] && [ "${{ inputs.arm64 }}" != true ] \
-              && docker manifest inspect "$IMAGE:$key" > /dev/null 2>&1 \
-              && docker manifest inspect "$IMAGE-db:$key" > /dev/null 2>&1; then
+          if [ "${{ inputs.rebuild }}" != true ] && [ "${{ inputs.arm64 }}" != true ]; then
               hit=yes
+              for image in $images; do
+                  docker manifest inspect "$image:$key" > /dev/null 2>&1 || hit=no
+              done
           fi
           echo "hit=$hit" >> "$GITHUB_OUTPUT"
           echo "Input key $key: images on ghcr.io: $hit" >> "$GITHUB_STEP_SUMMARY"
@@ -168,12 +173,13 @@ jobs:
         if: steps.key.outputs.hit == 'yes'
         env:
           KEY: ${{ steps.key.outputs.key }}
+          IMAGES: ${{ steps.key.outputs.images }}
         run: |
-          for image in "$IMAGE" "$IMAGE-db"; do
+          for image in $IMAGES; do
               docker pull -q "$image:$KEY" &
           done
           wait
-          for image in "$IMAGE" "$IMAGE-db"; do
+          for image in $IMAGES; do
               docker tag "$image:$KEY" "$image:latest"
           done
           echo "Reused the images of $KEY: no build, no seed." >> "$GITHUB_STEP_SUMMARY"
@@ -411,6 +417,8 @@ jobs:
       # layers are already on ghcr.io and every demo shares them.
       - name: Push the tested images
         if: inputs.push && !inputs.arm64 && steps.smoke.outcome == 'success'
+        env:
+          IMAGES: ${{ steps.key.outputs.images }}
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           if [ -f out/apps-central/image ]; then
@@ -423,7 +431,7 @@ jobs:
           fi
           sha=sha-$(git rev-parse --short HEAD)
           key=${{ steps.key.outputs.key }}
-          for image in "$IMAGE" "$IMAGE-db"; do
+          for image in $IMAGES; do
               docker tag "$image:latest" "$image:$sha"
               docker tag "$image:latest" "$image:$key"
               docker push "$image:latest"
@@ -504,6 +512,19 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           secrets: github_token=${{ secrets.GITHUB_TOKEN }}
 
+      # OpenProject's image is built for amd64 only (the official image's own
+      # arm64 build is not tested with the plugin); with arm64 it goes up as is.
+      - name: Push the OpenProject image
+        if: inputs.push && inputs.arm64 && steps.smoke.outcome == 'success' && contains(steps.key.outputs.images, '-openproject')
+        run: |
+          sha=sha-$(git rev-parse --short HEAD)
+          image=$IMAGE-openproject
+          docker tag "$image:latest" "$image:$sha"
+          docker tag "$image:latest" "$image:${{ steps.key.outputs.key }}"
+          docker push "$image:latest"
+          docker push "$image:$sha"
+          docker push "$image:${{ steps.key.outputs.key }}"
+
       # A published demo is started by an immutable tag, not by latest: on main
       # the compose file's default moves to this run's sha tag in a pull
       # request, and merging it is what publishes the new demo to ./demo up.
@@ -515,7 +536,7 @@ jobs:
         run: |
           tag=sha-$(git rev-parse --short HEAD)
           file=demos/$DEMO/compose.yaml
-          sed -i -E "s#(workspace-demo-$DEMO(-db)?):\\\$\\{TAG:-[^}]+\\}#\\1:\${TAG:-$tag}#" "$file"
+          sed -i -E "s#(workspace-demo-$DEMO(-db|-openproject)?):\\\$\\{TAG:-[^}]+\\}#\\1:\${TAG:-$tag}#" "$file"
           if git diff --quiet -- "$file"; then
               echo "$DEMO already starts $tag: no pull request." >> "$GITHUB_STEP_SUMMARY"
               exit 0

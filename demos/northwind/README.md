@@ -32,6 +32,10 @@ Open <http://localhost:8800> and log in with password `Northwind-demo-2026!`, as
 
 Keycloak runs on <http://localhost:8802> (realm `northwind`).
 
+OpenProject runs on <http://localhost:8804>: OpenProject 17 with the [openproject-thematiq](https://github.com/ConductionNL/openproject-thematiq) plugin, in the token set `conduction-new` like the Nextcloud side. Its first start checks the database for a minute or two before the page opens. The operator signs in as `admin` with the demo password. Set `OPENPROJECT_PORT` in `demos/northwind/.env` to move it.
+
+*Nederlands: OpenProject draait op <http://localhost:8804>, met de plugin openproject-thematiq in dezelfde stijl als Nextcloud. De eerste start duurt een minuut of twee. De beheerder logt in als `admin` met het demowachtwoord.*
+
 ## What is in it
 
 - **Mail**, on the demo's mail server: Olivia's inbox holds the thread *Rollout plan phase 2, Voorbeeldzaken*, six messages between Bas Hendriks (the ministry), Olivia and Tom, and three other conversations.
