@@ -78,7 +78,7 @@ if (args.lang) journeyShots.forEach(({ row }) => { row.flags.lang = args.lang })
 const shots = [
 	...(args.spec ? [
 		{ kind: 'login', row: rows.find((r) => r.route.split('?')[0] === '/login') },
-		{ kind: 'start', row: byBoard('LpToday') || byBoard('LpStart') },
+		{ kind: 'start', row: byBoard('LpToday') || byBoard('LpStart') || byBoard('LpWorkspace') },
 	] : []),
 	...(byBoard('PtStart') || portalRow ? [{ kind: 'portal', row: byBoard('PtStart') || portalRow }] : []),
 	...journeyShots.map((shot) => ({ ...shot, dir: args['journeys-out'] || path.join(args.out, 'journeys') })),
