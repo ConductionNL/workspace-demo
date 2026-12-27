@@ -47,7 +47,7 @@ services:
   # OpenProject 17 with the openproject-thematiq plugin in the token set
   # conduction-new, the look of the Nextcloud side. Its database is in the
   # image (demos/northwind/openproject), so nothing installs at start; the
-  # first start only checks the migrations, which takes a minute or two.
+  # first start only checks the migrations, which takes three to four minutes.
   openproject:
     image: ghcr.io/conductionnl/workspace-demo-northwind-openproject:${TAG:-latest}
     ports:
