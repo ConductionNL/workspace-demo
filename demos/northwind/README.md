@@ -4,7 +4,7 @@ The workplace of Northwind, a small company that rolls out Nextcloud and OpenPro
 
 ## Install
 
-You need Docker with Compose v2, about 16 GB of RAM free and 20 GB of disk. The demo's own ports must be free. No node, composer or app build runs on your machine: the demo starts from published images.
+You need Docker with Compose v2, about 18 GB of RAM free and 25 GB of disk. The demo's own ports must be free. No node, composer or app build runs on your machine: the demo starts from published images.
 
 ```bash
 git clone https://github.com/ConductionNL/workspace-demo && cd workspace-demo
@@ -16,7 +16,7 @@ Open the URL `./demo up` prints and sign in with an account from this README. `.
 
 Troubleshooting: when the shared mail is not up after a restart, run `./demo infra up`. When a port is taken, stop what uses it.
 
-*Nederlands: je hebt Docker met Compose v2, ongeveer 16 GB vrij RAM en 20 GB schijfruimte nodig. Clone de repository, draai `./demo up northwind --wait` en open de URL die `./demo up` toont. Er wordt niets gebouwd op je machine. Opnieuw beginnen kan met `./demo reset northwind`. Staat de gedeelde mail niet aan na een herstart, draai dan `./demo infra up`.*
+*Nederlands: je hebt Docker met Compose v2, ongeveer 18 GB vrij RAM en 25 GB schijfruimte nodig. Clone de repository, draai `./demo up northwind --wait` en open de URL die `./demo up` toont. Er wordt niets gebouwd op je machine. Opnieuw beginnen kan met `./demo reset northwind`. Staat de gedeelde mail niet aan na een herstart, draai dan `./demo infra up`.*
 
 ```bash
 ./demo up northwind
@@ -32,11 +32,16 @@ Open <http://localhost:8800> and log in with password `Northwind-demo-2026!`, as
 
 Keycloak runs on <http://localhost:8802> (realm `northwind`).
 
+OpenProject runs on <http://localhost:8804>: OpenProject 17 with the [openproject-thematiq](https://github.com/ConductionNL/openproject-thematiq) plugin, in the token set `conduction-new` like the Nextcloud side. Its first start checks the database for three to four minutes before the page opens. The operator signs in as `admin` with the demo password. Set `OPENPROJECT_PORT` in `demos/northwind/.env` to move it.
+
+*Nederlands: OpenProject draait op <http://localhost:8804>, met de plugin openproject-thematiq in dezelfde stijl als Nextcloud. De eerste start duurt drie tot vier minuten. De beheerder logt in als `admin` met het demowachtwoord.*
+
 ## What is in it
 
 - **Mail**, on the demo's mail server: Olivia's inbox holds the thread *Rollout plan phase 2, Voorbeeldzaken*, six messages between Bas Hendriks (the ministry), Olivia and Tom, and three other conversations.
 - **Deck**: Olivia's board *Northwind rollout Voorbeeldzaken*, shared with Tom, with the lists To do, Doing and Done and five cards (`snapshot/deck.php`).
 - **Calendar** and **Contacts**, and **thematiq** in the Conduction look under Northwind's name.
+- **OpenProject** on <http://localhost:8804>: the project *Northwind rollout Voorbeeldzaken* with the film's eight work packages and their ids (#58412 *Link Nextcloud project folders on rollout*, #58390, #58231 and the others of the `OpWorkPackages` board), with their statuses, dates, version 16.5 and members. Olivia, Tom and Priya sign in with their own login and the demo password. Sign-in through Keycloak is an Enterprise feature in OpenProject's community edition, so these are local OpenProject accounts (#403).
 - **The stage** at <http://localhost:8800/stage/?as=olivia> and `?as=tom`: the film's screens that today's software does not have, see below.
 
 ## The stage
@@ -46,6 +51,8 @@ The film plays as if Mail, Deck and OpenProject were linked. Today they are not,
 - every state is a board in its own frame, preloaded and filled with this demo's seed (the thread, #58412, the card), so a click shows the next state at once: no reload, no loading, the same 1440 x 900 frame and the same pointer;
 - every state is reached by a click on a real control of the board: a widget link, a list row, a button, a menu item, the apps menu, or a drag in Deck;
 - `?as=olivia` is Olivia's half (dashboard, inbox, the thread, the link to #58412, the Deck card from the mail, Deck), `?as=tom` Tom's (OpenProject's work packages, #58412 with its Nextcloud group, Deck, #58412 again with the move in it).
+
+A label at the bottom right says *Not built yet* (*Nog niet gebouwd* with `&lang=nl`) on every state that shows the link between Mail, Deck and OpenProject. The film records with `&film=1`, which leaves the label off. OpenProject's own Nextcloud file storage is not set up between the two containers yet: it needs one address for Nextcloud that both the browser and the OpenProject container reach, and a demo on `localhost` ports does not have one.
 
 The boards are copied at one design-system commit (`image/stage/ds/REF`) by `stage-boards.sh`; run it again with a newer design-system checkout to move the stage. `window.stage.state` names the state on screen and `window.stage.ready()` says when every frame is filled; each state's frame is `iframe[data-state="<name>"]`.
 
