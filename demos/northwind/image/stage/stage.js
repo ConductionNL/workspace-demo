@@ -451,6 +451,18 @@ function common(doc) {
 
 // ---- The frames -----------------------------------------------------------------------------
 
+// The states that show the link between Mail, Deck and OpenProject, which is not built: a label says
+// so on the page. The film records with ?film=1, where the label stays off.
+const NOT_BUILT = ['link', 'linked', 'deckcard', 'workpackage', 'reflected'];
+const notBuilt = document.createElement('div');
+notBuilt.className = 'stage-not-built';
+notBuilt.setAttribute('role', 'note');
+notBuilt.textContent = params.get('lang') === 'nl'
+	? 'Nog niet gebouwd: dit scherm is een ontwerp van de koppeling tussen Mail, Deck en OpenProject.'
+	: 'Not built yet: this screen is a design of the link between Mail, Deck and OpenProject.';
+notBuilt.hidden = true;
+if (!params.has('film')) document.body.appendChild(notBuilt);
+
 function show(name) {
 	const next = frames[name];
 	if (!next || current === next) return;
@@ -458,6 +470,7 @@ function show(name) {
 	current = next;
 	window.stage.state = name;
 	document.title = 'Northwind: ' + name;
+	notBuilt.hidden = !NOT_BUILT.includes(name);
 }
 
 /** The workplace bar: the first element round the organisation's name that spans the screen. */
