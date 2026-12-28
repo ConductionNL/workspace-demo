@@ -12,11 +12,11 @@ git clone https://github.com/ConductionNL/workspace-demo && cd workspace-demo
 ./demo check northwind         # optional: the smoke test
 ```
 
-Open the URL `./demo up` prints and sign in with an account from this README. `./demo reset northwind` gives you a clean demo. Installs pull the build pinned in `demos/northwind/compose.yaml`; `TAG=latest ./demo up northwind` starts the newest published build.
+The OpenProject of the demo comes from a public image too (`ghcr.io/conductionnl/workspace-demo-northwind-openproject`), with its database installed, so nothing builds or installs for it either. Open the URL `./demo up` prints and sign in with an account from this README. `./demo reset northwind` gives you a clean demo. Installs pull the build pinned in `demos/northwind/compose.yaml`; `TAG=latest ./demo up northwind` starts the newest published build.
 
 Troubleshooting: when the shared mail is not up after a restart, run `./demo infra up`. When a port is taken, stop what uses it.
 
-*Nederlands: je hebt Docker met Compose v2, ongeveer 18 GB vrij RAM en 25 GB schijfruimte nodig. Clone de repository, draai `./demo up northwind --wait` en open de URL die `./demo up` toont. Er wordt niets gebouwd op je machine. Opnieuw beginnen kan met `./demo reset northwind`. Staat de gedeelde mail niet aan na een herstart, draai dan `./demo infra up`.*
+*Nederlands: je hebt Docker met Compose v2, ongeveer 18 GB vrij RAM en 25 GB schijfruimte nodig. Clone de repository, draai `./demo up northwind --wait` en open de URL die `./demo up` toont. Er wordt niets gebouwd op je machine, ook niet voor OpenProject. Opnieuw beginnen kan met `./demo reset northwind`. Staat de gedeelde mail niet aan na een herstart, draai dan `./demo infra up`.*
 
 ```bash
 ./demo up northwind
