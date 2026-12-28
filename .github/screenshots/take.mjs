@@ -16,6 +16,12 @@
 //
 //   node take.mjs [--spec <spec.tsv>] --ds <design-system> --base <url> --name <name> --out <dir>
 //                 [--lang <code>] [--portal <route> --portal-size <width>x<height>]
+//                 [--journeys <journeys.tsv> --journeys-out <dir>]
+//
+// --journeys also takes one screenshot per step of the personas' journeys
+// (journeys/<demo>.tsv: journey, step, route and row flags), each signed in
+// as the step's --login, at its --width (default 1440) and --height (default
+// 900), as <journeys-out>/<journey>-<step>.png.
 //
 // Environment: the spec's accounts (COMPDIFF_USER, COMPDIFF_<ROLE>_USER and
 // their passwords), COMPDIFF_SKIP_FIRST_RUN, CHROME and PLAYWRIGHT_MODULE.
@@ -29,8 +35,8 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) =>
 	return acc
 }, []))
 for (const key of ['ds', 'base', 'name', 'out']) {
-	if (!args[key] || (!args.spec && !args.portal)) {
-		console.error('usage: node take.mjs [--spec <spec.tsv>] --ds <design-system> --base <url> --name <name> --out <dir> [--lang <code>] [--portal <route> --portal-size <width>x<height>]')
+	if (!args[key] || (!args.spec && !args.portal && !args.journeys)) {
+		console.error('usage: node take.mjs [--spec <spec.tsv>] --ds <design-system> --base <url> --name <name> --out <dir> [--lang <code>] [--portal <route> --portal-size <width>x<height>] [--journeys <journeys.tsv> --journeys-out <dir>]')
 		process.exit(2)
 	}
 }
@@ -41,6 +47,7 @@ const load = (file) => import(pathToFileURL(path.join(compdiff, file)).href)
 const { accountFor, browserEnv, logIn, onLoginPage, trackRequests, waitForQuiet, waitForTables, waitForLoaded, loadingIndicators, resetScroll, waitForTransitions, focusRingsOff, parkPointer } = await load('live.mjs')
 const { parseWidth, parseClock, parseSteps, playSteps } = await load('steps.mjs')
 const { boardUrl } = await load('boardurl.mjs')
+const { readJourneys } = await import(pathToFileURL(path.join(path.dirname(new URL(import.meta.url).pathname), 'journeys.mjs')).href)
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright')
 
 /**
@@ -66,12 +73,15 @@ if (args.lang) rows.forEach((r) => { r.flags.lang = args.lang })
 const byBoard = (name) => rows.find((r) => r.board === name || r.board.endsWith(`-${name}`))
 const [portalWidth, portalHeight] = (args['portal-size'] || '1440x1000').split('x').map(Number)
 const portalRow = args.portal ? { board: null, route: args.portal, height: portalHeight, flags: { login: 'none', width: String(portalWidth), ...(args.lang ? { lang: args.lang } : {}) } } : null
+const journeyShots = args.journeys ? readJourneys(fs.readFileSync(args.journeys, 'utf8')) : []
+if (args.lang) journeyShots.forEach(({ row }) => { row.flags.lang = args.lang })
 const shots = [
 	...(args.spec ? [
 		{ kind: 'login', row: rows.find((r) => r.route.split('?')[0] === '/login') },
-		{ kind: 'start', row: byBoard('LpToday') || byBoard('LpStart') },
+		{ kind: 'start', row: byBoard('LpToday') || byBoard('LpStart') || byBoard('LpWorkspace') },
 	] : []),
 	...(byBoard('PtStart') || portalRow ? [{ kind: 'portal', row: byBoard('PtStart') || portalRow }] : []),
+	...journeyShots.map((shot) => ({ ...shot, dir: args['journeys-out'] || path.join(args.out, 'journeys') })),
 ]
 
 /**
@@ -155,16 +165,17 @@ async function take(row, file) {
 
 fs.mkdirSync(args.out, { recursive: true })
 let failed = 0
-for (const { kind, row } of shots) {
+for (const { kind, row, dir } of shots) {
 	if (!row) {
 		console.error(`${args.spec || 'no spec'}: no board for the ${kind} page; ${args.name}-${kind}.png not taken`)
 		failed++
 		continue
 	}
 	try {
-		await take(row, path.join(args.out, `${args.name}-${kind}.png`))
+		if (dir) fs.mkdirSync(dir, { recursive: true })
+		await take(row, dir ? path.join(dir, `${kind}.png`) : path.join(args.out, `${args.name}-${kind}.png`))
 	} catch (e) {
-		console.error(`${args.name}-${kind}.png not taken: ${e.message.split('\n')[0]}`)
+		console.error(`${dir ? kind : `${args.name}-${kind}`}.png not taken: ${e.message.split('\n')[0]}`)
 		failed++
 	}
 }
