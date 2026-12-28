@@ -212,7 +212,8 @@ jobs:
           if [ -f out/apps-central/base.built ]; then
               echo "Central apps built from source in this run: $(cat out/apps-central/base.built)" >> "$GITHUB_STEP_SUMMARY"
           fi
-          docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -E "workspace-demo-(apps|$DEMO)" >> "$GITHUB_STEP_SUMMARY" || true
+          # In the log too: the step summary cannot be read through the API.
+          docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -E "workspace-demo-(apps|$DEMO)" | tee -a "$GITHUB_STEP_SUMMARY" || true
           echo "built=$(cat "out/apps/$DEMO.built")" >> "$GITHUB_OUTPUT"
         id: build
 
