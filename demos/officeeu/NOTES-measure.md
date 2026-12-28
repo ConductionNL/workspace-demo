@@ -42,8 +42,11 @@ FilesViewer and LpWorkspace.
   not the house style. The board also draws the page behind the menu #FAFAFA, where the other Files boards and the
   live page are white.
 - FilesSharing and FilesDetails: the measure pairs the board's list card with the whole content area rather than
-  the live list card, which is drawn (16px corners, edge) but no longer picked as a card. A pairing question for
-  the measure, not a style flag.
+  the live list card, which is drawn (16px corners, edge, 746px against the board's 747) and then counts as an
+  extra card. A pairing question for the measure, not a style flag.
+- FilesSharing: the two share fields ("Namen of teams invoeren", the e-mail field) are Nextcloud's select with
+  a dropdown button, which the measure reads as two extra toolbars; the board draws plain search fields. That is
+  style work left open, not a gap.
 - FilesSearch: Nextcloud 35 adds an "Overal zoeken" button next to the search term chip; the board has none.
 - FilesViewer: opening the .docx starts the full Euro-Office editor, while the board draws Nextcloud's preview
   dialog. Matching it means changing which app opens the file, not a style.
