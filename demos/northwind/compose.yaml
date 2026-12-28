@@ -12,7 +12,7 @@
 services:
   db:
     extends: {file: ../../base/compose.yaml, service: db}
-    image: ghcr.io/conductionnl/workspace-demo-northwind-db:${TAG:-sha-016d182}
+    image: ghcr.io/conductionnl/workspace-demo-northwind-db:${TAG:-sha-c77483c}
 
   redis:
     extends: {file: ../../base/compose.yaml, service: redis}
@@ -23,7 +23,7 @@ services:
       shared:
         aliases: [northwind-nextcloud]
     extends: {file: ../../base/compose.yaml, service: nextcloud}
-    image: ghcr.io/conductionnl/workspace-demo-northwind:${TAG:-sha-016d182}
+    image: ghcr.io/conductionnl/workspace-demo-northwind:${TAG:-sha-c77483c}
     depends_on:
       db:
         condition: service_healthy
@@ -49,7 +49,7 @@ services:
   # image (demos/northwind/openproject), so nothing installs at start; the
   # first start only checks the migrations, which takes three to four minutes.
   openproject:
-    image: ghcr.io/conductionnl/workspace-demo-northwind-openproject:${TAG:-sha-016d182}
+    image: ghcr.io/conductionnl/workspace-demo-northwind-openproject:${TAG:-sha-c77483c}
     ports:
       - "${OPENPROJECT_PORT:-8804}:80"
     environment:
