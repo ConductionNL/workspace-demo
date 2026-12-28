@@ -41,6 +41,7 @@ OpenProject runs on <http://localhost:8804>: OpenProject 17 with the [openprojec
 - **Mail**, on the demo's mail server: Olivia's inbox holds the thread *Rollout plan phase 2, Voorbeeldzaken*, six messages between Bas Hendriks (the ministry), Olivia and Tom, and three other conversations.
 - **Deck**: Olivia's board *Northwind rollout Voorbeeldzaken*, shared with Tom, with the lists To do, Doing and Done and five cards (`snapshot/deck.php`).
 - **Calendar** and **Contacts**, and **thematiq** in the Conduction look under Northwind's name.
+- **OpenProject** on <http://localhost:8804>: the project *Northwind rollout Voorbeeldzaken* with the film's eight work packages and their ids (#58412 *Link Nextcloud project folders on rollout*, #58390, #58231 and the others of the `OpWorkPackages` board), with their statuses, dates, version 16.5 and members. Olivia, Tom and Priya sign in with their own login and the demo password. Sign-in through Keycloak is an Enterprise feature in OpenProject's community edition, so these are local OpenProject accounts (#403).
 - **The stage** at <http://localhost:8800/stage/?as=olivia> and `?as=tom`: the film's screens that today's software does not have, see below.
 
 ## The stage
@@ -50,6 +51,8 @@ The film plays as if Mail, Deck and OpenProject were linked. Today they are not,
 - every state is a board in its own frame, preloaded and filled with this demo's seed (the thread, #58412, the card), so a click shows the next state at once: no reload, no loading, the same 1440 x 900 frame and the same pointer;
 - every state is reached by a click on a real control of the board: a widget link, a list row, a button, a menu item, the apps menu, or a drag in Deck;
 - `?as=olivia` is Olivia's half (dashboard, inbox, the thread, the link to #58412, the Deck card from the mail, Deck), `?as=tom` Tom's (OpenProject's work packages, #58412 with its Nextcloud group, Deck, #58412 again with the move in it).
+
+A label at the bottom right says *Not built yet* (*Nog niet gebouwd* with `&lang=nl`) on every state that shows the link between Mail, Deck and OpenProject. The film records with `&film=1`, which leaves the label off. OpenProject's own Nextcloud file storage is not set up between the two containers yet: it needs one address for Nextcloud that both the browser and the OpenProject container reach, and a demo on `localhost` ports does not have one.
 
 The boards are copied at one design-system commit (`image/stage/ds/REF`) by `stage-boards.sh`; run it again with a newer design-system checkout to move the stage. `window.stage.state` names the state on screen and `window.stage.ready()` says when every frame is filled; each state's frame is `iframe[data-state="<name>"]`.
 
