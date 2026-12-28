@@ -1,8 +1,8 @@
 # Northwind journeys
 
-Two people, two halves of one story: a customer mail becomes work in OpenProject and Deck. Follow both and you show the demo of the Nextcloud and OpenProject film without help. Start the demo first, as in [the Northwind use cases](../northwind.md): `./demo up northwind`, then open <http://localhost:8800>. Every account's password is `Northwind-demo-2026!`.
+Two people, two halves of one story: a customer mail becomes work in OpenProject and Deck. Follow both and you show the demo of the Nextcloud and OpenProject film without help. Start the demo first, as in [the Northwind use cases](../northwind.md): `./demo up northwind`, then open <http://localhost:8800>. Every account's password is `Northwind-demo-2026!`. OpenProject has its own sign-in: use the same name and password there, because signing in to Nextcloud does not sign you in to OpenProject.
 
-*Nederlands: twee mensen, twee helften van één verhaal: een mail van een klant wordt werk in OpenProject en Deck. Start eerst de demo met `./demo up northwind` en open <http://localhost:8800>. Het wachtwoord is voor elk account `Northwind-demo-2026!`.*
+*Nederlands: twee mensen, twee helften van één verhaal: een mail van een klant wordt werk in OpenProject en Deck. Start eerst de demo met `./demo up northwind` en open <http://localhost:8800>. Het wachtwoord is voor elk account `Northwind-demo-2026!`. OpenProject heeft een eigen inlog: gebruik daar dezelfde naam en hetzelfde wachtwoord, want inloggen op Nextcloud logt je niet in op OpenProject.*
 
 The stage shows the screens that link Mail, Deck and OpenProject, which today's software does not have yet. Every state on the stage is reached by a click on a real control. Its OpenProject screens are drawn, not a running OpenProject.
 
