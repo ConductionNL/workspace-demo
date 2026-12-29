@@ -70,6 +70,11 @@ if [ ! -f data/.first-start-done ]; then
         occ config:app:set portaliq jwt_signing_secret --sensitive \
             --value="$(php -r 'echo bin2hex(random_bytes(24));')" > /dev/null
     fi
+    # Keepiq's certificate authority is left out of the snapshot (its keys are
+    # encrypted with the instance secret); its repair step makes a new one.
+    if occ config:app:get keepiq installed_version > /dev/null 2>&1; then
+        occ maintenance:repair > /dev/null || echo "Keepiq's certificate authority was not created" >&2
+    fi
     # The demo's own first start, when it has one (demos/<demo>/image/first-start.php).
     if [ -f /opt/demo/first-start.php ]; then
         setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo/first-start.php \
