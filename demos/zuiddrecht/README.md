@@ -92,6 +92,7 @@ The Conduction apps are the ones the `zuiddrecht-prod` tenant enables, at the sa
 - **Not here:** the `registration` app. The tenant file still enables it, but self-registration is off for Zuiddrecht: staff and demo accounts come from the Keycloak realm.
 - **OpenCatalogi:** built from commit 146ace6f, the fix for the value-list refresh (opencatalogi#4110), instead of the tenant's 2.2.0-dev.20261222082348, which cannot refresh the value lists. It goes back to the tenant's version once the tenant's pin carries the fix.
 - **Language:** the hosted tenant starts in Dutch (the fleet's `default_language` is `nl`); the local demo starts in English. Set `DEMO_LANGUAGE=nl` for the hosted default.
+- **Start page widgets:** the local start page shows the weather for Zuiddrecht; on the hosted tenant the weather widget says it is not set up yet. The local Calendar today and My work packages widgets are filled from Calendar and OpenProject, which the hosted tenant does not have, so there they stay empty or are left out. The top bar shows Mail and Calendar locally only.
 - **How the example set arrives:** the tenant installs it from its system config (`openregister.example_sets`, daily, with hardening, adopting pieter, marieke and sanne); the local seed installs the same set once with `occ openregister:example-set:install zuiddrecht --daily` and puts the snapshot in the image.
 
 ### Keeping the pins level with the tenant
