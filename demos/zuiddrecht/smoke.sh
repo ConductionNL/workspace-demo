@@ -30,7 +30,12 @@ id=$(get "pieter:$pw" -X POST "$ocs/file" -d mimeType=application/vnd.oasis.open
 [ -n "$id" ] || fail "pieter creates a document"; ok "pieter creates a document ($id)"
 link=$(get "pieter:$pw" -X POST "$ocs/document?format=json" -d "fileId=$id" | grep -o '"url":"[^"]*' | cut -d'"' -f4 | sed 's#\\/#/#g')
 [ -n "$link" ] || fail "editor link"
-page=$(get "" "$link")
+page=$(get "" "$link") || {
+    # Say why the editor page was refused, so a failing run explains itself.
+    curl -s -o /dev/null -w 'editor page answered HTTP %{http_code}\n' "$link" >&2 || true
+    dc exec -T nextcloud tail -n 3 /var/www/html/data/nextcloud.log 2>&1 | cut -c1-700 >&2 || true
+    fail "the editor page opens"
+}
 echo "$page" | grep -q "${co#http://}" && echo "$page" | grep -qi token \
     || fail "the document opens in Collabora"; ok "the document opens in Collabora"
 get "pieter:$pw" -X DELETE "$base/remote.php/dav/files/pieter/$doc" >/dev/null || true
