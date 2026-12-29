@@ -9,7 +9,7 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Zuiddrecht-demo-2026!'
 
-enabled thematiq launchpad integration_openproject openregister opencatalogi dossiq pipelinq calendar mail user_oidc
+enabled thematiq launchpad integration_openproject openregister opencatalogi dossiq pipelinq portaliq calendar mail user_oidc
 occ config:app:get thematiq token_set | grep -qx zuiddrecht || fail "token set zuiddrecht"; ok "token set zuiddrecht"
 occ config:app:get thematiq menu.pinned | grep -qx '\["mail","calendar","dossiq","pipelinq"\]' || fail "pinned apps"; ok "pinned apps"
 launchpad_start
@@ -30,6 +30,7 @@ for path in dossiq/case pipelinq/lead brp/ingeschreven-persoon kvk/maatschappeli
     ok "$path: $n"
 done
 occ openregister:example-set:list | grep -q '^zuiddrecht (installed)' || fail "example set zuiddrecht installed"; ok "example set zuiddrecht installed"
+get "" "$base/index.php/apps/portaliq/site?portal=zuiddrecht" >/dev/null || fail "zuiddrecht.nl answers"; ok "zuiddrecht.nl answers"
 get "pieter:$pw" "$api/brp/ingeschreven-persoon?burgerservicenummer=999994001" | grep -q '"geslachtsnaam":"Vries"' || fail "BRP 999994001"; ok "BRP 999994001"
 get "pieter:$pw" "$api/kvk/maatschappelijke-activiteit?kvkNummer=00001001" | grep -q 'Slagerij Van der Berg' || fail "KVK 00001001"; ok "KVK 00001001"
 

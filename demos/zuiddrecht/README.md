@@ -17,6 +17,7 @@ Open <http://localhost:8080> and log in as `pieter` with password `Zuiddrecht-de
 - **[OpenCatalogi](https://github.com/ConductionNL/opencatalogi)**, where the municipality publishes Woo decisions.
 - **[dossiq](https://github.com/ConductionNL/dossiq)**, case handling: permits, complaints, reports and grants.
 - **[pipelinq](https://github.com/ConductionNL/pipelinq)**, customer contact: clients, contact persons and leads.
+- **[PortalIQ](https://github.com/ConductionNL/portaliq)**, the site `zuiddrecht`: the public site zuiddrecht.nl and the resident portal Mijn Zuiddrecht, as on the hosted tenant. Open it at <http://localhost:8080/index.php/apps/portaliq/site?portal=zuiddrecht>. Locally it claims no host name, so it is opened by its slug.
 - **Calendar** and **Mail**, Nextcloud's own apps. Mail is the [Nextcloud Mail](https://apps.nextcloud.com/apps/mail) app, version 5.13.4. The demo has no mail server, so there are no mailboxes: a user adds their own account. Mail, Calendar, dossiq and pipelinq are pinned in the top bar for everyone.
 - **[OpenProject](https://www.openproject.org/) 17.9**, for projects and work packages, linked to Nextcloud with the [OpenProject Integration](https://apps.nextcloud.com/apps/integration_openproject) app. The work packages on the dashboards come from it.
 - **[Keycloak](https://www.keycloak.org/)**, where the demo users live. Nextcloud logs in through it with OpenID Connect.
