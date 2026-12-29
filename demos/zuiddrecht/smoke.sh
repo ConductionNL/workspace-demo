@@ -31,6 +31,8 @@ for path in dossiq/case pipelinq/lead brp/ingeschreven-persoon kvk/maatschappeli
 done
 occ openregister:example-set:list | grep -q '^zuiddrecht (installed)' || fail "example set zuiddrecht installed"; ok "example set zuiddrecht installed"
 get "" "$base/index.php/apps/portaliq/site?portal=zuiddrecht" >/dev/null || fail "zuiddrecht.nl answers"; ok "zuiddrecht.nl answers"
+get "" "$base/index.php/apps/portaliq/api/content/site?portal=zuiddrecht" | grep -q '"registerUrl":""' \
+    || fail "Mijn Zuiddrecht offers no Account aanmaken"; ok "Mijn Zuiddrecht offers no Account aanmaken"
 get "pieter:$pw" "$api/brp/ingeschreven-persoon?burgerservicenummer=999994001" | grep -q '"geslachtsnaam":"Vries"' || fail "BRP 999994001"; ok "BRP 999994001"
 get "pieter:$pw" "$api/kvk/maatschappelijke-activiteit?kvkNummer=00001001" | grep -q 'Slagerij Van der Berg' || fail "KVK 00001001"; ok "KVK 00001001"
 

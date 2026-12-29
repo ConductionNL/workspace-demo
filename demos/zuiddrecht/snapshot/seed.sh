@@ -91,8 +91,10 @@ setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
 occ launchpad:demo:load --retire-showcases
 
 # The site after the example set, so its pages find the set's cases and
-# contacts. No host is claimed: locally the site is opened by its slug, as on
-# the conduction setup (see the README).
+# contacts. No host is claimed: locally the site is opened by its slug on
+# 127.0.0.1, so it has its own origin next to the workplace on localhost, as on
+# the conduction setup (see the README). The registration app stays off, so
+# Mijn Zuiddrecht offers no "Account aanmaken".
 occ config:app:set portaliq demo_portal --value=no
 occ portaliq:example-site:install zuiddrecht
 
