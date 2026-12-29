@@ -27,6 +27,14 @@ occ app:enable dossiq
 # A demo shows no donation request: dossiq's support note stays off for everyone.
 occ config:app:set dossiq show_support_note --value=false
 occ app:enable pipelinq
+# The other Conduction apps the hosted tenant enables, so the apps menu and the
+# example set match cloud.zuiddrecht.nl: documents, the software catalogue,
+# bookkeeping, the portal, decision-making, the app builder, the secrets
+# vault, the AI agents and the app versions page. Enabled before the example
+# set, which fills every enabled app.
+for app in filinq stackiq shillinq portaliq decidiq buildiq keepiq hermiq versioniq; do
+    occ app:enable "$app"
+done
 occ app:enable calendar
 occ app:enable mail
 occ app:disable firstrunwizard

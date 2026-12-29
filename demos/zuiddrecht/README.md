@@ -17,6 +17,7 @@ Open <http://localhost:8080> and log in as `pieter` with password `Zuiddrecht-de
 - **[OpenCatalogi](https://github.com/ConductionNL/opencatalogi)**, where the municipality publishes Woo decisions.
 - **[dossiq](https://github.com/ConductionNL/dossiq)**, case handling: permits, complaints, reports and grants.
 - **[pipelinq](https://github.com/ConductionNL/pipelinq)**, customer contact: clients, contact persons and leads.
+- **The other Conduction apps of the hosted tenant**, at the tenant's versions: [filinq](https://github.com/ConductionNL/filinq) (documents and signing), [stackiq](https://github.com/ConductionNL/stackiq) (the software catalogue), [shillinq](https://github.com/ConductionNL/shillinq) (bookkeeping), [portaliq](https://github.com/ConductionNL/portaliq) (the resident portal), [decidiq](https://github.com/ConductionNL/decidiq) (meetings and decisions), [buildiq](https://github.com/ConductionNL/buildiq) (the app builder), [keepiq](https://github.com/ConductionNL/keepiq) (the secrets vault), [hermiq](https://github.com/ConductionNL/hermiq) (AI agents) and [versioniq](https://github.com/ConductionNL/versioniq) (app versions, for the administrator).
 - **Calendar** and **Mail**, Nextcloud's own apps. Mail is the [Nextcloud Mail](https://apps.nextcloud.com/apps/mail) app, version 5.13.4. The demo has no mail server, so there are no mailboxes: a user adds their own account. Mail, Calendar, dossiq and pipelinq are pinned in the top bar for everyone.
 - **[OpenProject](https://www.openproject.org/) 17.9**, for projects and work packages, linked to Nextcloud with the [OpenProject Integration](https://apps.nextcloud.com/apps/integration_openproject) app. The work packages on the dashboards come from it.
 - **[Keycloak](https://www.keycloak.org/)**, where the demo users live. Nextcloud logs in through it with OpenID Connect.
@@ -82,6 +83,19 @@ Copy `demos/zuiddrecht/.env.example` to `demos/zuiddrecht/.env`. The settings ap
 ## The hosted tenant
 
 The same demo runs publicly on the `zuiddrecht-prod` tenant, without Keycloak, OpenProject, Calendar, Mail or a mail server. The platform installs the apps and writes the tenant's system config; one line of that config makes OpenRegister install the house style, the users, the start pages and the example data. No shell and no `occ` are needed. [tenant/README.md](tenant/README.md) gives the config and says where each step of the former `setup.sh` went.
+
+## Local and hosted
+
+The Conduction apps are the ones the `zuiddrecht-prod` tenant enables, at the same release packages: `demos/zuiddrecht/apps.env` pins each to the version in `tenant.apps.versions` of the tenant file (`nextcloud-platform/values/tenants/tenant-zuiddrecht-prod.yaml` in ConductionNL/nextcloud-base). What differs:
+
+- **Local only:** Keycloak, OpenProject with its integration app, Calendar, Mail with the demo mail server, and Euro-Office. The hosted tenant has none of them.
+- **Not here:** the `registration` app. The tenant file still enables it, but self-registration is off for Zuiddrecht: staff and demo accounts come from the Keycloak realm.
+- **Language:** the hosted tenant starts in Dutch (the fleet's `default_language` is `nl`); the local demo starts in English. Set `DEMO_LANGUAGE=nl` for the hosted default.
+- **How the example set arrives:** the tenant installs it from its system config (`openregister.example_sets`, daily, with hardening, adopting pieter, marieke and sanne); the local seed installs the same set once with `occ openregister:example-set:install zuiddrecht --daily` and puts the snapshot in the image.
+
+### Keeping the pins level with the tenant
+
+When the tenant file moves a version, change the matching `<APP>_VERSION` line in `demos/zuiddrecht/apps.env` to the same value and run `./demo build zuiddrecht`. A new app in the tenant's `enabled` list gets a `<APP>_VERSION` line, a place in `APPS`, an `occ app:enable` in `snapshot/seed.sh` and a name in the `enabled` line of `smoke.sh`. An app the tenant drops loses all four.
 
 ## Measured against the boards
 

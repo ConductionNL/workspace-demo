@@ -9,7 +9,9 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='Zuiddrecht-demo-2026!'
 
-enabled thematiq launchpad integration_openproject openregister opencatalogi dossiq pipelinq calendar mail user_oidc
+enabled thematiq launchpad integration_openproject openregister opencatalogi dossiq pipelinq calendar mail user_oidc filinq stackiq shillinq portaliq decidiq buildiq keepiq hermiq versioniq
+# Self-registration is off, as on the hosted tenant.
+if occ app:list --output=json | grep -q '"registration":'; then fail "registration app is not installed"; fi; ok "registration app is not installed"
 occ config:app:get thematiq token_set | grep -qx zuiddrecht || fail "token set zuiddrecht"; ok "token set zuiddrecht"
 occ config:app:get thematiq menu.pinned | grep -qx '\["mail","calendar","dossiq","pipelinq"\]' || fail "pinned apps"; ok "pinned apps"
 launchpad_start
