@@ -17,6 +17,11 @@ get "" "$base/login" | grep -qi zuiddrecht || fail "login page"; ok "login page"
 get "pieter:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "pieter logs in"; ok "pieter logs in"
 get "pieter:$pw" "$base/index.php/apps/mail/" >/dev/null || fail "Mail opens"; ok "Mail opens"
 
+enabled richdocuments
+occ config:app:get richdocuments wopi_url | grep -qx 'http://collabora:9980' || fail "richdocuments points at Collabora"; ok "richdocuments points at Collabora"
+co=$(published collabora 9980)
+get "" "$co/hosting/discovery" | grep -q 'urlsrc' || fail "Collabora discovery"; ok "Collabora discovery"
+
 occ user_oidc:provider | grep -q Keycloak || fail "Keycloak is the OpenID Connect provider"; ok "Keycloak is the OpenID Connect provider"
 kc=$(published keycloak 8080)
 get "" "$kc/realms/zuiddrecht/.well-known/openid-configuration" | grep -q '"issuer"' || fail "Keycloak realm zuiddrecht"; ok "Keycloak realm zuiddrecht"

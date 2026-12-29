@@ -6,7 +6,7 @@ A workplace of the municipality of Zuiddrecht, which does not exist. Staff, grou
 ./demo up zuiddrecht
 ```
 
-Open <http://localhost:8080> and log in as `pieter` with password `Zuiddrecht-demo-2026!`. OpenProject is on <http://localhost:8081>, Keycloak on <http://localhost:8082>.
+Open <http://localhost:8080> and log in as `pieter` with password `Zuiddrecht-demo-2026!`. OpenProject is on <http://localhost:8081>, Keycloak on <http://localhost:8082>, Collabora on <http://localhost:9980>.
 
 ## What is in it
 
@@ -19,6 +19,7 @@ Open <http://localhost:8080> and log in as `pieter` with password `Zuiddrecht-de
 - **[pipelinq](https://github.com/ConductionNL/pipelinq)**, customer contact: clients, contact persons and leads.
 - **Calendar** and **Mail**, Nextcloud's own apps. Mail is the [Nextcloud Mail](https://apps.nextcloud.com/apps/mail) app, version 5.13.4. The demo has no mail server, so there are no mailboxes: a user adds their own account. Mail, Calendar, dossiq and pipelinq are pinned in the top bar for everyone.
 - **[OpenProject](https://www.openproject.org/) 17.9**, for projects and work packages, linked to Nextcloud with the [OpenProject Integration](https://apps.nextcloud.com/apps/integration_openproject) app. The work packages on the dashboards come from it.
+- **[Collabora Online](https://www.collaboraonline.com/)** (CODE 26.04), the office suite of the hosted platform. Open a .docx or .odt in Files and it opens in the browser, through Nextcloud's [Nextcloud Office](https://apps.nextcloud.com/apps/richdocuments) app.
 - **[Keycloak](https://www.keycloak.org/)**, where the demo users live. Nextcloud logs in through it with OpenID Connect.
 
 ## Log in

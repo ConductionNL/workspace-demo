@@ -2,9 +2,9 @@
 // SPDX-FileCopyrightText: 2026 Conduction B.V.
 // SPDX-License-Identifier: EUPL-1.2
 //
-// First start of a container: points Nextcloud and OpenProject at each
-// other's address when it differs from the snapshot's, moves the work package
-// dates to today, and gives the OpenProject accounts the passwords from the
+// First start of a container: points richdocuments at Collabora, points
+// Nextcloud and OpenProject at each other's address when it differs from the
+// snapshot's, moves the work package dates to today, and gives the OpenProject accounts the passwords from the
 // environment. Every step compares with the database, so running it twice
 // changes nothing the second time.
 
@@ -14,6 +14,23 @@ $nextcloudUrl = rtrim((string)getenv('NEXTCLOUD_URL'), '/');
 $openprojectUrl = rtrim((string)getenv('OPENPROJECT_URL'), '/');
 $config = \OCP\Server::get(\OCP\IConfig::class);
 $nc = \OCP\Server::get(\OCP\IDBConnection::class);
+
+// Collabora: the browser loads the editor from COLLABORA_URL, Nextcloud asks
+// COLLABORA_INTERNAL_URL for its discovery, and Collabora calls Nextcloud back
+// on COLLABORA_CALLBACK_URL. Only this demo's Nextcloud may call it (WOPI allowlist).
+$collabora = [
+	'wopi_url' => rtrim((string)getenv('COLLABORA_INTERNAL_URL'), '/'),
+	'public_wopi_url' => rtrim((string)getenv('COLLABORA_URL'), '/'),
+	'wopi_callback_url' => rtrim((string)getenv('COLLABORA_CALLBACK_URL'), '/'),
+];
+if ($collabora['wopi_url'] !== '') {
+	foreach ($collabora as $key => $value) {
+		if ($value !== '' && $config->getAppValue('richdocuments', $key) !== $value) {
+			$config->setAppValue('richdocuments', $key, $value);
+		}
+	}
+	echo "Collabora is at {$collabora['public_wopi_url']}.\n";
+}
 
 $op = new PDO(
 	'pgsql:host=' . $config->getSystemValueString('dbhost', 'db') . ';dbname=openproject',
