@@ -27,6 +27,10 @@ occ app:enable dossiq
 # A demo shows no donation request: dossiq's support note stays off for everyone.
 occ config:app:set dossiq show_support_note --value=false
 occ app:enable pipelinq
+# The public site zuiddrecht.nl and Mijn Zuiddrecht are one portaliq site.
+# Enabled before the example set, so portaliq's part of the set is installed
+# with it.
+occ app:enable portaliq
 occ app:enable calendar
 occ app:enable mail
 occ app:disable firstrunwizard
@@ -85,6 +89,12 @@ setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
 # After the example set, so the boards see its users and groups; pieter is
 # the set's account and keeps it.
 occ launchpad:demo:load --retire-showcases
+
+# The site after the example set, so its pages find the set's cases and
+# contacts. No host is claimed: locally the site is opened by its slug, as on
+# the conduction setup (see the README).
+occ config:app:set portaliq demo_portal --value=no
+occ portaliq:example-site:install zuiddrecht
 
 # Every account reads the demo in its language (English; DEMO_LANGUAGE switches it
 # at the first start). An account without one would follow the visitor's browser,
