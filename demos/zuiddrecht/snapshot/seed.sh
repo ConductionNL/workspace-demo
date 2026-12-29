@@ -86,7 +86,9 @@ if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then
 fi
 # One cron run carries each case's handling teams to the read rules, so the
 # college and the team leads can open the cases they sign off or decide.
-setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
+# With all fifteen tenant apps enabled, this first run fetches more than
+# PHP's 512 MB default holds, so this one process runs without the limit.
+setpriv --reuid=www-data --regid=www-data --init-groups php -d memory_limit=-1 cron.php
 
 # Demo users, groups and the boards of identity.conduction.nl/screens, in
 # every language the seed ships: each user reads them in their own language.
