@@ -21,6 +21,19 @@ enabled richdocuments
 occ config:app:get richdocuments wopi_url | grep -qx 'http://collabora:9980' || fail "richdocuments points at Collabora"; ok "richdocuments points at Collabora"
 co=$(published collabora 9980)
 get "" "$co/hosting/discovery" | grep -q 'urlsrc' || fail "Collabora discovery"; ok "Collabora discovery"
+# pieter opens a new .odt: Nextcloud makes the document, hands out an editor
+# link, and the editor page carries Collabora's editor address and a WOPI token.
+ocs=$base/ocs/v2.php/apps/richdocuments/api/v1
+doc=smoke-$(date +%s).odt
+id=$(get "pieter:$pw" -X POST "$ocs/file" -d mimeType=application/vnd.oasis.opendocument.text -d "fileName=$doc" \
+    | grep -o '"id":[0-9]*' | head -n 1 | cut -d: -f2)
+[ -n "$id" ] || fail "pieter creates a document"; ok "pieter creates a document ($id)"
+link=$(get "pieter:$pw" -X POST "$ocs/document?format=json" -d "fileId=$id" | grep -o '"url":"[^"]*' | cut -d'"' -f4 | sed 's#\\/#/#g')
+[ -n "$link" ] || fail "editor link"
+page=$(get "" "$link")
+echo "$page" | grep -q "${co#http://}" && echo "$page" | grep -qi token \
+    || fail "the document opens in Collabora"; ok "the document opens in Collabora"
+get "pieter:$pw" -X DELETE "$base/remote.php/dav/files/pieter/$doc" >/dev/null || true
 
 occ user_oidc:provider | grep -q Keycloak || fail "Keycloak is the OpenID Connect provider"; ok "Keycloak is the OpenID Connect provider"
 kc=$(published keycloak 8080)
