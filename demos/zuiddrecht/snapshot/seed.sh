@@ -90,6 +90,11 @@ fi
 # PHP's 512 MB default holds, so this one process runs without the limit.
 setpriv --reuid=www-data --regid=www-data --init-groups php -d memory_limit=-1 cron.php
 
+# The example set carries its own pinned apps (dossiq and pipelinq) and writes them
+# over the value set above. This tenant pins Mail and Calendar first, so set it again
+# now that the set is in; the smoke test checks this value.
+occ config:app:set thematiq menu.pinned --value='["mail","calendar","dossiq","pipelinq"]'
+
 # Demo users, groups and the boards of identity.conduction.nl/screens, in
 # every language the seed ships: each user reads them in their own language.
 # After the example set, so the boards see its users and groups; pieter is
