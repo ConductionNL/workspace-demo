@@ -114,14 +114,11 @@ occ files:scan --all > /dev/null
 # starts (base/workday.php).
 setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json
 
-# The start page. Board vng/LpToday is not yet a launchpad seed; until it is,
-# everyone starts on launchpad's own Mijn werkdag template.
+# The start page of board vng/LpToday: launchpad's vng-boards seed (pinned in
+# apps.env), on the accounts made above. Mijn werkdag stays installed as the
+# fallback template for anyone the seed does not name.
 occ launchpad:template:install mijn-werkdag --default
-if [ -f custom_apps/launchpad/data/demo-seed/vng-boards.json ]; then
-    occ launchpad:demo:load --seed vng-boards
-else
-    echo "This launchpad ships no vng-boards seed; the Mijn werkdag template is the start page."
-fi
+occ launchpad:demo:load --seed vng-boards
 
 # A demo shows no donation request: the first-open support note counts as seen
 # for every account in the Conduction apps it carries.

@@ -26,7 +26,9 @@ Open http://localhost:8830 and sign in with an account below. `./demo reset vng`
 - **Calendar.** Today's clusteroverleg fysiek domein at 11.00, the webinar preparation and the Model APV meeting, moved to the day the demo starts.
 - **Mail.** Two messages in Sanne's inbox: Noor van Dijk of Berkelrode sends her supplement to case Z-2026-04817, and Daan sends the agenda of the clusteroverleg.
 
-Not yet in the demo: the Launchpad start page of board vng/LpToday (until launchpad ships a `vng-boards` seed, everyone starts on the Mijn werkdag template) and the questions of municipalities as Dossiq cases (until dossiq ships a `vng` example set).
+- **Start page.** Launchpad's `vng-boards` seed draws board vng/LpToday; launchpad is pinned to the first commit that ships it.
+
+Not yet in the demo: the questions of municipalities as Dossiq cases (until dossiq ships a `vng` example set).
 
 ## Accounts
 
