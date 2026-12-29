@@ -33,7 +33,9 @@ link=$(get "pieter:$pw" -X POST "$ocs/document?format=json" -d "fileId=$id" | gr
 page=$(get "" "$link") || {
     # Say why the editor page was refused, so a failing run explains itself.
     curl -s -o /dev/null -w 'editor page answered HTTP %{http_code}\n' "$link" >&2 || true
-    dc exec -T nextcloud tail -n 3 /var/www/html/data/nextcloud.log 2>&1 | cut -c1-700 >&2 || true
+    curl -s -D - -o /dev/null "$link" 2>&1 | head -n 12 >&2 || true
+    dc exec -T nextcloud sh -c 'f=$(php occ config:system:get logfile 2>/dev/null); [ -n "$f" ] || f=$(php occ config:system:get datadirectory)/nextcloud.log; tail -n 5 "$f"' 2>&1 | cut -c1-900 >&2 || true
+    occ config:list richdocuments 2>&1 | cut -c1-700 >&2 || true
     fail "the editor page opens"
 }
 echo "$page" | grep -q "${co#http://}" && echo "$page" | grep -qi token \
