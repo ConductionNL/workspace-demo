@@ -15,12 +15,12 @@ $openprojectUrl = rtrim((string)getenv('OPENPROJECT_URL'), '/');
 $config = \OCP\Server::get(\OCP\IConfig::class);
 $nc = \OCP\Server::get(\OCP\IDBConnection::class);
 
-// Collabora: the browser loads the editor from COLLABORA_URL, Nextcloud asks
-// COLLABORA_INTERNAL_URL for its discovery, and Collabora calls Nextcloud back
-// on COLLABORA_CALLBACK_URL. Only this demo's Nextcloud may call it (WOPI allowlist).
+// Collabora: Nextcloud reads its discovery on COLLABORA_INTERNAL_URL, and
+// Collabora calls Nextcloud back on COLLABORA_CALLBACK_URL. The address the
+// browser loads the editor from comes from that discovery (Collabora's
+// server_name in compose.yaml), as richdocuments expects.
 $collabora = [
 	'wopi_url' => rtrim((string)getenv('COLLABORA_INTERNAL_URL'), '/'),
-	'public_wopi_url' => rtrim((string)getenv('COLLABORA_URL'), '/'),
 	'wopi_callback_url' => rtrim((string)getenv('COLLABORA_CALLBACK_URL'), '/'),
 ];
 if ($collabora['wopi_url'] !== '') {
@@ -29,7 +29,7 @@ if ($collabora['wopi_url'] !== '') {
 			$config->setAppValue('richdocuments', $key, $value);
 		}
 	}
-	echo "Collabora is at {$collabora['public_wopi_url']}.\n";
+	echo "Collabora is at {$collabora['wopi_url']}.\n";
 }
 
 $op = new PDO(

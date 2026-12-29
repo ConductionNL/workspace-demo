@@ -42,10 +42,10 @@ services:
       DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
       OIDC_DISCOVERY_URI: http://keycloak:8080/realms/zuiddrecht/.well-known/openid-configuration
       OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-zuiddrecht-nextcloud-secret}
-      # Collabora Online, as on the hosted platform. The browser loads the
-      # editor from COLLABORA_URL; Nextcloud and Collabora reach each other
-      # on this demo's own network (image/first-start.php sets richdocuments).
-      COLLABORA_URL: ${COLLABORA_URL:-http://localhost:${COLLABORA_PORT:-9980}}
+      # Collabora Online, as on the hosted platform. Nextcloud and Collabora
+      # reach each other on this demo's own network; image/first-start.php
+      # points richdocuments at it. The browser address is the collabora
+      # service's server_name.
       COLLABORA_INTERNAL_URL: http://collabora:9980
       COLLABORA_CALLBACK_URL: http://nextcloud
 
