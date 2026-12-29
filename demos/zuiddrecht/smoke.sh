@@ -21,6 +21,11 @@ enabled richdocuments
 occ config:app:get richdocuments wopi_url | grep -qx 'http://collabora:9980' || fail "richdocuments points at Collabora"; ok "richdocuments points at Collabora"
 co=$(published collabora 9980)
 get "" "$co/hosting/discovery" | grep -q 'urlsrc' || fail "Collabora discovery"; ok "Collabora discovery"
+# Nextcloud keeps Collabora's discovery in its cache; fetch it again from
+# inside the network (the first fetch can have happened before Collabora was
+# up) and say what Nextcloud itself gets back, so a failure explains itself.
+dc exec -T nextcloud sh -c 'curl -s -m 10 -o /dev/null -w "discovery from Nextcloud: HTTP %{http_code}, %{size_download} bytes\n" http://collabora:9980/hosting/discovery' >&2 || echo "discovery from Nextcloud: not reachable" >&2
+occ richdocuments:activate-config 2>&1 | cut -c1-300 >&2 || echo "activate-config failed" >&2
 # pieter opens a new .odt: Nextcloud makes the document, hands out an editor
 # link, and the editor page carries Collabora's editor address and a WOPI token.
 ocs=$base/ocs/v2.php/apps/richdocuments/api/v1
