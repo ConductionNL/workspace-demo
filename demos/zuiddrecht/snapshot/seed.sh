@@ -73,6 +73,15 @@ occ dossiq:package:install besluitvorming
 # every Woo publication of the set is refused ('DiWoo metadata is incomplete').
 # Needs outbound HTTPS to repository.officiele-overheidspublicaties.nl.
 occ opencatalogi:value-lists:refresh
+# The site before the example set: portaliq's part of the set changes the
+# portal `zuiddrecht` (sign-in, business audience, menu), and the set's check
+# refuses the whole set when that portal does not exist yet. No host is
+# claimed: locally the site is opened by its slug on 127.0.0.1, so it has its
+# own origin next to the workplace on localhost, as on the conduction setup
+# (see the README). The registration app stays off, so Mijn Zuiddrecht offers
+# no "Account aanmaken".
+occ config:app:set portaliq demo_portal --value=no
+occ portaliq:example-site:install zuiddrecht
 occ openregister:example-set:install zuiddrecht --check
 status=0
 setpriv --reuid=www-data --regid=www-data --init-groups env OC_PASS="$password" \
@@ -89,14 +98,6 @@ setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
 # After the example set, so the boards see its users and groups; pieter is
 # the set's account and keeps it.
 occ launchpad:demo:load --retire-showcases
-
-# The site after the example set, so its pages find the set's cases and
-# contacts. No host is claimed: locally the site is opened by its slug on
-# 127.0.0.1, so it has its own origin next to the workplace on localhost, as on
-# the conduction setup (see the README). The registration app stays off, so
-# Mijn Zuiddrecht offers no "Account aanmaken".
-occ config:app:set portaliq demo_portal --value=no
-occ portaliq:example-site:install zuiddrecht
 
 # Every account reads the demo in its language (English; DEMO_LANGUAGE switches it
 # at the first start). An account without one would follow the visitor's browser,
