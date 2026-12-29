@@ -4,7 +4,7 @@
 #
 # Prepares a freshly reset Zuiddrecht demo for the movie: the support note
 # off, the apps menu tour marked seen for the three actors, a check that Lars
-# reads the College-besluit case type, and Euro-Office warmed up. The case
+# reads the College-besluit case type, and Collabora warmed up. The case
 # itself is made live in the movie, so there is no case id to print. Prints
 # DEMO_PASSWORD=... when the demo's .env sets another password for the demo
 # users; everything else goes to stderr.
@@ -28,7 +28,7 @@ password=${demo_password:-Zuiddrecht-demo-2026!}
 
 occ() { DEMO=zuiddrecht docker compose exec -T -u www-data nextcloud php occ "$@"; }
 
-# Euro-Office starts cold after a reset; one opening off camera warms it up,
+# Collabora starts cold after a reset; one opening off camera warms it up,
 # alongside the settings below (it is waited for before the movie starts).
 warm_office() {
     # A copy of the KVK movie's letter in the administrator's files, removed after.

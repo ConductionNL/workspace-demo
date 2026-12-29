@@ -17,7 +17,7 @@
     "decide": "dossiq",
     "decision": "dossiq"
   },
-  "reset": ["--with", "office", "--lang", "nl"],
+  "reset": ["--lang", "nl"],
   "url": "http://localhost:8080",
   "language": "nl",
   "languages": ["nl", "en"],

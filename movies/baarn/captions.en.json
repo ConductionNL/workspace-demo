@@ -58,11 +58,11 @@
       "target": "[data-testid=starting-document-type]"
     },
     "open": {
-      "text": "The advice opens in Euro-Office, right in the browser",
+      "text": "The advice opens in Collabora, right in the browser",
       "icon": "document"
     },
     "typed": {
-      "text": "Lars writes his advice; Euro-Office saves it in the case straight away",
+      "text": "Lars writes his advice; Collabora saves it in the case straight away",
       "icon": "write"
     }
   },

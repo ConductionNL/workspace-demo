@@ -4,7 +4,7 @@
 // The Zuiddrecht movie: administrative decision-making, from the alderman's
 // mail to a decision of the college. Lars de Koning (policy adviser, traffic)
 // makes a College-besluit case from Karin Verbeek's mail, writes the
-// collegeadvies in Euro-Office and offers it for initialling; Marleen Postma
+// collegeadvies in Collabora and offers it for initialling; Marleen Postma
 // (team lead) initials it and puts it on the college agenda; Karin Verbeek
 // (alderman) records the college's decision, which closes the case. Three
 // windows, one clip each; the captions are in captions.<lang>.json. Run it
@@ -229,14 +229,20 @@ async function larsMakesAdvice(movie, page, caseUrl) {
   });
 }
 
-// Off camera: waits until Euro-Office shows its toolbar. A cold editor has
-// taken minutes after a reset; one reload when it does not come.
+// Off camera: waits until Collabora shows its toolbar and the page. A cold
+// editor has taken minutes after a reset; one reload when it does not come.
 async function waitForEditor(movie, page) {
   for (let round = 0; round < 2; round++) {
     for (let i = 0; i < 180; i++) {
       await movie.pause(page, 1000);
-      const editor = page.frames().find((f) => f.name() === 'frameEditor');
-      const ready = editor && await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full') && ![...document.querySelectorAll('.asc-loadmask, .asc-loadmask-body, #loadmask, .loadmask')].some((el) => el.offsetParent !== null) && ![...document.querySelectorAll('div, span')].some((el) => el.offsetParent !== null && el.children.length === 0 && /(wordt geladen|Loading document|Document laden)/i.test(el.textContent || ''))).catch(() => false);
+      const editor = page.frames().find((f) => f.name() === 'collaboraframe' || /\/browser\/[^/]+\/cool\.html/.test(f.url()));
+      const ready = editor && await editor.evaluate(() => {
+        const shown = (el) => !!el && el.offsetParent !== null;
+        const toolbar = document.querySelector('#toolbar-up, #main-menu, .notebookbar-scroll-wrapper');
+        const page = document.querySelector('#document-container canvas, #document-container .leaflet-layer');
+        const busy = document.querySelector('#busy-overlay, .jsdialog-overlay, .cool-annotation-busy');
+        return shown(toolbar) && !!page && !shown(busy);
+      }).catch(() => false);
       if (ready) {
         await movie.pause(page, 800);
         await movie.hideEditorTips(editor);
