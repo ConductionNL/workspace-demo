@@ -1,10 +1,11 @@
 # compdiff specs: the OpenProject boards against Northwind's OpenProject (port 8804, the
 # service openproject), in the token set the demo wears. Accounts in northwind.env.
+# The demo wears thematiq's conduction-new; design-system draws that look as --ds conduction.
 # The boards are the OpenProject twin of design-system (screens-src/zuiddrecht/Op*).
-OpSignIn	/login	--service	openproject	--ds	conduction-new	--login	none
-OpHeader	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--ds	conduction-new	--login	op	--chrome
-OpHome	/	--service	openproject	--ds	conduction-new	--login	op
-OpWorkPackages	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--ds	conduction-new	--login	op
-OpWorkPackage	/work_packages/58412/activity	--service	openproject	--ds	conduction-new	--login	op
-OpGantt	/projects/northwind-rollout-voorbeeldzaken/gantt	--service	openproject	--ds	conduction-new	--login	op
+OpSignIn	/login	--service	openproject	--ds	conduction	--login	none
+OpHeader	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--ds	conduction	--login	op	--chrome
+OpHome	/	--service	openproject	--ds	conduction	--login	op
+OpWorkPackages	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--ds	conduction	--login	op
+OpWorkPackage	/work_packages/58412/activity	--service	openproject	--ds	conduction	--login	op
+OpGantt	/projects/northwind-rollout-voorbeeldzaken/gantt	--service	openproject	--ds	conduction	--login	op
 # Not measured: OpWorkPackageNextcloud draws the Mail and Deck link, which is not built (the stage shows it).
