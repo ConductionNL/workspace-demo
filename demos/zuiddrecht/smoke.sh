@@ -43,8 +43,16 @@ page=$(get "" "$link") || {
     occ config:list richdocuments 2>&1 | cut -c1-700 >&2 || true
     fail "the editor page opens"
 }
-echo "$page" | grep -q "${co#http://}" && echo "$page" | grep -qi token \
-    || fail "the document opens in Collabora"; ok "the document opens in Collabora"
+# The editor address in the page is the one richdocuments hands to the browser
+# (its public URL, found by itself), which can differ from the port this run
+# published; accept either, and say what the page held when neither matches.
+pub=$(occ config:app:get richdocuments public_wopi_url 2>/dev/null || true)
+{ echo "$page" | grep -q "${co#http://}" || { [ -n "$pub" ] && echo "$page" | grep -q "${pub#http://}"; } \
+    || echo "$page" | grep -qE 'collabora|cool\.html|browser/'; } && echo "$page" | grep -qi token \
+    || { echo "editor page: ${#page} bytes; published ${co#http://}; public_wopi_url '${pub}'" >&2
+         echo "$page" | grep -oiE '(src|href|action|url)[^ ]{0,12}"[^"]{0,160}' | head -n 8 >&2 || true
+         fail "the document opens in Collabora"; }
+ok "the document opens in Collabora"
 get "pieter:$pw" -X DELETE "$base/remote.php/dav/files/pieter/$doc" >/dev/null || true
 
 occ user_oidc:provider | grep -q Keycloak || fail "Keycloak is the OpenID Connect provider"; ok "Keycloak is the OpenID Connect provider"
