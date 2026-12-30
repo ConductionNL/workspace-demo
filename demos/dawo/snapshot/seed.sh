@@ -68,3 +68,47 @@ add_user anouk.degroot "Anouk de Groot" noorderwaard burgerzaken
 occ config:app:set thematiq menu.pinned --value='["launchpad","files","mail","calendar","dossiq"]'
 occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister"]'
 occ config:app:set thematiq menu.topBarTitles --value=true
+
+# The files of board LpWorkspace (Recente bestanden), uploaded over WebDAV on
+# a web server that lives for this step only, so Nextcloud records owners and
+# shares as it would. snapshot/files/<uid>/... is that account's home.
+setpriv --reuid=www-data --regid=www-data --init-groups php -S 127.0.0.1:8099 -t /usr/src/nextcloud >/tmp/php-server.log 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true' EXIT
+tries=0
+until curl -fs http://127.0.0.1:8099/status.php >/dev/null; do
+    tries=$((tries + 1)); [ "$tries" -lt 30 ] || { cat /tmp/php-server.log >&2; exit 1; }; sleep 1
+done
+web=http://127.0.0.1:8099
+# Percent-encodes each segment of a path (spaces, commas).
+urlpath() { php -r 'echo implode("/", array_map("rawurlencode", explode("/", $argv[1])));' "$1"; }
+as() { # uid, curl arguments...
+    uid=$1; shift
+    curl -fsS -u "$uid:$password" "$@"
+}
+dav() { printf '%s/remote.php/dav/files/%s/%s' "$web" "$1" "$(urlpath "$2")"; }
+for home in /snapshot/files/*/; do
+    uid=$(basename "$home")
+    cd "$home"
+    find . -mindepth 1 -type d | sort | while read -r dir; do
+        as "$uid" -X MKCOL "$(dav "$uid" "${dir#./}")" >/dev/null
+    done
+    find . -type f | sort | while read -r file; do
+        as "$uid" -T "$file" "$(dav "$uid" "${file#./}")" >/dev/null
+    done
+done
+cd /usr/src/nextcloud
+share() { # uid, path, shareType (0 user, 1 group), with, permissions
+    as "$1" -H 'OCS-APIRequest: true' --data-urlencode "path=/$2" --data "shareType=$3" \
+        --data-urlencode "shareWith=$4" --data "permissions=$5" \
+        "$web/ocs/v2.php/apps/files_sharing/api/v1/shares" >/dev/null
+}
+# Lotte shares the counter roster with Mohammed; the team folder is the team's.
+share lotte.jansen "Baliebezetting Q1.xlsx" 0 mohammed.elidrissi 19
+share mohammed.elidrissi "Team Burgerzaken" 1 burgerzaken 31
+occ files:scan --all > /dev/null
+
+# The day of board LpWorkspace in the calendars (base/workday.php): the first
+# start moves the events to the day the demo starts and gives every person a
+# Mail account on the shared GreenMail, which loads demos/dawo/mail.
+setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json

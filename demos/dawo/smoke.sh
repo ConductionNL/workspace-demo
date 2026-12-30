@@ -22,3 +22,12 @@ for group in noorderwaard burgerzaken; do
 done
 # Workspace only: no portal app.
 occ app:list --enabled | grep -q 'portaliq' && fail "no portal in the workspace"; ok "no portal in the workspace"
+# The day of board LpWorkspace: Mohammed's unread mail and calendar, his files
+# and the counter roster Lotte shares with him.
+workday "mohammed.elidrissi:$pw"
+get "mohammed.elidrissi:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/mohammed.elidrissi/" \
+    | grep -q 'Baliebezetting%20Q1.xlsx' || fail "roster shared by Lotte"; ok "roster shared by Lotte"
+get "mohammed.elidrissi:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/mohammed.elidrissi/Kennisbank/" \
+    | grep -q 'Werkinstructie%20verhuizing.pdf' || fail "Mohammed's own files"; ok "Mohammed's own files"
+get "fatima.yilmaz:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/fatima.yilmaz/" \
+    | grep -q 'Team%20Burgerzaken' || fail "team folder for the team"; ok "team folder for the team"

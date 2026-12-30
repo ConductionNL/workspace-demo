@@ -40,6 +40,14 @@ Every account has the password `DAWO-demo-2026!`, which is public. Mail addresse
 | `fatima.yilmaz` | Fatima Yilmaz | BRP and moves |
 | `anouk.degroot` | Anouk de Groot | Woo and objections |
 
+## The day it shows
+
+The start page follows Mohammed el Idrissi's day on board LpWorkspace. The first start moves the events to the day the demo starts.
+
+- **Agenda:** Teamoverleg Burgerzaken at 09.30, Afstemming BRP-koppeling with Gemeente Westerbrug at 11.00, Balie loket 3 from 13.00 to 15.00 and an intake for a Woo request at 15.30. Lotte, Pieter and Fatima have their own appointments.
+- **Mail:** four mails in Mohammed's inbox (two unread, from Lotte and from Kees Mulder of Westerbrug) and Anouk's absence notice in Lotte's.
+- **Files:** the draft decision on Woo request Z-2026-0412, the work instruction for a move, the BRP test report, the folder Team Burgerzaken (shared with the team) and the counter roster Baliebezetting Q1.xlsx, shared by Lotte.
+
 ## Not yet in it
 
-The boards also show a start page with today's cases, agenda and mail, seeded cases (Z-2026-0412 and others), recent files and the Documenten app (Euro-Office). Those come in the next part of workspace-demo#436.
+The boards also show the seeded cases in Zaken (Z-2026-0412 and six others, board DqCases), launchpad cards with that content, and the Documenten app (Euro-Office). Those come in the next part of workspace-demo#436.
