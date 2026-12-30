@@ -115,6 +115,12 @@ occ files:scan --all > /dev/null
 occ config:app:set dossiq show_support_note --value=false
 occ dossiq:package:install burgerzaken
 occ dossiq:package:install bezwaar-beroep
+# Dossiq's repair step writes the *_schema keys when the app is enabled, which
+# can run before OpenRegister has imported the case schemas. Running the
+# repair steps once more now that the packages are in finds them; the keys
+# are listed so a run that still lacks one shows which.
+occ maintenance:repair > /tmp/repair.log 2>&1 || { tail -20 /tmp/repair.log >&2; }
+occ config:list dossiq >&2 || true
 if occ dossiq:demo:seed --help | grep -q -- '--file'; then
     occ dossiq:demo:seed --file /snapshot/cases.json
 else
