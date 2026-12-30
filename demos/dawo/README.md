@@ -52,4 +52,4 @@ The start page follows Mohammed el Idrissi's day on board LpWorkspace. The first
 
 ## Not yet in it
 
-The boards also show launchpad cards with this content and the Documenten app (Euro-Office). Those come in the next part of workspace-demo#436.
+The start page itself is launchpad's `dawo-boards` seed (launchpad#5277), loaded once a launchpad that ships it is in the image. The boards also show the Documenten app (Euro-Office). Those come in the next part of workspace-demo#436.

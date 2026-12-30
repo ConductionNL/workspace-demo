@@ -121,6 +121,15 @@ else
     echo "This dossiq has no dossiq:demo:seed --file (dossiq#11005); the DAWO cases are not seeded." >&2
 fi
 
+# The start page of board LpWorkspace: launchpad's dawo-boards seed
+# (launchpad#5277) builds it for team Burgerzaken on the accounts made above.
+# A launchpad without that seed shows its own default start page.
+if [ -f custom_apps/launchpad/data/demo-seed/dawo-boards.json ]; then
+    occ launchpad:demo:load --seed dawo-boards
+else
+    echo "This launchpad ships no dawo-boards seed (launchpad#5277); its default start page is used."
+fi
+
 # The day of board LpWorkspace in the calendars (base/workday.php): the first
 # start moves the events to the day the demo starts and gives every person a
 # Mail account on the shared GreenMail, which loads demos/dawo/mail.
