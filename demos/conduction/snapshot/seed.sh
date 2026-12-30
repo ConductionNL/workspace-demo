@@ -19,13 +19,16 @@ demo_apps="thematiq openregister launchpad pipelinq portaliq stackiq shillinq do
 for app in $demo_apps; do
     occ app:enable "$app"
 done
-# pipelinq imports its register while it is being enabled and stores the
-# register id when that worked. Without the register the example set below
-# refuses every ticket and lead, so stop here and show what the app logged
-# (its repair step catches a failing import and only logs it).
-if [ -z "$(occ config:app:get pipelinq register 2>/dev/null || true)" ]; then
-    echo "pipelinq enabled without its register; the conduction example set needs it." >&2
-    grep -h -i -E 'pipelinq|ImportHandler|SchemaMapper' data/nextcloud.log 2>/dev/null | tail -n 30 | cut -c1-600 >&2 || true
+# pipelinq imports its register and schemas while it is being enabled and
+# stores the register id and one key per schema when that worked. The register
+# row is written before the schemas, so an import that stops part-way leaves the
+# register id behind but no lead schema. Without the schemas the example set
+# below refuses every ticket and lead, so check both here and show what the app
+# logged (its repair step catches a failing import and only logs it).
+if [ -z "$(occ config:app:get pipelinq register 2>/dev/null || true)" ] \
+    || [ -z "$(occ config:app:get pipelinq lead_schema 2>/dev/null || true)" ]; then
+    echo "pipelinq enabled without its register and lead schema; the conduction example set needs them." >&2
+    grep -h -i -E 'pipelinq|ImportHandler|SchemaMapper|Failed to load configuration' data/nextcloud.log 2>/dev/null | tail -n 30 | cut -c1-600 >&2 || true
     exit 1
 fi
 occ app:disable firstrunwizard
