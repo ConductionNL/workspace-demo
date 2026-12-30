@@ -3,7 +3,8 @@
 # The demo wears thematiq's conduction-new; design-system draws that look as --ds conduction.
 # The boards are the OpenProject twin of design-system (screens-src/zuiddrecht/Op*).
 OpSignIn	/login	--service	openproject	--lang	en	--ds	conduction	--login	none
-OpHeader	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--lang	en	--ds	conduction	--login	op	--chrome
+# OpHeader draws the header with its "All apps" menu open, so the row opens it before it measures.
+OpHeader	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--lang	en	--ds	conduction	--login	op	--chrome	--click	button:has(svg.octicon-op-grid-menu), button[aria-label="Modules"], a[aria-label="Modules"], #more-menu > a
 OpHome	/	--service	openproject	--lang	en	--ds	conduction	--login	op
 OpWorkPackages	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--lang	en	--ds	conduction	--login	op
 OpWorkPackage	/work_packages/58412/activity	--service	openproject	--lang	en	--ds	conduction	--login	op
