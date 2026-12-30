@@ -3,15 +3,15 @@
 # The demo wears thematiq's conduction-new with a white top bar; design-system draws that look as
 # --ds northwind (the conduction tokens without the cobalt bar, Northwind as the organisation).
 # The boards are the OpenProject twin of design-system (screens-src/zuiddrecht/Op*).
-OpSignIn	/login	--service	openproject	--ds	northwind	--login	none
-OpHeader	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--ds	northwind	--login	op	--chrome
-OpHome	/	--service	openproject	--ds	northwind	--login	op
-OpWorkPackages	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--ds	northwind	--login	op
-OpWorkPackage	/work_packages/58412/activity	--service	openproject	--ds	northwind	--login	op
-OpGantt	/projects/northwind-rollout-voorbeeldzaken/gantt	--service	openproject	--ds	northwind	--login	op
-OpProjectOverview	/projects/northwind-rollout-voorbeeldzaken	--service	openproject	--ds	northwind	--login	op
-OpMembers	/projects/northwind-rollout-voorbeeldzaken/members	--service	openproject	--ds	northwind	--login	op
-OpNotifications	/notifications	--service	openproject	--ds	northwind	--login	op
+OpSignIn	/login	--service	openproject	--lang	en	--ds	northwind	--login	none
+OpHeader	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--lang	en	--ds	northwind	--login	op	--chrome
+OpHome	/	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpWorkPackages	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpWorkPackage	/work_packages/58412/activity	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpGantt	/projects/northwind-rollout-voorbeeldzaken/gantt	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpProjectOverview	/projects/northwind-rollout-voorbeeldzaken	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpMembers	/projects/northwind-rollout-voorbeeldzaken/members	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpNotifications	/notifications	--service	openproject	--lang	en	--ds	northwind	--login	op
 # Not measured: OpWorkPackageNextcloud draws the Mail and Deck link, which is not built (the stage shows it).
 # Not measured yet: OpBoards, OpCalendar, OpTeamPlanner, OpMeetings, OpWiki and OpTimeCosts draw a saved board, a
 # calendar and a team planner view, a meeting, a wiki page and time entries that seed.rb does not create, and
