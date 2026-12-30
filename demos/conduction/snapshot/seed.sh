@@ -28,6 +28,10 @@ done
 if [ -z "$(occ config:app:get pipelinq register 2>/dev/null || true)" ] \
     || [ -z "$(occ config:app:get pipelinq lead_schema 2>/dev/null || true)" ]; then
     echo "pipelinq enabled without its register and lead schema; the conduction example set needs them." >&2
+    echo "pipelinq app config after the enable loop:" >&2
+    occ config:list pipelinq 2>&1 | cut -c1-600 >&2 || true
+    echo "pipelinq installed_version: $(occ config:app:get pipelinq installed_version 2>&1 || true)" >&2
+    occ app:list 2>&1 | grep -i -E 'pipelinq|openregister|launchpad' >&2 || true
     grep -h -i -E 'pipelinq|ImportHandler|SchemaMapper|Failed to load configuration' data/nextcloud.log 2>/dev/null | tail -n 30 | cut -c1-600 >&2 || true
     exit 1
 fi
