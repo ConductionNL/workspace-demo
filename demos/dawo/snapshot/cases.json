@@ -1,0 +1,166 @@
+{
+	"$comment": "The cases of team Burgerzaken for the DAWO demo, after board DqCases in design-system screens-src/commonground. Seeded with occ dossiq:demo:seed --file (dossiq#11005). Dates are relative day offsets, resolved when the seed runs. All people are made up.",
+	"cases": [
+		{
+			"key": "dawo-z-2026-0412",
+			"caseType": "woo-verzoek",
+			"status": "Besluit",
+			"title": "Woo-verzoek parkeerbeleid (Z-2026-0412)",
+			"description": "J. Smit vraagt de documenten over het nieuwe parkeerbeleid in het centrum. De termijn loopt vandaag af: verdaag met twee weken of rond af.",
+			"assignee": "mohammed.elidrissi",
+			"priority": "urgent",
+			"intakeChannel": "email",
+			"confidentiality": "openbaar",
+			"deadlineInDays": 0,
+			"lastActivityInDays": 0,
+			"tasks": [
+				{
+					"title": "Besluit opstellen",
+					"description": "",
+					"assignee": "mohammed.elidrissi",
+					"dueInDays": 0,
+					"status": "active",
+					"priority": "urgent"
+				}
+			]
+		},
+		{
+			"key": "dawo-z-2026-0431",
+			"caseType": "verhuizing-doorgeven",
+			"status": "In behandeling",
+			"title": "Verhuizing Lindenlaan 12 (Z-2026-0431)",
+			"description": "Gezin De Wit meldt een verhuizing naar de Lindenlaan 12. Het nieuwe adres wordt nagelezen in de BRP.",
+			"assignee": "mohammed.elidrissi",
+			"priority": "high",
+			"intakeChannel": "website",
+			"confidentiality": "openbaar",
+			"deadlineInDays": 1,
+			"lastActivityInDays": -1,
+			"tasks": [
+				{
+					"title": "Controle BRP",
+					"description": "",
+					"assignee": "mohammed.elidrissi",
+					"dueInDays": 1,
+					"status": "active",
+					"priority": "high"
+				}
+			]
+		},
+		{
+			"key": "dawo-z-2026-0398",
+			"caseType": "bezwaar",
+			"status": "In behandeling",
+			"title": "Bezwaar omgevingsvergunning Kade 4 (Z-2026-0398)",
+			"description": "Stichting Groen Noorderwaard maakt bezwaar tegen de omgevingsvergunning voor Kade 4.",
+			"assignee": "mohammed.elidrissi",
+			"priority": "normal",
+			"intakeChannel": "post",
+			"confidentiality": "openbaar",
+			"deadlineInDays": 6,
+			"lastActivityInDays": -3,
+			"tasks": [
+				{
+					"title": "Hoorzitting plannen",
+					"description": "",
+					"assignee": "mohammed.elidrissi",
+					"dueInDays": 3,
+					"status": "active",
+					"priority": "normal"
+				}
+			]
+		},
+		{
+			"key": "dawo-z-2026-0440",
+			"caseType": "paspoort-aanvragen",
+			"status": "In behandeling",
+			"title": "Paspoort, spoedaanvraag (Z-2026-0440)",
+			"description": "A. Bos vraagt met spoed een paspoort aan. Wacht op de inwoner: de afspraak aan de balie moet nog gemaakt worden.",
+			"assignee": "mohammed.elidrissi",
+			"priority": "high",
+			"intakeChannel": "balie",
+			"confidentiality": "openbaar",
+			"deadlineInDays": 7,
+			"lastActivityInDays": 0,
+			"tasks": [
+				{
+					"title": "Afspraak balie",
+					"description": "",
+					"assignee": "mohammed.elidrissi",
+					"dueInDays": 2,
+					"status": "active",
+					"priority": "high"
+				}
+			]
+		},
+		{
+			"key": "dawo-z-2026-0402",
+			"caseType": "woo-verzoek",
+			"status": "In behandeling",
+			"title": "Woo-verzoek subsidies sport 2025 (Z-2026-0402)",
+			"description": "Het Noorderwaards Dagblad vraagt de documenten over de sportsubsidies van 2025.",
+			"assignee": "mohammed.elidrissi",
+			"priority": "normal",
+			"intakeChannel": "email",
+			"confidentiality": "openbaar",
+			"deadlineInDays": 27,
+			"lastActivityInDays": -1,
+			"tasks": [
+				{
+					"title": "Documenten verzamelen",
+					"description": "",
+					"assignee": "mohammed.elidrissi",
+					"dueInDays": 10,
+					"status": "active",
+					"priority": "normal"
+				}
+			]
+		},
+		{
+			"key": "dawo-z-2026-0444",
+			"caseType": "verhuizing-doorgeven",
+			"status": "Ontvangen",
+			"title": "Verhuizing naar Westerbrug (Z-2026-0444)",
+			"description": "K. Mulder meldt een verhuizing naar Gemeente Westerbrug. De melding is net binnen.",
+			"assignee": "mohammed.elidrissi",
+			"priority": "normal",
+			"intakeChannel": "website",
+			"confidentiality": "openbaar",
+			"deadlineInDays": 31,
+			"lastActivityInDays": 0,
+			"tasks": [
+				{
+					"title": "Melding controleren",
+					"description": "",
+					"assignee": "mohammed.elidrissi",
+					"dueInDays": 3,
+					"status": "active",
+					"priority": "normal"
+				}
+			]
+		},
+		{
+			"key": "dawo-z-2026-0437",
+			"caseType": "paspoort-aanvragen",
+			"status": "Besluit genomen",
+			"title": "Rijbewijs, verlenging (Z-2026-0437)",
+			"description": "F. de Jong verlengt zijn rijbewijs. Het rijbewijs ligt klaar om af te halen; wacht op de inwoner.",
+			"assignee": "mohammed.elidrissi",
+			"priority": "low",
+			"intakeChannel": "balie",
+			"confidentiality": "openbaar",
+			"deadlineInDays": 39,
+			"lastActivityInDays": -2,
+			"tasks": [
+				{
+					"title": "Afhalen aan de balie",
+					"description": "",
+					"assignee": "mohammed.elidrissi",
+					"dueInDays": 14,
+					"status": "active",
+					"priority": "low"
+				}
+			]
+		}
+	]
+}

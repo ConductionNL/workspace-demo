@@ -31,3 +31,7 @@ get "mohammed.elidrissi:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/fil
     | grep -q 'Werkinstructie%20verhuizing.pdf' || fail "Mohammed's own files"; ok "Mohammed's own files"
 get "fatima.yilmaz:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/fatima.yilmaz/" \
     | grep -q 'Team%20Burgerzaken' || fail "team folder for the team"; ok "team folder for the team"
+# The cases of board DqCases, once dossiq has dossiq:demo:seed --file (dossiq#11005).
+if occ dossiq:demo:seed --help | grep -q -- '--file'; then
+    occ dossiq:demo:seed --verify-only | grep -Eq 'open cases *= *[1-9]' || fail "cases of team Burgerzaken"; ok "cases of team Burgerzaken"
+fi

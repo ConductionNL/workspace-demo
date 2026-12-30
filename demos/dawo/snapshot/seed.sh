@@ -108,6 +108,19 @@ share lotte.jansen "Baliebezetting Q1.xlsx" 0 mohammed.elidrissi 19
 share mohammed.elidrissi "Team Burgerzaken" 1 burgerzaken 31
 occ files:scan --all > /dev/null
 
+# The cases of board DqCases in Zaken, on dossiq's Woo-verzoek (shipped),
+# Burgerzaken and Bezwaar case types, all assigned to Mohammed. The --file
+# option of dossiq:demo:seed is dossiq#11005; a dossiq without it seeds no
+# cases here rather than its own unrelated caseload.
+occ config:app:set dossiq show_support_note --value=false
+occ dossiq:package:install burgerzaken
+occ dossiq:package:install bezwaar-beroep
+if occ dossiq:demo:seed --help | grep -q -- '--file'; then
+    occ dossiq:demo:seed --file /snapshot/cases.json
+else
+    echo "This dossiq has no dossiq:demo:seed --file (dossiq#11005); the DAWO cases are not seeded." >&2
+fi
+
 # The day of board LpWorkspace in the calendars (base/workday.php): the first
 # start moves the events to the day the demo starts and gives every person a
 # Mail account on the shared GreenMail, which loads demos/dawo/mail.

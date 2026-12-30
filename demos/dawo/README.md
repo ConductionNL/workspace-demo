@@ -48,6 +48,8 @@ The start page follows Mohammed el Idrissi's day on board LpWorkspace. The first
 - **Mail:** four mails in Mohammed's inbox (two unread, from Lotte and from Kees Mulder of Westerbrug) and Anouk's absence notice in Lotte's.
 - **Files:** the draft decision on Woo request Z-2026-0412, the work instruction for a move, the BRP test report, the folder Team Burgerzaken (shared with the team) and the counter roster Baliebezetting Q1.xlsx, shared by Lotte.
 
+- **Zaken:** the seven cases of board DqCases on Mohammed's name, from Woo-verzoek Z-2026-0412 (term ends today) to Rijbewijs, verlenging Z-2026-0437, on dossiq's Woo-verzoek, Burgerzaken and Bezwaar case types (`snapshot/cases.json`). This needs a dossiq with `dossiq:demo:seed --file` (dossiq#11005); an older dossiq leaves Zaken empty.
+
 ## Not yet in it
 
-The boards also show the seeded cases in Zaken (Z-2026-0412 and six others, board DqCases), launchpad cards with that content, and the Documenten app (Euro-Office). Those come in the next part of workspace-demo#436.
+The boards also show launchpad cards with this content and the Documenten app (Euro-Office). Those come in the next part of workspace-demo#436.
