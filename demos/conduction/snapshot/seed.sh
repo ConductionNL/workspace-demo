@@ -19,6 +19,15 @@ demo_apps="thematiq openregister launchpad pipelinq portaliq stackiq shillinq do
 for app in $demo_apps; do
     occ app:enable "$app"
 done
+# pipelinq imports its register while it is being enabled and stores the
+# register id when that worked. Without the register the example set below
+# refuses every ticket and lead, so stop here and show what the app logged
+# (its repair step catches a failing import and only logs it).
+if [ -z "$(occ config:app:get pipelinq register 2>/dev/null || true)" ]; then
+    echo "pipelinq enabled without its register; the conduction example set needs it." >&2
+    grep -h -i -E 'pipelinq|ImportHandler|SchemaMapper' data/nextcloud.log 2>/dev/null | tail -n 30 | cut -c1-600 >&2 || true
+    exit 1
+fi
 occ app:disable firstrunwizard
 # Launchpad is the start page. The Dashboard app stays enabled because its
 # widget-items API feeds the Launchpad cards that show a Nextcloud widget
