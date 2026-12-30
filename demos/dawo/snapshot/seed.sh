@@ -17,7 +17,7 @@ password=$1
 cd /usr/src/nextcloud
 occ() { setpriv --reuid=www-data --regid=www-data --init-groups php occ "$@"; }
 
-for app in thematiq calendar mail contacts spreed openregister dossiq launchpad; do
+for app in thematiq eurooffice calendar mail contacts spreed openregister dossiq launchpad; do
     occ app:enable "$app"
 done
 occ app:disable firstrunwizard || true

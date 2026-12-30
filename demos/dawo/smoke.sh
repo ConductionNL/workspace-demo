@@ -9,7 +9,7 @@ set -eu
 . "$(dirname "$0")/../../base/smoke-lib.sh"
 pw='DAWO-demo-2026!'
 
-enabled thematiq launchpad mail calendar spreed openregister dossiq
+enabled thematiq eurooffice launchpad mail calendar spreed openregister dossiq
 occ config:app:get thematiq token_set | grep -qx commonground || fail "token set commonground"; ok "token set commonground"
 occ config:app:get theming name | grep -qx 'DAWO' || fail "theming name"; ok "theming name"
 launchpad_start

@@ -24,6 +24,7 @@ Open http://localhost:8830 and sign in with an account below. `./demo reset dawo
 | [thematiq](https://github.com/ConductionNL/thematiq) | The `commonground` token set over every page. The brand is VNG's (a restricted set); the seed confirms it as an administrator would. |
 | [Launchpad](https://github.com/ConductionNL/launchpad) | The start page, after board LpWorkspace. |
 | Files, Mail, Calendar, Contacts, Talk | Bestanden, Mail, Agenda, Contacten and Vergaderen in the app menu. |
+| Euro-Office | Documenten: the office suite all demos share (base/shared, port 8090). `./demo up dawo` starts it. |
 | [OpenRegister](https://github.com/ConductionNL/openregister) and [dossiq](https://github.com/ConductionNL/dossiq) | Zaken: the cases of team Burgerzaken, after board DqCases. |
 
 The top bar pins Start, Bestanden, Mail, Agenda and Zaken, as board Header draws it.
@@ -52,4 +53,4 @@ The start page follows Mohammed el Idrissi's day on board LpWorkspace. The first
 
 ## Not yet in it
 
-The start page itself is launchpad's `dawo-boards` seed (launchpad#5277), loaded once a launchpad that ships it is in the image. The boards also show the Documenten app (Euro-Office). Those come in the next part of workspace-demo#436.
+The start page itself is launchpad's `dawo-boards` seed (launchpad#5277), loaded once a launchpad that ships it is in the image. Still to do in workspace-demo#436: a run on a runner and the comparison with the boards at 1440.

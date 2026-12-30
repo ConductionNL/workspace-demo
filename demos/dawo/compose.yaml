@@ -33,10 +33,17 @@ services:
     ports:
       - "${PORT:-8830}:80"
     environment:
+      # The shared Euro-Office (base/shared) reaches Nextcloud as dawo-nextcloud.
       NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud dawo-nextcloud}
       NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8830}}
       SNAPSHOT_LANGUAGE: nl
       DEMO_LANGUAGE: ${DEMO_LANGUAGE:-nl}
+      # Documenten in the app menu of board AppMenu is the shared Euro-Office:
+      # ./demo up dawo starts it and passes its JWT secret from base/shared/.env.
+      OFFICE_URL: ${OFFICE_URL:-http://localhost:${SHARED_OFFICE_PORT:-8090}/}
+      OFFICE_INTERNAL_URL: http://euro-office/
+      OFFICE_STORAGE_URL: http://dawo-nextcloud/
+      OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:?run ./demo up dawo, it starts the shared office and sets the secret}
 
   clamav:
     extends: {file: ../../base/compose.yaml, service: clamav}
