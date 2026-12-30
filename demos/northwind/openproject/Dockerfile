@@ -17,7 +17,7 @@
 FROM openproject/openproject:17.9.12@sha256:06694bce8d5538e22edc2daa6fca3ccf8d6c5290f4d209e1043e077fa72624d2
 
 # The plugin, at a commit of its main branch.
-ARG THEMATIQ_PLUGIN_REF=777fabe78b38e3eac669e9470757323be254e7c7
+ARG THEMATIQ_PLUGIN_REF=1b20f5df5c86045d79588fe3f155072869eee544
 
 ENV PGDATA=/var/openproject/demo-pgdata
 
