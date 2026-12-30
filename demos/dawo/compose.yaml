@@ -38,8 +38,9 @@ services:
       NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8830}}
       SNAPSHOT_LANGUAGE: nl
       DEMO_LANGUAGE: ${DEMO_LANGUAGE:-nl}
-      # Documenten in the app menu of board AppMenu is the shared Euro-Office:
-      # ./demo up dawo starts it and passes its JWT secret from base/shared/.env.
+      # Documenten in the app menu of board AppMenu is the shared Euro-Office,
+      # always on for this one: ./demo up dawo starts it and passes its JWT secret
+      # from base/shared/.env.
       OFFICE_URL: ${OFFICE_URL:-http://localhost:${SHARED_OFFICE_PORT:-8090}/}
       OFFICE_INTERNAL_URL: http://euro-office/
       OFFICE_STORAGE_URL: http://dawo-nextcloud/
