@@ -9,6 +9,9 @@
 admin = User.find_by!(login: "admin")
 admin.password = admin.password_confirmation = ENV.fetch("DEMO_PASSWORD", "Northwind-demo-2026!")
 admin.force_password_change = false
+# OpenProject sends a user on the first sign-in to the onboarding tour, which
+# covers every page with its overlay. The demo's accounts have signed in before.
+admin.first_login = false if admin.has_attribute?(:first_login)
 admin.save!
 puts "admin: password set"
 
@@ -27,6 +30,7 @@ people = {
   user.assign_attributes(firstname:, lastname:, mail:, status: User.statuses[:active], language: "en")
   user.password = user.password_confirmation = PASSWORD
   user.force_password_change = false
+  user.first_login = false if user.has_attribute?(:first_login)
   user.save!
   [login, user]
 end
