@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Smoke test of a running dawo demo: ./demo check dawo
+# No pipefail: grep -q ends a pipe early, and the check is the grep.
+set -eu
+# shellcheck source=../../base/smoke-lib.sh
+. "$(dirname "$0")/../../base/smoke-lib.sh"
+pw='DAWO-demo-2026!'
+
+enabled thematiq launchpad mail calendar spreed openregister dossiq
+occ config:app:get thematiq token_set | grep -qx commonground || fail "token set commonground"; ok "token set commonground"
+occ config:app:get theming name | grep -qx 'DAWO' || fail "theming name"; ok "theming name"
+launchpad_start
+occ config:app:get thematiq menu.pinned | grep -qx '\["launchpad","files","mail","calendar","dossiq"\]' || fail "pinned apps"; ok "pinned apps"
+for user in mohammed.elidrissi lotte.jansen pieter.vandam fatima.yilmaz anouk.degroot; do
+    get "$user:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "$user logs in"; ok "$user logs in"
+done
+for group in noorderwaard burgerzaken; do
+    occ group:list | grep -q "$group" || fail "group $group"; ok "group $group"
+done
+# Workspace only: no portal app.
+occ app:list --enabled | grep -q 'portaliq' && fail "no portal in the workspace"; ok "no portal in the workspace"

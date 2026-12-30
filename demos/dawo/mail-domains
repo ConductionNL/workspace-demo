@@ -1,0 +1,4 @@
+# The mail domain of this demo on the shared GreenMail (base/shared). The
+# accounts already carry the demo's domain, so the line only marks the demo as
+# one that uses the shared GreenMail.
+dawo.demo.example=dawo.demo.example
