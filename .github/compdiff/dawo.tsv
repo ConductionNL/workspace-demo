@@ -1,0 +1,7 @@
+# compdiff specs: the Common Ground workplace boards against the demo dawo. Account in dawo.env.
+# The rows follow design-system scripts/screens/compdiff/specs/commonground.tsv, whose workplace rows
+# are commented there because the conduction demo wears another set. The portal boards (Pt*) are not
+# in this demo: it is a workspace only.
+commonground-Header	/apps/files/	--lang	nl	--ds	commonground	--chrome
+commonground-LpWorkspace	/apps/launchpad/	--lang	nl	--ds	commonground
+commonground-DqCases	/apps/dossiq/cases	--lang	nl	--ds	commonground	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"wait":800}]
