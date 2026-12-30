@@ -63,8 +63,12 @@ ARG HUMANIQ_REF
 ARG PLANNINQ_REF
 # Only the demo's exceptions: the apps whose pin differs from base/apps.env.
 COPY demos/${DEMO}/apps.env /apps.env
+# The refs file (base/prebuild-apps.sh) names every app built from source for
+# this demo, so a pin given as a build argument for an app the demo's apps.env
+# does not list (DOSSIQ_REF=... on a demo that takes dossiq from the central
+# image) is built too instead of being dropped as unknown.
 RUN --mount=type=secret,id=github_token --mount=type=bind,source=out/apps,target=/prebuilt \
-    build-apps.sh /apps.env
+    build-apps.sh /apps.env /prebuilt/${DEMO}.refs
 
 # The central image, ghcr.io/conductionnl/workspace-demo-apps: Nextcloud with
 # every app of base/apps.env, shared by all demos. Its ConductionNL apps come
