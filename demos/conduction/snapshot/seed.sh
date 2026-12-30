@@ -32,7 +32,11 @@ if [ -z "$(occ config:app:get pipelinq register 2>/dev/null || true)" ] \
     occ config:list pipelinq 2>&1 | cut -c1-600 >&2 || true
     echo "pipelinq installed_version: $(occ config:app:get pipelinq installed_version 2>&1 || true)" >&2
     occ app:list 2>&1 | grep -i -E 'pipelinq|openregister|launchpad' >&2 || true
-    grep -h -i -E 'pipelinq|ImportHandler|SchemaMapper|Failed to load configuration' data/nextcloud.log 2>/dev/null | tail -n 30 | cut -c1-600 >&2 || true
+    grep -h -i -E 'pipelinq|ImportHandler|SchemaMapper|Failed to load configuration' data/nextcloud.log 2>/dev/null | grep -v -E 'Dropped [0-9]+ unknown|Listed object skipped' | tail -n 30 | cut -c1-600 >&2 || true
+    echo "errors and warnings (level 3 and 4) of the enable loop:" >&2
+    grep -h -E '"level":[34],' data/nextcloud.log 2>/dev/null | tail -n 20 | cut -c1-600 >&2 || true
+    echo "log lines that name the lead or ticket schema:" >&2
+    grep -h -i -E 'schema[^"]{0,30}(\\"|")(lead|ticket)(\\"|")' data/nextcloud.log 2>/dev/null | tail -n 10 | cut -c1-600 >&2 || true
     exit 1
 fi
 occ app:disable firstrunwizard
