@@ -82,9 +82,10 @@ fi
 # dossiq's proxyservices example set. A dossiq without that set starts empty.
 # The set finds its case type, statuses and fields by lookup, so the
 # proxy-change case type package is installed first.
+# The seed creates all three demo accounts above, so the set adopts them all.
 if [ -f custom_apps/dossiq/lib/Settings/example-sets/proxyservices.json ]; then
     occ dossiq:package:install proxy-change
-    OC_PASS="$password" occ openregister:example-set:install proxyservices --adopt sander.vos --password-from-env \
+    OC_PASS="$password" occ openregister:example-set:install proxyservices --adopt sander.vos --adopt mirthe.deboer --adopt daan.vermeer --password-from-env \
         || echo "The proxyservices example set did not install; Dossiq starts empty." >&2
 else
     echo "This dossiq ships no proxyservices example set; Dossiq starts empty."
