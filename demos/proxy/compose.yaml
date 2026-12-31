@@ -34,8 +34,8 @@ services:
     environment:
       NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud proxy-nextcloud}
       NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8830}}
-      SNAPSHOT_LANGUAGE: en
-      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
+      SNAPSHOT_LANGUAGE: nl
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-nl}
 
   clamav:
     extends: {file: ../../base/compose.yaml, service: clamav}
