@@ -34,7 +34,6 @@ services:
       - "${PORT:-8080}:80"
       - "${OPENPROJECT_PORT:-8081}:${OPENPROJECT_PORT:-8081}"
     environment:
-      # The shared Euro-Office (base/shared) reaches Nextcloud as zuiddrecht-nextcloud.
       NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud zuiddrecht-nextcloud}
       NEXTCLOUD_PORT: ${PORT:-8080}
       NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8080}}
@@ -43,12 +42,12 @@ services:
       DEMO_LANGUAGE: ${DEMO_LANGUAGE:-en}
       OIDC_DISCOVERY_URI: http://keycloak:8080/realms/zuiddrecht/.well-known/openid-configuration
       OIDC_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-zuiddrecht-nextcloud-secret}
-      # Euro-Office is shared by all demos: ./demo up zuiddrecht --with office starts it
-      # (./demo infra up) and passes its JWT secret from base/shared/.env.
-      OFFICE_URL: ${OFFICE_URL:-http://localhost:${SHARED_OFFICE_PORT:-8090}/}
-      OFFICE_INTERNAL_URL: http://euro-office/
-      OFFICE_STORAGE_URL: http://zuiddrecht-nextcloud/
-      OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:-}
+      # Collabora Online, as on the hosted platform. Nextcloud and Collabora
+      # reach each other on this demo's own network; image/first-start.php
+      # points richdocuments at it. The browser address is the collabora
+      # service's server_name.
+      COLLABORA_INTERNAL_URL: http://collabora:9980
+      COLLABORA_CALLBACK_URL: http://nextcloud
 
   # The official OpenProject image on the database baked into the -db image.
   # It reaches Nextcloud, and Nextcloud reaches it, on the addresses a browser
@@ -81,6 +80,23 @@ services:
       interval: 30s
       start_period: 300s
       start_interval: 2s
+
+  # Collabora Online (CODE), the office server of the hosted platform. It
+  # accepts WOPI calls only from this demo's Nextcloud, over plain HTTP:
+  # nothing leaves the compose network but the editor the browser loads.
+  collabora:
+    image: collabora/code:${COLLABORA_TAG:-26.04.7.1.1}
+    restart: unless-stopped
+    ports:
+      - "${COLLABORA_PORT:-9980}:9980"
+    environment:
+      aliasgroup1: http://nextcloud:80
+      server_name: ${COLLABORA_HOST:-localhost:${COLLABORA_PORT:-9980}}
+      extra_params: --o:ssl.enable=false --o:ssl.termination=false --o:welcome.enable=false
+      username: admin
+      password: ${COLLABORA_ADMIN_PASSWORD:-zuiddrecht-collabora}
+    cap_add:
+      - MKNOD
 
   # Mail goes to the shared GreenMail (base/shared, ./demo infra up), on the
   # mail domain zuiddrecht.demo.example (demos/zuiddrecht/mail-domains). The mailboxes

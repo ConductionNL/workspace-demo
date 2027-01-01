@@ -58,11 +58,11 @@
       "target": "[data-testid=starting-document-type]"
     },
     "open": {
-      "text": "Het advies opent in Euro-Office, gewoon in de browser",
+      "text": "Het advies opent in Collabora, gewoon in de browser",
       "icon": "document"
     },
     "typed": {
-      "text": "Lars schrijft zijn advies; Euro-Office bewaart het meteen in de zaak",
+      "text": "Lars schrijft zijn advies; Collabora bewaart het meteen in de zaak",
       "icon": "write"
     }
   },

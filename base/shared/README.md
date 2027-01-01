@@ -24,7 +24,7 @@ The demo's Nextcloud joins `workspace-demo-shared` with the alias `<demo>-nextcl
 | StorageUrl | `http://<demo>-nextcloud/` (from the document server) |
 | jwt_secret | `OFFICE_JWT_SECRET` from `base/shared/.env` |
 
-Status: kvk, ministry, zuiddrecht and frankendesk use the shared Euro-Office. Their own `office` service is gone, and `./demo up <demo> --with office` starts the shared one. A demo that uses it always joins the shared network, so `./demo up` creates the network first.
+Status: kvk, ministry and frankendesk use the shared Euro-Office. Zuiddrecht runs its own Collabora, as the hosted platform does. Their own `office` service is gone, and `./demo up <demo> --with office` starts the shared one. A demo that uses it always joins the shared network, so `./demo up` creates the network first.
 
 ## Mail
 

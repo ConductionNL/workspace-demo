@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Conduction B.V.
 // SPDX-License-Identifier: EUPL-1.2
 //
-// Opens a document in Euro-Office once, off camera, so the editor is warm
+// Opens a document in Collabora once, off camera, so the editor is warm
 // when the movie opens the collegeadvies. Run by prep.sh with FILE_ID (a
 // .docx in the administrator's files) and ADMIN_PASSWORD set.
 const { chromium } = require('playwright');
@@ -20,15 +20,15 @@ const base = (process.env.MOVIE_BASE || url).replace(/\/$/, '');
     await Promise.all([page.waitForURL((u) => !u.pathname.includes('/login'), { timeout: 60000 }), page.press('#password', 'Enter')]);
     await page.goto(`${base}/index.php/apps/files/files/${process.env.FILE_ID}?dir=/&openfile=true`);
     const t0 = Date.now();
-    // The document editor's frame (named frameEditor, or served from the
-    // document server's web-apps) with its toolbar or canvas in place. The
+    // The editor's frame (named collaboraframe, or served from Collabora's
+    // /browser/ path) with its toolbar or canvas in place. The
     // document server is warm once it has loaded the document; the wait stops
     // after a minute, since a longer one only delays the recording.
-    const isEditor = (f) => f.name() === 'frameEditor' || /\/web-apps\/apps\/documenteditor\//.test(f.url());
+    const isEditor = (f) => f.name() === 'collaboraframe' || /\/browser\/[^/]+\/cool\.html/.test(f.url());
     for (let i = 0; i < 60; i++) {
       await page.waitForTimeout(1000);
       for (const editor of page.frames().filter(isEditor)) {
-        const ready = await editor.evaluate(() => !!document.querySelector('#toolbar .tabs, .toolbar .ribtab, #id-toolbar-full, #editor_sdk canvas, #id_viewer')).catch(() => false);
+        const ready = await editor.evaluate(() => !!document.querySelector('#toolbar-up, #main-menu, #document-container canvas')).catch(() => false);
         if (ready) {
           console.log(`office warm after ${Math.round((Date.now() - t0) / 1000)} s`);
           return;
