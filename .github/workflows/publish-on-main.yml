@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Publishes the images of officeeu and northwind when main changes what they are
+# built from. It starts the Image workflow (which builds, runs ./demo check and
+# pushes only after a green check, with the tags sha-<commit> and latest).
+# The Image workflow reuses images of an unchanged input key, so a run that
+# changes nothing for a demo neither builds nor seeds it.
+
+name: Publish on main
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'demos/officeeu/**'
+      - 'demos/northwind/**'
+      - 'base/**'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        demo: [officeeu, northwind]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Start the Image workflow when this demo's inputs changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEMO: ${{ matrix.demo }}
+        run: |
+          if [ "${{ github.event_name }}" = push ] \
+              && git diff --quiet HEAD~1 HEAD -- "demos/$DEMO" base; then
+              echo "No change to $DEMO or base/: nothing to publish." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+          fi
+          gh workflow run image.yml --ref main -f demo="$DEMO" -f push=true -f screenshots=false
+          echo "Started the Image workflow for $DEMO (push=true)." >> "$GITHUB_STEP_SUMMARY"

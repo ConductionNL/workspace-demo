@@ -13,7 +13,7 @@ enabled thematiq eurooffice launchpad mail openregister pipelinq
 occ config:app:get thematiq token_set | grep -qx officeeu || fail "token set officeeu"; ok "token set officeeu"
 occ config:app:get theming name | grep -qx 'Office EU' || fail "theming name"; ok "theming name"
 launchpad_start
-occ config:app:get thematiq menu.pinned | grep -qx '\["launchpad","files","office","calendar","mail","pipelinq"\]' || fail "pinned apps"; ok "pinned apps"
+occ config:app:get thematiq menu.pinned | grep -qx '\["launchpad","files","office","mail","pipelinq"\]' || fail "pinned apps"; ok "pinned apps"
 occ config:app:get thematiq menu.topBarTitles | grep -qx true || fail "pin names"; ok "pin names"
 for user in anouk.peeters joris.peeters youssef.achahbar lena.bakker sanne.devries milan.kovac eva.horvath; do
     get "$user:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "$user logs in"; ok "$user logs in"
@@ -40,3 +40,8 @@ get "milan.kovac:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/mila
     | grep -q 'Projecten' || fail "the office's project folders reach Milan"; ok "the office's project folders reach Milan"
 get "anouk.peeters:$pw" -H 'OCS-APIRequest: true' "$base/ocs/v2.php/apps/files_sharing/api/v1/sharees?search=lena&itemType=file" \
     | grep -q 'lena.bakker' && fail "customers do not find each other"; ok "customers do not find each other"
+for user in youssef.achahbar lena.bakker sanne.devries; do
+    occ group:list | sed -n '/^  - sales:/,/^  - [^ ]/p' | grep -q "    - $user" || fail "$user is in the sales group"; ok "$user is in the sales group"
+done
+get "lena.bakker:$pw" "$base/apps/openregister/api/objects/pipelinq/lead" \
+    | grep -q 'Nieuw kantoorpand Garage Van Rijn' || fail "Lena sees the Lindt leads in Pipelinq"; ok "Lena sees the Lindt leads in Pipelinq"

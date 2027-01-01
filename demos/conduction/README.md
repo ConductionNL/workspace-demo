@@ -58,7 +58,7 @@ php demos/conduction/portal-seed/seed.php --base https://cloud.example.nl --user
 
 - `--portal` is `mijn-conduction` or `mijn-commonground`; the story is `demos/conduction/portal-seed/<portal>.json` (`--story` reads another).
 - `--contact-email` gives the client's main contact (Fatima el Idrissi, Sanne de Vries) your address. The portal links an account to the client through its verified address, so a test account with that address sees the client's data.
-- `--account <uid>` gives that Nextcloud account a client account on the portal, with the `--contact-email` address as its verified address. The Nextcloud account must exist.
+- `--account <uid>` gives that Nextcloud account a client account on the portal, with the `--contact-email` address as its verified address. The Nextcloud account must exist. The seed then makes that account a client administrator (`clientRole`), because the main contact manages the portal for the client: keepiq hands credentials only to a client administrator, and the team page offers invitations only to one.
 - `--staff noor=<uid>,jules=<uid>,sam=<uid>,fenna=<uid>,joris=<uid>` puts tickets on real people, so the portal shows their first name as the handler. Left out, tickets have no handler.
 - `--without ARInvoice,CustomerMaster` leaves those schemas out. Issuing an invoice in shillinq books it (a GLTransaction and the next invoice number of the administration), so leave the invoices out on an instance whose shillinq keeps real books.
 - `--dry-run` says what it would create or update and writes nothing. `--remove` deletes what the story wrote. A schema that keeps its rows for the archive (pipelinq's tickets) refuses the delete; those rows stay, and once the client and its contacts are gone no portal account reaches them.

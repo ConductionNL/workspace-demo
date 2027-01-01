@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Proves the documented install on a clean runner: clone, then only the
+# commands of the README (./demo up, ./demo check). Nothing is built; the demo
+# starts from the images on ghcr.io, and the job fails when an image is
+# missing or when a docker build runs.
+
+name: Install proof
+
+on:
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: 'The demo to install'
+        required: true
+        type: choice
+        options: [officeeu, northwind]
+      tag:
+        description: 'Image tag to pull (empty: the compose default)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    env:
+      DEMO: ${{ inputs.demo }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          docker system prune -af > /dev/null
+      - name: Install (the documented commands)
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          docker events --filter event=build > "$RUNNER_TEMP/build-events.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/events.pid"
+          ./demo up "$DEMO" --wait
+      - name: Check
+        run: ./demo check "$DEMO"
+      - name: No build happened
+        run: |
+          kill "$(cat "$RUNNER_TEMP/events.pid")" 2>/dev/null || true
+          if [ -s "$RUNNER_TEMP/build-events.log" ]; then
+              echo 'A build ran during the install:' >&2; cat "$RUNNER_TEMP/build-events.log" >&2; exit 1
+          fi
+          echo "$DEMO installed from published images only." >> "$GITHUB_STEP_SUMMARY"
+      - name: Logs
+        if: failure()
+        run: DEMO="$DEMO" docker compose logs | tail -200
