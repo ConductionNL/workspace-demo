@@ -1,0 +1,9 @@
+# compdiff specs: the proxyservices boards against the demo proxy (port 8830). Accounts in proxy.env.
+# The demo wears thematiq's proxyservices set; design-system draws it as --ds proxyservices.
+# LpEngineer is Sander's start page from launchpad's proxyservices-boards seed, DqCase the change
+# CHG-2026-0412 from dossiq's proxyservices example set. The Pt* boards are not measured: the
+# proxy demo is a workspace only, with no portal.
+proxyservices-Header	/apps/dossiq/cases	--lang	nl	--ds	proxyservices	--chrome
+proxyservices-SignIn	/login	--lang	nl	--ds	proxyservices	--login	none
+proxyservices-LpEngineer	/apps/launchpad/	--lang	nl	--ds	proxyservices
+proxyservices-DqCase	/apps/dossiq/cases	--lang	nl	--ds	proxyservices	--steps	[{"clickIf":".cn-walkthrough__close"},{"waitFor":"tbody tr"},{"click":"tbody tr:has-text(\"Nextcloud 32 op cloud.zorggroeplinde.nl\")"},{"wait":2500}]
