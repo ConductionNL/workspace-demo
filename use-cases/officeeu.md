@@ -34,6 +34,8 @@ Password for every account: `OfficeEU-demo-2026!`. Mail addresses use the demo's
 
 ## Use cases
 
+Step-by-step journeys with screenshots, one per person: [journeys/officeeu.md](journeys/officeeu.md).
+
 1. **A document in the browser.** Log in as `youssef.achahbar`. Launchpad opens on Vandaag bij Lindt. Open the folder Architectenbureau Lindt in Files and open the Migratieplan Lindt. Euro-Office edits it in the browser.
 2. **A teammate edits the same plan.** Log in as `lena.bakker` in another browser. The folder is shared with Team klantsucces, so she opens the same Migratieplan and edits it.
 3. **Mail about the plan.** As `youssef.achahbar` open Mail. Lena's message asks for comments on the Migratieplan; an older message from Eva reports that Bakkerij Mol accepted the quote.

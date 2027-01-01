@@ -1,0 +1,7 @@
+# Journey screenshots of the northwind demo, steps of use-cases/journeys/northwind.md.
+# The stage needs no account (--login none); Mail and Deck are the real apps.
+olivia	1	/stage/?as=olivia	--login	none
+olivia	2	/apps/mail/	--login	olivia
+olivia	3	/apps/deck/	--login	olivia
+tom	1	/stage/?as=tom	--login	none
+tom	2	/apps/deck/	--login	tom

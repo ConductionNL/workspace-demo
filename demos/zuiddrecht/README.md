@@ -17,6 +17,7 @@ Open <http://localhost:8080> and log in as `pieter` with password `Zuiddrecht-de
 - **[OpenCatalogi](https://github.com/ConductionNL/opencatalogi)**, where the municipality publishes Woo decisions.
 - **[dossiq](https://github.com/ConductionNL/dossiq)**, case handling: permits, complaints, reports and grants.
 - **[pipelinq](https://github.com/ConductionNL/pipelinq)**, customer contact: clients, contact persons and leads.
+- **[PortalIQ](https://github.com/ConductionNL/portaliq)**, the site `zuiddrecht`: the public site zuiddrecht.nl and the resident portal Mijn Zuiddrecht, as on the hosted tenant. Open it at <http://127.0.0.1:8080/index.php/apps/portaliq/site?portal=zuiddrecht>. Locally it claims no host name, so it is opened by its slug, on `127.0.0.1` rather than `localhost`: a resident's portal session belongs to one host, so the site gets its own origin next to the workplace, as in the `conduction` demo. Self-registration is off, as on the hosted tenant: the demo does not enable the registration app, so the sign-in page of Mijn Zuiddrecht shows no "Account aanmaken". Residents and staff come from the Keycloak realm.
 - **Calendar** and **Mail**, Nextcloud's own apps. Mail is the [Nextcloud Mail](https://apps.nextcloud.com/apps/mail) app, version 5.13.4. The demo has no mail server, so there are no mailboxes: a user adds their own account. Mail, Calendar, dossiq and pipelinq are pinned in the top bar for everyone.
 - **[OpenProject](https://www.openproject.org/) 17.9**, for projects and work packages, linked to Nextcloud with the [OpenProject Integration](https://apps.nextcloud.com/apps/integration_openproject) app. The work packages on the dashboards come from it.
 - **[Keycloak](https://www.keycloak.org/)**, where the demo users live. Nextcloud logs in through it with OpenID Connect.
@@ -81,7 +82,7 @@ Copy `demos/zuiddrecht/.env.example` to `demos/zuiddrecht/.env`. The settings ap
 
 ## The hosted tenant
 
-The same demo runs publicly on the `zuiddrecht-prod` tenant. The platform installs only the apps there; [tenant/setup.sh](tenant/setup.sh) adds the house style, the users, the start pages and the example data with `occ`, without Keycloak, OpenProject, Calendar, Mail or a mail server. Its header says how to run it on the pod and what it changes. It is safe to run twice.
+The same demo runs publicly on the `zuiddrecht-prod` tenant, without Keycloak, OpenProject, Calendar, Mail or a mail server. The platform installs the apps and writes the tenant's system config; one line of that config makes OpenRegister install the house style, the users, the start pages and the example data. No shell and no `occ` are needed. [tenant/README.md](tenant/README.md) gives the config and says where each step of the former `setup.sh` went.
 
 ## Measured against the boards
 

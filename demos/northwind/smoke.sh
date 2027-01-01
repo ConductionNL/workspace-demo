@@ -24,3 +24,13 @@ get "" "$kc/realms/northwind/.well-known/openid-configuration" | grep -q '"issue
 for page in "" deck.html stage.js ds/preview/screens/boards/MlThread.html ds/preview/screens/theme.js; do
     get "" "$base/stage/$page" >/dev/null || fail "the stage serves /stage/$page"; ok "the stage serves /stage/$page"
 done
+op=$(published openproject 80)
+get "" "$op/health_checks/default" >/dev/null || fail "OpenProject answers on $op"; ok "OpenProject answers on $op"
+get "" "$op/login" | grep -q 'openproject-thematiq-early' || fail "the thematiq plugin styles OpenProject's sign-in page"
+ok "the thematiq plugin styles OpenProject's sign-in page"
+dc exec -T openproject bash -lc 'cd /app && bundle exec rake thematiq:status 2>/dev/null' | grep -q '(conduction-new)' \
+    || fail "OpenProject wears the token set conduction-new"; ok "OpenProject wears the token set conduction-new"
+dc exec -T openproject bash -lc 'cd /app && bundle exec rails runner "p = Project.find_by!(name: %q(Northwind rollout Voorbeeldzaken)); w = WorkPackage.find(58412); puts(w.project == p ? w.subject : %q(elsewhere))" 2>/dev/null' \
+    | grep -qx 'Link Nextcloud project folders on rollout' \
+    || fail "OpenProject holds the project Northwind rollout Voorbeeldzaken with #58412"
+ok "OpenProject holds the project Northwind rollout Voorbeeldzaken with #58412"
