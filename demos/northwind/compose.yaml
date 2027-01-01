@@ -50,6 +50,7 @@ services:
   # first start only checks the migrations, which takes three to four minutes.
   openproject:
     image: ghcr.io/conductionnl/workspace-demo-northwind-openproject:${TAG:-sha-016d182}
+    restart: unless-stopped
     ports:
       - "${OPENPROJECT_PORT:-8804}:80"
     environment:
