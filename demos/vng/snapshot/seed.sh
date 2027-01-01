@@ -114,6 +114,19 @@ occ files:scan --all > /dev/null
 # starts (base/workday.php).
 setpriv --reuid=www-data --regid=www-data --init-groups php /opt/demo-base/workday.php seed /snapshot/workday.json
 
+# The questions of the Informatiecentrum as Dossiq cases and the municipalities
+# as Pipelinq clients: the vng example set (dossiq and pipelinq pinned in
+# apps.env). It adopts Sanne, who exists, and makes marijke.deboer and
+# tom.jansen and the group vng-informatiecentrum with the demo password. First a
+# dry run that validates every object, then the install. --daily keeps the dates
+# relative to the day the demo is viewed.
+OC_PASS="$password" occ openregister:example-set:install vng --check --adopt sanne.willems --password-from-env
+OC_PASS="$password" occ openregister:example-set:install vng --adopt sanne.willems --password-from-env --daily
+# Dossiq's register reads to dossiq-medewerkers only, so the two accounts of the
+# set join it as the other advisers did.
+occ group:adduser dossiq-medewerkers marijke.deboer
+occ group:adduser dossiq-medewerkers tom.jansen
+
 # The start page of board vng/LpToday: launchpad's vng-boards seed (pinned in
 # apps.env), on the accounts made above. Mijn werkdag stays installed as the
 # fallback template for anyone the seed does not name.

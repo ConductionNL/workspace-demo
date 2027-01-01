@@ -29,3 +29,13 @@ get "sanne.willems:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/sa
 get "fleur.jansen:$pw" -X PROPFIND -H 'Depth: 1' "$base/remote.php/dav/files/fleur.jansen/" \
     | grep -q 'Ledenbrieven' || fail "Juridische Zaken sees the member letters"; ok "Juridische Zaken sees the member letters"
 [ "$(events_today "sanne.willems:$pw")" -ge 3 ] || fail "sanne.willems has her appointments of the day"; ok "sanne.willems has her appointments of the day"
+# The vng example set: the case type of the Informatiecentrum, the board's case
+# Z-2026-04817 and the accounts of the set.
+api=$base/index.php/apps/openregister/api/objects
+get "sanne.willems:$pw" "$api/dossiq/caseType?identifier=vraag-informatiecentrum" | grep -q 'Vraag Informatiecentrum' || fail "case type Vraag Informatiecentrum"; ok "case type Vraag Informatiecentrum"
+[ "$(get "sanne.willems:$pw" "$api/dossiq/case?identifier=Z-2026-04817" | total)" = 1 ] || fail "case Z-2026-04817"; ok "case Z-2026-04817"
+[ "$(get "sanne.willems:$pw" "$api/dossiq/case?_limit=1" | total)" -ge 6 ] || fail "the six questions of board LpToday as cases"; ok "the six questions of board LpToday as cases"
+for user in marijke.deboer tom.jansen; do
+    get "$user:$pw" "$base/ocs/v2.php/cloud/user" >/dev/null || fail "$user logs in"; ok "$user logs in"
+done
+occ group:list | grep -q "vng-informatiecentrum" || fail "group vng-informatiecentrum"; ok "group vng-informatiecentrum"
