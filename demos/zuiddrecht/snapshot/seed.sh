@@ -27,6 +27,10 @@ occ app:enable dossiq
 # A demo shows no donation request: dossiq's support note stays off for everyone.
 occ config:app:set dossiq show_support_note --value=false
 occ app:enable pipelinq
+# The public site zuiddrecht.nl and Mijn Zuiddrecht are one portaliq site.
+# Enabled before the example set, so portaliq's part of the set is installed
+# with it.
+occ app:enable portaliq
 occ app:enable calendar
 occ app:enable mail
 occ app:disable firstrunwizard
@@ -69,6 +73,15 @@ occ dossiq:package:install besluitvorming
 # every Woo publication of the set is refused ('DiWoo metadata is incomplete').
 # Needs outbound HTTPS to repository.officiele-overheidspublicaties.nl.
 occ opencatalogi:value-lists:refresh
+# The site before the example set: portaliq's part of the set changes the
+# portal `zuiddrecht` (sign-in, business audience, menu), and the set's check
+# refuses the whole set when that portal does not exist yet. No host is
+# claimed: locally the site is opened by its slug on 127.0.0.1, so it has its
+# own origin next to the workplace on localhost, as on the conduction setup
+# (see the README). The registration app stays off, so Mijn Zuiddrecht offers
+# no "Account aanmaken".
+occ config:app:set portaliq demo_portal --value=no
+occ portaliq:example-site:install zuiddrecht
 occ openregister:example-set:install zuiddrecht --check
 status=0
 setpriv --reuid=www-data --regid=www-data --init-groups env OC_PASS="$password" \

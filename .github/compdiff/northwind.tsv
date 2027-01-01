@@ -1,0 +1,24 @@
+# compdiff specs: the OpenProject boards against Northwind's OpenProject (port 8804, the
+# service openproject), in the token set the demo wears. Accounts in northwind.env.
+# The demo wears thematiq's conduction-new with a white top bar; design-system draws that look as
+# --ds northwind (the conduction tokens without the cobalt bar, Northwind as the organisation).
+# The boards are the OpenProject twin of design-system (screens-src/zuiddrecht/Op*).
+OpSignIn	/login	--service	openproject	--lang	en	--ds	northwind	--login	none
+# OpHeader draws the header with its "All apps" menu open, so the row opens it before it measures.
+OpHeader	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--lang	en	--ds	northwind	--login	op	--chrome	--click	button:has(svg.octicon-op-grid-menu), button[aria-label="Modules"], a[aria-label="Modules"], #more-menu > a
+OpHome	/	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpWorkPackages	/projects/northwind-rollout-voorbeeldzaken/work_packages	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpWorkPackage	/work_packages/58412/activity	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpGantt	/projects/northwind-rollout-voorbeeldzaken/gantt	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpProjectOverview	/projects/northwind-rollout-voorbeeldzaken	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpMembers	/projects/northwind-rollout-voorbeeldzaken/members	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpNotifications	/notifications	--service	openproject	--lang	en	--ds	northwind	--login	op
+# The ids of the board (8), the calendar (34) and the meeting (7) are those seed.rb gets on a fresh database.
+OpBoards	/projects/northwind-rollout-voorbeeldzaken/boards/8	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpCalendar	/projects/northwind-rollout-voorbeeldzaken/calendars/34?cdate=2026-10-12&cview=dayGridMonth	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpMeetings	/projects/northwind-rollout-voorbeeldzaken/meetings/7	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpWiki	/projects/northwind-rollout-voorbeeldzaken/wiki/phase-2-rollout-plan	--service	openproject	--lang	en	--ds	northwind	--login	op
+OpTimeCosts	/projects/northwind-rollout-voorbeeldzaken/cost_reports?set_filter=1&fields[]=spent_on&operators[spent_on]=<>d&values[spent_on][]=2026-10-01&values[spent_on][]=2026-10-31&groups[rows][]=work_package_id&groups[columns][]=user_id&unit=-1	--service	openproject	--lang	en	--ds	northwind	--login	op
+# Not measured: OpWorkPackageNextcloud draws the Mail and Deck link, which is not built (the stage shows it).
+# Not measured: OpTeamPlanner draws OpenProject's team planner, which needs its Enterprise plan.
+# Not measured yet: OpProjectSettings and OpAdmin need a project or system admin, which Tom is not.
