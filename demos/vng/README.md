@@ -28,7 +28,7 @@ Open http://localhost:8830 and sign in with an account below. `./demo reset vng`
 
 - **Start page.** Launchpad's `vng-boards` seed draws board vng/LpToday; launchpad is pinned to the first commit that ships it.
 
-Not yet in the demo: the questions of municipalities as Dossiq cases (until dossiq ships a `vng` example set).
+The questions of municipalities are Dossiq cases: the seed installs the `vng` example set (`occ openregister:example-set:install vng --adopt sanne.willems`), which holds the case type "Vraag Informatiecentrum", the six questions of board vng/LpToday (Z-2026-04817 among them) and the accounts marijke.deboer and tom.jansen, in the group vng-informatiecentrum.
 
 ## Accounts
 
@@ -39,5 +39,7 @@ The password is `VNG-demo-2026!` for every account.
 | `sanne.willems` | Sanne Willems | Adviser, Informatiecentrum, cluster fysiek domein |
 | `marijke.bosman` | Marijke Bosman | Adviser, Informatiecentrum, cluster fysiek domein |
 | `daan.kuipers` | Daan Kuipers | Team lead of the cluster fysiek domein |
+| `marijke.deboer` | Marijke de Boer | Adviser, reads along for the collegiale toets (made by the `vng` example set) |
+| `tom.jansen` | Tom Jansen | Adviser, Informatiecentrum (made by the `vng` example set) |
 | `fleur.jansen` | Fleur Jansen | Lawyer, Juridische Zaken |
 | `admin` | | Functioneel beheer (password `admin`) |
