@@ -30,6 +30,7 @@ Eleven demo setups on Nextcloud, in one Docker setup, among them a municipality,
 | Woo | [Gemeente Zuiddrecht](demos/woo/README.md) with its Woo publications in OpenCatalogi, and PortalIQ to build a public Woo portal on them from an empty page. | `zuiddrecht` | `./demo up woo` |
 | Conduction | [Conduction](demos/conduction/README.md)'s own services team with its client boards and tickets, and two client portals, Mijn Conduction and Mijn commonground.nu. Starts in Dutch; build it locally first with `./demo build conduction`. | `conduction-new` | `./demo up conduction` |
 | Office suite | [Office EU](demos/officeeu/README.md), Nextcloud with Euro-Office, Mail and Pipelinq for small businesses and single users. | `officeeu` | `./demo up officeeu` |
+| Association | [VNG](demos/vng/README.md), the workplace of the VNG Informatiecentrum: advisers answer the questions municipalities ask, in Dossiq, Talk and Files. A workspace only, no public site or portal. Starts in Dutch; build it locally first with `./demo build vng`. | `vng` | `./demo up vng` |
 | Film | Northwind, the company of the Nextcloud and OpenProject film (demos/northwind). | `northwind` | `./demo up northwind` |
 | Example: [La Frankendesk](demos/frankendesk/README.md) | The ministry in the design language of La Suite numérique | `frankendesk` | `./demo up frankendesk` |
 | Example: [Gemeente Baarn and every other house style](#house-style) | Any setup in another organisation's house style. The people, cases and start pages stay the setup's own. | `baarn` | `./demo up municipality --style baarn --confirm` |
@@ -72,6 +73,7 @@ The other demos start the same way:
 ./demo up frankendesk                                         # http://localhost:8700, ines
 ./demo up frankendesk --with office,chat,wiki,projects,docs   # La Frankendesk with every part
 ./demo up public-body                                                 # http://localhost:8750, sanne.verhoeven
+./demo up vng                                                         # http://localhost:8830, sanne.willems
 ```
 
 ### Shared office
