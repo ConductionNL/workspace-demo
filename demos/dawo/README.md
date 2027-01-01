@@ -6,7 +6,7 @@ DAWO is the Nextcloud workspace that commonground.nu offers a municipality or an
 
 ## Install
 
-You need Docker with Compose v2, about 8 GB of RAM free and 15 GB of disk, and port 8830 free. No image is published yet, so build it once:
+You need Docker with Compose v2, about 8 GB of RAM free and 15 GB of disk, and port 8840 free. No image is published yet, so build it once:
 
 ```bash
 git clone https://github.com/ConductionNL/workspace-demo && cd workspace-demo
@@ -15,7 +15,7 @@ git clone https://github.com/ConductionNL/workspace-demo && cd workspace-demo
 ./demo check dawo         # optional: the smoke test
 ```
 
-Open http://localhost:8830 and sign in with an account below. `./demo reset dawo` gives you a clean demo.
+Open http://localhost:8840 and sign in with an account below. `./demo reset dawo` gives you a clean demo.
 
 ## What is in it
 

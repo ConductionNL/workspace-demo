@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Conduction B.V.
 # SPDX-License-Identifier: EUPL-1.2
 #
-# DAWO: ./demo up dawo, then open http://localhost:8830. The DAWO workspace of
+# DAWO: ./demo up dawo, then open http://localhost:8840. The DAWO workspace of
 # commonground.nu in the Common Ground house style. Settings go in
 # demos/dawo/.env. No image is published yet: ./demo build dawo builds it on
 # this machine and tags it local.
@@ -31,11 +31,11 @@ services:
       redis:
         condition: service_started
     ports:
-      - "${PORT:-8830}:80"
+      - "${PORT:-8840}:80"
     environment:
       # The shared Euro-Office (base/shared) reaches Nextcloud as dawo-nextcloud.
       NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud dawo-nextcloud}
-      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8830}}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8840}}
       SNAPSHOT_LANGUAGE: nl
       DEMO_LANGUAGE: ${DEMO_LANGUAGE:-nl}
       # Documenten in the app menu of board AppMenu is the shared Euro-Office,
