@@ -544,6 +544,10 @@ build)
     image=ghcr.io/conductionnl/workspace-demo-$demo
     docker build -f base/Dockerfile --build-arg DEMO="$demo" --target db -t "$image-db:latest" -t "$image-db:local" .
     docker build -f base/Dockerfile --build-arg DEMO="$demo" "${flags[@]}" -t "$image:latest" -t "$image:local" .
+    # A demo with its own OpenProject (demos/<demo>/openproject) builds that image too.
+    if [ -f "demos/$demo/openproject/Dockerfile" ]; then
+        docker build "demos/$demo/openproject" -t "$image-openproject:latest" -t "$image-openproject:local"
+    fi
     echo "Built $image and $image-db in $(( $(date +%s) - start )) s."
     ;;
 check)

@@ -54,7 +54,7 @@ async function rest(page, target) {
 // camera, so the viewer goes from the login to the first board.
 async function signIn(page, who, card) {
   const { user, password } = movie.config.actors[who];
-  const to = `${STAGE}?as=${who}&lang=${LANG}`;
+  const to = `${STAGE}?as=${who}&lang=${LANG}&film=1`;
   await movie.visit(page, `${base}/login?redirect_url=${encodeURIComponent(to)}`, { until: page.locator('#user') });
   if (card) await movie.card(page, card);
   await page.locator('#user').pressSequentially(user, { delay: 40 });

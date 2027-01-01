@@ -26,6 +26,10 @@
 	.state.on { visibility: visible }
 	/* Nothing shows until every frame is filled and cropped: no unfilled or uncropped board on camera. */
 	body:not(.filled) .state.on { visibility: hidden }
+	/* The label on the states that are not built yet (stage.js, NOT_BUILT). */
+	.stage-not-built { position: fixed; right: 16px; bottom: 16px; z-index: 10; max-width: 360px; padding: 8px 12px;
+		font: 600 14px/1.4 system-ui, sans-serif; color: #1b1c1d; background: #fff4ce; border: 1px solid #8a6d00; border-radius: 4px }
+	.stage-not-built[hidden] { display: none }
 </style>
 </head>
 <body>

@@ -63,12 +63,20 @@ done
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 specs=$tmp/$spec.tsv
+# A row with `--service <TAB> <name>` measures another container of the demo
+# (OpenProject): its address is the port that service publishes, as --base.
+services=
+for service in $(awk 'BEGIN { FS = "\t" } { for (i = 2; i < NF; i++) if ($i == "--service") print $(i + 1) }' "$here/$spec.tsv" | sort -u); do
+    services="$services $service=http://localhost:$(dc port "$service" 80 | sed 's/.*://')"
+done
 # BOARDS (names separated by spaces or commas) keeps only those rows of the spec.
-awk -v base="$base" -v only="${BOARDS:-}" 'BEGIN { FS = OFS = "\t"; n = split(only, list, /[ ,]+/); for (i = 1; i <= n; i++) if (list[i] != "") keep[list[i]] = 1 }
+awk -v base="$base" -v only="${BOARDS:-}" -v services="$services" 'BEGIN { FS = OFS = "\t"; n = split(only, list, /[ ,]+/); for (i = 1; i <= n; i++) if (list[i] != "") keep[list[i]] = 1
+      m = split(services, pairs, / /); for (i = 1; i <= m; i++) if (pairs[i] != "") { eq = index(pairs[i], "="); at[substr(pairs[i], 1, eq - 1)] = substr(pairs[i], eq + 1) } }
     NF == 0 { print; next }
     only != "" && !($1 in keep) { next }
     { own = 0
-      for (i = 2; i < NF; i++) if ($i == "--base") { own = 1; port = base; sub(/.*:/, "", port); sub(/:[0-9]+$/, ":" port, $(i + 1)) }
+      for (i = 2; i < NF; i++) if ($i == "--service") { own = 1; $i = "--base"; $(i + 1) = at[$(i + 1)] }
+      if (!own) for (i = 2; i < NF; i++) if ($i == "--base") { own = 1; port = base; sub(/.*:/, "", port); sub(/:[0-9]+$/, ":" port, $(i + 1)) }
       if (own) print; else print $0, "--base", base }' \
     "$here/$spec.tsv" > "$specs"
 
