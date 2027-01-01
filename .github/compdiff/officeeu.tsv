@@ -1,9 +1,17 @@
-# compdiff specs: the officeeu boards against the demo officeeu. No upstream spec
-# exists yet in ConductionNL/design-system scripts/screens/compdiff/specs (f2c4456);
-# these rows follow the board names in screens-src/officeeu. Accounts in officeeu.env.
+# compdiff specs: the officeeu boards against the demo officeeu. Accounts in officeeu.env.
+# The rows follow design-system scripts/screens/compdiff/specs/officeeu.tsv (0a44f2e, 25 Dec 2026),
+# with this demo's own paths: Youssef's folder is /Architectenbureau Lindt, not /Klanten/...
+# Boards the demo cannot show yet, and why, are in demos/officeeu/NOTES-measure.md.
 officeeu-Header	/apps/files/	--lang	nl	--ds	officeeu	--chrome
 officeeu-SignIn	/login	--lang	nl	--ds	officeeu	--login	none
 # The Files boards draw a selection (FilesList three files, FilesGrid the Migratieplan),
 # so their rows tick the same files before measuring. Selecting writes nothing.
 officeeu-FilesList	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH	--user-setting	files grid_view 0	--steps	[{"click":"[data-cy-files-list-row-name=\"Gebruikersoverzicht.xlsx\"] [data-cy-files-list-row-checkbox]"},{"click":"[data-cy-files-list-row-name=\"Kick-off presentatie.pptx\"] [data-cy-files-list-row-checkbox]"},{"click":"[data-cy-files-list-row-name=\"Migratieplan Lindt.docx\"] [data-cy-files-list-row-checkbox]"},{"wait":1000}]
 officeeu-FilesGrid	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH	--user-setting	files grid_view 1	--steps	[{"click":"[data-cy-files-list-row-name=\"Migratieplan Lindt.docx\"] [data-cy-files-list-row-checkbox]"},{"wait":1000}]
+officeeu-FilesDetails	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH	--user-setting	files grid_view 0	--steps	[{"click":"[data-cy-files-list-row-name=\"Migratieplan Lindt.docx\"] button[aria-label=\"Acties\"]"},{"click":"[data-cy-files-list-row-action=\"details\"]:visible"},{"waitFor":"#app-sidebar-vue"},{"wait":800}]
+officeeu-FilesSharing	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH	--user-setting	files grid_view 0	--steps	[{"click":"[data-cy-files-list-row-name=\"Migratieplan Lindt.docx\"] [data-cy-files-list-row-action=\"sharing-status\"]"},{"waitFor":"#app-sidebar-vue"},{"click":"#app-sidebar-vue [role=tab]:has-text('Delen')"},{"wait":800}]
+officeeu-FilesNew	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH	--user-setting	files grid_view 0	--steps	[{"click":"[data-cy-upload-picker] button"},{"waitFor":"[role=menu]:visible [role=menuitem]"}]
+officeeu-FilesSearch	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH	--user-setting	files grid_view 0	--steps	[{"fill":"#app-navigation-vue input[type=search]","value":"migratie"},{"press":"#app-navigation-vue input[type=search]","key":"Enter"},{"wait":1500}]
+officeeu-FilesViewer	/apps/files/files?dir=/Architectenbureau%20Lindt	--lang	nl	--ds	officeeu	--read-methods	PROPFIND|REPORT|SEARCH	--user-setting	files grid_view 0	--steps	[{"click":"[data-cy-files-list-row-name=\"Migratieplan Lindt.docx\"] [data-cy-files-list-row-name-link]"},{"waitFor":"iframe[src*='eurooffice' i], iframe[name='frameEditor']"},{"wait":5000}]
+officeeu-SignInSignature	/login	--lang	nl	--ds	officeeu	--login	none
+officeeu-LpWorkspace	/apps/launchpad/	--lang	nl	--ds	officeeu

@@ -1,0 +1,5 @@
+# compdiff specs: the vng boards (design-system screens-src/vng) against the demo vng. Accounts in vng.env.
+# The start page is Launchpad's Mijn werkdag template until launchpad ships the vng-boards seed (launchpad#5143),
+# so vng-LpToday measures the gap that seed closes.
+vng-Header	/apps/dossiq/	--lang	nl	--ds	vng	--chrome
+vng-LpToday	/apps/launchpad/	--lang	nl	--ds	vng

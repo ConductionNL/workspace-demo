@@ -81,12 +81,16 @@ FROM nextcloud:${NEXTCLOUD_VERSION} AS central
 ARG NEXTCLOUD_VERSION
 COPY --chmod=0755 base/appstore-apps.sh base/install-apps.sh /usr/local/bin/
 COPY base/apps.env /opt/demo-base/apps.env
-RUN install-apps.sh /opt/demo-base/apps.env "${NEXTCLOUD_VERSION%%-*}"
-COPY --from=central-build /usr/src/nextcloud/custom_apps/ /usr/src/nextcloud/custom_apps/
+# Every app is owned by www-data in the layer that writes it. A later
+# chown -R would copy all of custom_apps into a layer of its own: on 24 Dec
+# 2026 that layer was 687 MB compressed, the largest of the image.
+RUN set -eux; \
+    install-apps.sh /opt/demo-base/apps.env "${NEXTCLOUD_VERSION%%-*}"; \
+    chown -R www-data:www-data /usr/src/nextcloud/custom_apps
+COPY --from=central-build --chown=www-data:www-data /usr/src/nextcloud/custom_apps/ /usr/src/nextcloud/custom_apps/
 
 # Nextcloud is served from /usr/src/nextcloud, on every port Apache listens on.
 RUN set -eux; \
-    chown -R www-data:www-data /usr/src/nextcloud/custom_apps; \
     chown www-data:www-data /usr/src/nextcloud/config /usr/src/nextcloud/data /usr/src/nextcloud/.htaccess; \
     sed -i 's#/var/www/html#/usr/src/nextcloud#' \
         /etc/apache2/sites-available/000-default.conf /var/spool/cron/crontabs/www-data; \
