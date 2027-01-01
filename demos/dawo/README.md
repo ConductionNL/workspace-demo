@@ -53,4 +53,4 @@ The start page follows Mohammed el Idrissi's day on board LpWorkspace. The first
 
 ## Not yet in it
 
-The start page itself is launchpad's `dawo-boards` seed (launchpad#5277), loaded once a launchpad that ships it is in the image. Still to do in workspace-demo#436: a run on a runner and the comparison with the boards at 1440.
+The start page itself is launchpad's `dawo-boards` seed (launchpad#5277), loaded once a launchpad that ships it is in the image.
