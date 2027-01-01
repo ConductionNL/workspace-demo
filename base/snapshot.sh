@@ -122,6 +122,9 @@ psql_nc -c "DO \$\$ BEGIN IF to_regclass('oc_openregister_tenant_keys') IS NOT N
 # Dossiq registers two API consumers for its development and test clients,
 # with credentials encrypted the same way. The demos do not use them.
 psql_nc -c "DO \$\$ BEGIN IF to_regclass('oc_openregister_consumers') IS NOT NULL THEN DELETE FROM oc_openregister_consumers WHERE name IN ('procest-admin', 'procest-limited'); END IF; END \$\$"
+# Keepiq creates its certificate authority on install, with the private keys
+# encrypted the same way; a container with an empty table bootstraps its own.
+psql_nc -c "DO \$\$ BEGIN IF to_regclass('oc_keepiq_ca_certs') IS NOT NULL THEN DELETE FROM oc_keepiq_ca_certs; END IF; END \$\$"
 # A user made with an email address gets a welcome mail with a password reset
 # token, encrypted the same way; a snapshot needs no reset tokens.
 psql_nc -c "DELETE FROM oc_preferences WHERE appid = 'core' AND configkey = 'lostpassword'"

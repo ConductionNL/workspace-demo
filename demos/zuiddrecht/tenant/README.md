@@ -53,7 +53,7 @@ OpenRegister reads the line in a background job every five minutes, so the demo 
 
 ## The platform's app list
 
-Enabled: `openregister`, `thematiq`, `launchpad`, `dossiq`, `pipelinq` and `dashboard`; `opencatalogi` for the set's Woo publications, and `registration` for visitor accounts. Disabled: `firstrunwizard`. When an app that ships part of the set arrives after a refused first run, OpenRegister tries the set again by itself.
+Enabled, in the order of the tenant file (`tenant.apps.enabled`): `openregister`, `opencatalogi`, `filinq`, `thematiq`, `launchpad`, `stackiq`, `dossiq`, `pipelinq`, `shillinq`, `portaliq`, `decidiq`, `buildiq`, `keepiq`, `hermiq` and `versioniq`, each pinned in `tenant.apps.versions`; `dashboard` stays enabled. The tenant file also lists `registration`, but self-registration is off for Zuiddrecht (Ruben, 29 December 2026): staff and demo accounts come from the Keycloak realm, and the local demo leaves the app out. Disabled: `firstrunwizard`. When an app that ships part of the set arrives after a refused first run, OpenRegister tries the set again by itself. The local demo carries the same apps at the same versions ([apps.env](../apps.env)).
 
 ## Where each former step of setup.sh went
 

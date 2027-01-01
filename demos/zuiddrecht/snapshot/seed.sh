@@ -27,6 +27,14 @@ occ app:enable dossiq
 # A demo shows no donation request: dossiq's support note stays off for everyone.
 occ config:app:set dossiq show_support_note --value=false
 occ app:enable pipelinq
+# The other Conduction apps the hosted tenant enables, so the apps menu and the
+# example set match cloud.zuiddrecht.nl: documents, the software catalogue,
+# bookkeeping, the portal, decision-making, the app builder, the secrets
+# vault, the AI agents and the app versions page. Enabled before the example
+# set, which fills every enabled app.
+for app in filinq stackiq shillinq portaliq decidiq buildiq keepiq hermiq versioniq; do
+    occ app:enable "$app"
+done
 occ app:enable calendar
 occ app:enable mail
 occ app:disable firstrunwizard
@@ -78,7 +86,14 @@ if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then
 fi
 # One cron run carries each case's handling teams to the read rules, so the
 # college and the team leads can open the cases they sign off or decide.
-setpriv --reuid=www-data --regid=www-data --init-groups php cron.php
+# With all fifteen tenant apps enabled, this first run fetches more than
+# PHP's 512 MB default holds, so this one process runs without the limit.
+setpriv --reuid=www-data --regid=www-data --init-groups php -d memory_limit=-1 cron.php
+
+# The example set carries its own pinned apps (dossiq and pipelinq) and writes them
+# over the value set above. This tenant pins Mail and Calendar first, so set it again
+# now that the set is in; the smoke test checks this value.
+occ config:app:set thematiq menu.pinned --value='["mail","calendar","dossiq","pipelinq"]'
 
 # Demo users, groups and the boards of identity.conduction.nl/screens, in
 # every language the seed ships: each user reads them in their own language.
