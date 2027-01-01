@@ -1,0 +1,25 @@
+{
+	"timezone": "Europe/Amsterdam",
+	"calendarName": "Persoonlijk",
+	"weather": {"address": "Noorderwaard", "lat": 52.6324, "lon": 4.7534, "altitude": 1},
+	"events": {
+		"mohammed.elidrissi": [
+			{"day": 0, "start": "09:30", "end": "10:30", "title": "Teamoverleg Burgerzaken", "location": "Vergaderzaal 2.04"},
+			{"day": 0, "start": "11:00", "end": "12:00", "title": "Afstemming BRP-koppeling", "location": "Vergaderen, met Gemeente Westerbrug", "description": "Met Kees Mulder van Gemeente Westerbrug: de testgegevens van de koppeling met de BRP."},
+			{"day": 0, "start": "13:00", "end": "15:00", "title": "Balie, loket 3", "location": "Publiekshal"},
+			{"day": 0, "start": "15:30", "end": "16:00", "title": "Intake Woo-verzoek", "location": "Vergaderen, met de verzoeker"},
+			{"day": 1, "start": "10:00", "end": "11:00", "title": "Hoorzitting plannen, bezwaar Kade 4", "location": "Vergaderzaal 2.04", "description": "Zaak Z-2026-0398, Stichting Groen Noorderwaard."}
+		],
+		"lotte.jansen": [
+			{"day": 0, "start": "09:30", "end": "10:30", "title": "Teamoverleg Burgerzaken", "location": "Vergaderzaal 2.04"},
+			{"day": 0, "start": "14:00", "end": "14:30", "title": "Zaken van Anouk verdelen", "location": "Eigen werkplek"}
+		],
+		"pieter.vandam": [
+			{"day": 0, "start": "09:00", "end": "13:00", "title": "Balie, loket 1", "location": "Publiekshal"}
+		],
+		"fatima.yilmaz": [
+			{"day": 0, "start": "09:30", "end": "10:30", "title": "Teamoverleg Burgerzaken", "location": "Vergaderzaal 2.04"},
+			{"day": 0, "start": "11:00", "end": "12:00", "title": "Afstemming BRP-koppeling", "location": "Vergaderen, met Gemeente Westerbrug"}
+		]
+	}
+}

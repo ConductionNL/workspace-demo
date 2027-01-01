@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# DAWO: ./demo up dawo, then open http://localhost:8840. The DAWO workspace of
+# commonground.nu in the Common Ground house style. Settings go in
+# demos/dawo/.env. No image is published yet: ./demo build dawo builds it on
+# this machine and tags it local.
+#
+# The images carry the installed demo, so nothing installs at start. The demo
+# lives in the containers: `./demo down dawo` throws it away and the next
+# `up` starts clean.
+
+services:
+  db:
+    extends: {file: ../../base/compose.yaml, service: db}
+    image: ghcr.io/conductionnl/workspace-demo-dawo-db:${TAG:-latest}
+
+  redis:
+    extends: {file: ../../base/compose.yaml, service: redis}
+
+  nextcloud:
+    networks:
+      default:
+      shared:
+        aliases: [dawo-nextcloud]
+    extends: {file: ../../base/compose.yaml, service: nextcloud}
+    image: ghcr.io/conductionnl/workspace-demo-dawo:${TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${PORT:-8840}:80"
+    environment:
+      # The shared Euro-Office (base/shared) reaches Nextcloud as dawo-nextcloud.
+      NEXTCLOUD_TRUSTED_DOMAINS: ${TRUSTED_DOMAINS:-localhost 127.0.0.1 nextcloud dawo-nextcloud}
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://localhost:${PORT:-8840}}
+      SNAPSHOT_LANGUAGE: nl
+      DEMO_LANGUAGE: ${DEMO_LANGUAGE:-nl}
+      # Documenten in the app menu of board AppMenu is the shared Euro-Office,
+      # always on for this one: ./demo up dawo starts it and passes its JWT secret
+      # from base/shared/.env.
+      OFFICE_URL: ${OFFICE_URL:-http://localhost:${SHARED_OFFICE_PORT:-8090}/}
+      OFFICE_INTERNAL_URL: http://euro-office/
+      OFFICE_STORAGE_URL: http://dawo-nextcloud/
+      OFFICE_JWT_SECRET: ${OFFICE_JWT_SECRET:?run ./demo up dawo, it starts the shared office and sets the secret}
+
+  clamav:
+    extends: {file: ../../base/compose.yaml, service: clamav}
+
+
+networks:
+  default:
+    ipam:
+      config:
+        # Empty takes a subnet from Docker's pools; set SUBNET when they are used up.
+        - subnet: ${SUBNET:-}
+  # The shared infra's network (base/shared), made by ./demo up and ./demo infra up.
+  shared:
+    name: workspace-demo-shared
+    external: true
