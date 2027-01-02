@@ -25,6 +25,8 @@ occ app:disable firstrunwizard || true
 # widget-items API feeds the Launchpad cards that show a Nextcloud widget; it is
 # never pinned and stays out of the menu (menu.hidden below).
 occ app:enable dashboard || true
+# Stops the build when an app's register did not import in full (base/register-import-check.sh).
+sh /snapshot/register-import-check.sh
 occ background:cron
 
 occ config:system:set default_language --value=nl
