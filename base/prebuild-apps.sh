@@ -140,7 +140,10 @@ done
 echo "Cache lookups done in $(( SECONDS - start )) s; ${#missing[@]} of ${#sources[@]} apps to build."
 
 if [ ${#missing[@]} -gt 0 ]; then
-    docker build -q -f base/Dockerfile --target buildenv -t "$buildenv" . > /dev/null
+    ca=${PROXY_CA_BUNDLE:-/root/.ccr/ca-bundle.crt}
+    ca_flags=()
+    [ -s "$ca" ] && ca_flags+=(--secret "id=proxy_ca,src=$ca")
+    docker build -q -f base/Dockerfile --target buildenv "${ca_flags[@]}" -t "$buildenv" . > /dev/null
     if [ -n "${GITHUB_TOKEN:-}" ]; then
         token_file=$(mktemp)
         printf '%s' "$GITHUB_TOKEN" > "$token_file"

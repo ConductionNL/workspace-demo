@@ -27,6 +27,8 @@ occ app:disable firstrunwizard || true
 # widget-items API feeds the Launchpad cards that show a Nextcloud widget; it is
 # never pinned and stays out of the menu (menu.hidden below).
 occ app:enable dashboard || true
+# Stops the build when an app's register did not import in full (base/register-import-check.sh).
+sh /snapshot/register-import-check.sh
 occ background:cron
 
 occ config:system:set default_language --value=nl
@@ -211,6 +213,14 @@ if [ -f custom_apps/pipelinq/lib/Settings/example-sets/officeeu.json ]; then
 else
     echo "This pipelinq ships no officeeu example set; Pipelinq starts empty."
 fi
+# Pipelinq lets only its staff group `sales` read leads and customers (its
+# register access, register.d/99-zzz-register-access.json); the objects of an
+# example set belong to no person, so without the group nobody sees them. The
+# customer-success team works the office's requests. Pipelinq's repair step
+# creates the group when the app is enabled.
+for user in youssef.achahbar lena.bakker sanne.devries; do
+    occ group:adduser sales "$user"
+done
 
 # A demo shows no donation request: the first-open support note counts as seen
 # for every account in the Conduction apps it carries (the per-user flag
@@ -223,8 +233,11 @@ occ user:list --output=json | php -r 'foreach (array_keys(json_decode(stream_get
     done
 
 # The top bar's tabs for everyone who has not chosen their own: the workplace
-# first, then the office's own apps. The Dashboard stays out of the menu.
-occ config:app:set thematiq menu.pinned --value='["launchpad","files","office","calendar","mail","pipelinq"]'
+# first, then the office's own apps. Thematiq shows at most five pins
+# (AppMenuSettings::MAX_PINNED) and drops the rest, so Agenda stays in the apps
+# menu: the start page already shows the day's agenda. The Dashboard stays out
+# of the menu.
+occ config:app:set thematiq menu.pinned --value='["launchpad","files","office","mail","pipelinq"]'
 occ config:app:set thematiq menu.hidden --value='["dashboard","photos","activity","openregister"]'
 # The pins carry their names, as on the Office EU boards (Shell.buildmap.md:
 # menu.topBarTitles true).
