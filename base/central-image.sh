@@ -35,6 +35,7 @@ else
     base/prebuild-apps.sh base >&2
     flags=()
     [ -n "${GITHUB_TOKEN:-}" ] && flags+=(--secret id=github_token,env=GITHUB_TOKEN)
+    [ -s "${PROXY_CA_BUNDLE:-/root/.ccr/ca-bundle.crt}" ] && flags+=(--secret "id=proxy_ca,src=${PROXY_CA_BUNDLE:-/root/.ccr/ca-bundle.crt}")
     docker build -f base/Dockerfile --target central "${flags[@]}" -t "$image" . >&2
     echo "Built the central image $image in $(( SECONDS - start )) s." >&2
     source=built
