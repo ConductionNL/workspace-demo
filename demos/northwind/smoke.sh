@@ -28,8 +28,8 @@ op=$(published openproject 80)
 get "" "$op/health_checks/default" >/dev/null || fail "OpenProject answers on $op"; ok "OpenProject answers on $op"
 get "" "$op/login" | grep -q 'openproject-thematiq-early' || fail "the thematiq plugin styles OpenProject's sign-in page"
 ok "the thematiq plugin styles OpenProject's sign-in page"
-dc exec -T openproject bash -lc 'cd /app && bundle exec rake thematiq:status 2>/dev/null' | grep -q '(conduction-new)' \
-    || fail "OpenProject wears the token set conduction-new"; ok "OpenProject wears the token set conduction-new"
+dc exec -T openproject bash -lc 'cd /app && bundle exec rake thematiq:status 2>/dev/null' | grep -q '(northwind)' \
+    || fail "OpenProject wears the token set northwind"; ok "OpenProject wears the token set northwind"
 dc exec -T openproject bash -lc 'cd /app && bundle exec rails runner "p = Project.find_by!(name: %q(Northwind rollout Voorbeeldzaken)); w = WorkPackage.find(58412); puts(w.project == p ? w.subject : %q(elsewhere))" 2>/dev/null' \
     | grep -qx 'Link Nextcloud project folders on rollout' \
     || fail "OpenProject holds the project Northwind rollout Voorbeeldzaken with #58412"

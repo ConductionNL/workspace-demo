@@ -45,7 +45,7 @@ services:
   # stay in demos/northwind/mail. Nothing is published, and no mail goes out.
 
   # OpenProject 17 with the openproject-thematiq plugin in the token set
-  # conduction-new, the look of the Nextcloud side. Its database is in the
+  # northwind, the look of the Nextcloud side. Its database is in the
   # image (demos/northwind/openproject), so nothing installs at start; the
   # first start only checks the migrations, which takes three to four minutes.
   openproject:
@@ -59,7 +59,7 @@ services:
       OPENPROJECT_DEFAULT__LANGUAGE: en
       # Sessions only; the demo has no secret worth keeping.
       SECRET_KEY_BASE: ${OPENPROJECT_SECRET_KEY_BASE:-northwind-demo-openproject-secret-key-base-not-for-production}
-      THEMATIQ_DESIGN_SYSTEM: conduction-new
+      THEMATIQ_DESIGN_SYSTEM: northwind
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8080/health_checks/default"]
       interval: 15s
