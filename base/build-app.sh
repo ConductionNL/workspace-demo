@@ -14,6 +14,11 @@
 # next release.
 set -eu
 
+# The session proxy's CA, when base/Dockerfile installed it (see its buildenv stage).
+if [ -f /usr/local/share/ca-certificates/session-proxy-ca.crt ]; then
+    export NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/session-proxy-ca.crt
+fi
+
 app=$1
 ref=$2
 cd /usr/src/nextcloud/custom_apps
