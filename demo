@@ -540,6 +540,8 @@ build)
         flags+=(--build-arg "$pin")
     done < "out/apps/$demo.refs"
     [ -n "$token" ] && flags+=(--secret id=github_token,env=GITHUB_TOKEN)
+    # A cloud session's proxy CA, when there is one (base/Dockerfile, buildenv stage).
+    [ -s "${PROXY_CA_BUNDLE:-/root/.ccr/ca-bundle.crt}" ] && flags+=(--secret "id=proxy_ca,src=${PROXY_CA_BUNDLE:-/root/.ccr/ca-bundle.crt}")
     BUILD_FLAGS="${flags[*]}" base/snapshot.sh "$demo"
     image=ghcr.io/conductionnl/workspace-demo-$demo
     docker build -f base/Dockerfile --build-arg DEMO="$demo" --target db -t "$image-db:latest" -t "$image-db:local" .
