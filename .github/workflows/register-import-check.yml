@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Conduction B.V.
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Runs the stub test of base/register-import-check.sh, the check that stops a
+# demo build when an app's register did not import in full.
+
+name: Register import check
+
+on:
+  pull_request:
+    paths:
+      - 'base/register-import-check.sh'
+      - 'base/test-register-import-check.sh'
+      - '.github/workflows/register-import-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh base/test-register-import-check.sh

@@ -58,4 +58,9 @@ out=$(PATH="$work/bin:$PATH" NEXTCLOUD_DIR="$work/bare" FIXTURE="$work/broken.tx
     || fail "a demo without OpenRegister stopped the build"
 case $out in *"no register to check"*) ;; *) fail "the skip is not stated: $out" ;; esac
 
-echo "register-import-check: 4 cases passed"
+# 5. A summary that counts a behind or ABSENT register stops the build, even when the row above it is not in the known format.
+printf 'pipelinq: shipped v1.0.0, missing schemas lead, ticket\n\n3 declared · 2 current · 0 behind · 1 ABSENT\n' > "$work/unknown-format.txt"
+if out=$(run "$work/unknown-format.txt" 2>&1); then fail "a summary with an ABSENT register passed"; fi
+case $out in *"1 ABSENT"*) ;; *) fail "the summary is not shown: $out" ;; esac
+
+echo "register-import-check: 5 cases passed"

@@ -36,9 +36,17 @@ report=$(occ openregister:descriptors:list --problems-only 2>&1) || {
 # A problem row starts with two spaces (app, register, state, missing schemas);
 # the summary line and the blank line before it do not.
 problems=$(printf '%s\n' "$report" | grep '^  ' || true)
-if [ -z "$problems" ]; then
-    printf '%s\n' "$report" | grep -v '^$' | tail -n 1
+summary=$(printf '%s\n' "$report" | grep -v '^$' | tail -n 1)
+# The summary ("N declared · N current · N behind · N ABSENT") is the second
+# witness: a non-zero behind or ABSENT count stops the build even when the rows
+# above it are not in the format this script knows.
+counted=$(printf '%s\n' "$summary" | sed -n 's/.*· \([0-9][0-9]*\) behind · \([0-9][0-9]*\) ABSENT.*/\1 \2/p')
+if [ -z "$problems" ] && [ "${counted:-0 0}" = "0 0" ]; then
+    printf '%s\n' "$summary"
     exit 0
+fi
+if [ -z "$problems" ]; then
+    problems=$summary
 fi
 
 echo "An app's register did not import in full:" >&2
