@@ -31,6 +31,8 @@ occ app:disable firstrunwizard
 # ("Unread mail", "Recente bestanden"); it is never pinned and stays out of
 # the menu (menu.hidden).
 occ app:enable dashboard
+# Stops the build when an app's register did not import in full (base/register-import-check.sh).
+sh /snapshot/register-import-check.sh
 occ config:app:set thematiq menu.hidden --value='["dashboard"]'
 occ background:cron
 

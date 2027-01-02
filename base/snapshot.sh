@@ -74,6 +74,7 @@ docker build -f base/Dockerfile --build-arg DEMO="$demo" --target apps ${BUILD_F
 
 nc=$(docker create --network "container:$pg" --entrypoint sleep "workspace-demo-$demo-apps" infinity)
 docker cp "$dir/snapshot/." "$nc":/snapshot/
+docker cp base/register-import-check.sh "$nc":/snapshot/register-import-check.sh
 docker start "$nc" >/dev/null
 docker exec -u www-data "$nc" php occ maintenance:install -n \
     --database=pgsql --database-host=localhost --database-name=nextcloud \
