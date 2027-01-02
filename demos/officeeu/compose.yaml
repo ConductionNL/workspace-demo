@@ -14,7 +14,7 @@
 services:
   db:
     extends: {file: ../../base/compose.yaml, service: db}
-    image: ghcr.io/conductionnl/workspace-demo-officeeu-db:${TAG:-sha-b4cf656}
+    image: ghcr.io/conductionnl/workspace-demo-officeeu-db:${TAG:-sha-364d911}
 
   redis:
     extends: {file: ../../base/compose.yaml, service: redis}
@@ -25,7 +25,7 @@ services:
       shared:
         aliases: [officeeu-nextcloud]
     extends: {file: ../../base/compose.yaml, service: nextcloud}
-    image: ghcr.io/conductionnl/workspace-demo-officeeu:${TAG:-sha-b4cf656}
+    image: ghcr.io/conductionnl/workspace-demo-officeeu:${TAG:-sha-364d911}
     depends_on:
       db:
         condition: service_healthy
