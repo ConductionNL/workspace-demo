@@ -29,7 +29,20 @@ COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 
-RUN set -eux; \
+# A cloud session reaches the internet through a proxy with its own CA
+# (./demo build passes the bundle as the optional secret proxy_ca). When the
+# secret is there, the CA is installed for curl, git and composer, and node
+# reads it through NODE_EXTRA_CA_CERTS (set by build-app.sh, and here for npm).
+# Without the secret (CI, a laptop) nothing is installed. This stage only builds
+# the apps, it is not part of any image that ships.
+RUN --mount=type=secret,id=proxy_ca \
+    set -eux; \
+    ca=/usr/local/share/ca-certificates/session-proxy-ca.crt; \
+    if [ -s /run/secrets/proxy_ca ]; then \
+        cp /run/secrets/proxy_ca "$ca"; \
+        update-ca-certificates; \
+        export NODE_EXTRA_CA_CERTS="$ca"; \
+    fi; \
     apt-get update; \
     apt-get install -y --no-install-recommends git unzip patch python3 make g++; \
     rm -rf /var/lib/apt/lists/*; \
